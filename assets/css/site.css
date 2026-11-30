@@ -131,7 +131,7 @@ html[data-stil="kanzlei"] .frei{color:var(--ink);border-color:var(--ink)}
 .wege a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:.5rem 2rem;align-items:center;text-decoration:none;padding:1.7rem .2rem;border-bottom:1px solid var(--line);transition:background-color .3s,padding .3s}
 .wege a:hover{background:var(--soft);padding-inline:1.2rem}
 .wege b{font:400 clamp(1.8rem,3.4vw,3.2rem)/1.05 var(--serif);letter-spacing:-.01em}
-.wege span{color:var(--muted)}
+.wege span{color:var(--muted);text-wrap:balance}
 .wege i{font-style:normal;font-size:1.6rem;transition:transform .3s}
 .wege a:hover i{transform:translateX(.4rem)}
 @media (max-width:860px){.wege a{grid-template-columns:1fr auto}.wege span{grid-column:1;grid-row:2}.wege i{grid-row:1/3;grid-column:2}}
