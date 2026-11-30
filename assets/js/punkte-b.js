@@ -443,9 +443,10 @@
     praxis:         { dauer: 1100, bahn: 'blende', zu: 'bausteine', geist: 380, aus: 1, start: 0, streu: 0, zittern: 0, kurve: 'ruhig', ein: 2.6, block: 36 },
     psychotherapie: { dauer: 700,  bahn: 'blende', zu: 'gleich', geist: 420, aus: 1, start: 60, streu: 420, zittern: 60, glitt: 3, ein: 2.4 },
     physio:         { dauer: 620,  takt: 95,   verzug: 'reihe',  kurve: 'feder',  bahn: 'gerade', zu: 'reihen', maus: [80, 9] },
-    /* Lumen 30.11. (Browserprüfung): Kanzlei mit geist wie Praxis und Therapie. Vorher blendete erst alles aus und das Fenster stand gut
-       0,1 s ganz leer (wirkte wie ein Flackern); jetzt beginnt die erste Zeile, wenn das alte Bild nur noch schwach zu sehen ist. */
-    kanzlei:        { dauer: 300,  bahn: 'zeilen', zu: 'gleich', geist: 260, aus: 1, start: 150, streu: 620, fege: 160, glitt: 14 },
+    /* Lumen 30.11. (Browserprüfung): Kanzlei wie eine Seite, die Zeile für Zeile neu gesetzt wird. Eine gerade Kante wandert von oben nach
+       unten und nimmt das alte Bild weg (wisch = so viele ms vor der Zeile), darüber laufen die neuen Zeilen waagerecht ein. Vorher blendete erst
+       alles aus und das Fenster stand gut 0,1 s leer (wirkte wie ein Flackern); so gibt es weder ein leeres Fenster noch ein Mischbild. */
+    kanzlei:        { dauer: 300,  bahn: 'zeilen', zu: 'gleich', geist: 1, wisch: 70, aus: 1, start: 110, streu: 640, fege: 150, glitt: 14 },
     handwerk:       { dauer: 600,  streu: 90,  verzug: 'zufall', kurve: 'fest',   bahn: 'gerade', zu: 'kd', maus: [70, 8] },
     restaurant:     { dauer: 950,  streu: 200, verzug: 'mitte',  kurve: 'weich',  bahn: 'wirbel', zu: 'kd', feder: [.055, .8], dreh: 2.1, wirbel: [4, 8], maus: [118, 2.2] },
     sonstiges:      { dauer: 700,  takt: 250,  verzug: 'ebene',  kurve: 'mittel', bahn: 'ast',    zu: 'reihen', ast: .45, maus: [70, 6] },
@@ -544,6 +545,7 @@
            rechts. Ein Punkt erscheint erst, wenn er an seinem alten Ort ausgeblendet ist; unsichtbare Punkte haben nichts auszublenden. */
         da = s.AF[i] < .02 || st.geist ? -1e7 : st.bahn === 'blende' ? klemme(s.FY[i] / H) * (st.ausStreu || 0) : 0;
         if (st.bahn === 'blende') d = st.start + klemme(z.y[j] / H) * st.streu + rnd() * st.zittern;
+        else if (st.wisch) d = st.start + klemme(z.y[j] / H) * st.streu + z.q[j] * st.fege;   /* im Takt der wandernden Kante */
         else d = st.start + (z.nGr > 1 ? z.grp[j] / (z.nGr - 1) : 0) * st.streu + z.q[j] * st.fege;
         d = Math.max(d, da + st.aus);
         s.DA[i] = da;
@@ -698,8 +700,7 @@
       art = 'praxis', markiert = 'praxis', eingeflogen = false, laeuft = false, zuletzt = 0, farbe = '#10213a', maus = { x: -1e4, y: -1e4, an: false },
       rnd = zufall(20261129), satzT = 0, satzZiel = '', schwebeT = 0, groesseT = 0, ruheT = 0, mitteBald = false, STUFE = [.08, .36, .7, 2], DECK = [.24, .55, .9],
       loK = null, loX = null, loY = null, loWarte = false, loNot = 0, stapel = false, klebt = false, klebOben = 0, luftB = -1, beginn = performance.now(),
-      geist = null, geistT0 = 0, geistDauer = 400, zeiger = { x: -1, y: -1, neu: false }, schwebeZiel = null, blassAn = false,
-      blassListe = [einleitung].concat(zeilen).filter(Boolean);
+      geist = null, geistT0 = 0, geistDauer = 400, geistWisch = null, zeiger = { x: -1, y: -1, neu: false }, schwebeZiel = null, blassAn = false;
 
     /* das § der Kanzlei mit der echten Schrift rastern */
     function glyphe(e) {
@@ -740,20 +741,35 @@
       loX = l.x; loY = l.y;
     }
     /* Praxis und Therapie: das Bild, wie es gerade steht, als Ganzes ausblenden (die Punkte erscheinen derweil schon am neuen Ort) */
-    function geistMachen(dauer) {
+    function geistMachen(dauer, wisch) {
       if (!g || !W) return;
       var c = geist || document.createElement('canvas');
       c.width = cv.width; c.height = cv.height;   /* leert zugleich */
       c.getContext('2d').drawImage(cv, 0, 0);
-      geist = c; geistT0 = performance.now(); geistDauer = dauer;
+      geist = c; geistT0 = performance.now(); geistDauer = dauer; geistWisch = wisch || null;
+    }
+    /* Kanzlei: das alte Bild nur unterhalb der wandernden Kante, mit einem schmalen weichen Saum */
+    var SAUM = [.12, .34, .6, .84];
+    function wischMalen(tt) {
+      var st = geistWisch, yW = H * klemme((tt - st.start + st.wisch) / st.streu), f = geist.width / W, b = 7, k, y0, h;
+      if (yW >= H) { geist = null; return; }
+      for (k = 0; k <= SAUM.length; k++) {
+        y0 = yW + k * b; h = k < SAUM.length ? b : H - y0;
+        if (h <= 0 || y0 >= H) break;
+        g.globalAlpha = k < SAUM.length ? SAUM[k] : 1;
+        g.drawImage(geist, 0, Math.round(y0 * f), geist.width, Math.max(1, Math.round(h * f)), 0, y0, W, h);
+      }
     }
     function male() {
       if (!g || !schwarm) return;
       var s = schwarm, n = s.n, X = s.X, Y = s.Y, A = s.A, S = s.S, G = s.G, i, b, a, r;
       g.clearRect(0, 0, W, H);
       if (geist) {
-        a = 1 - PK.weich(klemme((performance.now() - geistT0) / geistDauer));
-        if (a > .004) { g.globalAlpha = a; g.drawImage(geist, 0, 0, W, H); } else geist = null;
+        if (geistWisch) wischMalen(performance.now() - geistT0);
+        else {
+          a = 1 - PK.weich(klemme((performance.now() - geistT0) / geistDauer));
+          if (a > .004) { g.globalAlpha = a; g.drawImage(geist, 0, 0, W, H); } else geist = null;
+        }
       }
       g.fillStyle = farbe;
       for (b = 0; b < 3; b++) {
@@ -813,7 +829,7 @@
       if (!schwarm) return;
       var z = ziel(a);
       if (PK.still() || !sichtbar() || (!laeuft && performance.now() - beginn < 1500)) { geist = null; schwarm.setze(z, STIL[a]); male(); return; }
-      if (STIL[a].geist) geistMachen(STIL[a].geist);
+      if (STIL[a].geist) geistMachen(STIL[a].geist, STIL[a].wisch ? STIL[a] : null);
       schwarm.wechsel(z, STIL[a], W, H, rnd); wecken();
     }
     function markiere() { zeilen.forEach(function (z) { z.classList.toggle('gewaehlt', z.getAttribute('data-form') === markiert); }); }
@@ -879,20 +895,25 @@
       vormerken(mitteWahl());
       if (markiert !== art) waehle(markiert);
     }
-    /* Handy und Tablet (Lumen 30.11., Browserprüfung): Zeilen und Einleitung, die unter den klebenden Fensterblock laufen, blenden als Ganzes
-       aus, bevor sie seine Kante erreichen. So hängt unter Leons Satz nie eine halbe Zeile oder eine Unterzeile ohne Überschrift. */
+    /* Handy und Tablet (Lumen 30.11., Browserprüfung): Was unter den klebenden Fensterblock läuft, verschwindet sauber. Jede Zeile der Liste
+       blendet als Ganzes aus, bevor sie die Kante erreicht (nie eine Unterzeile ohne Überschrift unter Leons Satz). Die Einleitung verblasst
+       Zeile für Zeile über einen weichen Saum an der Kante (CSS-Maske, --pk-b-k = Lage der Kante im Absatz), der Rest bleibt lesbar. */
     function blasse() {
-      if (!rechts || !stapel || !klebt) {
-        if (blassAn) { blassAn = false; blassListe.forEach(function (e) { e.style.opacity = ''; }); }
+      var rr = rechts && rechts.getBoundingClientRect(), r, o, s, kante;
+      /* nur, solange der Block wirklich oben klebt (vorher liegt nichts unter ihm, die Einleitung steht direkt darunter im Fluss) */
+      if (!rr || !stapel || !klebt || rr.top > klebOben + 1) {
+        if (blassAn) { blassAn = false; zeilen.forEach(function (e) { e.style.opacity = ''; }); if (einleitung) einleitung.style.removeProperty('--pk-b-k'); }
         return;
       }
-      blassAn = true;
-      var kante = rechts.getBoundingClientRect().bottom;
-      blassListe.forEach(function (e) {
-        var r = e.getBoundingClientRect(), o = e === einleitung ? klemme((r.top - kante + 60) / 70) : klemme((r.top - kante) / 40),
-          s = o >= 1 ? '' : String(Math.round(o * 1000) / 1000);
+      blassAn = true; kante = rr.bottom;
+      zeilen.forEach(function (e) {
+        r = e.getBoundingClientRect(); o = klemme((r.top - kante) / 40); s = o >= 1 ? '' : String(Math.round(o * 1000) / 1000);
         if (e.style.opacity !== s) e.style.opacity = s;
       });
+      if (einleitung) {
+        r = einleitung.getBoundingClientRect(); s = Math.round(Math.max(-200, Math.min(r.height + 60, kante - r.top))) + 'px';
+        if (einleitung.style.getPropertyValue('--pk-b-k') !== s) einleitung.style.setProperty('--pk-b-k', s);
+      }
     }
     window.addEventListener('scroll', function () {
       if (!mitteBald) { mitteBald = true; requestAnimationFrame(function () { mitteBald = false; blasse(); if (!zeigen()) vormerken(mitteWahl()); }); }

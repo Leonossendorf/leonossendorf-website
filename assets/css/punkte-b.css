@@ -75,7 +75,7 @@ html:not(.js) .pk-b-fenster{display:none}
 /* Handy: Fenster klebt oben (etwa 38 % der Bildschirmhöhe), die Liste läuft darunter durch.
    Lumen 30.11.: Reihenfolge am Handy Überschrift, Fenster, Einleitung, Liste. So liegt zwischen klebendem Fenster und Liste genug Weg, damit
    auch 01 in die Mitte des freien Bereichs kommt (punkte-b.js misst nach und gibt, wenn nötig, über --pk-b-luft etwas Luft dazu).
-   Der klebende Block ist unten 1rem länger und endet mit einem kurzen, anfangs deckenden Verlauf: keine halb abgeschnittenen Zeilen mehr
+   Der klebende Block ist unten 1rem länger; was unter ihn läuft, verblasst vorher (siehe unten): keine halb abgeschnittenen Zeilen mehr
    direkt unter Leons Satz. */
 @media (max-width:860px){
   .pk-b-buehne{display:block}
@@ -86,11 +86,17 @@ html:not(.js) .pk-b-fenster{display:none}
   html:not(.gross-schrift) .pk-b-kopf{display:contents}
   html:not(.gross-schrift) .pk-b-kopf h2{order:1;margin-bottom:1.5rem}
   html:not(.gross-schrift) .pk-b-rechts{order:2}
-  html:not(.gross-schrift) .pk-b-kopf p{order:3;margin:calc(2.5rem + var(--pk-b-luft, 0px)) 0 1.75rem}
+  /* Lumen 30.11. (Browserprüfung): Die Einleitung verblasst Zeile für Zeile, bevor sie die Kante des klebenden Blocks erreicht (punkte-b.js
+     setzt --pk-b-k = Lage der Kante im Absatz, nur solange der Block klebt). Der Saum ist genau so breit wie der Abstand beim Ankleben,
+     darum springt beim Ankleben nichts. Die Zeilen der Liste blenden als Ganzes aus (punkte-b.js); der Verlauf unter dem Block ist nur noch
+     ein schmaler weicher Rand. */
+  html:not(.gross-schrift) .pk-b-kopf p{order:3;margin:calc(2.5rem + var(--pk-b-luft, 0px)) 0 1.75rem;
+    -webkit-mask-image:linear-gradient(180deg,transparent calc(var(--pk-b-k,-999px) + 2px),#000 calc(var(--pk-b-k,-999px) + 40px));
+    mask-image:linear-gradient(180deg,transparent calc(var(--pk-b-k,-999px) + 2px),#000 calc(var(--pk-b-k,-999px) + 40px))}
   html:not(.gross-schrift) .pk-b-liste{order:4}
   .pk-b-kopf{padding-bottom:1.4rem}
   .pk-b-rechts{position:sticky;top:0;z-index:4;margin:0 calc(-1 * var(--rand));padding:.65rem var(--rand) 1.5rem;background:var(--bg)}
-  .pk-b-rechts:after{content:"";position:absolute;left:0;right:0;top:100%;height:2.25rem;background:linear-gradient(var(--bg) 45%,rgba(243,245,248,0));pointer-events:none}
+  .pk-b-rechts:after{content:"";position:absolute;left:0;right:0;top:100%;height:.6rem;background:linear-gradient(var(--bg),rgba(243,245,248,0));pointer-events:none}
   .pk-b-fenster{border-radius:12px;box-shadow:none}
   .pk-b-fleiste{height:28px;gap:6px;padding:0 11px}
   .pk-b-fleiste i{width:8px;height:8px}
