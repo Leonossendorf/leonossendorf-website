@@ -515,14 +515,20 @@
   Schwarm.prototype.wechsel = function (z, st, W, H, rnd) {
     var s = this, n = s.n, zu = zuordnen(st.zu, s, z, rnd), diag = .5 * Math.sqrt(W * W + H * H), maxD = 0, ruhig = st.bahn === 'blende' || st.bahn === 'zeilen',
       i, j, d, da, mx, my, e, L, nE = 0, bvx = null, bvy = null, bn, gr = null;
-    /* Praxis: je Gruppe von Bausteinen eine gemeinsame Verschiebung (Mittel der Wege ihrer Punkte, auf block Bildpunkte gekürzt) */
+    /* Praxis: je Gruppe von Bausteinen eine gemeinsame Verschiebung (Mittel der Wege ihrer Punkte, auf block Bildpunkte gekürzt und so,
+       dass die Gruppe ganz im Fenster bleibt) */
     if (st.block) {
       gr = gruppen(z, 11); nE = gr.length;
       bvx = new Float32Array(nE); bvy = new Float32Array(nE); bn = new Float32Array(nE);
-      for (i = 0; i < n; i++) { j = zu[i]; e = gr[z.el[j]]; bvx[e] += s.X[i] - z.x[j]; bvy[e] += s.Y[i] - z.y[j]; bn[e]++; }
+      var x0 = new Float32Array(nE).fill(1e9), x1 = new Float32Array(nE).fill(-1e9), y0 = new Float32Array(nE).fill(1e9), y1 = new Float32Array(nE).fill(-1e9);
+      for (i = 0; i < n; i++) {
+        j = zu[i]; e = gr[z.el[j]]; bvx[e] += s.X[i] - z.x[j]; bvy[e] += s.Y[i] - z.y[j]; bn[e]++;
+        if (z.x[j] < x0[e]) x0[e] = z.x[j]; if (z.x[j] > x1[e]) x1[e] = z.x[j]; if (z.y[j] < y0[e]) y0[e] = z.y[j]; if (z.y[j] > y1[e]) y1[e] = z.y[j];
+      }
       for (e = 0; e < nE; e++) if (bn[e]) {
         bvx[e] /= bn[e]; bvy[e] /= bn[e]; L = Math.sqrt(bvx[e] * bvx[e] + bvy[e] * bvy[e]);
         if (L > st.block) { bvx[e] *= st.block / L; bvy[e] *= st.block / L; }
+        bvx[e] = Math.max(4 - x0[e], Math.min(W - 4 - x1[e], bvx[e])); bvy[e] = Math.max(4 - y0[e], Math.min(H - 4 - y1[e], bvy[e]));
       }
     }
     for (i = 0; i < n; i++) {
@@ -530,9 +536,10 @@
       s.FX[i] = s.X[i]; s.FY[i] = s.Y[i]; s.AF[i] = s.A[i]; s.GF[i] = s.G[i];
       s.TX[i] = z.x[j]; s.TY[i] = z.y[j]; s.AT[i] = z.a[j]; s.GT[i] = z.g[j];
       if (ruhig) {
-        /* Therapie und Kanzlei: erst blendet die alte Form am Ort aus (Therapie oben zuerst), dann erscheint die neue an ihrem Ziel
-           (Therapie von oben nach unten, Kanzlei Zeile für Zeile, jede von links nach rechts). Ein Punkt erscheint erst, wenn er an seinem
-           alten Ort ausgeblendet ist; unsichtbare Punkte haben nichts auszublenden. */
+        /* Praxis, Therapie, Kanzlei: nichts fliegt quer durchs Fenster. Mit geist (Praxis, Therapie) verlassen die Punkte das alte Bild sofort,
+           die Seite blendet es als Ganzes aus, und die neue Form erscheint schon dabei an ihrem Ziel (Therapie von oben nach unten, Praxis alle
+           Bausteine zugleich). Ohne geist (Kanzlei) blendet erst die alte Form am Ort aus, dann laufen die Zeilen ein, jede von links nach
+           rechts. Ein Punkt erscheint erst, wenn er an seinem alten Ort ausgeblendet ist; unsichtbare Punkte haben nichts auszublenden. */
         da = s.AF[i] < .02 || st.geist ? -1e7 : st.bahn === 'blende' ? klemme(s.FY[i] / H) * (st.ausStreu || 0) : 0;
         if (st.bahn === 'blende') d = st.start + klemme(z.y[j] / H) * st.streu + rnd() * st.zittern;
         else d = st.start + (z.nGr > 1 ? z.grp[j] / (z.nGr - 1) : 0) * st.streu + z.q[j] * st.fege;
@@ -729,7 +736,7 @@
       var l = loPunkte(loK, Math.round(Math.max(52, Math.min(68, W * .115))), W < 480 ? 3.1 : 3.4);
       loX = l.x; loY = l.y;
     }
-    /* Therapie: das Bild, wie es gerade steht, als Ganzes ausblenden (die Punkte erscheinen derweil schon am neuen Ort) */
+    /* Praxis und Therapie: das Bild, wie es gerade steht, als Ganzes ausblenden (die Punkte erscheinen derweil schon am neuen Ort) */
     function geistMachen(dauer) {
       if (!g || !W) return;
       var c = geist || document.createElement('canvas');

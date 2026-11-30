@@ -1,21 +1,30 @@
-/* Konzept C „Bühne“ (Pünktchen-Konzepte, Runde 3, Lumen 29.11.2026, geprüft und überarbeitet). Läuft nach punkte-kern.js (window.PK).
+/* Konzept C „Bühne“ (Pünktchen-Konzepte, Runde 3, Lumen 29.11.2026, geprüft und überarbeitet, nachgebessert 30.11.). Läuft nach punkte-kern.js (window.PK).
    Fassung „Bühne“ (Bewegung erlaubt):
-     1 Sprung: Computer ab scrollY > 100, Handy erst, wenn das Foto fast hinausgescrollt ist (sonst bliebe oben ein Loch). Ein fester Klon
-       des sichtbaren Teils der Foto-Karte fliegt in 850 ms (Handy 700 ms) neben das lo und bleibt dort als rundes Gesicht; der Name ruht
-       währenddessen kurz. Zurück (Computer unter 24 px): erst spult sich das Band ins lo zurück, ab 300 ms fliegt das Foto (750 ms).
-       Sehr schnelles Scrollen (Pos1/Ende) oder kaum sichtbare Karte: kein Flug, gleich der Endzustand.
-     2 Strömen: 150 ms nach der Landung (am Handy, sobald das Band oben steht) verlassen die Punkte das lo in Schreibrichtung (600 ms) und
-       fließen als schmales, gedrehtes Band oben entlang und über der Bühne hinunter; die Spitze zeichnet die Form im Uhrzeigersinn.
-       Am Computer steht die Bühne dabei schon dort, wo vorher das Foto war (keine leere Hälfte).
-     3 Bühne: 01 Zeichen des Betriebs (Zeigen/Fokus, Handy: Zeile in der Bildschirmmitte), 02 Erstentwurf in sechs stabilen Stufen (nur die
-       Punkte des neuen Teils lösen sich vom Rahmen), 03 fertiger Entwurf. Wechsel zwischen den Schritten hängen am Scrollen (Wirbel 4t(1−t)
-       als gemeinsames Strömungsfeld); steht das Scrollen 150 ms, gleitet der Wechsel in 450 ms zur näheren fertigen Form. Jede Form nutzt
-       alle Punkte; scrollt eine Form mit dem Inhalt, wandern ihre Punkte starr mit.
-     4 Schluss (Computer, erster Besuch): Schreibflug. Die Wolke fließt als Band vom oberen Rand durch den freien Spalt zwischen Text und
+     1 Sprung: Computer ab scrollY > 100, Handy, solange das Foto noch gut zu einem Drittel zu sehen ist (man sieht den Sprung, oben bleibt
+       kein großes Loch). Ein fester Klon des sichtbaren Teils der Foto-Karte fliegt in 850 ms (Handy 700 ms) neben das lo und bleibt dort
+       als rundes Gesicht; der Name ruht währenddessen, dunkles Feld und Name der Marke kommen erst mit der Landung zusammen. Die Oberzeile
+       des Hero blendet dabei ganz aus. Zurück (Computer unter 24 px): Beim ersten Mal spult sich das Band ins lo zurück und ab 300 ms
+       fliegt das Foto (750 ms), danach blenden die Punkte nur aus und das Foto fliegt gleich. Sehr schnelles Scrollen (Pos1/Ende) oder
+       kaum sichtbare Karte: kein Flug, gleich der Endzustand (ein laufender Flug landet sofort).
+     2 Strömen, einmal je Besuch: 150 ms nach der Landung (am Handy, sobald das Band oben klebt) verlassen die Punkte das lo in
+       Schreibrichtung (600 ms) und fließen als schmales, gedrehtes Band oben entlang und über der Bühne hinunter; die Spitze zeichnet die
+       Form im Uhrzeigersinn. Am Computer zeichnet das Band zuerst den Website-Rahmen (passt zu „Ich baue deine Website“), dort, wo vorher
+       das Foto war. Springt das Foto später erneut, fliegt nur das Foto; die Punkte stehen sofort in ihrer Form und blenden in 300 ms ein.
+     3 Bühne: Rahmen (nur Computer, bis die Zeile „01 …“ auf 85 % steigt), 01 Zeichen des Betriebs (Zeigen/Fokus, Handy: Zeile in der
+       Mitte), 02 Erstentwurf in sechs stabilen Stufen (wartende Punkte gleichmäßig auf dem ganzen Rahmen, nur die Punkte des neuen Teils
+       lösen sich), 03 fertiger Entwurf. Wechsel zwischen den Szenen hängen am Scrollen (Wirbel 4t(1−t) als gemeinsames Strömungsfeld);
+       steht das Scrollen 150 ms, gleitet der Wechsel in 450 ms zur näheren fertigen Form. Jede Form nutzt alle Punkte; scrollt eine Form
+       mit dem Inhalt, wandern ihre Punkte starr mit.
+     4 Schluss als Spiegel des Anfangs: Ist er halb zu sehen (Oberkante unter 50 %), fliegt das Gesicht aus der Marke in die große Karte
+       (Klon wächst vom Kreis zur Karte, gleiche Kurven wie beim Sprung), die Marke tritt zurück; beim Hochscrollen (Oberkante über 65 %)
+       umgekehrt. Computer, erster Besuch: Schreibflug. Die Wolke fließt als Band vom oberen Rand durch den freien Spalt zwischen Text und
        Foto herab und schreibt das lo; jeder Punkt blendet dort aus, wo die Unterschrift (PK.schreiber) erscheint. Am Handy schreibt sich
-       die Unterschrift selbst (ein Flug ginge dort über das Foto). Danach der Pfeil; beides bleibt.
+       die Unterschrift selbst. Danach der Pfeil; beides bleibt.
+     Text der linken Spalte, der oben unter der festen Marke durchläuft, blendet Zeile für Zeile weich aus (Maske, nur solange er die
+     Zone der Marke berührt).
    Fassung „still“ (?leise, Besuch begann auf einer Praxis- oder Kanzleiseite, „Bewegung aus“, „Große Schrift“): kein Sprung, keine
-   Wolke; die Formen stehen fertig auf der Bühne und wechseln weich überblendet; Unterschrift und Pfeil stehen fertig da.
+   Wolke; die Formen stehen fertig auf der Bühne und wechseln weich überblendet; Unterschrift und Pfeil stehen fertig da; die
+   Schluss-Karte zeigt immer das Foto.
    Physik mit festem Zeitschritt (1/60 s, höchstens 3 Schritte je Bild); die Schleife schläft, wenn sich nichts bewegt. */
 (function () {
   'use strict';
@@ -47,8 +56,9 @@
   /* ---------------------------------------------------------------- Elemente */
   var karte = $('.pk-c-karte-held'), heldText = $('.pk-c-held-text'), wolke = $('.pk-c-wolke'), platz = $('.pk-c-platz'), flaeche = $('.pk-c-flaeche');
   var bloecke = $$('.pk-c-schritt-block'), bauBlock = $('.pk-c-bau'), signFeld = $('.pk-c-sign-flaeche'), zielKnopf = $('.pk-c-ziel'), schnell = $('.pk-c-schnell');
+  var schluss = $('.pk-c-schluss'), karteEnde = $('.pk-c-karte-ende');
   var artLinks = $$('.pk-c-arten a[data-form]'), marke = document.querySelector('.kopf .marke');
-  if (!karte || !wolke || !platz || !flaeche || bloecke.length < 3 || !bauBlock || !signFeld || !zielKnopf || !schnell || !marke) { PK.kopfLogo(); return; }
+  if (!karte || !wolke || !platz || !flaeche || bloecke.length < 3 || !bauBlock || !signFeld || !zielKnopf || !schnell || !schluss || !karteEnde || !marke) { PK.kopfLogo(); return; }
   var FOTO = karte.querySelector('img').getAttribute('src');
   var avatar = document.createElement('span');
   avatar.className = 'pk-c-avatar'; avatar.setAttribute('aria-hidden', 'true');
@@ -56,7 +66,11 @@
   marke.insertBefore(avatar, marke.querySelector('span'));
   avatar.addEventListener('animationend', function () { avatar.classList.remove('feder'); });
 
-  /* ---------------------------------------------------------------- Formen (300 × 300), Symbole als Linienzeichnung */
+  /* ---------------------------------------------------------------- Formen (300 × 300), Symbole als ruhige Linienzeichnung
+     Strichstärke wie beim Kreuz (rund 8 % der Zeichengröße); alle Zeichen bleiben auch im kleinen Handy-Band ohne Beschriftung erkennbar. */
+  var HAENDE = ['m11 17 2 2a1 1 0 1 0 3-3',
+    'm14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4',
+    'M2.2 13.6 8.5 20.5a1 1 0 1 0 3-3', 'M3.2 4h7.8', 'M21 4 21.5 11.5'];
   var ZEICHEN = {
     praxis: function (k) {
       k.lineWidth = 17; k.beginPath();
@@ -68,20 +82,23 @@
       k.beginPath(); k.moveTo(90, 194); k.lineTo(76, 250); k.lineTo(131, 194); k.stroke();
       [106, 150, 194].forEach(function (x) { k.beginPath(); k.arc(x, 125, 12, 0, 7); k.fill(); });
     },
+    /* Physio: ein Mensch beim Seitdehnen (ein Arm im ruhigen Bogen über dem Kopf, Kopf als Punkt, fester Stand) statt jubelnd */
     physio: function (k) {
-      k.lineWidth = 17; k.beginPath(); k.arc(150, 52, 24, 0, 7); k.stroke();
-      k.beginPath(); k.moveTo(150, 96); k.quadraticCurveTo(156, 140, 150, 176); k.stroke();
-      k.beginPath(); k.moveTo(96, 46); k.quadraticCurveTo(118, 96, 150, 104); k.quadraticCurveTo(182, 96, 204, 46); k.stroke();
-      k.beginPath(); k.moveTo(150, 176); k.lineTo(112, 214); k.lineTo(124, 262); k.stroke();
-      k.beginPath(); k.moveTo(150, 176); k.lineTo(190, 260); k.stroke();
+      k.save(); k.translate(6, 0); k.lineWidth = 17;
+      k.beginPath(); k.moveTo(160, 186); k.lineTo(116, 266); k.moveTo(160, 186); k.lineTo(204, 266); k.stroke();
+      k.beginPath(); k.moveTo(160, 186); k.quadraticCurveTo(166, 142, 140, 112); k.stroke();
+      k.beginPath(); k.moveTo(150, 120); k.bezierCurveTo(180, 70, 148, 22, 104, 30); k.lineTo(84, 38); k.stroke();
+      k.beginPath(); k.moveTo(138, 124); k.lineTo(116, 182); k.stroke();
+      k.beginPath(); k.arc(120, 86, 18, 0, 7); k.fill();
+      k.restore();
     },
     kanzlei: PK.Z.kanzlei,
+    /* Handwerk und Industrie: Schraubenschlüssel mit offenem Maul (statt des Hammers, der wie eine Farbrolle wirkte).
+       Linienführung nach dem Symbol „wrench“ aus Lucide (lucide.dev, ISC-Lizenz), auf 300 × 300 vergrößert. */
     handwerk: function (k) {
-      k.save(); k.translate(150, 158); k.rotate(.72); k.scale(.84, .84); k.lineWidth = 20;
-      PK.rund(k, -17, -62, 34, 197, 12); k.stroke();
-      [[-88, -128, 176, 66, 14], [-118, -112, 30, 34, 7]].forEach(function (r) {
-        PK.rund(k, r[0], r[1], r[2], r[3], r[4]); k.globalCompositeOperation = 'destination-out'; k.fill(); k.globalCompositeOperation = 'source-over'; k.stroke();
-      });
+      if (typeof Path2D === 'undefined') return;
+      k.save(); k.translate(150, 150); k.scale(11.9, 11.9); k.translate(-12.45, -11.5); k.lineWidth = 1.55;
+      k.stroke(new Path2D('M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'));
       k.restore();
     },
     restaurant: function (k) {
@@ -90,7 +107,14 @@
       k.beginPath(); k.moveTo(202, 32); k.quadraticCurveTo(250, 84, 236, 166); k.lineTo(202, 166); k.closePath(); k.stroke();
       k.lineWidth = 18; k.beginPath(); k.moveTo(100, 142); k.lineTo(100, 266); k.moveTo(211, 166); k.lineTo(211, 266); k.stroke();
     },
-    sonstiges: PK.Z.handschlag
+    /* Etwas anderes: nur die zwei ineinandergreifenden Hände, ohne Ärmel (die verschmolzen am Handy zu einem Schild), groß und mit
+       leichtem Schwung nach oben. Linienführung nach dem Symbol „handshake“ aus Lucide (lucide.dev, ISC-Lizenz). */
+    sonstiges: function (k) {
+      if (typeof Path2D === 'undefined') return;
+      k.save(); k.translate(150, 150); k.rotate(-.18); k.scale(11.8, 11.8); k.translate(-11.65, -11.9); k.lineWidth = 1.65;
+      HAENDE.forEach(function (d) { k.stroke(new Path2D(d)); });
+      k.restore();
+    }
   };
   /* 03: der fertige Entwurf, Teil für Teil wie die Skizze aus 02, nur mit mehr Einzelheiten (Menü, dritte Zeile, Fußlinie) */
   var VOLL_TEILE = [
@@ -112,9 +136,10 @@
   }
   Object.keys(ZEICHEN).forEach(function (a) { FORM[a] = aufN(PK.punkte(ZEICHEN[a])); });
   /* Die Skizze in sechs Stufen, stabil: Jeder Punkt hat seinen festen Teil (Anteil nach Fläche). Punkte, deren Teil noch nicht dran ist,
-     warten auf der nächstgelegenen Stelle des Rahmens. Kommt ein Teil dazu, lösen sich nur seine Punkte vom Rahmen und wandern
-     den kurzen Weg hinein; alles andere bleibt stehen.
-     Der fertige Entwurf (03) nimmt dieselbe Aufteilung, so wird aus der Skizze ruhig der Entwurf. */
+     warten auf dem Rahmen, gleichmäßig über den ganzen Umfang verteilt (so ist der Rahmen überall gleich dicht, keine dicken hellen
+     Seitenkanten). Kommt ein Teil dazu, lösen sich nur seine Punkte vom Rahmen und wandern hinein; alles andere bleibt stehen.
+     Der fertige Entwurf (03) nimmt dieselbe Aufteilung, so wird aus der Skizze ruhig der Entwurf. BAU[0] (nur der Rahmen) ist zugleich
+     die erste Form nach dem Sprung. */
   (function () {
     function zieher(l) { var idx = [], k = 0, n; for (n = 0; n < l.length; n++) idx.push(n); PK.misch(idx); return function (o, i) { var q = l[idx[k++ % l.length]]; o[2 * i] = q[0] + (Math.random() - .5) / 150; o[2 * i + 1] = q[1] + (Math.random() - .5) / 150; }; }
     var teile = ['rahmen', 'leiste', 'ueberschrift', 'text', 'knopf', 'bild'].map(function (t) { return PK.punkte(PK.Z[t]); });
@@ -124,10 +149,18 @@
     quote[0] += N - quote.reduce(function (a, b) { return a + b; }, 0);
     for (n = 0; n < N; n++) perm.push(n); PK.misch(perm);
     var zieh = teile.map(zieher), rahmenZieh = zieher(teile[0]), vollZieh = VOLL_TEILE.map(function (f) { return zieher(PK.punkte(f)); });
-    function amRahmen(i) {   /* nächste Stelle auf dem Rahmen (Rechteck 20…280 × 45…255 in der 300er-Fläche), leicht gestreut */
-      var x = (ende[2 * i] + .5) * 300, y = (ende[2 * i + 1] + .5) * 300, d = [x - 20, 280 - x, y - 45, 255 - y], m = Math.min.apply(null, d), q = (Math.random() - .5) * 6, l = (Math.random() - .5) * 16;
-      if (m === d[0]) { x = 20 + q; y += l; } else if (m === d[1]) { x = 280 + q; y += l; } else if (m === d[2]) { y = 45 + q; x += l; } else { y = 255 + q; x += l; }
-      warte[2 * i] = Math.min(283, Math.max(17, x)) / 300 - .5; warte[2 * i + 1] = Math.min(258, Math.max(42, y)) / 300 - .5;
+    /* Rahmen wie PK.Z.rahmen: abgerundetes Rechteck 20…280 × 45…255, Radius 18, Strich 7. Zufällige Stelle nach Umfangslänge,
+       quer dazu leicht gestreut (innerhalb des Strichs). Reihenfolge: oben, Ecke, rechts, Ecke, unten, Ecke, links, Ecke. */
+    var R = 18, GER = [224, 174], BOG = Math.PI * R / 2, UMF = 2 * (GER[0] + GER[1]) + 4 * BOG, ECKE = [[262, 63], [262, 237], [38, 237], [38, 63]];
+    function amRahmen(i) {
+      var u = Math.random() * UMF, q = (Math.random() - .5) * 5, s = 0, L, x, y, nx, ny, w;
+      for (; s < 7; s++) { L = s % 2 ? BOG : GER[(s >> 1) % 2]; if (u < L) break; u -= L; }
+      if (s % 2) { var c = ECKE[(s - 1) >> 1]; w = -Math.PI / 2 + ((s - 1) >> 1) * Math.PI / 2 + Math.min(u, BOG) / R; nx = Math.cos(w); ny = Math.sin(w); x = c[0] + nx * R; y = c[1] + ny * R; }
+      else if (s === 0) { x = 38 + u; y = 45; nx = 0; ny = -1; }
+      else if (s === 2) { x = 280; y = 63 + u; nx = 1; ny = 0; }
+      else if (s === 4) { x = 262 - u; y = 255; nx = 0; ny = 1; }
+      else { x = 20; y = 237 - u; nx = -1; ny = 0; }
+      warte[2 * i] = (x + nx * q) / 300 - .5; warte[2 * i + 1] = (y + ny * q) / 300 - .5;
     }
     for (j = 0; j < 6; j++) for (var c = 0; c < quote[j]; c++, k++) { var i = perm[k]; teil[i] = j; zieh[j](ende, i); if (j) amRahmen(i); else rahmenZieh(warte, i); vollZieh[j](vo, i); }
     for (j = 0; j < 6; j++) {
@@ -176,20 +209,21 @@
   else signSicht = true;
 
   /* ---------------------------------------------------------------- Wo stehen wir? Abschnitte und Mischwert aus dem Scrollen */
-  /* Ergebnis [a, b, t]: Szenen 0 Betriebsart, 1 Entwurf, 2 fertiger Entwurf. Ein Wechsel läuft, während die Zeile „02 …“ bzw. „03 …“
-     des nächsten Schritts von 85 % auf 35 % der Fensterhöhe steigt. Die Unterschrift ist keine Scroll-Szene: Am Computer schreibt sie
-     beim ersten Besuch ein Band aus der Wolke (Schreibflug, zeitgesteuert), sonst schreibt sie sich selbst. */
+  /* Ergebnis [a, b, t]: Szenen 0 Website-Rahmen (nur Computer, direkt nach dem Sprung), 1 Betriebsart, 2 Entwurf, 3 fertiger Entwurf.
+     Ein Wechsel läuft, während die Zeile „01 …“, „02 …“ bzw. „03 …“ des nächsten Schritts von 85 % auf 35 % der Fensterhöhe steigt.
+     Am Handy steht das Band direkt über „01 …“: dort gibt es keinen Rahmen davor. Die Unterschrift ist keine Scroll-Szene. */
   var schrittZeilen = bloecke.map(function (b) { return b.querySelector('.pk-c-schritt') || b; });
   function paar(vh) {
-    var tops = [schrittZeilen[1].getBoundingClientRect().top, schrittZeilen[2].getBoundingClientRect().top];
-    for (var k = 2; k >= 1; k--) {
-      var T = weich(klemme((vh * .85 - tops[k - 1]) / (vh * .5)));
+    for (var k = 3; k >= 1; k--) {
+      if (k === 1 && schmal()) return [1, 1, 0];
+      var T = weich(klemme((vh * .85 - schrittZeilen[k - 1].getBoundingClientRect().top) / (vh * .5)));
       if (T > 0) return T >= 1 ? [k, k, 0] : [k - 1, k, T];
     }
     return [0, 0, 0];
   }
+  /* Bau-Stufen: Schwellen hängen an der Höhe des Abschnitts. Am Handy klebt der Text unter dem Band; die Stufen kommen, während er steht. */
   function stufenPruefen(vh, jetzt, sofort) {
-    var r = bauBlock.getBoundingClientRect(), mitte = schmal() ? vh * .62 : vh * .5, hoch = 0, runter = 0;
+    var r = bauBlock.getBoundingClientRect(), mitte = schmal() ? vh * .55 : vh * .5, hoch = 0, runter = 0;
     for (var k = 0; k < 6; k++) { var y = r.top + r.height * (.14 + .12 * k); if (y < mitte - 20) hoch++; if (y < mitte + 20) runter++; }
     var s = stufe; if (s < hoch) s = hoch; if (s > runter) s = runter; s = Math.max(1, s);
     if (s !== stufe) {
@@ -220,18 +254,19 @@
     if (best && bd < vh * .25) waehle(best);
   }
 
-  /* ---------------------------------------------------------------- stille Fassung: fertige Formen, weich überblendet */
+  /* ---------------------------------------------------------------- stille Fassung: fertige Formen, weich überblendet
+     Am Handy und bei „Große Schrift“ steht der Platz nicht fest, sondern einmal über der Liste: dort zeigt er nur das Zeichen des Betriebs. */
   var still = { c: [], an: 0, schluessel: '' };
   function stillZeigen() {
     if (modus !== 'still') return;
-    var p = paar(window.innerHeight), i = p[2] >= .5 ? p[1] : p[0];
-    var key = i === 0 ? 'a:' + art : i === 1 ? 'bau' : 'voll';
+    var p = paar(window.innerHeight), i = schmal() ? 1 : Math.max(1, p[2] >= .5 ? p[1] : p[0]);
+    var key = i === 1 ? 'a:' + art : i === 2 ? 'bau' : 'voll';
     if (key === still.schluessel) return;
     if (!still.c.length) for (var n = 0; n < 2; n++) { var c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); flaeche.appendChild(c); still.c.push(c); }
     var neu = still.c[still.an ^ 1], alt = still.c[still.an], w = flaeche.clientWidth, h = flaeche.clientHeight;
     if (!w || !h) return;
     still.schluessel = key;
-    var gs = leinwand(neu, w, h), form = i === 0 ? FORM[art] : i === 1 ? BAU[5] : VOLL, s = Math.min(w, h) * .9;
+    var gs = leinwand(neu, w, h), form = i === 1 ? FORM[art] : i === 2 ? BAU[5] : VOLL, s = Math.min(w, h) * .9;
     gs.clearRect(0, 0, w, h); gs.fillStyle = getComputedStyle(neu).color;
     for (n = 0; n < N; n++) { gs.globalAlpha = AL[n]; gs.fillRect(w / 2 + form[2 * n] * s - GR[n] / 2, h / 2 + form[2 * n + 1] * s - GR[n] / 2, GR[n], GR[n]); }
     gs.globalAlpha = 1;
@@ -242,7 +277,7 @@
   var X = new Float32Array(N), Y = new Float32Array(N), VX = new Float32Array(N), VY = new Float32Array(N), ZX = new Float32Array(N), ZY = new Float32Array(N);
   var GR = new Float32Array(N), AL = new Float32Array(N), SZF = new Float32Array(N), VIS = new Float32Array(N), BF = new Float32Array(N), PH = new Float32Array(N), R1 = new Float32Array(N);
   var LQX = new Float32Array(N), LQY = new Float32Array(N), LT = new Float32Array(N), S0 = new Float64Array(N), DUR = new Float32Array(N), BX = new Float32Array(N), BY = new Float32Array(N);
-  var MODE = new Uint8Array(N), LV = new Uint8Array(N), ORD = new Int32Array(N), CNT = new Int32Array(11);   /* MODE: 0 im lo geparkt, 1 strömt aus, 2 frei (Feder), 3 fliegt heim */
+  var MODE = new Uint8Array(N), LV = new Uint8Array(N), ORD = new Int32Array(N), CNT = new Int32Array(11);   /* MODE: 0 im lo geparkt, 1 strömt aus, 2 frei (Feder), 3 fliegt heim, 5/6 Schreibflug */
   for (var i = 0; i < N; i++) { var glanz = Math.random() < .04; GR[i] = glanz ? 2.4 : 1.1 + Math.pow(Math.random(), 2.2) * .9; AL[i] = glanz ? 1 : .88; PH[i] = Math.random() * 6.2832; R1[i] = Math.random(); SZF[i] = 1; }
   var bereit = false, LO = null;
   function heimSetzen(n, anteil) { var q = LO[Math.min(LO.length - 1, (anteil * LO.length) | 0)]; LQX[n] = q[0] + (Math.random() - .5) / 199; LQY[n] = q[1] + (Math.random() - .5) / 199; LT[n] = q[2]; }
@@ -250,10 +285,14 @@
     LO = lo;
     for (var n = 0; n < N; n++) heimSetzen(n, (n + Math.random()) / N);
     bereit = true;
-    if (zst === 'gelandet') allesAufsZiel();
+    if (zst === 'gelandet' && freigegeben) aufsZiel = true;   /* stehen die Punkte schon (Neuladen mitten auf der Seite), gleich ans Ziel; ein wartendes Ausströmen bleibt */
     reiz();
   });
-  function allesAufsZiel() { for (var n = 0; n < N; n++) { MODE[n] = 2; VIS[n] = 1; VX[n] = VY[n] = 0; } freigegeben = true; aufsZiel = true; }
+  /* Deckkraft der freien Punkte: einblenden (Foto springt erneut, Neuladen) oder ausblenden (Rückweg nach dem ersten Mal), je 300 ms */
+  var blende = { t0: -1e9, ziel: 1 };
+  function einblenden(jetzt) { blende.t0 = jetzt; blende.ziel = 1; }
+  function ausblenden(jetzt) { blende.t0 = jetzt; blende.ziel = 0; }
+  function allesAufsZiel() { for (var n = 0; n < N; n++) { MODE[n] = 2; VIS[n] = 1; VX[n] = VY[n] = 0; } freigegeben = true; aufsZiel = true; blende.t0 = -1e9; blende.ziel = 1; }
 
   var g = null, W = 0, H = 0, dpr = 1, farbe = '#eeeae2';
   function leinwand(c, w, h) {
@@ -269,8 +308,11 @@
   /* Glattes Strömungsfeld (Maßstab ca. 250 px), allen Punkten gemeinsam */
   function feld(x, y, z) { return Math.sin(x * .0052 + z * .37) * 1.6 + Math.cos(y * .0047 - z * .29) * 1.8 + Math.sin((x - y) * .0031 + z * .21) * 1.2; }
 
-  /* ---------------------------------------------------------------- Kopf: Marke fest, Gesicht daneben, der Flug */
-  var modus = '', zst = 'oben', flug = null, landZeit = 0, rueckZeit = 0, freigegeben = false, aufsZiel = false;
+  /* ---------------------------------------------------------------- Kopf: Marke fest, Gesicht daneben, die Flüge
+     zst (Hero): oben, hin (Foto fliegt ins lo), gelandet, zurueck (Punkte heim, dann Foto zurück).
+     ende (Schluss, nur wenn gelandet): aus (Gesicht in der Marke), hin (fliegt in die große Karte), da (sitzt in der Karte, Marke weg),
+     zurueck (fliegt in die Marke zurück). Es läuft immer höchstens ein Flug; jeder Flug läuft zu Ende. */
+  var modus = '', zst = 'oben', ende = 'aus', flug = null, landZeit = 0, rueckZeit = 0, freigegeben = false, aufsZiel = false;
   function markeMessen() {
     html.classList.remove('pk-c-fest');
     var r = marke.getBoundingClientRect();
@@ -299,9 +341,9 @@
     if (!schmal() && r.top > klebTop) return { left: r.left, top: klebTop, width: r.width, height: r.height, bottom: klebTop + r.height };
     return r;
   }
-  /* Handy: Das Band ist das Fenster der Punkte. Sie strömen, sobald es gut zu sehen ist, und sind nur innerhalb des Bandes sichtbar
-     (oben weich eingeblendet, solange es noch nicht oben klebt); so laufen sie nie über den Hero-Text und das Band kommt nie leer herein. */
-  function bandOben() { return platz.getBoundingClientRect().top < window.innerHeight * .85; }
+  /* Handy: Das Band ist das Fenster der Punkte. Ausgeströmt wird erst, wenn es oben klebt: dann liegen lo und Band direkt
+     untereinander, der kurze Weg aus der Marke ist zu sehen und führt über keinen Text. */
+  function bandKlebt() { var r = platz.getBoundingClientRect(); return r.top <= 2 && r.bottom > r.height * .6; }
   function gesichtGroesse() { return schmal() ? 30 : 36; }
   function zielRahmen() {
     var l = logoRahmen(), m = marke.getBoundingClientRect(), d = gesichtGroesse(), lueck = parseFloat(getComputedStyle(marke).columnGap) || 11;
@@ -309,24 +351,30 @@
   }
   function klassen(liste, an) { liste.forEach(function (k) { html.classList.toggle(k, an); }); }
   function flugWeg() { if (flug) { flug.el.remove(); flug = null; } }
-  function neuerFlug(hin, jetzt) {
+  function feder() { avatar.classList.remove('feder'); void avatar.offsetWidth; avatar.classList.add('feder'); }
+  function fangen() { var b = PK.logoBild(); if (b) { b.classList.remove('pk-c-faengt'); void b.offsetWidth; b.classList.add('pk-c-faengt'); setTimeout(function () { b.classList.remove('pk-c-faengt'); }, 450); } }
+  /* Ein Flug zwischen einer Karte (Hero oder Schluss) und dem Gesicht in der Marke. vonKarte: Karte → Gesicht, sonst Gesicht → Karte.
+     Die großen Flüge (Hero → lo, lo → Schluss-Karte) dauern 850 ms (Handy 700), die Rückwege 750 ms (Handy 600). */
+  function neuerFlug(welche, vonKarte, jetzt) {
     flugWeg();
     var el = document.createElement('div'); el.className = 'pk-c-flug'; el.setAttribute('aria-hidden', 'true');
     el.innerHTML = '<img src="' + FOTO + '" alt="">'; document.body.appendChild(el);
-    flug = { hin: hin, t0: jetzt, dauer: hin ? (schmal() ? 700 : 850) : (schmal() ? 600 : 750), el: el, bild: el.firstChild, k: hin ? kartenTeil() : null };
+    var amEnde = welche === 'ende', kt = amEnde ? karteEnde : karte, gross = vonKarte !== amEnde;
+    flug = { ende: amEnde, vonKarte: vonKarte, karte: kt, t0: jetzt, dauer: gross ? (schmal() ? 700 : 850) : (schmal() ? 600 : 750), el: el, bild: el.firstChild, k: vonKarte ? kartenTeil(kt) : null };
     fliege(jetzt);
   }
-  /* Karte und ihr sichtbarer Teil im Fenster (für den Hinflug einmal beim Auslösen gemessen, für den Rückflug laufend) */
-  function kartenTeil() {
-    var k = karte.getBoundingClientRect(), vt = Math.max(k.top, 0);
+  /* Karte und ihr sichtbarer Teil im Fenster (beim Start von der Karte einmal gemessen, beim Flug in die Karte laufend) */
+  function kartenTeil(el) {
+    var k = (el || karte).getBoundingClientRect(), vt = Math.max(k.top, 0);
     return { left: k.left, top: k.top, width: k.width, height: k.height, vt: vt, vh: Math.min(k.bottom, window.innerHeight) - vt };
   }
-  /* Zwischen Karte (z = 0) und Gesicht (z = 1): Größe, Ecken, Ausschnitt; die Lage folgt einer quadratischen Kurve (erst steigen, dann waagerecht) */
+  /* Zwischen Karte (z = 0) und Gesicht (z = 1): Größe, Ecken, Ausschnitt; die Lage folgt einer quadratischen Kurve (an der Karte senkrecht,
+     am Gesicht waagerecht). Beim Flug in eine Karte läuft alles rückwärts: erst gleitet das Gesicht oben entlang, dann wächst es in die Karte. */
   function fliege(jetzt) {
     var t = klemme((jetzt - flug.t0) / flug.dauer), e, z;
-    if (flug.hin) { e = ORT(t); z = GROESSE(Math.min(1, t / .65)); } else { e = 1 - ORT(t); z = GROESSE(Math.min(1, (1 - t) / .65)); }
-    /* Start ist der sichtbare Teil der Karte (am Handy ist sie oben schon halb hinausgescrollt), mit genau dem Bildausschnitt, den man dort sieht */
-    var k = flug.k || kartenTeil(), vt = k.vt, vhoch = Math.max(1, k.vh), a = zielRahmen(), d = a.w;
+    if (flug.vonKarte) { e = ORT(t); z = GROESSE(Math.min(1, t / .65)); } else { e = 1 - ORT(t); z = GROESSE(Math.min(1, (1 - t) / .65)); }
+    /* Karten-Ende ist der sichtbare Teil der Karte, mit genau dem Bildausschnitt, den man dort sieht */
+    var k = flug.k || kartenTeil(flug.karte), vt = k.vt, vhoch = Math.max(1, k.vh), a = zielRahmen(), d = a.w;
     var x0 = k.left + k.width / 2, y0 = vt + vhoch / 2, u = 1 - e;
     var x = u * u * x0 + 2 * u * e * x0 + e * e * a.x, y = u * u * y0 + 2 * u * e * a.y + e * e * a.y;
     var w = k.width + (d - k.width) * z, h = vhoch + (d - vhoch) * z, r = 20 + (d / 2 - 20) * z;
@@ -338,60 +386,125 @@
     st.transform = 'translate3d(' + (x - w / 2) + 'px,' + (y - h / 2) + 'px,0)';
     st.boxShadow = '0 30px 60px rgba(0,0,0,' + (.45 * (1 - z)).toFixed(3) + ')';
     flug.bild.style.transform = 'translate3d(' + ox + 'px,' + oy + 'px,0) scale(' + s + ')';
-    if (flug.hin) { if (t >= .35) klassen(['pk-c-auf', 'pk-c-hinter'], true); }
-    else { if (t >= .15) html.classList.remove('pk-c-auf'); if (t >= .4) html.classList.remove('pk-c-hinter'); }
-    if (!flug.hin && schmal() && t >= .45) {   /* die Marke gleitet an ihren Platz im Kopf zurück (oder mit ihm hinaus) und folgt ihm */
-      html.classList.add('pk-c-geht'); html.style.setProperty('--pk-mt', Math.round(mtBasis - window.scrollY) + 'px');
+    if (!flug.ende) {
+      /* Hero: Der Platz fürs Gesicht öffnet sich im Flug; dunkles Feld und Name kommen erst mit der Landung (kein halb leeres Feld) */
+      if (flug.vonKarte) { if (t >= .35) html.classList.add('pk-c-auf'); }
+      else if (t >= .15) html.classList.remove('pk-c-auf');
+      if (!flug.vonKarte && schmal() && t >= .45) {   /* die Marke gleitet an ihren Platz im Kopf zurück (oder mit ihm hinaus) und folgt ihm */
+        html.classList.add('pk-c-geht'); html.style.setProperty('--pk-mt', Math.round(mtBasis - window.scrollY) + 'px');
+      }
     }
-    if (t >= 1) { if (flug.hin) landen(jetzt); else { flugWeg(); html.classList.remove('pk-c-weg'); zst = 'oben'; festSetzen(); } }
+    if (t >= 1) {
+      if (flug.ende) endeLanden();
+      else if (flug.vonKarte) landen(jetzt);
+      else { flugWeg(); html.classList.remove('pk-c-weg'); zst = 'oben'; festSetzen(); }
+    }
   }
   function landen(jetzt) {
     flugWeg(); klassen(['pk-c-auf', 'pk-c-hinter', 'pk-c-gelandet'], true);
-    zst = 'gelandet'; landZeit = jetzt; freigegeben = false;
-    avatar.classList.remove('feder'); void avatar.offsetWidth; avatar.classList.add('feder');
-    var b = PK.logoBild(); if (b) { b.classList.remove('pk-c-faengt'); void b.offsetWidth; b.classList.add('pk-c-faengt'); setTimeout(function () { b.classList.remove('pk-c-faengt'); }, 450); }
+    zst = 'gelandet'; landZeit = jetzt; feder(); fangen();
+    punkteNachLandung(jetzt, true);
   }
-  /* strom: die Punkte strömen trotzdem aus, sobald ihre Bühne zu sehen ist (Handy ohne Flug, Band noch unten); sonst stehen sie gleich am Ziel */
-  function sofortGelandet(strom) {
+  /* Nach der Landung im lo: Das Ausströmen gibt es einmal je Besuch (es startet, sobald die Bühne zu sehen ist). Sonst stehen die Punkte
+     sofort in ihrer Form und blenden in 300 ms ein. */
+  function punkteNachLandung(jetzt, strom) {
+    if (strom && PK.einmal('strom', true)) { freigegeben = false; MODE.fill(0); return; }
+    allesAufsZiel(); einblenden(jetzt);
+  }
+  /* strom: Die Punkte strömen trotzdem aus, sobald ihre Bühne zu sehen ist (schnell gescrollt, Ausströmen noch nicht gezeigt);
+     sonst stehen sie gleich am Ziel (Neuladen mitten auf der Seite, Sprunglink) */
+  function sofortGelandet(jetzt, strom) {
     flugWeg(); klassen(['pk-c-weg', 'pk-c-auf', 'pk-c-hinter', 'pk-c-gelandet'], true);
     zst = 'gelandet'; festSetzen(); html.classList.remove('pk-c-kommt');
-    if (strom) { landZeit = performance.now(); freigegeben = false; MODE.fill(0); }
-    else { landZeit = -1e9; if (bereit) allesAufsZiel(); }
+    landZeit = jetzt; punkteNachLandung(jetzt, strom);
   }
   function sofortOben() {
-    flugWeg(); klassen(['pk-c-weg', 'pk-c-auf', 'pk-c-hinter', 'pk-c-gelandet'], false);
+    flugWeg(); klassen(['pk-c-weg', 'pk-c-auf', 'pk-c-hinter', 'pk-c-gelandet'], false); endeSofort(false);
     zst = 'oben'; freigegeben = false; MODE.fill(0); festSetzen();
   }
-  /* Wann springt das Foto? Computer: ab 100 px Scrollen, zurück unter 24 px. Handy: Das Foto steht dort über dem Text; es springt erst,
-     wenn es fast hinausgescrollt ist (sonst bliebe oben ein Loch), und kommt zurück, sobald es wieder ins Bild läuft. */
+  /* Schluss: Gesicht in der großen Karte (an) oder in der Marke (aus), ohne Flug */
+  function endeSofort(an) {
+    if (flug && flug.ende) flugWeg();
+    ende = an ? 'da' : 'aus';
+    klassen(['pk-c-am-ende', 'pk-c-gesicht-fort', 'pk-c-karte-da'], an);
+  }
+  function endeFliegen(hin, jetzt) {
+    ende = hin ? 'hin' : 'zurueck';
+    if (hin) klassen(['pk-c-am-ende', 'pk-c-gesicht-fort'], true);   /* das Gesicht verlässt die Marke, die Marke blendet aus */
+    else klassen(['pk-c-am-ende', 'pk-c-karte-da'], false);         /* die Karte wird leer, die Marke blendet ein, das Gesicht kommt */
+    neuerFlug('ende', !hin, jetzt);
+  }
+  function endeLanden() {
+    var hin = !flug.vonKarte; flugWeg();
+    if (hin) { ende = 'da'; html.classList.add('pk-c-karte-da'); }
+    else { ende = 'aus'; html.classList.remove('pk-c-gesicht-fort'); feder(); fangen(); }
+  }
+  /* Wann springt das Foto? Computer: ab 100 px Scrollen, zurück unter 24 px. Handy: Das Foto steht dort über dem Text; es springt,
+     solange es noch gut zu einem Drittel zu sehen ist (der Sprung ist zu sehen, oben bleibt kein großes Loch), zurück mit 60 px Abstand. */
   function heldStand(vh) {
     if (!schmal()) { var y = window.scrollY; return y > 100 ? 1 : y < 24 ? -1 : 0; }
-    var b = karte.getBoundingClientRect().bottom; return b < vh * .18 ? 1 : b > vh * .18 + 60 ? -1 : 0;
+    var k = karte.getBoundingClientRect(), grenze = k.height * .38;
+    return k.bottom < grenze ? 1 : k.bottom > grenze + 60 ? -1 : 0;
   }
+  /* Schluss: halb zu sehen (Oberkante unter 50 %) → Gesicht in die Karte; Oberkante wieder über 65 % → zurück in die Marke */
+  function endeStand(vh) { var t = schluss.getBoundingClientRect().top; return t < vh * .5 ? 1 : t > vh * .65 ? -1 : 0; }
   var heimZahl = 0;
   var letzteSzene = null;
+  /* Rückweg an den Seitenanfang: Beim ersten Mal spult sich das Band rückwärts ins lo auf (zuletzt gezeichnet, zuerst daheim), danach
+     blenden die Punkte nur aus; das Foto fliegt immer zurück. */
   function zurueck(jetzt) {
     zst = 'zurueck'; rueckZeit = jetzt; freigegeben = false; heimZahl = 0;
-    if (letzteSzene) zeichenrichtung(letzteSzene);   /* das Band spult sich rückwärts auf: zuletzt gezeichnet, zuerst daheim */
-    for (var n = 0; n < N; n++) {
-      var drin = X[n] > -40 && X[n] < W + 40 && Y[n] > -40 && Y[n] < H + 40;   /* nur sichtbare Punkte fliegen heim, die übrigen parken gleich */
-      if (drin && VIS[n] > .05 && (MODE[n] === 2 || (MODE[n] === 1 && jetzt >= S0[n]))) { MODE[n] = 3; BX[n] = X[n]; BY[n] = Y[n]; BF[n] = VIS[n]; S0[n] = jetzt + (1 - LT[n]) * 220; heimZahl++; }
-      else if (MODE[n] !== 3) MODE[n] = 0;
+    if (ende !== 'aus') endeSofort(false);
+    var n, oben = -40, unten = H + 40;
+    if (schmal()) { var br = platz.getBoundingClientRect(); oben = Math.max(oben, br.top); unten = Math.min(unten, br.bottom); }   /* am Handy ist nur das Band zu sehen */
+    if (PK.einmal('heim', true)) {
+      if (letzteSzene) zeichenrichtung(letzteSzene);
+      for (n = 0; n < N; n++) {
+        var drin = X[n] > -40 && X[n] < W + 40 && Y[n] > oben && Y[n] < unten;   /* nur sichtbare Punkte fliegen heim, die übrigen parken gleich */
+        if (drin && VIS[n] > .05 && (MODE[n] === 2 || (MODE[n] === 1 && jetzt >= S0[n]))) { MODE[n] = 3; BX[n] = X[n]; BY[n] = Y[n]; BF[n] = VIS[n]; S0[n] = jetzt + (1 - LT[n]) * 220; heimZahl++; }
+        else if (MODE[n] !== 3) MODE[n] = 0;
+      }
+      if (heimZahl) PK.einmal('heim');
+    } else {
+      for (n = 0; n < N; n++) { if (MODE[n] === 1) { if (jetzt >= S0[n]) { MODE[n] = 2; VX[n] = VY[n] = 0; } else MODE[n] = 0; } else if (MODE[n] > 2) MODE[n] = 0; }
+      ausblenden(jetzt);
     }
   }
 
   /* ---------------------------------------------------------------- Die Schleife */
   var wach = false, letzt = 0, akku = 0, letzterY = window.scrollY, letzterScroll = -1e9, letzterReiz = 0, maus = { x: -9999, y: -9999 };
-  var zeig = { a: 0, b: 0, t: 0 }, snap = null, heldO = -1, schnellAn = null, vLetzt = 1;
+  var zeig = { a: 0, b: 0, t: 0 }, snap = null, schnellAn = null, vLetzt = 1;
   function reiz() { letzterReiz = performance.now(); wecken(); }
   function wecken() { if (!wach && modus === 'buehne' && !document.hidden) { wach = true; letzt = performance.now(); requestAnimationFrame(bild); } }
   function schnellZeigen(an) {
     if (an === schnellAn) return; schnellAn = an;
     schnell.classList.toggle('da', an); schnell.setAttribute('aria-hidden', an ? 'false' : 'true'); schnell.tabIndex = an ? 0 : -1;
   }
-  function zielSichtbar(vh) { var r = zielKnopf.getBoundingClientRect(); return r.top < vh && r.bottom > 0; }
   var heldKnoepfe = heldText && heldText.querySelector('.knopfzeile');
   function heldKnoepfeSichtbar(vh) { if (!heldKnoepfe) return false; var r = heldKnoepfe.getBoundingClientRect(); return r.top < vh && r.bottom > 70; }
+  /* Fester Knopf: weg, sobald der Schluss ins Fenster kommt (er läge sonst auf Unterschrift und Foto); am Handy erst ab Abschnitt 02,
+     davor sind die Zeilen der Betriebsarten selbst die Wege */
+  function schnellErlaubt(vh) { return schluss.getBoundingClientRect().top >= vh && (!schmal() || bauBlock.getBoundingClientRect().top < vh); }
+
+  /* ---------------------------------------------------------------- Text unter der festen Marke
+     Behälter der linken Spalte, die oben unter der Marke durchlaufen, blenden Zeile für Zeile weich aus (transparent bis 6 px über der
+     Unterkante der Marke, deckend 44 px darunter). Neu gesetzt wird nur, solange ein Behälter diese Zone berührt. Am Handy deckt das
+     klebende Band die Bühnen-Texte ohnehin ab; sitzt das Gesicht in der Schluss-Karte, ist die Marke weg und nichts wird ausgeblendet. */
+  var maskTeile = [heldText].concat(bloecke, $$('.pk-c-pause .w, .pk-c-schluss-text')).filter(Boolean).map(function (el) { return { el: el, wert: '', buehne: bloecke.indexOf(el) >= 0 }; });
+  function maskeSetzen(m, wert) { if (wert !== m.wert) { m.wert = wert; m.el.style.webkitMaskImage = m.el.style.maskImage = wert; } }
+  function masken() {
+    var an = modus === 'buehne' && html.classList.contains('pk-c-fest') && ende !== 'da', mb = 0, zone = 0, bandDeckt = false;
+    if (an) {
+      mb = marke.getBoundingClientRect().bottom; zone = mb + 44;
+      if (schmal()) { var br = platz.getBoundingClientRect(); bandDeckt = br.top <= 0 && br.bottom >= zone; }
+    }
+    maskTeile.forEach(function (m) {
+      if (!an || (m.buehne && bandDeckt)) { maskeSetzen(m, ''); return; }
+      var r = m.el.getBoundingClientRect();
+      if (r.top >= zone || r.bottom <= 0) { maskeSetzen(m, ''); return; }
+      maskeSetzen(m, 'linear-gradient(to bottom,transparent ' + Math.round(mb - 6 - r.top) + 'px,#000 ' + Math.round(zone - r.top) + 'px)');
+    });
+  }
 
   /* ---------------------------------------------------------------- Der Strom: ein gedrehtes Band statt eines Fächers
      Kubische Kurve: Heimat im lo → zwei gemeinsame Stützpunkte (oben an der Kante entlang, dann über der Bühne) → Ziel.
@@ -415,12 +528,12 @@
   /* Schreibflug (nur Computer, nur beim ersten Besuch): Ist die Unterschrift gut zu sehen, fließt die Wolke als schmales Band
      vom oberen Rand durch den freien Spalt zwischen Text und Foto herab und schreibt das lo in Schreibrichtung. Jeder Punkt
      landet genau dann, wenn die Unterschrift an seiner Stelle erscheint, und blendet dort aus; die Unterschrift bleibt. */
-  var SF = { an: false, t0: 0 }, schlussTeile = $$('.pk-c-schluss h2, .pk-c-schluss .pk-c-satz, .pk-c-sign'), karteEnde = $('.pk-c-karte-ende');
+  var SF = { an: false, t0: 0 }, schlussTeile = $$('.pk-c-schluss h2, .pk-c-schluss .pk-c-satz, .pk-c-sign');
   function schreibflugStarten(jetzt) {
     SF.an = true; SF.t0 = jetzt;
     var rechts = 0, n;
     schlussTeile.forEach(function (e) { var r = e.getBoundingClientRect(); if (r.right > rechts) rechts = r.right; });
-    var gx = karteEnde ? (rechts + karteEnde.getBoundingClientRect().left) / 2 : rechts + 60;
+    var gx = (rechts + karteEnde.getBoundingClientRect().left) / 2;
     SCHREIB.p1x = gx; SCHREIB.p2x = gx - 12;
     for (n = 0; n < N; n++) { MODE[n] = 6; S0[n] = jetzt + LT[n] * SIGN_DAUER; DUR[n] = 960 + R1[n] * 80; BX[n] = gx + (R1[n] - .5) * 36; BY[n] = -26 - PH[n] * 5; VIS[n] = 0; }
   }
@@ -442,25 +555,30 @@
     if (document.hidden || modus !== 'buehne') { wach = false; return; }
     var dt = Math.min(.1, Math.max(0, (jetzt - letzt) / 1000)); letzt = jetzt;
     var vh = window.innerHeight, sy = window.scrollY, laeuft = false, n;
-    /* lange Sprünge (Neuladen, Sprunglink): kein Chaos, direkt in den passenden Zustand */
-    var hs = heldStand(vh);
-    if (Math.abs(sy - letzterY) > vh * 1.5) { if (hs > 0) { if (zst !== 'gelandet') sofortGelandet(); else if (bereit) allesAufsZiel(); } else if (hs < 0 && zst !== 'oben') sofortOben(); }
-    var eilig = Math.abs(sy - letzterY) > vh * .3;   /* sehr schnelles Scrollen (Pos1/Ende, Wischen): kein Flug, gleich der Endzustand */
+    var hs = heldStand(vh), es = endeStand(vh);
+    /* lange Sprünge (Neuladen, Sprunglink, Ende-Taste): kein Chaos und kein Flug, direkt in den passenden Zustand */
+    if (Math.abs(sy - letzterY) > vh * 1.5) {
+      if (hs > 0) { if (zst !== 'gelandet') sofortGelandet(jetzt, false); else allesAufsZiel(); endeSofort(es > 0); }
+      else if (hs < 0 && zst !== 'oben') sofortOben();
+    }
+    var eilig = Math.abs(sy - letzterY) > vh * .3;   /* sehr schnelles Scrollen (Pos1/Ende, Wischen): kein neuer Flug, ein laufender landet sofort */
     letzterY = sy;
+    if (eilig && flug) { flug.t0 = -1e9; fliege(jetzt); }
     if (zst === 'oben' && hs > 0) {
-      if (eilig || kartenTeil().vh < 40) { sofortGelandet(schmal() && !bandOben()); avatar.classList.remove('feder'); void avatar.offsetWidth; avatar.classList.add('feder'); }
-      else { zst = 'hin'; festSetzen(); html.classList.add('pk-c-weg'); neuerFlug(true, jetzt); }
+      if (eilig || kartenTeil().vh < 40) { sofortGelandet(jetzt, true); feder(); }
+      else { zst = 'hin'; festSetzen(); html.classList.add('pk-c-weg'); neuerFlug('held', true, jetzt); }
     }
     else if (zst === 'gelandet' && hs < 0) { if (eilig) sofortOben(); else zurueck(jetzt); }
-    if (zst === 'zurueck' && !flug && jetzt >= rueckZeit + (heimZahl ? 300 : 0)) { html.classList.remove('pk-c-gelandet'); neuerFlug(false, jetzt); }
-    if (flug) { fliege(jetzt); laeuft = true; }
-    /* Hero-Text scrollt normal weg und blendet dabei aus; fester Knopf nach der Landung */
-    if (heldText) {   /* Zeile für Zeile ausblenden, sobald sie nach oben unter die feste Marke läuft */
-      var hr = heldText.getBoundingClientRect(), mb = marke.getBoundingClientRect().bottom, ma = Math.round(mb - 6 - hr.top), mz = Math.round(mb + 44 - hr.top);
-      var mk = mz <= 0 ? '' : 'linear-gradient(to bottom,transparent ' + ma + 'px,#000 ' + mz + 'px)';
-      if (mk !== heldO) { heldO = mk; heldText.style.webkitMaskImage = heldText.style.maskImage = mk; }
+    if (zst === 'zurueck' && !flug && jetzt >= rueckZeit + (heimZahl ? 300 : 0)) { klassen(['pk-c-gelandet', 'pk-c-hinter'], false); neuerFlug('held', false, jetzt); }
+    /* Schluss: Spiegel des Anfangs (nur wenn das Gesicht in der Marke sitzt bzw. in der Karte, kein anderer Flug läuft) */
+    if (zst === 'gelandet' && !flug) {
+      if (ende === 'aus' && es > 0) { if (eilig || kartenTeil(karteEnde).vh < 40) endeSofort(true); else endeFliegen(true, jetzt); }
+      else if (ende === 'da' && es < 0) { if (eilig || kartenTeil(karteEnde).vh < 40) endeSofort(false); else endeFliegen(false, jetzt); }
     }
-    schnellZeigen(zst === 'gelandet' && !heldKnoepfeSichtbar(vh) && !zielSichtbar(vh));
+    if (flug) { fliege(jetzt); laeuft = true; }
+    /* Text unter der Marke weich ausblenden; fester Knopf nach der Landung */
+    masken();
+    schnellZeigen(zst === 'gelandet' && !heldKnoepfeSichtbar(vh) && schnellErlaubt(vh));
 
     if (bereit) {
       /* Szenen und Mischwert; steht das Scrollen 150 ms, gleitet der Wechsel zur näheren fertigen Form */
@@ -475,7 +593,7 @@
       if (artMorph.stand(jetzt)) laeuft = true;
       if (bauMorph.stand(jetzt)) laeuft = true;
       var pr = buehneRahmen(), sr = signFeld.getBoundingClientRect(), L = logoRahmen(), lx = L.left + L.width / 2, ly = L.top + L.height / 2, lw = L.width;
-      var A = szene(zeig.a, pr), B = szene(zeig.b, pr), t = zeig.t, wSzene = 4 * t * (1 - t) * (zeig.a + zeig.b === 3 ? .35 : 1);
+      var A = szene(zeig.a, pr), B = szene(zeig.b, pr), t = zeig.t, wSzene = 4 * t * (1 - t) * (zeig.a === 2 && zeig.b === 3 ? .35 : 1);
       /* Unterschrift: am Computer schreibt sie beim ersten Besuch der Schreibflug, sonst schreibt sie sich selbst */
       if (!signLos && !SF.an && sr.top < vh * .5 && sr.bottom > vh * .25) {
         if (!schmal() && zst === 'gelandet' && freigegeben && PK.einmal('unterschrift', true)) schreibflugStarten(jetzt); else signStarten();
@@ -490,12 +608,20 @@
         if (sx || sy2) for (n = 0; n < N; n++) if (MODE[n] === 2) { X[n] += sx; Y[n] += sy2; }
       }
       anker.a = zeig.a; anker.b = zeig.b; anker.ax = A.cx; anker.ay = A.cy; anker.bx = B.cx; anker.by = B.cy;
-      /* Freigabe: 150 ms nach der Landung, sobald die Bühne zu sehen ist; in Schreibrichtung über 600 ms */
-      if (zst === 'gelandet' && !freigegeben && jetzt >= landZeit + 150 && (schmal() ? bandOben() : pr.top < vh && pr.bottom > 0)) {
+      /* Freigabe: 150 ms nach der Landung, sobald die Bühne zu sehen ist (am Handy: sobald das Band oben klebt) und nicht gerade daran
+         vorbeigewischt wird; einmal je Besuch strömen die Punkte in Schreibrichtung über 600 ms aus, sonst stehen sie gleich in der Form */
+      if (zst === 'gelandet' && !freigegeben && !eilig && jetzt >= landZeit + 150 && (schmal() ? bandKlebt() : pr.top < vh && pr.bottom > 0)) {
         freigegeben = true;
-        zeichenrichtung(t < .5 ? A : B);
-        for (n = 0; n < N; n++) { MODE[n] = 1; S0[n] = jetzt + LT[n] * 600; DUR[n] = 1060 + R1[n] * 80; VIS[n] = 0; }
+        if (PK.einmal('strom')) {
+          zeichenrichtung(t < .5 ? A : B);
+          for (n = 0; n < N; n++) { MODE[n] = 1; S0[n] = jetzt + LT[n] * 600; DUR[n] = 1060 + R1[n] * 80; VIS[n] = 0; }
+          blende.t0 = -1e9; blende.ziel = 1;
+        } else { allesAufsZiel(); einblenden(jetzt); }
       }
+      /* Deckkraft der freien Punkte (Ein- oder Ausblenden); ist das Ausblenden fertig, parken sie wieder im lo */
+      var bAlter = jetzt - blende.t0, bw = blende.ziel ? klemme(bAlter / 300) : 1 - klemme(bAlter / 300);
+      if (bAlter < 300) laeuft = true;
+      else if (!blende.ziel) { for (n = 0; n < N; n++) if (MODE[n] === 2) MODE[n] = 0; blende.t0 = -1e9; blende.ziel = 1; bw = 1; }
       var zeit = jetzt / 1000, amp = .6 * klemme((letzterReiz + 2600 - jetzt) / 1000), mx = maus.x, my = maus.y, aufsZielN = false;
       var C = t < .5 ? A : B; letzteSzene = C;
       stromSetzen(lx, ly, C.cx, C.cy, pr);
@@ -554,7 +680,7 @@
         var dx = tx - mx, dy = ty - my, dd = dx * dx + dy * dy;
         if (dd < 12100) { var dl = Math.sqrt(dd) + .001, f = 18 * (1 - dl / 110) * (1 - dl / 110) / dl; tx += dx * f; ty += dy * f; }
         if (aufsZiel || aufsZielN) { X[n] = tx; Y[n] = ty; VX[n] = VY[n] = 0; aufsZielN = false; }
-        ZX[n] = tx; ZY[n] = ty; VIS[n] = 1; SZF[n] = 1;
+        ZX[n] = tx; ZY[n] = ty; VIS[n] = bw; SZF[n] = 1;
       }
       aufsZiel = false;
       /* Feder aus Runde 1 mit festem Zeitschritt: v = (v + (Ziel − x) · 0,055) · 0,76 */
@@ -575,14 +701,17 @@
     }
     if (laeuft || jetzt - letzterScroll < 300) requestAnimationFrame(bild); else wach = false;
   }
-  var SZ = [{}, {}, {}];
-  function szene(i, pr) {   /* je Szene ein festes Objekt (kein neues je Bild) */
-    var o = SZ[i], m = i === 0 ? artMorph : i === 1 ? bauMorph : null;
+  var SZ = [{}, {}, {}, {}];
+  function szene(i, pr) {   /* je Szene ein festes Objekt (kein neues je Bild); 0 Rahmen, 1 Betriebsart, 2 Bau-Stufe, 3 fertiger Entwurf */
+    var o = SZ[i], m = i === 1 ? artMorph : i === 2 ? bauMorph : null;
     o.cx = pr.left + pr.width / 2; o.cy = pr.top + pr.height / 2; o.s = Math.min(pr.width, pr.height) * .9;
-    o.f = m ? m.akt : VOLL; o.m = m; o.w = m ? m.w : 0;
+    o.f = m ? m.akt : i === 0 ? BAU[0] : VOLL; o.m = m; o.w = m ? m.w : 0;
     return o;
   }
-  /* Zeichnen in wenigen Deckkraft-Stufen (globalAlpha nicht je Punkt); unsichtbare Punkte und Punkte außerhalb werden übersprungen */
+  /* Zeichnen in wenigen Deckkraft-Stufen (globalAlpha nicht je Punkt); unsichtbare Punkte und Punkte außerhalb werden übersprungen.
+     Am Handy stehen die Formen nur im Band. Ausströmende Punkte sind nach oben nicht beschnitten: Man sieht den ganzen Weg aus dem lo
+     in der Marke (unten endet auch ihr Weg an der Kante des Bandes). Heimfliegende Punkte bleiben im Band, damit nie ein Schwarm über
+     den Hero-Text fliegt. */
   function zeichne() {
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     var n, k, L, fo = -1e9, fu = 1e9, fw = 0;
@@ -590,7 +719,8 @@
     for (k = 0; k < 11; k++) CNT[k] = 0;
     for (n = 0; n < N; n++) {
       var a = VIS[n] * AL[n], x = X[n], y = Y[n];
-      if (y < fo || y > fu) a = 0; else if (fw) a *= klemme((y - fo) / fw);
+      if (MODE[n] === 1) { if (y > fu) a = 0; }
+      else if (y < fo || y > fu) a = 0; else if (fw) a *= klemme((y - fo) / fw);
       if (a < .03 || x < -4 || y < -4 || x > W + 4 || y > H + 4) { LV[n] = 0; continue; }
       L = Math.round(a * 9); if (L < 1) L = 1; LV[n] = L; CNT[L]++;
     }
@@ -615,7 +745,7 @@
     klassen(['pk-c-bewegt'], neu === 'buehne'); klassen(['pk-c-still'], neu === 'still');   /* nicht „pk-c-buehne“: so heißt der Abschnitt */
     if (neu === 'still') {
       wach = false; sofortOben(); html.classList.remove('pk-c-fest');
-      if (heldText) heldText.style.webkitMaskImage = heldText.style.maskImage = ''; heldO = -1;
+      maskTeile.forEach(function (m) { maskeSetzen(m, ''); });
       if (g) g.clearRect(0, 0, W, H);
       still.schluessel = ''; stillZeigen(); stillSchnell();
       if (signSicht) signStarten();
@@ -623,11 +753,12 @@
       still.c.forEach(function (c) { c.classList.remove('an'); }); still.schluessel = '';
       markeMessen(); wolkeAnlegen();
       letzterY = window.scrollY;
-      if (heldStand(window.innerHeight) > 0) sofortGelandet(); else sofortOben();
+      var jetzt = performance.now(), vh = window.innerHeight;
+      if (heldStand(vh) > 0) { sofortGelandet(jetzt, false); endeSofort(endeStand(vh) > 0); } else sofortOben();
       reiz();
     }
   }
-  function stillSchnell() { var vh = window.innerHeight; schnellZeigen(window.scrollY > vh * .6 && !heldKnoepfeSichtbar(vh) && !zielSichtbar(vh)); }
+  function stillSchnell() { var vh = window.innerHeight; schnellZeigen(window.scrollY > vh * .6 && !heldKnoepfeSichtbar(vh) && schnellErlaubt(vh)); }
 
   window.addEventListener('scroll', function () {
     letzterScroll = performance.now();
@@ -638,7 +769,10 @@
   window.addEventListener('resize', function () {
     if (window.innerWidth === breite) { reiz(); return; }   /* nur die iOS-Leiste: nichts neu anlegen */
     breite = window.innerWidth;
-    if (modus === 'buehne') { markeMessen(); wolkeAnlegen(); if (bereit && zst === 'gelandet') allesAufsZiel(); reiz(); }
+    if (modus === 'buehne') {
+      if (flug) flug.t0 = -1e9;   /* ein laufender Flug landet sofort (seine Startlage stimmt nicht mehr) */
+      markeMessen(); wolkeAnlegen(); if (zst === 'gelandet' && freigegeben) allesAufsZiel(); reiz();
+    }
     else { still.schluessel = ''; stillZeigen(); }
   });
   window.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; maus.x = e.clientX; maus.y = e.clientY; if (modus === 'buehne') reiz(); }, { passive: true });
@@ -651,7 +785,7 @@
   if ('MutationObserver' in window) new MutationObserver(function () {
     var neu = schalter(); if (neu === schalterStand) return; schalterStand = neu;   /* nur echte Schalter, nicht die eigenen Klassen */
     modusSetzen();
-    if (modus === 'buehne') { markeMessen(); wolkeAnlegen(); if (bereit && zst === 'gelandet') allesAufsZiel(); reiz(); } else { still.schluessel = ''; stillZeigen(); }
+    if (modus === 'buehne') { if (flug) flug.t0 = -1e9; markeMessen(); wolkeAnlegen(); if (zst === 'gelandet' && freigegeben) allesAufsZiel(); reiz(); } else { still.schluessel = ''; stillZeigen(); }
   }).observe(html, { attributes: true, attributeFilter: ['class'] });
 
   modusSetzen();

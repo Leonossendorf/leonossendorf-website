@@ -208,8 +208,9 @@
   PK.logoBild = function () { return [].filter.call(document.querySelectorAll('.kopf .marke img'), function (b) { return b.offsetWidth > 0; })[0]; };
   PK.kopfLogo = function (opt) {
     opt = opt || {};
-    var b = PK.logoBild();
-    if (!b || PK.still() || !PK.einmal('logo')) { if (opt.danach) opt.danach(); return; }
+    var b = PK.logoBild(), wartet = document.querySelector('.kopf .marke.pk-wartet');
+    function frei() { if (wartet) wartet.classList.remove('pk-wartet'); }   /* Logo war vom ersten Bild an verborgen (LOGO_WARTET) */
+    if (!b || PK.still() || !PK.einmal('logo')) { frei(); if (opt.danach) opt.danach(); return; }
     var marke = b.parentNode, cv = document.createElement('canvas'), kopf;
     cv.className = 'pk-logo'; cv.setAttribute('aria-hidden', 'true');
     /* Lumen 30.11.: Lage aus den echten Rahmen messen, nachdem die Marke Bezugsrahmen ist (vorher zählte der Innenabstand der Kopfleiste
@@ -221,7 +222,7 @@
     cv.style.cssText = 'position:absolute;pointer-events:none;left:' + links + 'px;top:' + oben + 'px;width:' + (rb.width + 16) + 'px;height:' + (rb.height + 16) + 'px;color:' + ms.color;
     marke.appendChild(cv);
     kopf = PK.schreiber(cv, { n: 640, rand: 8, dauer: opt.dauer || 1000, punkt: 1.25, streu: 14, atem: 0,
-      bereit: function () { b.style.opacity = 0; setTimeout(function () { kopf.sichtbar(true); }, opt.warte || 350); },
+      bereit: function () { b.style.opacity = 0; frei(); setTimeout(function () { kopf.sichtbar(true); }, opt.warte || 350); },
       danach: function () { b.style.transition = cv.style.transition = 'opacity .45s'; b.style.opacity = 1; cv.style.opacity = 0; setTimeout(function () { kopf.halt(); cv.remove(); b.style.transition = ''; if (opt.danach) opt.danach(); }, 500); } });
   };
 

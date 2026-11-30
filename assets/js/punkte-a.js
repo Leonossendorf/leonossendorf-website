@@ -148,7 +148,7 @@
     if (familie(alt) === familie(key)) this.gang = [{ art: 'welle', von: von, nach: z, t0: t, sweep: 700, dauer: 380 }];
     else {
       var e = familie(key) === 'e';
-      this.gang = [{ art: 'tausch', von: von, nach: z, t0: t, s1: 260, d1: 240, verz: 170, neu: e ? 'entwickeln' : 'welle', sweep: e ? 420 : 700, dauer: e ? 820 : 380 }];
+      this.gang = [{ art: 'tausch', von: von, nach: z, t0: t, s1: 260, d1: 240, verz: 110, neu: e ? 'entwickeln' : 'welle', sweep: e ? 420 : 700, dauer: e ? 820 : 380 }];
     }
     wecken();
   };

@@ -7,9 +7,6 @@ html[data-pk="a"].kontrast{--bg:#fff;--ink:#000;--muted:#000;--line:#000;--soft:
 .pk-a .knopf.zweit{background:transparent;color:var(--ink);border-color:var(--ink)}
 .pk-a .knopf.zweit:hover{background:var(--ink);color:var(--bg);box-shadow:none}
 
-/* Logo-Aufbau (PK.kopfLogo im Kern) misst die Lage des Logos, bevor es .marke auf position:relative setzt; ohne diese Zeile
-   entstehen die Punkte um den Innenabstand der Kopfleiste versetzt (rechts unter dem Logo). */
-html[data-pk="a"] .kopf .marke{position:relative}
 /* Logo vor dem Aufbau verborgen (Klasse setzt ein kleines Skript am Anfang des Inhalts, nur beim ersten Aufruf mit Bewegung) */
 .kopf .marke.pa-wartet img{opacity:0}
 /* Fußzeile: „Cookie-Auswahl“ (Knopf) auf derselben Grundlinie wie die Links */

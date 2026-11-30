@@ -15,3 +15,5 @@
 @media (max-width:860px){.pk-karten{grid-template-columns:1fr}.pk-karte{border-bottom:1px solid var(--line)}}
 /* Namenslinie unter der Unterschrift */
 .pk-sign-name{display:inline-block;min-width:min(100%,24rem);border-top:1px solid currentColor;padding-top:.75rem;font:600 .78rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+/* Lumen 30.11.: Logo bis zum Punkt-Aufbau verborgen (siehe LOGO_WARTET in punkte_gemeinsam.py) */
+.kopf .marke.pk-wartet img{opacity:0}
