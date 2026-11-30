@@ -4,7 +4,10 @@
    pk-c-hinter (Marke bekommt ihr dunkles Feld, erst bei der Landung zusammen mit dem Namen), pk-c-gelandet (das Gesicht sitzt neben dem lo),
    pk-c-kommt / pk-c-geht (Handy: die feste Marke blendet mit dem Sprung ein und gleitet beim Rückflug an ihren Platz im Kopf),
    pk-c-am-ende (Schluss: die Marke tritt zurück), pk-c-gesicht-fort (das Gesicht ist nicht in der Marke, es fliegt oder sitzt in der
-   Schluss-Karte), pk-c-karte-da (die Schluss-Karte zeigt das Foto; in der Bühnen-Fassung ist sie sonst leer, ihr Platz bleibt). */
+   Schluss-Karte), pk-c-kehrt (Feld und Name der Marke ruhen, solange das Gesicht zwischen Marke und Schluss-Karte unterwegs ist oder dort
+   sitzt), pk-c-karte-da (die Schluss-Karte zeigt das Foto; in der Bühnen-Fassung ist sie sonst leer, ihr Platz bleibt).
+   Browser-Prüfung 30.11.: Handy-Hero knapper (Knopf über der Leiste A/B/C, auch 375 × 667), Große Schrift am Computer mit Foto rechts
+   neben der Überschrift, Schluss auch bei 1280 × 720 mit Luft über der Überschrift. */
 html[data-pk="c"],html[data-pk="c"] body.dunkel{--bg:#0f1726;--ink:#f2f0eb;--muted:#c3c8d2;--line:rgba(255,255,255,.12);--soft:#18223a}
 html.kontrast[data-pk="c"],html.kontrast[data-pk="c"] body.dunkel{--bg:#000;--ink:#fff;--muted:#fff;--line:#fff;--soft:#000;--accent:#ffb199;--on-accent:#000}
 .pk-c{font-size:1.125rem;line-height:1.55}
@@ -46,12 +49,16 @@ html.pk-c-kommt .kopf .marke{animation:pk-c-kommt .32s cubic-bezier(.2,.7,.2,1)}
 html.pk-c-geht .kopf .marke{transition:top .3s cubic-bezier(.2,.7,.2,1),background-color .25s,box-shadow .25s,opacity .35s,visibility 0s}
 @keyframes pk-c-kommt{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 html.pk-c-hinter .kopf .marke{background:rgba(15,23,38,.78);box-shadow:0 0 0 1px rgba(255,255,255,.07),0 .8rem 2rem -1rem rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+/* Gesicht unterwegs zwischen Marke und Schluss-Karte: Feld und Name ruhen (das Gesicht fliegt nie über den Namen), beim Rückflug
+   kommen Feld, Name und Gesicht zusammen an */
+html.pk-c-kehrt .kopf .marke{background-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 html.menue-offen.pk-c-fest .kopf .marke{z-index:35}
 /* Schluss: Das Gesicht sitzt in der großen Karte, die Marke tritt zurück (nur ein Gesicht auf dem Bildschirm) */
 html.pk-c-am-ende .kopf .marke{opacity:0;visibility:hidden;pointer-events:none;transition:background-color .25s,box-shadow .25s,opacity .35s,visibility 0s .35s}
 /* Während des Flugs ruht der Name kurz: So gleitet das Gesicht nie über die Schrift, nach der Landung kommt er wieder */
 html[data-pk="c"] .kopf .marke>span:not(.pk-c-avatar){transition:opacity .2s}
 html.pk-c-weg:not(.pk-c-gelandet) .kopf .marke>span:not(.pk-c-avatar){opacity:0}
+html.pk-c-kehrt .kopf .marke>span:not(.pk-c-avatar){opacity:0;transition:opacity .12s}
 .pk-c-avatar{position:relative;flex:none;display:block;width:0;height:36px;margin-right:-.7rem;border-radius:50%;overflow:hidden;opacity:0;transition:width .3s cubic-bezier(.2,.7,.2,1),margin .3s cubic-bezier(.2,.7,.2,1)}
 .pk-c-avatar img{position:absolute;max-width:none;width:168.75%;height:auto;left:-42.97%;top:-15.63%}
 html.pk-c-auf .pk-c-avatar{width:36px;margin-right:0}
@@ -131,20 +138,31 @@ html.pk-c-bewegt:not(.pk-c-karte-da) .pk-c-karte-ende{visibility:hidden}
   .pk-c-schluss{padding-top:5rem}
   .pk-c-sign{width:min(100%,30rem,34vh);width:min(100%,30rem,34svh)}
 }
+/* sehr flache Fenster (z. B. 1920 × 1080 mit 150 % Windows-Skalierung = 1280 × 720): Überschrift und Unterschrift etwas kleiner,
+   damit auch am Seitenende über der Überschrift noch Luft bleibt */
+@media (min-width:861px) and (max-height:740px){
+  .pk-c-schluss{padding-top:4rem}
+  .pk-c-schluss h2{font-size:clamp(2.2rem,3.6vw,3.4rem)}
+  .pk-c-sign{width:min(100%,30rem,30vh);width:min(100%,30rem,30svh)}
+  .pk-c-schluss .knopfzeile{margin-top:1.4rem}
+}
 html[data-pk="c"] .minifuss{padding:1rem 0 5.2rem}
 
-/* Fester Knopf unten rechts, sobald das Foto oben gelandet ist; weg, sobald der Schluss ins Fenster kommt */
+/* Fester Knopf unten rechts, sobald das Foto oben gelandet ist; weg, sobald die Zeile „Referenzen ansehen“ ins Fenster kommt */
 .pk-c-schnell{position:fixed;right:var(--rand);bottom:1.2rem;z-index:45;box-shadow:0 1rem 2.5rem -1rem rgba(0,0,0,.6);transform:translateY(calc(100% + 7rem));opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s,visibility 0s .45s}
 .pk-c-schnell.da{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s,visibility 0s}
 .pk-c-schnell.da:hover{transform:translateY(-2px)}
 
 /* ---------------------------------------------------------------- Handy (und Große Schrift): Foto oben, Bühne als Band oben */
 @media (max-width:860px){
-  .pk-c-held{display:block;min-height:0;padding:5.4rem 0 3rem}
-  .pk-c-held-raster{grid-template-columns:1fr;gap:1.6rem}
-  /* kleineres Foto und kleinere H1, damit der orange Knopf im ersten Bildschirm steht; das Gesicht bleibt groß */
+  .pk-c-held{display:block;min-height:0;padding:5rem 0 2.2rem}
+  .pk-c-held-raster{grid-template-columns:1fr;gap:1.2rem}
+  /* kleineres Foto und kleinere H1, damit der orange Knopf im ersten Bildschirm steht (auch über der Leiste A/B/C); das Gesicht bleibt groß */
   .pk-c-karte-held{order:-1;height:38vh;height:38svh;min-height:15rem;max-width:30rem}   /* breiter würde der Ausschnitt quer und schnitte die Haare ab */
   .pk-c-held h1{font-size:clamp(2.1rem,7vw,3rem)}
+  .pk-c-held .ober{margin-bottom:.75rem}
+  .pk-c-held .unter{margin-top:1.1rem}
+  .pk-c-held .knopfzeile{margin-top:1.4rem}
   html[data-pk="c"] .pk-c-avatar{height:30px}
   html.pk-c-auf .pk-c-avatar{width:30px}
   .pk-c-wolke{z-index:3}
@@ -153,6 +171,9 @@ html[data-pk="c"] .minifuss{padding:1rem 0 5.2rem}
   /* Das Band: kleiner (Zeichen bleiben klar), unten weich auslaufend, damit Zeilen ausblenden statt zerschnitten zu werden */
   .pk-c-platz{grid-column:1;grid-row:1;z-index:2;top:0;height:calc(4.6rem + 22vh);height:calc(4.6rem + 22svh);margin-inline:calc(-1*var(--rand));background:var(--bg)}
   .pk-c-platz:after{content:'';position:absolute;left:0;right:0;top:100%;height:2.4rem;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+  /* Die obere Reserve des Bandes (Platz für die feste Marke) liegt, solange das Band noch steigt, im leeren unteren Rand des Hero:
+     so ist die Strecke ohne Inhalt zwischen Hero und Betriebsarten kürzer */
+  html.pk-c-bewegt .pk-c-platz{margin-top:-3rem}
   .pk-c-flaeche{inset:4.6rem var(--rand) .5rem}
   .pk-c-texte{grid-row:2}
   .pk-c-schritt-block{min-height:0;padding:2.6rem 0 3.6rem}
@@ -174,7 +195,17 @@ html[data-pk="c"] .minifuss{padding:1rem 0 5.2rem}
   .pk-c-schluss .knopfzeile{margin-top:5.4rem}
   html[data-pk="c"] .minifuss{padding:1.5rem 0 6rem}
 }
-/* Große Schrift (immer die stille Fassung): Text und Knopf im ersten Bildschirm, Foto darüber höchstens 40svh; Bühne ohne klebendes Band */
+/* Kurze Handys (iPhone SE, kleine Android, Safari mit Leisten): Foto etwas flacher, Text und Knopf etwas knapper, damit der Knopf
+   im ersten Bildschirm steht; das Gesicht bleibt groß und ganz im Bild */
+@media (max-width:860px) and (max-height:760px){
+  .pk-c-karte-held{height:30vh;height:30svh;min-height:12rem}
+  .pk-c-held .unter{font-size:1.06rem;line-height:1.5}
+  .pk-c-held .knopf.gross{font-size:1.02rem;padding:.9em 1.5em}
+}
+/* Fußzeile: Links und der Knopf „Cookie-Auswahl“ auf einer Schriftlinie */
+html[data-pk="c"] .minifuss{align-items:baseline}
+/* Große Schrift (immer die stille Fassung): Text und Knopf im ersten Bildschirm, Foto höchstens 40svh (am Computer rechts neben der
+   Überschrift, am Handy nach Text und Knopf, siehe unten); Bühne ohne klebendes Band */
 html.gross-schrift .pk-c-held{display:block;min-height:0;padding:5.2rem 0 3rem}
 html.gross-schrift .pk-c-held-raster,html.gross-schrift .pk-c-schluss-raster{grid-template-columns:1fr;gap:1.4rem}
 html.gross-schrift .pk-c-karte-held{order:-1;height:clamp(10rem,calc(100vh - 20.6rem - 9.4vw),40vh);height:clamp(10rem,calc(100svh - 20.6rem - 9.4vw),40svh);min-height:0;width:auto;max-width:100%;aspect-ratio:4/5}
@@ -190,3 +221,15 @@ html.gross-schrift .pk-c-schluss{display:block;min-height:0}
 html.gross-schrift .pk-c-karte-ende{order:-1;height:60svh;width:auto;max-width:100%;max-height:none;aspect-ratio:4/5}
 /* Große Schrift am Handy: Für Foto über dem Text reicht der Platz nicht, also erst Text und Knopf, dann das Foto */
 @media (max-width:860px){html.gross-schrift .pk-c-karte-held{order:1;height:40vh;height:40svh}}
+/* Große Schrift am Computer: oben die Überschrift, rechts daneben Leons Foto (er schaut zur Überschrift, höchstens 40svh hoch),
+   darunter Text, Knöpfe und Links über die ganze Breite. So bleibt keine leere Bildschirmhälfte, und der Knopf steht im ersten Bildschirm. */
+@media (min-width:861px){
+  html.gross-schrift .pk-c-held-raster{grid-template-columns:max-content auto;justify-content:start;column-gap:clamp(2rem,4vw,3.5rem);row-gap:0;align-items:end}
+  html.gross-schrift .pk-c-held-text{display:contents}
+  html.gross-schrift .pk-c-held-kopf{grid-column:1;grid-row:1}
+  html.gross-schrift .pk-c-karte-held{grid-column:2;grid-row:1;order:0;height:clamp(12rem,40vh,24rem);height:clamp(12rem,40svh,24rem)}
+  html.gross-schrift .pk-c-held-text>:not(.pk-c-held-kopf){grid-column:1 / -1}
+  /* Schluss ebenso: Text mit Unterschrift links, das Foto rechts daneben (er schaut zur Unterschrift) */
+  html.gross-schrift .pk-c-schluss-raster{grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:clamp(2rem,4vw,3.5rem);align-items:center}
+  html.gross-schrift .pk-c-karte-ende{order:0;height:auto;width:100%;max-height:none;aspect-ratio:4/5}
+}
