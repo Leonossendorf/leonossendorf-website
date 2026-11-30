@@ -386,7 +386,10 @@
     st.transform = 'translate3d(' + (x - w / 2) + 'px,' + (y - h / 2) + 'px,0)';
     st.boxShadow = '0 30px 60px rgba(0,0,0,' + (.45 * (1 - z)).toFixed(3) + ')';
     flug.bild.style.transform = 'translate3d(' + ox + 'px,' + oy + 'px,0) scale(' + s + ')';
-    if (!flug.ende) {
+    if (flug.ende) {
+      /* Schluss → Marke: Feld, lo und Name blenden im letzten Teil des Flugs ein (350 ms), so kommen Marke und Gesicht zusammen an */
+      if (flug.vonKarte && t >= .55) html.classList.remove('pk-c-am-ende');
+    } else {
       /* Hero: Der Platz fürs Gesicht öffnet sich im Flug; dunkles Feld und Name kommen erst mit der Landung (kein halb leeres Feld) */
       if (flug.vonKarte) { if (t >= .35) html.classList.add('pk-c-auf'); }
       else if (t >= .15) html.classList.remove('pk-c-auf');
@@ -431,13 +434,13 @@
   function endeFliegen(hin, jetzt) {
     ende = hin ? 'hin' : 'zurueck';
     if (hin) klassen(['pk-c-am-ende', 'pk-c-gesicht-fort'], true);   /* das Gesicht verlässt die Marke, die Marke blendet aus */
-    else klassen(['pk-c-am-ende', 'pk-c-karte-da'], false);         /* die Karte wird leer, die Marke blendet ein, das Gesicht kommt */
+    else html.classList.remove('pk-c-karte-da');                    /* die Karte wird leer; die Marke blendet erst gegen Ende des Flugs ein */
     neuerFlug('ende', !hin, jetzt);
   }
   function endeLanden() {
     var hin = !flug.vonKarte; flugWeg();
     if (hin) { ende = 'da'; html.classList.add('pk-c-karte-da'); }
-    else { ende = 'aus'; html.classList.remove('pk-c-gesicht-fort'); feder(); fangen(); }
+    else { ende = 'aus'; klassen(['pk-c-am-ende', 'pk-c-gesicht-fort'], false); feder(); fangen(); }
   }
   /* Wann springt das Foto? Computer: ab 100 px Scrollen, zurück unter 24 px. Handy: Das Foto steht dort über dem Text; es springt,
      solange es noch gut zu einem Drittel zu sehen ist (der Sprung ist zu sehen, oben bleibt kein großes Loch), zurück mit 60 px Abstand. */

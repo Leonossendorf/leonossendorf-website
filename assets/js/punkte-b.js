@@ -443,7 +443,9 @@
     praxis:         { dauer: 1100, bahn: 'blende', zu: 'bausteine', geist: 380, aus: 1, start: 0, streu: 0, zittern: 0, kurve: 'ruhig', ein: 2.6, block: 36 },
     psychotherapie: { dauer: 700,  bahn: 'blende', zu: 'gleich', geist: 420, aus: 1, start: 60, streu: 420, zittern: 60, glitt: 3, ein: 2.4 },
     physio:         { dauer: 620,  takt: 95,   verzug: 'reihe',  kurve: 'feder',  bahn: 'gerade', zu: 'reihen', maus: [80, 9] },
-    kanzlei:        { dauer: 300,  bahn: 'zeilen', zu: 'gleich', aus: 260, start: 260, streu: 620, fege: 160, glitt: 14 },
+    /* Lumen 30.11. (Browserprüfung): Kanzlei mit geist wie Praxis und Therapie. Vorher blendete erst alles aus und das Fenster stand gut
+       0,1 s ganz leer (wirkte wie ein Flackern); jetzt beginnt die erste Zeile, wenn das alte Bild nur noch schwach zu sehen ist. */
+    kanzlei:        { dauer: 300,  bahn: 'zeilen', zu: 'gleich', geist: 260, aus: 1, start: 150, streu: 620, fege: 160, glitt: 14 },
     handwerk:       { dauer: 600,  streu: 90,  verzug: 'zufall', kurve: 'fest',   bahn: 'gerade', zu: 'kd', maus: [70, 8] },
     restaurant:     { dauer: 950,  streu: 200, verzug: 'mitte',  kurve: 'weich',  bahn: 'wirbel', zu: 'kd', feder: [.055, .8], dreh: 2.1, wirbel: [4, 8], maus: [118, 2.2] },
     sonstiges:      { dauer: 700,  takt: 250,  verzug: 'ebene',  kurve: 'mittel', bahn: 'ast',    zu: 'reihen', ast: .45, maus: [70, 6] },
@@ -696,7 +698,8 @@
       art = 'praxis', markiert = 'praxis', eingeflogen = false, laeuft = false, zuletzt = 0, farbe = '#10213a', maus = { x: -1e4, y: -1e4, an: false },
       rnd = zufall(20261129), satzT = 0, satzZiel = '', schwebeT = 0, groesseT = 0, ruheT = 0, mitteBald = false, STUFE = [.08, .36, .7, 2], DECK = [.24, .55, .9],
       loK = null, loX = null, loY = null, loWarte = false, loNot = 0, stapel = false, klebt = false, klebOben = 0, luftB = -1, beginn = performance.now(),
-      geist = null, geistT0 = 0, geistDauer = 400;
+      geist = null, geistT0 = 0, geistDauer = 400, zeiger = { x: -1, y: -1, neu: false }, schwebeZiel = null, blassAn = false,
+      blassListe = [einleitung].concat(zeilen).filter(Boolean);
 
     /* das § der Kanzlei mit der echten Schrift rastern */
     function glyphe(e) {
@@ -804,7 +807,10 @@
       if (a !== markiert) { markiert = a; markiere(); }
       if (a === art) return;
       art = a; sagen();
-      if (!eingeflogen || !schwarm) return;   /* das ruhende lo bleibt; der erste Aufbau führt dann gleich zur gewählten Art */
+      /* ruht noch das lo: der erste Aufbau beginnt jetzt (wer zeigt, will etwas sehen) und führt gleich zur gewählten Art; ist das Fenster nicht
+         im Bild, bleibt das lo und der Aufbau kommt beim Hineinscrollen */
+      if (!eingeflogen) { if (schwarm && sichtbar()) einfliegen(); return; }
+      if (!schwarm) return;
       var z = ziel(a);
       if (PK.still() || !sichtbar() || (!laeuft && performance.now() - beginn < 1500)) { geist = null; schwarm.setze(z, STIL[a]); male(); return; }
       if (STIL[a].geist) geistMachen(STIL[a].geist);
@@ -822,15 +828,22 @@
       satzT = setTimeout(function () { satzT = 0; satz.textContent = satzZiel; satz.classList.remove('weg'); }, 170);
     }
 
-    /* Auswahl am Computer: Zeigen (kurz verweilen) oder Tastatur; der Wechsel beginnt sofort */
+    /* Auswahl am Computer: Zeigen (kurz verweilen) oder Tastatur; der Wechsel beginnt sofort.
+       Lumen 30.11. (Browserprüfung): Es zählt nur echtes Zeigen, also eine Zeile, über der sich die Maus bewegt. Dreht man am Mausrad, schieben
+       sich die Zeilen unter dem ruhenden Zeiger durch; vorher wechselte dabei jede Zeile, und das Fenster lief beim Lesen durch halbe Zustände. */
     function zeigen() { return PK.feineMaus && window.innerWidth > 860; }
+    window.addEventListener('pointermove', function (e) {
+      zeiger.neu = e.clientX !== zeiger.x || e.clientY !== zeiger.y; zeiger.x = e.clientX; zeiger.y = e.clientY;
+    }, { capture: true, passive: true });
     zeilen.forEach(function (z) {
-      z.addEventListener('pointerenter', function (e) {
-        if (e.pointerType !== 'mouse' || !zeigen()) return;
-        clearTimeout(schwebeT); schwebeT = setTimeout(function () { waehle(z.getAttribute('data-form')); }, 70);
-      });
-      z.addEventListener('pointerleave', function () { clearTimeout(schwebeT); });
-      z.addEventListener('focus', function () { waehle(z.getAttribute('data-form')); });
+      var a = z.getAttribute('data-form');
+      z.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse' || !zeigen() || !zeiger.neu || schwebeZiel === a) return;
+        clearTimeout(schwebeT); schwebeZiel = a;
+        schwebeT = setTimeout(function () { schwebeZiel = null; waehle(a); }, 70);
+      }, { passive: true });
+      z.addEventListener('pointerleave', function () { if (schwebeZiel === a) { clearTimeout(schwebeT); schwebeZiel = null; } });
+      z.addEventListener('focus', function () { waehle(a); });
     });
 
     /* Auswahl am Handy und Tablet (Lumen 30.11.): gewählt ist die Zeile, deren Mitte der Mitte des freien Bereichs am nächsten liegt, also
@@ -843,6 +856,7 @@
       stapel = lr.left < rr.right && rr.left < lr.right;
       klebt = cs.position === 'sticky'; klebOben = parseFloat(cs.top);
       if (!isFinite(klebOben)) klebOben = stapel ? 0 : Math.max(20, window.innerHeight / 2 - 264);
+      blasse();
     }
     function mitteWahl() {
       if (zeigen() || !rechts) return null;
@@ -865,9 +879,24 @@
       vormerken(mitteWahl());
       if (markiert !== art) waehle(markiert);
     }
+    /* Handy und Tablet (Lumen 30.11., Browserprüfung): Zeilen und Einleitung, die unter den klebenden Fensterblock laufen, blenden als Ganzes
+       aus, bevor sie seine Kante erreichen. So hängt unter Leons Satz nie eine halbe Zeile oder eine Unterzeile ohne Überschrift. */
+    function blasse() {
+      if (!rechts || !stapel || !klebt) {
+        if (blassAn) { blassAn = false; blassListe.forEach(function (e) { e.style.opacity = ''; }); }
+        return;
+      }
+      blassAn = true;
+      var kante = rechts.getBoundingClientRect().bottom;
+      blassListe.forEach(function (e) {
+        var r = e.getBoundingClientRect(), o = e === einleitung ? klemme((r.top - kante + 60) / 70) : klemme((r.top - kante) / 40),
+          s = o >= 1 ? '' : String(Math.round(o * 1000) / 1000);
+        if (e.style.opacity !== s) e.style.opacity = s;
+      });
+    }
     window.addEventListener('scroll', function () {
+      if (!mitteBald) { mitteBald = true; requestAnimationFrame(function () { mitteBald = false; blasse(); if (!zeigen()) vormerken(mitteWahl()); }); }
       if (zeigen()) return;
-      if (!mitteBald) { mitteBald = true; requestAnimationFrame(function () { mitteBald = false; vormerken(mitteWahl()); }); }
       clearTimeout(ruheT); ruheT = setTimeout(ruhe, 220);
     }, { passive: true });
     if ('onscrollend' in window) window.addEventListener('scrollend', function () { if (ruheT) ruhe(); });
@@ -932,12 +961,17 @@
     /* das lo nur laden, wenn es gebraucht wird (erster Besuch mit Bewegung) */
     if (!PK.still() && PK.einmal('fenster', true)) PK.ladeLo(function (l) { loK = loKern(l); loLegen(); ersterStand(); if (loWarte) einfliegen(); });
     spaeter(function () { if (!W) messen(); ersterStand(); vorrechnen(); });
-    /* der erste Aufbau beginnt, sobald gut zwei Drittel des Fensters zu sehen sind (dann ist auch das lo in der Mitte zu sehen) */
+    /* Der erste Aufbau beginnt, sobald das ruhende lo (Fenstermitte) in die oberen 60 % des Bildschirms gekommen ist.
+       Lumen 30.11. (Browserprüfung): vorher ab zwei Dritteln des Fensters; dann stand das lo noch ganz unten am Bildschirmrand und war kaum zu
+       sehen, bevor es zerfloss. Jetzt sieht man das Fenster mit dem lo, und die Website entsteht mitten im Blick. Zeigt man vorher auf eine
+       Zeile, beginnt der Aufbau gleich (siehe waehle). */
+    var mitte = document.createElement('i');
+    mitte.className = 'pk-b-mitte'; mitte.setAttribute('aria-hidden', 'true'); flaeche.appendChild(mitte);
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting && (e.intersectionRatio >= .68 || e.intersectionRect.height >= window.innerHeight * .55)) { io.disconnect(); einfliegen(); } });
-      }, { threshold: [0, .2, .4, .55, .68, .8, 1] });
-      io.observe(flaeche);
+        es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); einfliegen(); } });
+      }, { rootMargin: '0px 0px -40% 0px' });
+      io.observe(mitte);
     } else einfliegen();
   }
 

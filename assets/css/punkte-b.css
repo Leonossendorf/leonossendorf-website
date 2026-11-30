@@ -7,8 +7,10 @@
 .pk-b .held h1{text-wrap:balance}
 @media (max-width:860px){.pk-b .held .unter{max-width:none}}
 html.gross-schrift .pk-b .held .unter{max-width:none}
+/* Lumen 30.11. (Browserprüfung): weicher Verlauf mit sanftem Ende, damit unten keine Kante im Pullover stehen bleibt */
 @media (min-width:861px){
-  html:not(.gross-schrift) .pk-b-held:after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:1;height:clamp(4rem,14svh,8.5rem);background:linear-gradient(180deg,rgba(243,245,248,0),var(--bg) 90%);pointer-events:none}
+  html:not(.gross-schrift) .pk-b-held:after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:1;height:clamp(5rem,17svh,10rem);pointer-events:none;
+    background:linear-gradient(180deg,rgba(243,245,248,0) 0%,rgba(243,245,248,.1) 22%,rgba(243,245,248,.3) 42%,rgba(243,245,248,.55) 60%,rgba(243,245,248,.78) 75%,rgba(243,245,248,.93) 87%,var(--bg) 96%)}
 }
 /* Lumen 30.11.: H1 am Computer mit festem Umbruch nach „Website.“; „Erst dann entscheidest du.“ steht in einer Zeile (darf breiter sein als
    der übrige Text, bleibt aber weit links vom Gesicht). Am Handy kein fester Umbruch, die Zeilen bleiben ausgeglichen. */
@@ -42,11 +44,17 @@ html.gross-schrift .pk-b .held .unter{max-width:none}
 .pk-b-fleiste span{flex:0 1 44%;height:18px;margin:0 auto;border:1px solid rgba(16,33,58,.16);border-radius:9px;background:#fff;transform:translateX(-24px)}
 .pk-b-flaeche{position:relative;aspect-ratio:16/11;max-height:calc(100svh - 13rem);color:#10213a}
 .pk-b-flaeche canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pk-b-mitte{position:absolute;left:50%;top:50%;width:1px;height:1px;pointer-events:none}   /* Stelle des ruhenden lo (Auslöser für den ersten Aufbau) */
 html:not(.js) .pk-b-fenster{display:none}
 
-/* Leons Satz zur gewählten Art; sein Gesicht rechts daneben, er schaut zum Satz */
+/* Leons Satz zur gewählten Art; sein Gesicht rechts daneben, er schaut zum Satz.
+   Lumen 30.11.: Am Handy hält ein unsichtbarer Platzhalter mit dem längsten Satz die Höhe fest, damit die Liste beim Wechsel nicht springt. */
 .pk-b-satz{display:flex;align-items:center;gap:1rem;margin-top:1.1rem;min-height:3.6rem}
-.pk-b-satz-text{flex:1;text-align:right;text-wrap:balance;font:400 clamp(1.3rem,1.75vw,1.6rem)/1.2 var(--serif);letter-spacing:-.005em;transition:opacity .2s}
+.pk-b-satz-feld{flex:1;display:grid;min-width:0}
+.pk-b-satz-feld>span{grid-area:1/1;align-self:center}
+.pk-b-satz-text,.pk-b-satz-mass{text-align:right;text-wrap:balance;font:400 clamp(1.3rem,1.75vw,1.6rem)/1.2 var(--serif);letter-spacing:-.005em}
+.pk-b-satz-text{transition:opacity .2s}
+.pk-b-satz-mass{visibility:hidden;display:none}
 .pk-b-satz-text.weg{opacity:0}
 .pk-b-gesicht{flex:none;position:relative;width:3.6rem;height:3.6rem;border-radius:50%;overflow:hidden;background:#d9e0e7}
 .pk-b-gesicht img{position:absolute;max-width:none;width:142%;height:auto;left:-27.6%;top:-5.3%}
@@ -71,7 +79,10 @@ html:not(.js) .pk-b-fenster{display:none}
    direkt unter Leons Satz. */
 @media (max-width:860px){
   .pk-b-buehne{display:block}
-  html:not(.gross-schrift) .pk-b-buehne{display:flex;flex-direction:column}
+  /* Lumen 30.11. (Browserprüfung): stretch, sonst war der klebende Block nur so breit wie Leons Satz (Fenster wechselte die Breite mit dem Satz,
+     rechts daneben liefen Liste und Pfeile sichtbar durch) */
+  html:not(.gross-schrift) .pk-b-buehne{display:flex;flex-direction:column;align-items:stretch}
+  .pk-b-satz-mass{display:block}
   html:not(.gross-schrift) .pk-b-kopf{display:contents}
   html:not(.gross-schrift) .pk-b-kopf h2{order:1;margin-bottom:1.5rem}
   html:not(.gross-schrift) .pk-b-rechts{order:2}
@@ -86,7 +97,7 @@ html:not(.js) .pk-b-fenster{display:none}
   .pk-b-fleiste span{height:14px;transform:translateX(-16px)}
   .pk-b-flaeche{aspect-ratio:auto;height:calc(38vh - 28px);height:calc(38svh - 28px);min-height:9.5rem;max-height:none}
   .pk-b-satz{margin-top:.55rem;min-height:2.9rem;gap:.75rem}
-  .pk-b-satz-text{font-size:1.14rem;line-height:1.22}
+  .pk-b-satz-text,.pk-b-satz-mass{font-size:1.14rem;line-height:1.22}
   .pk-b-gesicht{width:2.75rem;height:2.75rem}
   .pk-b-wege a{padding:1rem .9rem 1.05rem 1.05rem;column-gap:.8rem;grid-template-columns:2.1rem minmax(0,1fr) auto}
   .pk-b-wege b{font-size:1.38rem}
@@ -101,6 +112,7 @@ html:not(.js) .pk-b-fenster{display:none}
 /* Große Schrift: eine Spalte, das Fenster steht über der Liste und klebt nicht.
    Lumen 30.11.: höchstens 36rem breit und 45 % der Bildschirmhöhe hoch, damit die Liste schnell kommt */
 html.gross-schrift .pk-b-buehne{display:block}
+html.gross-schrift .pk-b-satz-mass{display:block}
 html.gross-schrift .pk-b-rechts{position:relative;top:auto;margin:0 0 2rem;padding:0;background:none;max-width:36rem}
 html.gross-schrift .pk-b-rechts:after{display:none}
 html.gross-schrift .pk-b-flaeche{aspect-ratio:16/11;height:auto;max-height:45vh;max-height:45svh}

@@ -189,4 +189,4 @@ html.gross-schrift .pk-c-halt{position:static}
 html.gross-schrift .pk-c-schluss{display:block;min-height:0}
 html.gross-schrift .pk-c-karte-ende{order:-1;height:60svh;width:auto;max-width:100%;max-height:none;aspect-ratio:4/5}
 /* Große Schrift am Handy: Für Foto über dem Text reicht der Platz nicht, also erst Text und Knopf, dann das Foto */
-@media (max-width:860px){html.gross-schrift .pk-c-karte-held{order:1;height:40svh}}
+@media (max-width:860px){html.gross-schrift .pk-c-karte-held{order:1;height:40vh;height:40svh}}
