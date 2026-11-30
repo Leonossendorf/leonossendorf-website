@@ -1136,6 +1136,31 @@ html.ruhig .px-schirm iframe{transition:none}
 .px-weiser:hover{border-color:var(--accent)}
 .px-weiser:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 html.kontrast .px-weiser{border-color:#000;color:#000;background:#fff;text-decoration:underline}
+/* Demo-Vorschau im Einstieg (30.11.): Computer- und Handy-Bild der Demo-Praxis, die ganze Karte führt in die Demo */
+.px-vorschau{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.3rem;align-items:center;max-width:36rem;margin-top:1.8rem;padding:1rem 1.4rem 1rem 1rem;border-radius:1.2rem;background:var(--soft);box-shadow:0 0 0 1px var(--line);color:var(--ink);text-decoration:none;transition:box-shadow .2s,transform .25s cubic-bezier(.2,.7,.2,1)}
+.px-vorschau:hover{box-shadow:0 0 0 2px var(--accent);transform:translateY(-2px)}
+.px-vorschau:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.px-vorschau-bild{position:relative;display:block;width:12.5rem;padding:0 1rem .5rem 0}
+.px-vorschau-bild img{display:block;width:100%;height:auto;border-radius:.45rem;box-shadow:0 .7rem 1.4rem -.7rem rgba(15,36,64,.55),0 0 0 1px rgba(15,36,64,.1)}
+.px-vorschau-bild img.fon{position:absolute;right:0;bottom:0;width:28%;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:.4rem;box-shadow:0 0 0 2px #0f2440,0 .5rem 1rem -.4rem rgba(15,36,64,.6)}
+.px-vorschau-text{display:grid;gap:.25rem}
+.px-vorschau-text small{font:600 .86rem/1.3 var(--sans);color:var(--muted)}
+.px-vorschau-text b{font:650 1.15rem/1.25 var(--sans);letter-spacing:-.01em}
+.px-vorschau-text span{font-size:.95rem;line-height:1.4;color:var(--muted)}
+.px-vorschau-text i{font-style:normal;font-weight:650;font-size:1rem;color:var(--accent);margin-top:.15rem}
+.knopfzeile.nur-schmal+.px-vorschau{margin-top:1.4rem}
+.praxis-auftakt .px-vorschau+.haken{margin-top:1.5rem}
+@media (max-width:860px){
+  .px-vorschau{gap:.95rem;padding:.8rem 1rem .8rem .8rem;margin-top:1.4rem}
+  .px-vorschau-bild{width:7.6rem;padding:0 .65rem .38rem 0}
+  .px-vorschau-text span{display:none}
+  .px-vorschau-text b{font-size:1.05rem}
+}
+html.gross-schrift .px-vorschau{grid-template-columns:1fr}
+html.gross-schrift .px-vorschau-bild{width:min(100%,16rem)}
+html.ruhig .px-vorschau{transition:none}
+html.kontrast .px-vorschau{background:#fff;box-shadow:0 0 0 2px #000}
+html.kontrast .px-vorschau-text i{color:#000;text-decoration:underline}
 /* „Eigens gebaut, kein Baukasten“: die zwei Demo-Praxen nebeneinander, darunter drei Punkte */
 .px-zwei{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem clamp(1.5rem,3vw,3rem);margin-bottom:clamp(2.5rem,5vw,4rem)}
 .px-zwei figure{margin:0}
@@ -1583,6 +1608,30 @@ html[data-stil="pizzeria"],html[data-stil="pizzeria"] body.dunkel{--bg:#14100d;-
 .pz-ergebnis span{font:650 1.1rem/1.2 var(--sans)}
 .pz-vergleich{margin-top:1rem;font-size:1.08rem;line-height:1.4}
 .pz-vergleich b{font-weight:800;white-space:nowrap}
+/* Lumen 30.11.: Provisionen als Balken (eigener Shop hervorgehoben), Rechnung Plattform gegen eigenen Shop mit Ersparnis */
+.pz-saetze{display:grid;gap:.45rem}
+.pz-saetze button,.pz-s-shop{display:grid;grid-template-columns:minmax(0,12.5rem) minmax(3rem,1fr) 3.6rem;align-items:center;gap:.9rem;width:100%;text-align:left;font:inherit;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:1rem;padding:.7rem 1rem;margin:0}
+.pz-saetze button{cursor:pointer;transition:border-color .2s,background-color .2s}
+.pz-saetze button:hover{border-color:var(--muted)}
+.pz-saetze button[aria-pressed="true"]{border-color:var(--ink);background:rgba(242,240,235,.07)}
+.pz-s-name{font:750 1.05rem/1.2 var(--sans)}
+.pz-s-name small{display:block;font:500 .88rem/1.3 var(--sans);color:var(--muted);margin-top:.15rem}
+.pz-s-balken{position:relative;display:block;height:.75rem;border-radius:99rem;background:rgba(242,240,235,.08);overflow:hidden}
+.pz-s-balken i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*100%/30);border-radius:inherit;background:var(--muted)}
+.pz-saetze button[aria-pressed="true"] .pz-s-balken i{background:var(--ink)}
+.pz-saetze b,.pz-s-shop b{font:850 1.3rem/1 var(--sans);letter-spacing:-.02em;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pz-s-shop{margin-top:.7rem;border-color:var(--accent);background:rgba(255,90,46,.12)}
+.pz-s-shop .pz-s-balken i{background:var(--accent)}
+.pz-s-shop b{color:var(--accent)}
+.pz-rechnung{padding-top:1.2rem;border-top:2px dashed var(--line)}
+.pz-r-zeile{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font:600 1.08rem/1.35 var(--sans);margin:0 0 .55rem}
+.pz-r-zeile b{font:850 1.35rem/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pz-r-zeile.shop b{color:var(--accent)}
+.pz-rechnung .pz-ergebnis{margin-top:1rem}
+.pz-ergebnis small{display:block;font:650 1.05rem/1.3 var(--sans);color:var(--muted);margin-top:.3rem}
+.pz-hinweis{margin-top:1rem;font:600 1.08rem/1.45 var(--sans)}
+.pz-hinweis b{color:var(--accent)}
+@media (max-width:560px){.pz-saetze button,.pz-s-shop{grid-template-columns:minmax(0,1fr) 3.4rem;row-gap:.5rem}.pz-s-balken{grid-column:1/-1;grid-row:2}}
 /* Bild mit Satz */
 .pz-band{position:relative;min-height:min(86svh,46rem);display:grid;align-items:end;overflow:hidden;isolation:isolate}
 .pz-band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
@@ -1662,91 +1711,3 @@ html[data-stil="pizzeria"],html[data-stil="pizzeria"] body.dunkel{--bg:#14100d;-
 .zg-klein .zg-los{padding:.85em 1.4em}
 @media (max-width:860px){.zg-klein{grid-template-columns:1fr}.zg-klein .zg-szene{max-width:11rem}}
 .rf-live .rf-los{text-decoration:none}
-
-/* ============ Lumen 28.11. (2): Pünktchen-Konzepte A, B, C (Testseiten /entwurf-punkte-…/, Skript punkte-lab.js) ============ */
-.pk-wahl{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:60;display:flex;gap:.15rem;padding:.3rem;border-radius:99rem;background:#10213a;box-shadow:0 .6rem 2rem -.6rem rgba(0,0,0,.55)}
-.pk-wahl a{color:#f3f5f8;text-decoration:none;font:600 .85rem/1 var(--sans);padding:.65rem 1rem;border-radius:99rem;white-space:nowrap}
-.pk-wahl a[aria-current]{background:#f3f5f8;color:#10213a}
-.pk .unter{font-size:1.15rem;margin-top:1.4rem;max-width:34rem}
-/* Übersicht */
-.pk-ueber{padding:clamp(8rem,14vw,11rem) 0 8rem}
-.pk-karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(1.5rem,3vw,3rem);margin-top:clamp(3rem,6vw,5rem);border-top:1px solid var(--ink)}
-.pk-karte{display:flex;flex-direction:column;gap:1rem;padding:1.8rem 0 2rem;text-decoration:none;color:inherit}
-.pk-karte .ober{margin:0}.pk-karte h2{font-size:clamp(2rem,3.2vw,3rem)}
-.pk-karte-bild{font:italic 400 1.35rem/1.25 var(--serif);color:var(--muted)}
-.pk-karte .knopf{align-self:flex-start;margin-top:auto}
-@media (max-width:860px){.pk-karten{grid-template-columns:1fr}.pk-karte{border-bottom:1px solid var(--line)}}
-/* Gemeinsam: Tinte über der Seite, Logo im Kopf, Namenslinie, Platz für den Pfeil */
-#pk-tinte{position:fixed;inset:0;width:100%;height:100%;z-index:25;pointer-events:none}
-.pk-logo{position:absolute;pointer-events:none}
-.pk-sign-name{display:inline-block;min-width:min(100%,24rem);border-top:1px solid var(--ink);padding-top:.75rem;font:600 .78rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.pk-ziel{padding-top:2.6rem}
-@media (max-width:860px){.pk-ziel{padding-top:6rem}}
-/* A und B: das Finale mit der Unterschrift */
-.pk-fin{position:relative;min-height:100svh;display:grid;align-items:center;text-align:center;padding-block:clamp(3rem,5vw,4.5rem) clamp(6rem,9vw,7.5rem)}
-.pk-fin h2{max-width:30ch;margin-inline:auto}
-.pk-fin-hell h2{font-size:clamp(1.9rem,3.4vw,3.1rem)}
-.pk-fin .unter{margin-inline:auto}
-.pk-fin .pk-ziel{display:flex;justify-content:center}
-.pk-sign-gross{position:relative;width:min(100%,56rem,calc(50svh*199/150));aspect-ratio:199/150;margin:1rem auto 0}
-.pk-sign-gross canvas{position:absolute;inset:0;width:100%;height:100%}
-.pk-sign-gross img{display:none;width:70%;height:auto;margin:8% auto 0}
-html.ruhig .pk-sign-gross img,html.gross-schrift .pk-sign-gross img,html:not(.js) .pk-sign-gross img{display:block}
-html.ruhig .pk-sign-gross canvas,html.gross-schrift .pk-sign-gross canvas,html.ruhig .pk-fin-lo,html.gross-schrift .pk-fin-lo{display:none}
-.pk-fin-nacht{background:var(--bg);color:var(--ink);overflow:hidden}
-.pk-fin-lo{position:absolute;inset:0;margin:auto;width:min(100%,80rem);height:100%;z-index:0}
-.pk-fin-text{position:relative;z-index:1}
-/* B: Liste zum Abhaken */
-.pk-liste{list-style:none;margin:0;padding:0;display:grid;gap:1.7rem}
-.pk-liste li{padding-left:3.6rem}
-.pk-liste b{display:block;font:400 clamp(1.5rem,2.4vw,2.1rem)/1.15 var(--serif)}
-.pk-liste span{color:var(--muted)}
-html.ruhig .pk-b [data-stift="unter"]{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
-/* C: Hero bleibt stehen, die dunkle Bühne schiebt sich darüber */
-.pk-c .held{position:sticky;top:0;z-index:0}
-.pk-c .held::after{content:"";position:absolute;inset:0;background:#0d0e10;opacity:var(--zu,0);pointer-events:none;z-index:6}
-.pk-nacht{position:relative;z-index:2;background:var(--bg);color:var(--ink);border-radius:clamp(1.4rem,3vw,2.6rem) clamp(1.4rem,3vw,2.6rem) 0 0;box-shadow:0 -1.5rem 4rem rgba(0,0,0,.3)}
-#pk-stoff{position:sticky;top:0;display:block;width:100%;height:100svh;margin-bottom:-100svh;z-index:0;pointer-events:none}
-.pk-sz{position:relative;z-index:1;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem clamp(2rem,5vw,5rem);align-items:center;width:min(100% - 2*var(--rand),82rem);margin-inline:auto;padding-block:6rem 5rem}
-.pk-sz.rechts .pk-sz-text{order:2}
-.pk-platz{height:min(62vh,34rem)}
-.pk-lang{height:300svh}
-.pk-fest{position:sticky;top:0;height:100svh;min-height:0;padding-block:4.5rem 3rem}
-.pk-schritte{list-style:none;margin:2.2rem 0 0;padding:0;display:grid;gap:1.2rem;counter-reset:s}
-.pk-schritte li{counter-increment:s;display:grid;grid-template-columns:2.4rem 1fr;column-gap:.6rem;opacity:.3;transition:opacity .5s}
-.pk-schritte li::before{content:"0" counter(s);grid-row:1/3;font:600 .78rem/2.1 var(--sans);letter-spacing:.1em;color:var(--muted)}
-.pk-schritte li.an{opacity:1}
-.pk-schritte b{font:400 clamp(1.3rem,2.1vw,1.9rem)/1.15 var(--serif)}
-.pk-schritte span{color:var(--muted)}
-.pk-posten{list-style:none;margin:1.8rem 0 0;padding:0;border-top:1px solid var(--ink);max-width:30rem}
-.pk-posten li{display:flex;justify-content:space-between;gap:1.5rem;padding:.7rem 0;border-bottom:1px solid var(--line);font:400 clamp(1.25rem,2vw,1.7rem)/1.2 var(--serif)}
-.pk-posten b{font-weight:400;white-space:nowrap}
-.pk-arten{display:grid;margin-top:2rem;border-top:1px solid var(--line)}
-.pk-arten a{display:flex;gap:1.2rem;align-items:baseline;padding:.85rem .2rem;border-bottom:1px solid var(--line);text-decoration:none;color:var(--muted);transition:color .3s,padding .3s}
-.pk-arten a b{flex:1;font:400 clamp(1.45rem,2.5vw,2.3rem)/1.1 var(--serif)}
-.pk-arten a small{font:600 .78rem/1 var(--sans);letter-spacing:.1em}
-.pk-arten a i{font-style:normal;opacity:0;transition:opacity .3s}
-.pk-arten a.an{color:var(--ink);padding-left:.9rem}
-.pk-arten a.an i{opacity:1}
-.pk-eingabe{display:block;margin-top:1.8rem;max-width:30rem}
-.pk-eingabe span{display:block;font:600 .78rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
-.pk-eingabe input{width:100%;background:transparent;border:0;border-bottom:2px solid var(--ink);border-radius:0;color:var(--ink);font:400 clamp(1.5rem,2.6vw,2.2rem)/1.2 var(--serif);padding:.4rem 0 .6rem;outline:0}
-.pk-eingabe input::placeholder{color:var(--muted);opacity:.55}
-.pk-eingabe input:focus-visible{border-bottom-color:#fff;box-shadow:0 2px 0 #fff}
-.pk-klein{margin-top:.9rem;font-size:.9rem;color:var(--muted)}
-.pk-ende{padding-bottom:9rem}
-.pk-portrait{margin:0;justify-self:center;width:min(100%,27rem);aspect-ratio:4/5;max-height:76svh;border-radius:var(--rund);overflow:hidden;background:#cddbee}
-.pk-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.pk-platz-sign{height:min(36vh,20rem);max-width:28rem;margin-top:.6rem}
-.pk-ende .pk-sign-name{min-width:min(100%,28rem)}
-@media (min-width:861px){.pk-ende .pk-ziel{padding-top:2rem}}
-@media (max-width:860px){
-  .pk-sz{grid-template-columns:1fr;align-content:center;padding-block:5rem 3rem;gap:1.2rem}
-  .pk-platz{height:32svh;order:-1}
-  .pk-sz.rechts .pk-sz-text{order:0}
-  .pk-fest{padding-block:4.5rem 1.5rem;gap:.6rem}
-  .pk-fest .ober{display:none}
-  .pk-schritte{margin-top:1.2rem;gap:.8rem}
-  .pk-portrait{width:min(70%,17rem);max-height:40svh;justify-self:start}
-  .pk-platz-sign{height:24svh;order:0}
-}

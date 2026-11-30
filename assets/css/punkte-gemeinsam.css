@@ -1,0 +1,17 @@
+/* Pünktchen-Konzepte, Runde 3 (Lumen 28.11.2026): Gemeinsames für alle Testseiten unter /entwurf-punkte-k4x9/.
+   Jedes Konzept hat zusätzlich punkte-a.css, punkte-b.css oder punkte-c.css. */
+.pk-wahl{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:60;display:flex;gap:.15rem;padding:.3rem;border-radius:99rem;background:#10213a;box-shadow:0 .6rem 2rem -.6rem rgba(0,0,0,.55)}
+.pk-wahl a{color:#f3f5f8;text-decoration:none;font:600 .85rem/1 var(--sans);padding:.65rem 1rem;border-radius:99rem;white-space:nowrap}
+.pk-wahl a[aria-current]{background:#f3f5f8;color:#10213a}
+.dunkel .pk-wahl{background:#f2f0eb}.dunkel .pk-wahl a{color:#111}.dunkel .pk-wahl a[aria-current]{background:#111;color:#f2f0eb}
+.pk .unter{font-size:1.15rem;margin-top:1.4rem;max-width:34rem}
+/* Übersicht */
+.pk-ueber{padding:clamp(8rem,14vw,11rem) 0 8rem}
+.pk-karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(1.5rem,3vw,3rem);margin-top:clamp(3rem,6vw,5rem);border-top:1px solid var(--ink)}
+.pk-karte{display:flex;flex-direction:column;gap:1rem;padding:1.8rem 0 2rem;text-decoration:none;color:inherit}
+.pk-karte .ober{margin:0}.pk-karte h2{font-size:clamp(2rem,3.2vw,3rem)}
+.pk-karte-bild{font:italic 400 1.35rem/1.25 var(--serif);color:var(--muted)}
+.pk-karte .knopf{align-self:flex-start;margin-top:auto}
+@media (max-width:860px){.pk-karten{grid-template-columns:1fr}.pk-karte{border-bottom:1px solid var(--line)}}
+/* Namenslinie unter der Unterschrift */
+.pk-sign-name{display:inline-block;min-width:min(100%,24rem);border-top:1px solid currentColor;padding-top:.75rem;font:600 .78rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}

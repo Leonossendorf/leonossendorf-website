@@ -1,0 +1,137 @@
+/* Konzept A „Druckraster“, Runde 3 (nur auf /entwurf-punkte-k4x9/a/ geladen). Lumen 29.11.2026.
+   Zwei Farben wie im Druck: Dunkelblau auf warmem Papier. Das Raster steht nur in Bildfeldern, nie als Hintergrund der Seite. */
+html[data-pk="a"]{--bg:#f4f2ed;--ink:#14233d;--muted:#596173;--line:#dcd7cc;--soft:#ebe7de;--accent:#14233d;--on-accent:#f4f2ed}
+html[data-pk="a"].kontrast{--bg:#fff;--ink:#000;--muted:#000;--line:#000;--soft:#fff;--accent:#000;--on-accent:#fff}
+
+/* Knöpfe: gefüllt und als Umriss, beide in Dunkelblau */
+.pk-a .knopf.zweit{background:transparent;color:var(--ink);border-color:var(--ink)}
+.pk-a .knopf.zweit:hover{background:var(--ink);color:var(--bg);box-shadow:none}
+
+/* Logo-Aufbau (PK.kopfLogo im Kern) misst die Lage des Logos, bevor es .marke auf position:relative setzt; ohne diese Zeile
+   entstehen die Punkte um den Innenabstand der Kopfleiste versetzt (rechts unter dem Logo). */
+html[data-pk="a"] .kopf .marke{position:relative}
+/* Logo vor dem Aufbau verborgen (Klasse setzt ein kleines Skript am Anfang des Inhalts, nur beim ersten Aufruf mit Bewegung) */
+.kopf .marke.pa-wartet img{opacity:0}
+/* Fußzeile: „Cookie-Auswahl“ (Knopf) auf derselben Grundlinie wie die Links */
+html[data-pk="a"] .minifuss{align-items:baseline}
+
+/* ---------------------------------------------------------------- 1 Hero: Text links, Foto rechts (Leon schaut zum Text) */
+.pa-held{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2.5rem clamp(2rem,5vw,5.5rem);min-height:100svh;padding:6rem 0 3.5rem}
+.pa-held-text{max-width:40rem}
+.pa-held h1{font-size:clamp(2.6rem,4.5vw,4.1rem)}   /* jeder Satz eine Zeile, auch bei 1920 px (Textspalte ab 8,7 Schriftgrößen breit) */
+.pa-held .unter{font-size:clamp(1.1rem,1.45vw,1.3rem);margin-top:1.6rem;max-width:31rem}
+.pa-held .hervor{font-weight:650;color:var(--ink)}
+
+/* Foto mit Druckraster-Rand. Das Bild hat genau das Seitenverhältnis des Fotos (nichts wird beschnitten), damit Masken und Raster
+   in Fotokoordinaten deckungsgleich sind. Das Foto ist unverändert leon-hoch.webp; zwei Masken:
+   außen Leons Umriss (pk-a-leon.webp, blendet nur den grau-blauen Hintergrund aus, Leon steht direkt auf dem Papier),
+   innen die Ellipse: Kopf, Haare und Hals liegen ganz darin und bleiben echtes Foto, der Pulli geht weich ins Raster über
+   (dieselben Werte stehen in punkte-a.js, VIG). */
+.pa-bild{--bh:min(80svh,56vw,50rem);position:relative;margin:0;height:var(--bh);aspect-ratio:1080/1350;justify-self:end}
+.pa-foto{display:block;width:100%;height:100%;
+  -webkit-mask:url(/assets/img/pk-a-leon.webp) 0 0/100% 100% no-repeat;
+  mask:url(/assets/img/pk-a-leon.webp) 0 0/100% 100% no-repeat}
+.pa-foto img{width:100%;height:100%;object-fit:cover;
+  -webkit-mask-image:radial-gradient(ellipse 24.259% 34.815% at 56.481% 33.704%,#000 97%,rgba(0,0,0,.896) 104.8%,rgba(0,0,0,.648) 112.6%,rgba(0,0,0,.352) 120.4%,rgba(0,0,0,.104) 128.2%,transparent 136%);
+  mask-image:radial-gradient(ellipse 24.259% 34.815% at 56.481% 33.704%,#000 97%,rgba(0,0,0,.896) 104.8%,rgba(0,0,0,.648) 112.6%,rgba(0,0,0,.352) 120.4%,rgba(0,0,0,.104) 128.2%,transparent 136%)}
+.pa-bild canvas,.pa-platte canvas,.pa-sign canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--ink)}
+
+/* ---------------------------------------------------------------- 2 + 3 Bühne: links Betriebsarten und Ablauf, rechts die Rasterplatte (bleibt stehen) */
+.pa-wahl{padding:clamp(4.5rem,9vw,8rem) 0 clamp(2rem,5vw,4rem)}
+.pa-buehne{--pg:min(40vw,72svh,38rem);display:grid;grid-template-columns:minmax(0,1fr) var(--pg);column-gap:clamp(2.5rem,5.5vw,6.5rem);align-items:start}
+.pa-kopf{grid-column:1;grid-row:1;margin-bottom:clamp(2rem,4vw,3rem)}
+.pa-kopf p{font-size:1.15rem;margin-top:1.1rem;max-width:30rem}
+.pa-spalte{grid-column:1;grid-row:2;min-width:0}
+.pa-platte{grid-column:2;grid-row:1/3;position:sticky;top:calc(50svh - var(--pg)/2);width:var(--pg);height:var(--pg)}
+html:not(.js) .pa-platte{display:none}
+html:not(.js) .pa-buehne{grid-template-columns:minmax(0,1fr)}
+/* Schnittmarken an den Ecken der Platte, wie auf einem Druckbogen */
+.pa-marke{position:absolute;width:0;height:0;color:var(--ink)}
+.pa-marke:before,.pa-marke:after{content:"";position:absolute;background:currentColor;opacity:.45}
+.pa-marke:before{width:15px;height:1px}
+.pa-marke:after{width:1px;height:15px}
+.pa-marke-ol{left:0;top:0}.pa-marke-ol:before{left:-22px;top:0}.pa-marke-ol:after{left:0;top:-22px}
+.pa-marke-or{right:0;top:0}.pa-marke-or:before{left:7px;top:0}.pa-marke-or:after{left:-1px;top:-22px}
+.pa-marke-ul{left:0;bottom:0}.pa-marke-ul:before{left:-22px;top:-1px}.pa-marke-ul:after{left:0;top:7px}
+.pa-marke-ur{right:0;bottom:0}.pa-marke-ur:before{left:7px;top:-1px}.pa-marke-ur:after{left:-1px;top:7px}
+
+/* Betriebsarten: sieben Zeilen, die gewählte ist hinterlegt */
+.pa-arten{border-top:1px solid var(--ink)}
+.pa-arten a{display:grid;grid-template-columns:2.8rem minmax(0,1fr) auto;column-gap:1rem;align-items:center;padding:1.05rem .9rem 1.05rem .3rem;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;
+  transition:background-color .35s cubic-bezier(.2,.7,.2,1),padding .35s cubic-bezier(.2,.7,.2,1)}
+.pa-arten small{grid-row:1/3;align-self:start;padding-top:.55rem;font:600 .9rem/1 var(--sans);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.pa-arten b{font:400 clamp(1.6rem,2.3vw,2.2rem)/1.1 var(--serif);letter-spacing:-.005em}
+.pa-arten span{grid-column:2;font-size:1.02rem;line-height:1.4;color:var(--muted);margin-top:.25rem}
+.pa-arten i{grid-column:3;grid-row:1/3;font-style:normal;font-size:1.5rem;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.pa-arten a.an,.pa-arten a:hover{background:var(--soft);padding-left:1.1rem;box-shadow:inset 3px 0 0 var(--ink)}
+.pa-arten a.an i,.pa-arten a:hover i{transform:translateX(.35rem)}
+.pa-arten a:focus-visible{outline-offset:-3px}
+
+/* Ablauf: drei Schritte, jeder mit Platz zum Scrollen, damit die Platte mitgehen kann */
+.pa-ablauf{margin-top:clamp(5rem,14svh,9rem)}
+.pa-ablauf h2{margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.pa-schritte{list-style:none;margin:0;padding:0;counter-reset:pa}
+.pa-schritte li{counter-increment:pa;display:grid;grid-template-columns:2.8rem minmax(0,1fr);column-gap:1rem;align-content:start;min-height:44svh;padding-top:1.5rem;border-top:1px solid var(--ink)}
+.pa-schritte li:before{content:"0" counter(pa);grid-row:1/3;font:600 .9rem/2.4 var(--sans);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.pa-schritte b{font:400 clamp(1.9rem,2.9vw,2.7rem)/1.08 var(--serif);letter-spacing:-.01em}
+.pa-schritte span{grid-column:2;font-size:1.15rem;color:var(--muted);margin-top:.7rem}
+.pa-schritte li:last-child{min-height:58svh}
+
+/* ---------------------------------------------------------------- 4 Das berechne ich nie: ruhig, ohne Raster */
+.pa-preis{padding-block:clamp(4.5rem,9vw,8rem)}
+.pa-preis-raster{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2rem clamp(2rem,6vw,6rem);align-items:start}
+.pa-preis-kopf p{font-size:1.15rem;margin-top:1.3rem;max-width:26rem}
+.pa-posten{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.pa-posten li{display:flex;align-items:baseline;gap:.9rem;padding:1.05rem 0;border-bottom:1px solid var(--line);font-size:1.18rem}
+/* Füllpunkte wie auf einer gedruckten Rechnung, im Abstand des Rasters */
+.pa-posten li:after{content:"";order:1;flex:1;align-self:center;height:6px;min-width:2rem;background:radial-gradient(circle,var(--ink) .85px,transparent 1.15px) 0 50%/6px 6px repeat-x;opacity:.55}
+.pa-posten b{order:2;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pa-fest{margin-top:1.4rem;font-size:1.15rem;max-width:30rem}
+.pk-a .zg{background:var(--ink);box-shadow:none;border-radius:1rem}
+.pk-a .zg:hover{box-shadow:0 2rem 4rem -2.2rem rgba(20,35,61,.55)}
+.pk-a .zg-los{color:var(--ink)}
+.pk-a .zg-text small{color:#e3e8f0;font-size:.82rem}
+.pk-a .zg-satz{color:#eef1f6;font-size:1.12rem}
+
+/* ---------------------------------------------------------------- 5 Schluss: Text und Unterschrift links, Foto rechts */
+.pa-schluss{padding:clamp(4.5rem,9vw,8rem) 0 clamp(6rem,11vw,10rem)}
+.pa-schluss-raster{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2.5rem clamp(2rem,5vw,5.5rem);align-items:center}
+.pa-schluss-text{position:relative;min-width:0}
+.pa-schluss h2{font-size:clamp(2.5rem,4.6vw,4.6rem);max-width:16ch}
+.pa-schluss-satz{font-size:clamp(1.1rem,1.4vw,1.25rem);margin-top:1.4rem;max-width:30rem}
+.pa-sign{position:relative;width:min(100%,30rem);aspect-ratio:1.3;margin-top:clamp(1.2rem,2.5vw,2rem)}
+.pa-sign-bild{display:none}
+html:not(.js) .pa-sign-bild{display:block;position:absolute;left:3%;bottom:2%;width:86%;height:auto}
+.pa-schluss .pk-sign-name{display:block;width:min(100%,30rem);min-width:0;color:var(--ink);font-size:.84rem}
+.pa-cta{margin-top:clamp(2.2rem,4vw,3rem)}
+/* Reicht rechts neben dem Knopf der Platz bis zum Foto nicht, kommt der Pfeil von oben (punkte-a.js setzt die Klasse). */
+.pa-cta.pa-oben{margin-top:5.6rem}
+.pa-bild-schluss{--bh:min(76svh,52vw,52rem)}
+.pa-pfeil{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;color:var(--ink)}
+
+/* ---------------------------------------------------------------- Handy (und Große Schrift): alles untereinander, die Platte klebt oben */
+@media (max-width:860px){
+  .pa-held{grid-template-columns:minmax(0,1fr);min-height:0;padding:4.2rem 0 3rem;gap:1.4rem}
+  /* Foto bis an den Bildschirmrand (das Raster läuft seitlich ohnehin weich aus): Leons Gesicht so groß wie möglich */
+  .pa-held .pa-bild{order:-1;--bh:min(58svh,125vw);justify-self:center}
+  /* „Erst dann entscheidest du.“ passt in eine Zeile (8,7 Schriftgrößen breit): zwei ruhige Zeilen statt drei */
+  .pa-held h1{font-size:clamp(2.1rem,10vw,3.4rem)}
+  .pa-buehne{display:block}
+  .pa-platte{position:sticky;top:0;z-index:3;width:auto;height:34svh;margin:0 calc(-1*var(--rand)) 1.2rem;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+  .pa-marke{display:none}
+  .pa-schritte li{min-height:40svh}
+  .pa-schritte li:last-child{min-height:50svh}
+  .pa-preis-raster{grid-template-columns:minmax(0,1fr)}
+  .pa-schluss-raster{grid-template-columns:minmax(0,1fr)}
+  .pa-bild-schluss{order:-1;justify-self:center;--bh:min(52svh,110vw)}
+  .pa-cta{margin-top:5.6rem}
+}
+html.gross-schrift .pa-held{grid-template-columns:minmax(0,1fr);min-height:0;padding:5rem 0 3rem;gap:1.4rem}
+html.gross-schrift .pa-held .pa-bild{order:-1;--bh:min(50svh,100vw);justify-self:center}
+html.gross-schrift .pa-held h1{font-size:var(--h1)}
+html.gross-schrift .pa-buehne{display:block}
+html.gross-schrift .pa-platte{position:sticky;top:0;z-index:3;width:auto;height:34svh;margin:0 calc(-1*var(--rand)) 1.2rem;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+html.gross-schrift .pa-marke{display:none}
+html.gross-schrift .pa-preis-raster,html.gross-schrift .pa-schluss-raster{grid-template-columns:minmax(0,1fr)}
+html.gross-schrift .pa-bild-schluss{order:-1;justify-self:center;--bh:min(50svh,100vw)}
+html.gross-schrift .pa-cta{margin-top:5.6rem}

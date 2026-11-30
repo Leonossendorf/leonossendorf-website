@@ -55,18 +55,31 @@
     zeichne();
   });
 
-  /* ---------- Provision: ein Stück rückt aus der Pizza ---------- */
+  /* ---------- Provision: ein Stück rückt aus der Pizza; Rechnung Plattform gegen eigenen Shop (Lumen 30.11.) ----------
+     Umsatz im Monat = Bestellungen pro Woche × Bestellwert × 4,33. Plattform: Umsatz × Satz. Eigener Shop: Umsatz × 8 % + 179 € (Shop und Pflege). */
   alle(document, '[data-pz-torte]').forEach(function (t) {
-    var bereich = t.closest('section'), satz = 13;
+    var bereich = t.closest('section'), rechner = bereich.querySelector('[data-pz-rechner]');
+    var shopSatz = +(rechner.getAttribute('data-pz-shop-satz') || 8), shopMonat = +(rechner.getAttribute('data-pz-shop-monat') || 179);
+    var gewaehlt = bereich.querySelector('[data-pz-satz][aria-pressed="true"]') || bereich.querySelector('[data-pz-satz]');
+    var satz = +gewaehlt.getAttribute('data-pz-satz'), name = gewaehlt.getAttribute('data-pz-name');
     var ein = {}, aus = {};
     alle(bereich, '[data-pz-in]').forEach(function (i) { ein[i.getAttribute('data-pz-in')] = i; });
     alle(bereich, '[data-pz-out]').forEach(function (o) { aus[o.getAttribute('data-pz-out')] = o; });
-    var monat = bereich.querySelector('[data-pz-monat]'), prozent = t.querySelector('[data-pz-prozent]');
+    function feld(k) { return bereich.querySelector('[data-pz-' + k + ']'); }
+    var prozent = t.querySelector('[data-pz-prozent]'), wer = t.querySelector('[data-pz-wer]');
     function rechne() {
-      var n = +ein.anzahl.value, w = +ein.wert.value, m = Math.round(n * w * satz / 100 * 4.33 / 5) * 5;
+      var n = +ein.anzahl.value, w = +ein.wert.value, umsatz = n * w * 4.33;
+      var platt = Math.round(umsatz * satz / 100), shop = Math.round(umsatz * shopSatz / 100 + shopMonat), spar = platt - shop;
       aus.anzahl.textContent = n; aus.wert.textContent = w + ' €';
-      monat.textContent = euro(m);
+      feld('plattform-text').textContent = name + ' behält ' + satz + ' %';
+      feld('plattform').textContent = euro(platt);
+      feld('shop').textContent = euro(shop);
+      var plus = spar > 0, ab = Math.ceil(shopMonat / (w * 4.33 * (satz - shopSatz) / 100));
+      feld('ergebnis').hidden = !plus; feld('hinweis').hidden = plus;
+      if (plus) { feld('spar').textContent = euro(spar); feld('jahr').textContent = euro(spar * 12) + ' im Jahr'; }
+      else feld('ab').textContent = ab;
       prozent.textContent = satz + ' %';
+      if (wer) wer.textContent = 'für ' + name;
       /* Das Stück beginnt oben (12 Uhr) und läuft im Uhrzeigersinn; es rückt entlang seiner Mitte nach außen */
       var winkel = satz / 100 * Math.PI, weit = 7;
       t.style.setProperty('--anteil', satz);
@@ -77,7 +90,7 @@
     }
     alle(bereich, '[data-pz-satz]').forEach(function (b) {
       b.addEventListener('click', function () {
-        satz = +b.getAttribute('data-pz-satz');
+        satz = +b.getAttribute('data-pz-satz'); name = b.getAttribute('data-pz-name');
         alle(bereich, '[data-pz-satz]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         rechne();
       });

@@ -1,0 +1,192 @@
+/* Konzept C „Bühne“, Runde 3 (nur auf /entwurf-punkte-k4x9/c/ geladen), nachgebessert 30.11. Nachtblau statt Schwarz, Schrift fast weiß und mindestens 18 px.
+   Zustände am <html> (setzt punkte-c.js): pk-c-bewegt (Bewegung läuft), pk-c-still (leise Fassung oder „Bewegung aus“),
+   pk-c-fest (Marke oben links fest), pk-c-weg (Foto hat den Hero verlassen), pk-c-auf (Platz für das Gesicht neben dem lo),
+   pk-c-hinter (Marke bekommt ihr dunkles Feld, erst bei der Landung zusammen mit dem Namen), pk-c-gelandet (das Gesicht sitzt neben dem lo),
+   pk-c-kommt / pk-c-geht (Handy: die feste Marke blendet mit dem Sprung ein und gleitet beim Rückflug an ihren Platz im Kopf),
+   pk-c-am-ende (Schluss: die Marke tritt zurück), pk-c-gesicht-fort (das Gesicht ist nicht in der Marke, es fliegt oder sitzt in der
+   Schluss-Karte), pk-c-karte-da (die Schluss-Karte zeigt das Foto; in der Bühnen-Fassung ist sie sonst leer, ihr Platz bleibt). */
+html[data-pk="c"],html[data-pk="c"] body.dunkel{--bg:#0f1726;--ink:#f2f0eb;--muted:#c3c8d2;--line:rgba(255,255,255,.12);--soft:#18223a}
+html.kontrast[data-pk="c"],html.kontrast[data-pk="c"] body.dunkel{--bg:#000;--ink:#fff;--muted:#fff;--line:#fff;--soft:#000;--accent:#ffb199;--on-accent:#000}
+.pk-c{font-size:1.125rem;line-height:1.55}
+.pk-c section{position:relative;z-index:1}
+.pk-c .hervor{color:var(--ink);font-weight:700}
+/* Überschriften: ausgeglichene Zeilen, kein einzelnes „du.“ oder „du?“ in der letzten Zeile */
+.pk-c :is(h1,h2){text-wrap:balance}
+.pk-c h2{font-size:clamp(2.2rem,3.6vw,3.6rem);max-width:20ch}
+
+/* Die Wolke: eine feste Leinwand hinter dem Text */
+.pk-c-wolke{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block;color:#eeeae2}
+html:not(.pk-c-bewegt) .pk-c-wolke{display:none}
+
+/* ---------------------------------------------------------------- Hero: steht still und seriös */
+.pk-c-held{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:7rem 0 4rem}
+.pk-c-held-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(2rem,4vw,4.5rem);align-items:center}
+/* gedeckelt, damit „Erst dann entscheidest du.“ auch auf großen Bildschirmen in eine Zeile passt */
+.pk-c-held h1{font-size:clamp(2.6rem,4.7vw,4.4rem)}
+.pk-c-zeile{display:block}
+@media (min-width:861px){.pk-c-zeile{white-space:nowrap}}
+/* Oberzeile als normaler Satz, fast weiß; beim Sprung blendet sie ganz aus (Name und Gesicht stehen dann in der Marke) */
+.pk-c-held .ober{font:500 1.05rem/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:1.1rem;transition:opacity .25s}
+html.pk-c-weg .pk-c-held .ober{opacity:0}
+.pk-c-held .unter{font-size:clamp(1.15rem,1.5vw,1.35rem);max-width:34rem}
+.pk-c-direkt{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1.2rem;margin-top:1.9rem;max-width:36rem;font-size:1.125rem;line-height:1.75;color:var(--muted)}
+.pk-c-direkt span{color:var(--ink);font-weight:600}
+.pk-c-direkt a{color:var(--ink);white-space:nowrap;text-decoration:underline;text-decoration-color:rgba(242,240,235,.38);text-underline-offset:.28em}
+.pk-c-direkt a:hover{text-decoration-color:currentColor}
+.pk-c-karte{margin:0;border-radius:20px;overflow:hidden;background:#d5dde6;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.pk-c-karte img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.pk-c-karte-held{height:76vh;height:76svh;max-height:58rem;min-height:26rem}
+html.pk-c-weg .pk-c-karte-held{visibility:hidden}
+
+/* ---------------------------------------------------------------- Kopf: nur die Marke bleibt oben links fest */
+html[data-pk="c"] .kopf-rechts{margin-left:auto}
+html[data-pk="c"] .kopf .marke{padding:.42rem .95rem .42rem .6rem;margin:-.42rem -.95rem -.42rem -.6rem;border-radius:99rem;transition:background-color .25s,box-shadow .25s,opacity .35s,visibility 0s}
+html.pk-c-fest .kopf .marke{position:fixed!important;z-index:35;left:var(--pk-ml,0);top:var(--pk-mt,0);margin:0}
+html.pk-c-kommt .kopf .marke{animation:pk-c-kommt .32s cubic-bezier(.2,.7,.2,1)}
+html.pk-c-geht .kopf .marke{transition:top .3s cubic-bezier(.2,.7,.2,1),background-color .25s,box-shadow .25s,opacity .35s,visibility 0s}
+@keyframes pk-c-kommt{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+html.pk-c-hinter .kopf .marke{background:rgba(15,23,38,.78);box-shadow:0 0 0 1px rgba(255,255,255,.07),0 .8rem 2rem -1rem rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html.menue-offen.pk-c-fest .kopf .marke{z-index:35}
+/* Schluss: Das Gesicht sitzt in der großen Karte, die Marke tritt zurück (nur ein Gesicht auf dem Bildschirm) */
+html.pk-c-am-ende .kopf .marke{opacity:0;visibility:hidden;pointer-events:none;transition:background-color .25s,box-shadow .25s,opacity .35s,visibility 0s .35s}
+/* Während des Flugs ruht der Name kurz: So gleitet das Gesicht nie über die Schrift, nach der Landung kommt er wieder */
+html[data-pk="c"] .kopf .marke>span:not(.pk-c-avatar){transition:opacity .2s}
+html.pk-c-weg:not(.pk-c-gelandet) .kopf .marke>span:not(.pk-c-avatar){opacity:0}
+.pk-c-avatar{position:relative;flex:none;display:block;width:0;height:36px;margin-right:-.7rem;border-radius:50%;overflow:hidden;opacity:0;transition:width .3s cubic-bezier(.2,.7,.2,1),margin .3s cubic-bezier(.2,.7,.2,1)}
+.pk-c-avatar img{position:absolute;max-width:none;width:168.75%;height:auto;left:-42.97%;top:-15.63%}
+html.pk-c-auf .pk-c-avatar{width:36px;margin-right:0}
+html.pk-c-gelandet .pk-c-avatar{opacity:1;box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}
+html.pk-c-gesicht-fort .pk-c-avatar{opacity:0}
+.pk-c-avatar.feder{animation:pk-c-feder .18s cubic-bezier(.2,.7,.2,1)}
+.marke img.pk-c-faengt{animation:pk-c-fang .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes pk-c-feder{40%{transform:scale(1.04)}100%{transform:none}}
+@keyframes pk-c-fang{30%{transform:scale(1.05)}100%{transform:none}}
+/* Das fliegende Foto (fester Klon der Karte) */
+.pk-c-flug{position:fixed;left:0;top:0;z-index:36;overflow:hidden;pointer-events:none;background:#d5dde6;will-change:transform,width,height}
+.pk-c-flug img{position:absolute;left:0;top:0;width:1080px;height:1350px;max-width:none;transform-origin:0 0}
+
+/* ---------------------------------------------------------------- Bühne: links die drei Schritte, rechts der feste Platz der Punkte */
+.pk-c-buehne{padding:clamp(3rem,7vw,6rem) 0 0}
+.pk-c-buehne-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5.5rem);align-items:start}
+.pk-c-texte{grid-column:1;grid-row:1;min-width:0}
+.pk-c-platz{grid-column:2;grid-row:1;position:sticky;top:max(5.5rem,calc(50vh - 21rem));top:max(5.5rem,calc(50svh - 21rem));height:min(42rem,calc(100vh - 8rem));height:min(42rem,calc(100svh - 8rem))}
+.pk-c-flaeche{position:absolute;inset:0}
+html:not(.js) .pk-c-platz{display:none}
+html:not(.js) .pk-c-buehne-raster{grid-template-columns:1fr}
+.pk-c-flaeche canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s ease-out;color:#eeeae2}
+.pk-c-flaeche canvas.an{opacity:1}
+.pk-c-schritt-block{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:4rem 0}
+.pk-c-bau{display:block;min-height:185vh;min-height:185svh;padding:32vh 0 25vh;padding:32svh 0 25svh}
+.pk-c-halt{position:sticky;top:calc(50vh - 9rem);top:calc(50svh - 9rem)}
+:is(html.pk-c-still,html:not(.js)) .pk-c-bau{display:flex;min-height:100vh;min-height:100svh;padding:4rem 0}
+:is(html.pk-c-still,html:not(.js)) .pk-c-halt{position:static}
+.pk-c-schritt{display:flex;align-items:baseline;gap:1rem;margin:0 0 1.3rem;font-size:1.15rem;color:var(--ink)}
+.pk-c-schritt b{font:400 2.5rem/1 var(--serif);color:#eeeae2;min-width:2.7rem}
+.pk-c-schritt span{font-weight:500}
+.pk-c-satz{font-size:1.15rem;line-height:1.6;max-width:34rem;margin-top:1.3rem;color:var(--ink)}
+/* 01: Betriebsarten. Alle Zeilen mit gleichem Innenabstand: die Auswahl zeigt sich nur über Grund, Farbe und Pfeil, nichts rückt seitlich */
+.pk-c-arten{margin-top:2rem;border-top:1px solid rgba(255,255,255,.22)}
+.pk-c-arten a{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;gap:.2rem .9rem;align-items:center;padding:.95rem .9rem .95rem 1rem;border-bottom:1px solid var(--line);text-decoration:none;color:var(--muted);transition:color .3s,background-color .3s}
+.pk-c-arten small{grid-row:1/3;align-self:start;padding-top:.45rem;font:600 .9rem/1 var(--sans);letter-spacing:.08em;color:var(--muted)}
+.pk-c-arten b{grid-column:2;font:400 clamp(1.5rem,2.2vw,2rem)/1.1 var(--serif);letter-spacing:-.005em;color:inherit}
+.pk-c-arten span{grid-column:2;font-size:1.125rem;line-height:1.4;color:var(--muted)}
+.pk-c-arten i{grid-column:3;grid-row:1/3;font-style:normal;font-size:1.4rem;opacity:0;transform:translateX(-.4rem);transition:opacity .3s,transform .3s}
+.pk-c-arten a[data-an]{color:var(--ink);background:rgba(255,255,255,.05)}
+.pk-c-arten a[data-an] small{color:#eeeae2}
+.pk-c-arten a[data-an] i,.pk-c-arten a:hover i{opacity:1;transform:none}
+.pk-c-karte-satz{display:flex;gap:1rem;align-items:center;margin-top:2rem;max-width:36rem;font-size:1.125rem;line-height:1.5;color:var(--ink)}
+/* Zwei Fassungen des Satzes: mit Bewegung die Visitenkarte, still (leise Fassung, „Bewegung aus“, ohne JS) der ruhige Satz */
+html.pk-c-bewegt .pk-c-satz-still,html:not(.pk-c-bewegt) .pk-c-satz-bewegt{display:none}
+.pk-c-gesicht{position:relative;flex:none;width:3.6rem;height:3.6rem;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px rgba(255,255,255,.6);background:#d5dde6}
+.pk-c-gesicht img{position:absolute;max-width:none;width:168.75%;height:auto;left:-42.97%;top:-15.63%}
+/* 03: die Posten */
+.pk-c-posten{list-style:none;margin:2rem 0 0;padding:0;max-width:30rem;border-top:1px solid rgba(255,255,255,.22)}
+.pk-c-posten li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line);font-size:1.15rem}
+.pk-c-posten b{font:400 1.75rem/1 var(--serif);white-space:nowrap}
+
+/* ---------------------------------------------------------------- Atempause ohne Punkte: eine ruhige Zeile zu den Referenzen */
+.pk-c-pause{padding:clamp(4.5rem,9vw,8rem) 0 clamp(2rem,5vw,4rem)}
+.pk-c-ref{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.7rem 2.5rem;padding:1.5rem 0;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.pk-c-ref-satz{font-size:1.125rem;line-height:1.5;max-width:36rem}
+.pk-c-ref-los{display:inline-flex;align-items:baseline;gap:.45em;font:400 clamp(1.7rem,2.6vw,2.3rem)/1.15 var(--serif);white-space:nowrap;text-decoration:underline;text-decoration-color:rgba(242,240,235,.38);text-decoration-thickness:1px;text-underline-offset:.22em}
+.pk-c-ref:hover .pk-c-ref-los{text-decoration-color:currentColor}
+
+/* ---------------------------------------------------------------- Schluss: Text mit Unterschrift links, Foto rechts; auf gängigen Laptops ein Bildschirm */
+.pk-c-schluss{min-height:calc(100vh - 7rem);min-height:calc(100svh - 7rem);display:flex;align-items:center;padding:5.5rem 0 1.5rem}
+.pk-c-schluss-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.pk-c-schluss h2{font-size:clamp(2.4rem,4.2vw,4.3rem)}
+.pk-c-sign{position:relative;width:min(100%,30rem,42vh);width:min(100%,30rem,42svh);aspect-ratio:199/150;margin-top:1.4rem;color:#eeeae2}
+.pk-c-sign-flaeche{position:absolute;inset:0;width:100%;height:100%;color:#eeeae2}
+.pk-c-sign-still{display:none;position:absolute;left:4%;top:3%;width:92%;height:auto;opacity:.92}
+html:not(.js) .pk-c-sign-still{display:block}
+.pk-c .pk-sign-name{font-size:.95rem;letter-spacing:.1em;color:var(--ink)}
+.pk-c-schluss .knopfzeile{margin-top:1.8rem}
+.pk-c-direkt-kontakt{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1.2rem;margin-top:1.2rem;font-size:1.125rem;color:var(--muted)}
+.pk-c-direkt-kontakt a{color:var(--ink);font-weight:600}
+.pk-c-karte-ende{aspect-ratio:4/5;max-height:calc(100vh - 12rem);max-height:calc(100svh - 12rem);width:100%}
+/* Spiegel des Anfangs: In der Bühnen-Fassung bleibt die Karte leer (ihr Platz steht), bis das Gesicht aus der Marke hineinfliegt */
+html.pk-c-bewegt:not(.pk-c-karte-da) .pk-c-karte-ende{visibility:hidden}
+/* niedrige Laptops (1366 × 768): Unterschrift etwas kleiner, damit Schluss und Fuß zusammen in den letzten Bildschirm passen */
+@media (min-width:861px) and (max-height:800px){
+  .pk-c-schluss{padding-top:5rem}
+  .pk-c-sign{width:min(100%,30rem,34vh);width:min(100%,30rem,34svh)}
+}
+html[data-pk="c"] .minifuss{padding:1rem 0 5.2rem}
+
+/* Fester Knopf unten rechts, sobald das Foto oben gelandet ist; weg, sobald der Schluss ins Fenster kommt */
+.pk-c-schnell{position:fixed;right:var(--rand);bottom:1.2rem;z-index:45;box-shadow:0 1rem 2.5rem -1rem rgba(0,0,0,.6);transform:translateY(calc(100% + 7rem));opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s,visibility 0s .45s}
+.pk-c-schnell.da{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s,visibility 0s}
+.pk-c-schnell.da:hover{transform:translateY(-2px)}
+
+/* ---------------------------------------------------------------- Handy (und Große Schrift): Foto oben, Bühne als Band oben */
+@media (max-width:860px){
+  .pk-c-held{display:block;min-height:0;padding:5.4rem 0 3rem}
+  .pk-c-held-raster{grid-template-columns:1fr;gap:1.6rem}
+  /* kleineres Foto und kleinere H1, damit der orange Knopf im ersten Bildschirm steht; das Gesicht bleibt groß */
+  .pk-c-karte-held{order:-1;height:38vh;height:38svh;min-height:15rem;max-width:30rem}   /* breiter würde der Ausschnitt quer und schnitte die Haare ab */
+  .pk-c-held h1{font-size:clamp(2.1rem,7vw,3rem)}
+  html[data-pk="c"] .pk-c-avatar{height:30px}
+  html.pk-c-auf .pk-c-avatar{width:30px}
+  .pk-c-wolke{z-index:3}
+  .pk-c-buehne{padding-top:1rem}
+  .pk-c-buehne-raster{grid-template-columns:1fr;gap:0}
+  /* Das Band: kleiner (Zeichen bleiben klar), unten weich auslaufend, damit Zeilen ausblenden statt zerschnitten zu werden */
+  .pk-c-platz{grid-column:1;grid-row:1;z-index:2;top:0;height:calc(4.6rem + 22vh);height:calc(4.6rem + 22svh);margin-inline:calc(-1*var(--rand));background:var(--bg)}
+  .pk-c-platz:after{content:'';position:absolute;left:0;right:0;top:100%;height:2.4rem;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+  .pk-c-flaeche{inset:4.6rem var(--rand) .5rem}
+  .pk-c-texte{grid-row:2}
+  .pk-c-schritt-block{min-height:0;padding:2.6rem 0 3.6rem}
+  /* 02: Der Text klebt unter dem Band, die Skizze wächst darüber; kein bildschirmhoher leerer Grund */
+  .pk-c-bau{min-height:80vh;min-height:80svh;padding:2.6rem 0 8vh;padding:2.6rem 0 8svh}
+  .pk-c-halt{position:sticky;top:calc(5.6rem + 22vh);top:calc(5.6rem + 22svh)}
+  .pk-c-arten a{padding:.9rem .6rem .9rem .75rem;grid-template-columns:2.2rem minmax(0,1fr) auto}
+  /* stille Fassung: kein klebendes Band mit leerer Reserve oben, das Zeichen steht einmal über der Liste */
+  html.pk-c-still .pk-c-platz{position:relative;top:auto;height:calc(2rem + 24vh);height:calc(2rem + 24svh)}
+  html.pk-c-still .pk-c-platz:after{display:none}
+  html.pk-c-still .pk-c-flaeche{inset:1.4rem var(--rand) .6rem}
+  :is(html.pk-c-still,html:not(.js)) .pk-c-bau{min-height:0;padding:2.6rem 0 3.6rem}
+  :is(html.pk-c-still,html:not(.js)) .pk-c-halt{position:static}
+  .pk-c-schluss{display:block;min-height:0;padding:3.5rem 0 2.5rem}
+  .pk-c-schluss-raster{grid-template-columns:1fr}
+  .pk-c-karte-ende{order:-1;height:52svh;aspect-ratio:auto;max-width:30rem;max-height:none}
+  .pk-c-schnell{bottom:4.7rem;right:1rem;padding:.85em 1.3em;font-size:1rem}
+  /* Platz für den Pfeil, der am Handy von oben auf den Knopf zeigt (er bleibt stehen) */
+  .pk-c-schluss .knopfzeile{margin-top:5.4rem}
+  html[data-pk="c"] .minifuss{padding:1.5rem 0 6rem}
+}
+/* Große Schrift (immer die stille Fassung): Text und Knopf im ersten Bildschirm, Foto darüber höchstens 40svh; Bühne ohne klebendes Band */
+html.gross-schrift .pk-c-held{display:block;min-height:0;padding:5.2rem 0 3rem}
+html.gross-schrift .pk-c-held-raster,html.gross-schrift .pk-c-schluss-raster{grid-template-columns:1fr;gap:1.4rem}
+html.gross-schrift .pk-c-karte-held{order:-1;height:clamp(10rem,calc(100svh - 20.6rem - 9.4vw),40svh);min-height:0;width:auto;max-width:100%;aspect-ratio:4/5}
+html.gross-schrift .pk-c-buehne-raster{grid-template-columns:1fr;gap:0}
+html.gross-schrift .pk-c-platz{grid-column:1;grid-row:1;position:relative;top:auto;height:calc(2rem + 26svh);margin-inline:0;background:none}
+html.gross-schrift .pk-c-platz:after{display:none}
+html.gross-schrift .pk-c-flaeche{inset:1.4rem 0 .6rem}
+html.gross-schrift .pk-c-texte{grid-row:2}
+html.gross-schrift .pk-c-schritt-block{min-height:0;padding:2.6rem 0 3.6rem}
+html.gross-schrift .pk-c-bau{min-height:0;padding:2.6rem 0 3.6rem}
+html.gross-schrift .pk-c-halt{position:static}
+html.gross-schrift .pk-c-schluss{display:block;min-height:0}
+html.gross-schrift .pk-c-karte-ende{order:-1;height:60svh;width:auto;max-width:100%;max-height:none;aspect-ratio:4/5}
+/* Große Schrift am Handy: Für Foto über dem Text reicht der Platz nicht, also erst Text und Knopf, dann das Foto */
+@media (max-width:860px){html.gross-schrift .pk-c-karte-held{order:1;height:40svh}}
