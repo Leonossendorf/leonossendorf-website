@@ -177,7 +177,7 @@ html[data-pk="c"] .minifuss{padding:1rem 0 5.2rem}
 /* Große Schrift (immer die stille Fassung): Text und Knopf im ersten Bildschirm, Foto darüber höchstens 40svh; Bühne ohne klebendes Band */
 html.gross-schrift .pk-c-held{display:block;min-height:0;padding:5.2rem 0 3rem}
 html.gross-schrift .pk-c-held-raster,html.gross-schrift .pk-c-schluss-raster{grid-template-columns:1fr;gap:1.4rem}
-html.gross-schrift .pk-c-karte-held{order:-1;height:clamp(10rem,calc(100svh - 20.6rem - 9.4vw),40svh);min-height:0;width:auto;max-width:100%;aspect-ratio:4/5}
+html.gross-schrift .pk-c-karte-held{order:-1;height:clamp(10rem,calc(100vh - 20.6rem - 9.4vw),40vh);height:clamp(10rem,calc(100svh - 20.6rem - 9.4vw),40svh);min-height:0;width:auto;max-width:100%;aspect-ratio:4/5}
 html.gross-schrift .pk-c-buehne-raster{grid-template-columns:1fr;gap:0}
 html.gross-schrift .pk-c-platz{grid-column:1;grid-row:1;position:relative;top:auto;height:calc(2rem + 26svh);margin-inline:0;background:none}
 html.gross-schrift .pk-c-platz:after{display:none}
