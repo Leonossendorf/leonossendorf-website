@@ -56,7 +56,7 @@
   });
 
   /* ---------- Provision: ein Stück rückt aus der Pizza; Rechnung Plattform gegen eigenen Shop (Lumen 30.11.) ----------
-     Umsatz im Monat = Bestellungen pro Woche × Bestellwert × 4,33. Plattform: Umsatz × Satz. Eigener Shop: Umsatz × 8 % + 179 € (Shop und Pflege). */
+     Umsatz im Monat = Bestellungen pro Woche × Bestellwert × 4,33. Plattform: Umsatz × Satz. Eigener Shop: Umsatz × 8 % + 179 € (Shop). */
   alle(document, '[data-pz-torte]').forEach(function (t) {
     var bereich = t.closest('section'), rechner = bereich.querySelector('[data-pz-rechner]');
     var shopSatz = +(rechner.getAttribute('data-pz-shop-satz') || 8), shopMonat = +(rechner.getAttribute('data-pz-shop-monat') || 179);
