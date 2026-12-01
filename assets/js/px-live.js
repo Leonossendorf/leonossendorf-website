@@ -14,7 +14,7 @@
   if (!figuren.length || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
   var BREITE = 390, SCHALTER = ['gross', 'kontrast', 'ruhig'], alle = [];
 
-  function seite() { return { gross: html.classList.contains('gross-schrift'), kontrast: html.classList.contains('kontrast'), ruhig: html.classList.contains('ruhig') }; }
+  function seite() { return { gross: html.classList.contains('grosstext'), kontrast: html.classList.contains('kontrast'), ruhig: html.classList.contains('ruhig') }; }
 
   figuren.forEach(function (fig) {
     var schirm = fig.querySelector('.px-schirm');

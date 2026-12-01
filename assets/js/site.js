@@ -10,7 +10,7 @@
   var LIVE = ['leonossendorf.de', 'www.leonossendorf.de', 'neu.leonossendorf.de'].indexOf(location.hostname) > -1;
   /* Der Mailversand läuft als eigener kleiner Dienst bei Cloudflare und schickt über Resend */
   var MAIL = 'https://leonossendorf-kontakt.leon-ossendorf.workers.dev/api/contact';
-  var still = function () { return html.classList.contains('ruhig') || html.classList.contains('gross-schrift'); };
+  var still = function () { return html.classList.contains('ruhig'); };
 
   /* ---------- Die Spur des Besuchs: nur im Tab gemerkt, geht erst mit einer Anfrage an Leon ---------- */
   var spur = null;
@@ -36,7 +36,7 @@
   spur.seiten.push(jetzt);
   if (spur.seiten.length > 14) spur.seiten.splice(1, 1);
   function sichern() { jetzt.d = Date.now() - jetzt.t; try { sessionStorage.setItem('spur', JSON.stringify(spur)); } catch (e) {} }
-  function merke(text) { if (spur.dinge.indexOf(text) < 0) { spur.dinge.push(text); if (spur.dinge.length > 25) spur.dinge.shift(); } sichern(); }
+  function merke(text) { if (spur.dinge.indexOf(text) < 0) { spur.dinge.push(text); if (spur.dinge.length > 25) spur.dinge.shift(); } sichern(); if (window.lzEreignis) window.lzEreignis(/^Schalter /.test(text) ? 'bf' : 'tat', text); }
   sichern();
   window.addEventListener('pagehide', sichern);
   document.addEventListener('visibilitychange', sichern);
@@ -63,7 +63,7 @@
   /* ---------- Kopf: Menü und Barrierefreiheit als Klappfelder ---------- */
   var bf = {};
   try { bf = JSON.parse(localStorage.getItem('bf') || '{}'); } catch (e) {}
-  var klassen = { gross: 'gross-schrift', kontrast: 'kontrast', ruhig: 'ruhig' };
+  var klassen = { gross: 'grosstext', kontrast: 'kontrast', ruhig: 'ruhig' };
   var namen = { gross: 'Große Schrift', kontrast: 'Starker Kontrast', ruhig: 'Bewegung aus' };
   function bfZeigen() { $$('.schalter[data-schalter]').forEach(function (s) { s.setAttribute('aria-checked', html.classList.contains(klassen[s.dataset.schalter]) ? 'true' : 'false'); }); }
   var klappen = $$('[data-klappe]');
@@ -580,4 +580,111 @@
     var k = /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h) ? 'whatsapp' : /^tel:/.test(h) ? 'telefon' : /^mailto:/.test(h) ? 'mail' : '';
     if (k && !geklickt[k]) { geklickt[k] = 1; schick({ e: 'kontakt', k: k }); }
   });
+
+  /* ---------- Tiefere Messung (Lumen 01.12.): was angeklickt wird, was hakt, wie schnell die Seite ist ----------
+     Gesammelt und gebündelt geschickt (alle 8 Sekunden und beim Verlassen). Nie übertragen: Formularinhalte, markierter Text, Mausbewegungen.
+     Arten: klick, leer (Klick auf etwas, das nicht reagiert), wut (schnelles Mehrfachklicken), fehler, tempo, zeit (Sekunden je Abschnitt),
+     feld (Formularfeld zuletzt berührt / Fehlermeldung), tat (Handlungen in Demos und Rechnern), fenster, kopie, bf (Barrierefreiheit). */
+  var stapel = [], zahlArt = {}, GRENZE = { klick: 40, leer: 15, wut: 8, fehler: 5, tat: 40, feld: 20, kopie: 5, bf: 6, tempo: 8, zeit: 30, fenster: 1 };
+  function abVon(el) { var a = el && el.closest ? el.closest('[data-ab]') : null; return a ? (a.getAttribute('data-ab') || '').slice(0, 60) : ''; }
+  function ev(art, name, wert, ab) {
+    zahlArt[art] = (zahlArt[art] || 0) + 1;
+    if (zahlArt[art] > (GRENZE[art] || 10)) return;
+    stapel.push([art, String(name == null ? '' : name).slice(0, 120), String(wert == null ? '' : wert).slice(0, 120), ab || '']);
+    if (stapel.length >= 25) leeren();
+  }
+  function leeren() { if (!stapel.length) return; var l = stapel.splice(0, 25); schick({ e: 'ev', l: l }); }
+  setInterval(leeren, 8000);
+  window.lzEreignis = ev;
+  function text(el) {
+    var t = (el.getAttribute('aria-label') || el.innerText || el.textContent || el.getAttribute('title') || el.getAttribute('alt') || '').replace(/\s+/g, ' ').trim();
+    return t.slice(0, 60) || el.tagName.toLowerCase();
+  }
+  function beschreibe(el) {
+    var t = el.tagName.toLowerCase(), k = (typeof el.className === 'string' ? el.className : '').trim().split(/\s+/).filter(Boolean).slice(0, 2).join('.');
+    var inhalt = t === 'img' ? (el.getAttribute('alt') || '').slice(0, 50) : (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 50);
+    return t + (k ? '.' + k : '') + (inhalt ? ' „' + inhalt + '“' : '');
+  }
+  function ziel(a) {
+    var h = a.getAttribute('href') || '';
+    if (/^tel:/.test(h)) return 'Telefon'; if (/^mailto:/.test(h)) return 'E-Mail'; if (/wa\.me|whatsapp\.com/.test(h)) return 'WhatsApp';
+    if (h.charAt(0) === '#') return h;
+    try { var u = new URL(h, location.href); return u.host === location.host ? u.pathname + u.hash : u.host; } catch (e) { return ''; }
+  }
+  var letzteKlicks = [];
+  document.addEventListener('click', function (e) {
+    var el = e.target; if (!el || !el.closest) return;
+    var ab = abVon(el), knopf = el.closest('a[href],button,summary,label,[role=button],[role=switch],[role=tab],input[type=range],input[type=checkbox],input[type=radio],select');
+    if (knopf) ev('klick', text(knopf), knopf.tagName === 'A' ? ziel(knopf) : '', ab);
+    else if (!el.closest('input,textarea,[contenteditable],dialog .formular')) {
+      /* Klick ins Leere: Bilder, Karten, Überschriften, Wörter, die wie ein Link aussehen könnten */
+      var stil = getComputedStyle(el);
+      if (el.tagName === 'IMG' || stil.cursor === 'pointer' || /^(H1|H2|H3|STRONG|B|EM|SPAN|I|SVG|PATH|PICTURE|VIDEO|FIGURE|LI)$/.test(el.tagName.toUpperCase())) ev('leer', beschreibe(el), '', ab);
+    }
+    /* Wutklicks: drei Klicks innerhalb einer Sekunde an fast derselben Stelle */
+    var jetzt = Date.now();
+    letzteKlicks = letzteKlicks.filter(function (k) { return jetzt - k.t < 1000 && Math.abs(k.x - e.clientX) < 30 && Math.abs(k.y - e.clientY) < 30; });
+    letzteKlicks.push({ t: jetzt, x: e.clientX, y: e.clientY });
+    if (letzteKlicks.length === 3) ev('wut', beschreibe(knopf || el), '', ab);
+  }, true);
+  /* Fehler im Skript (nur Meldung und Datei mit Zeile, ohne Adresse und ohne Daten) */
+  window.addEventListener('error', function (e) {
+    if (!e || !e.message) return;
+    var datei = (e.filename || '').replace(/^https?:\/\/[^/]+/, '').replace(/\?.*$/, '');
+    ev('fehler', e.message, datei + ':' + (e.lineno || 0), '');
+  });
+  window.addEventListener('unhandledrejection', function (e) { var r = e && e.reason; ev('fehler', 'Promise: ' + (r && r.message ? r.message : String(r)).slice(0, 100), '', ''); });
+  /* Bildschirm- bzw. Fenstergröße (gerundet) */
+  ev('fenster', Math.round(window.innerWidth / 10) * 10 + '×' + Math.round(window.innerHeight / 10) * 10, (window.devicePixelRatio || 1).toFixed(1), '');
+  /* Ladezeit: erster Inhalt, größtes Element, Verschieben beim Laden, Reaktionszeit auf Klicks */
+  try {
+    var nav = performance.getEntriesByType('navigation')[0];
+    if (nav) setTimeout(function () { ev('tempo', 'ttfb', Math.round(nav.responseStart)); if (nav.loadEventEnd) ev('tempo', 'laden', Math.round(nav.loadEventEnd)); }, 3000);
+    var lcp = 0, cls = 0, inp = 0;
+    new PerformanceObserver(function (l) { l.getEntries().forEach(function (x) { lcp = Math.round(x.startTime); }); }).observe({ type: 'largest-contentful-paint', buffered: true });
+    new PerformanceObserver(function (l) { l.getEntries().forEach(function (x) { if (!x.hadRecentInput) cls += x.value; }); }).observe({ type: 'layout-shift', buffered: true });
+    try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (x) { if (x.interactionId && x.duration > inp) inp = Math.round(x.duration); }); }).observe({ type: 'event', buffered: true, durationThreshold: 40 }); } catch (e) {}
+    new PerformanceObserver(function (l) { l.getEntries().forEach(function (x) { if (x.name === 'first-contentful-paint') ev('tempo', 'fcp', Math.round(x.startTime)); }); }).observe({ type: 'paint', buffered: true });
+    var tempoGemeldet = false;
+    var tempoMelden = function () { if (tempoGemeldet) return; tempoGemeldet = true; if (lcp) ev('tempo', 'lcp', lcp); ev('tempo', 'cls', Math.round(cls * 1000)); if (inp) ev('tempo', 'inp', inp); };
+    document.addEventListener('visibilitychange', function () { if (document.hidden) tempoMelden(); });
+    window.addEventListener('pagehide', tempoMelden);
+  } catch (e) {}
+  /* Sichtbare Zeit je Abschnitt: Der Abschnitt, der die Bildschirmmitte belegt, bekommt die Zeit */
+  var abZeit = {}, abReihe = [], abJetzt = null, abSeit = Date.now();
+  function abTick() {
+    var jetzt = Date.now();
+    if (abJetzt && !document.hidden) abZeit[abJetzt] = (abZeit[abJetzt] || 0) + (jetzt - abSeit);
+    abSeit = jetzt; abJetzt = null;
+    if (document.hidden) return;
+    var mitte = window.innerHeight / 2, alle = document.querySelectorAll('[data-ab]');
+    for (var n = alle.length - 1; n >= 0; n--) { var r = alle[n].getBoundingClientRect(); if (r.height && r.top <= mitte && r.bottom >= mitte) { abJetzt = alle[n].getAttribute('data-ab') || ''; break; } }
+    if (abJetzt && abReihe.indexOf(abJetzt) < 0) abReihe.push(abJetzt);
+  }
+  setInterval(abTick, 1000);
+  var zeitGemeldet = false;
+  function zeitMelden() {
+    if (zeitGemeldet) return; abTick(); zeitGemeldet = true;
+    abReihe.forEach(function (n) { var s = Math.round((abZeit[n] || 0) / 1000); if (s > 0) ev('zeit', n, s, n); });
+  }
+  /* Formularfelder: zuletzt berührtes Feld, wenn ohne Abschicken gegangen wird; Fehlermeldungen. Nur der Feldname. */
+  var letztesFeld = '', abgeschickt = false;
+  document.addEventListener('focusin', function (e) { var t = e.target; if (t && t.form && t.name && t.name !== 'company' && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) letztesFeld = t.form.id + ':' + t.name; });
+  document.addEventListener('invalid', function (e) { var t = e.target; if (t && t.name) ev('feld', (t.form ? t.form.id + ':' : '') + t.name, 'ungueltig', abVon(t)); }, true);
+  document.addEventListener('submit', function () { abgeschickt = true; }, true);
+  var alterZaehl = window.lzZaehl;
+  window.lzZaehl = function (was) { if (was === 'ab') abgeschickt = true; if (alterZaehl) alterZaehl(was); };
+  /* Kopieren: nur ob Telefonnummer, E-Mail-Adresse oder sonstiger Text kopiert wurde, nie der Text selbst */
+  document.addEventListener('copy', function () {
+    var s = String(window.getSelection ? window.getSelection() : '');
+    ev('kopie', /@/.test(s) ? 'E-Mail-Adresse' : /\d[\d\s/-]{6,}/.test(s) ? 'Telefonnummer' : 'Text', '', abVon(window.getSelection && window.getSelection().anchorNode && window.getSelection().anchorNode.parentElement));
+  });
+  function ende() {
+    zeitMelden();
+    if (letztesFeld && !abgeschickt) { ev('feld', letztesFeld, 'verlassen', ''); letztesFeld = ''; }
+    leeren(); leeren();
+  }
+  /* Am Handy kommt pagehide oft nicht: Beim Wegwechseln (App, Tab) wird alles Bisherige gemeldet */
+  document.addEventListener('visibilitychange', function () { if (document.hidden) ende(); });
+  window.addEventListener('pagehide', ende);
 })();

@@ -88,9 +88,12 @@ td.treffer{color:var(--gut);font-weight:700}
   </div>
   <div class="kacheln" id="kacheln"></div>
   <section class="feld"><h2>Besucher pro Tag</h2><p class="sub">Ein Besucher ist ein Gerät an einem Tag.</p><div class="tage" id="tage"></div><div class="tage-zeile" id="tage-zeile"></div></section>
-  <section class="feld"><h2>Seiten</h2><p class="sub">Eine Zeile antippen: Dann steht darunter, woher die Besucher kamen, mit welchem Gerät, wie weit sie gelesen haben und wo sie aufgehört haben.</p>
+  <section class="feld"><h2>Seiten</h2><p class="sub">Eine Zeile antippen: Dann steht darunter, woher die Besucher kamen, mit welchem Gerät, wie weit sie gelesen haben, wo sie aufgehört haben, wie lange sie in welchem Abschnitt waren und was sie angeklickt haben.</p>
     <div class="rollen"><table id="seiten"></table></div></section>
   <section class="feld"><h2>Herkunft genau</h2><p class="sub">Woher die Besucher kamen, mit Kampagne, wenn eine mitgeschickt wurde.</p><div class="rollen"><table id="herkunft"></table></div></section>
+  <section class="feld"><h2>Probleme</h2><p class="sub">Hier hakt es: Klicks auf Stellen, die nicht reagieren, schnelles Mehrfachklicken (Ärger), Fehler im Skript und Formularfelder, an denen jemand aufgegeben hat oder eine Fehlermeldung bekam.</p><div class="rollen"><table id="probleme"></table></div></section>
+  <section class="feld"><h2>Ladezeit</h2><p class="sub">Mittelwert je Seite und Gerät. Gut: bis der größte Inhalt steht (LCP) unter 2,5 s, Verrutschen beim Laden (CLS) unter 100, Reaktion auf einen Klick (INP) unter 200 ms.</p><div class="rollen"><table id="tempo"></table></div></section>
+  <section class="feld"><h2>Bildschirmgrößen</h2><p class="sub">Fenstergröße der Besucher, gerundet. Hilft beim Prüfen, ob der erste Bildschirm passt.</p><div id="fenster" class="balken"></div></section>
   <section class="feld"><h2>Letzte Seite vor dem Verlassen</h2><p class="sub">Auf dieser Seite endete der Besuch, ohne dass eine Anfrage abgeschickt wurde.</p><div id="ausstieg" class="balken"></div></section>
   <div class="fuss">
     <label><input type="checkbox" id="nicht-zaehlen"> Dieses Gerät nicht mitzählen (für deine eigenen Besuche)</label>
@@ -136,10 +139,17 @@ td.treffer{color:var(--gut);font-weight:700}
     var ger = daten.geraete.filter(function (x) { return x.pfad === s.pfad; }).map(function (x) { x.name = GERAET[x.geraet] || x.geraet; return x; });
     var ab = daten.abschnitte.filter(function (x) { return x.pfad === s.pfad; });
     var abMax = ab.reduce(function (m, x) { return Math.max(m, x.aufrufe); }, 0);
+    var ev = (daten.ereignisse || []).filter(function (x) { return x.pfad === s.pfad; });
+    var kl = ev.filter(function (x) { return x.art === 'klick'; }), ta = ev.filter(function (x) { return x.art === 'tat'; });
+    var taMax = ta.reduce(function (m, x) { return Math.max(m, x.anzahl); }, 0);
+    var az = (daten.abschnittszeit || []).filter(function (x) { return x.pfad === s.pfad; }), azMax = az.reduce(function (m, x) { return Math.max(m, x.sekunden); }, 0);
     return '<div class="spalten"><div><h3>Woher sie kamen</h3>' + teilTabelle(her, 'Herkunft') + '</div>'
       + '<div><h3>Mit welchem Gerät</h3>' + teilTabelle(ger, 'Gerät') + '</div>'
       + '<div><h3>Wie weit gelesen wurde</h3><div class="balken">' + balken([['Seite geöffnet', s.aufrufe], ['ein Viertel', s.t25, zahl(s.t25) + ' · ' + proz(s.t25, s.aufrufe)], ['die Hälfte', s.t50, zahl(s.t50) + ' · ' + proz(s.t50, s.aufrufe)], ['drei Viertel', s.t75, zahl(s.t75) + ' · ' + proz(s.t75, s.aufrufe)], ['bis zum Ende', s.t100, zahl(s.t100) + ' · ' + proz(s.t100, s.aufrufe)]], s.aufrufe) + '</div></div>'
-      + '<div><h3>Hier haben Besucher aufgehört</h3><div class="balken">' + (ab.length ? balken(ab.map(function (x) { return [x.abschnitt || '(ganz oben, nichts gelesen)', x.aufrufe]; }), abMax, true) : '<span>Noch keine Daten</span>') + '</div><p class="klein">Letzter Abschnitt, den jemand erreicht hat, bevor er ohne Anfrage gegangen ist.</p></div></div>';
+      + '<div><h3>Hier haben Besucher aufgehört</h3><div class="balken">' + (ab.length ? balken(ab.map(function (x) { return [x.abschnitt || '(ganz oben, nichts gelesen)', x.aufrufe]; }), abMax, true) : '<span>Noch keine Daten</span>') + '</div><p class="klein">Letzter Abschnitt, den jemand erreicht hat, bevor er ohne Anfrage gegangen ist.</p></div>'
+      + '<div><h3>So lange war jeder Abschnitt zu sehen</h3><div class="balken">' + (az.length ? balken(az.map(function (x) { return [x.abschnitt, x.sekunden, minuten(x.sekunden) + ' · ' + zahl(x.gesehen) + '×']; }), azMax, true) : '<span>Noch keine Daten</span>') + '</div><p class="klein">Mittelwert der Zeit, in der der Abschnitt die Bildschirmmitte füllte, und wie oft er gesehen wurde.</p></div>'
+      + '<div><h3>Was angeklickt wurde</h3>' + (kl.length ? '<div class="rollen"><table><thead><tr><th>Knopf oder Link</th><th>Ziel</th><th>Abschnitt</th><th>Klicks</th></tr></thead><tbody>' + kl.slice(0, 30).map(function (x) { return '<tr><td>' + esc(x.name) + '</td><td>' + esc(x.wert || '–') + '</td><td>' + esc(x.ab || '–') + '</td>' + zelle(x.anzahl) + '</tr>'; }).join('') + '</tbody></table></div>' : '<p class="klein">Noch keine Klicks gezählt.</p>') + '</div>'
+      + '<div><h3>Handlungen in Beispielen und Rechnern</h3>' + (ta.length ? '<div class="balken">' + balken(ta.slice(0, 20).map(function (x) { return [x.name, x.anzahl]; }), taMax, true) + '</div>' : '<p class="klein">Noch keine.</p>') + '</div></div>';
   }
   function zeichne() {
     var g = daten.gesamt || {};
@@ -159,6 +169,18 @@ td.treffer{color:var(--gut);font-weight:700}
       }).join('') : '<tr><td colspan="9">In diesem Zeitraum wurde noch nichts gezählt.</td></tr>') + '</tbody>';
     $('#herkunft').innerHTML = '<thead><tr><th>Herkunft</th><th>Woher genau</th><th>Kampagne</th><th>Besucher</th><th>Aufrufe</th></tr></thead><tbody>'
       + (daten.herkunft_genau.length ? daten.herkunft_genau.map(function (h) { return '<tr><td>' + esc(QUELLE[h.quelle] || h.quelle) + '</td><td>' + esc(h.woher || '–') + '</td><td>' + esc(h.kampagne || '–') + '</td>' + zelle(h.besucher) + zelle(h.aufrufe) + '</tr>'; }).join('') : '<tr><td colspan="5">Noch keine Daten.</td></tr>') + '</tbody>';
+    var ART = { leer: 'Klick ins Leere', wut: 'Mehrfachklick (Ärger)', feld: 'Formularfeld' };
+    var pr = (daten.ereignisse || []).filter(function (x) { return x.art === 'leer' || x.art === 'wut' || x.art === 'feld'; })
+      .map(function (x) { return { pfad: x.pfad, art: x.art === 'feld' ? (x.wert === 'ungueltig' ? 'Fehlermeldung im Feld' : 'Feld zuletzt berührt, dann gegangen') : ART[x.art], was: x.name, anzahl: x.anzahl }; })
+      .concat((daten.fehler || []).map(function (x) { return { pfad: x.pfad + ' · ' + (GERAET[x.geraet] || x.geraet), art: 'Fehler im Skript', was: x.meldung + (x.stelle ? ' (' + x.stelle + ')' : ''), anzahl: x.anzahl }; }))
+      .sort(function (a, b) { return b.anzahl - a.anzahl; });
+    $('#probleme').innerHTML = '<thead><tr><th>Seite</th><th>Art</th><th>Wo genau</th><th>Anzahl</th></tr></thead><tbody>' + (pr.length ? pr.slice(0, 80).map(function (x) { return '<tr><td class="pfad">' + esc(x.pfad) + '</td><td style="text-align:left">' + esc(x.art) + '</td><td style="text-align:left;white-space:normal">' + esc(x.was) + '</td>' + zelle(x.anzahl) + '</tr>'; }).join('') : '<tr><td colspan="4">Keine Probleme gezählt.</td></tr>') + '</tbody>';
+    var tp = {}, tl = [];
+    (daten.tempo || []).forEach(function (x) { var k = x.pfad + '|' + x.geraet; if (!tp[k]) { tp[k] = { pfad: x.pfad, geraet: x.geraet }; tl.push(tp[k]); } tp[k][x.mass] = x.mittel; tp[k].n = Math.max(tp[k].n || 0, x.anzahl); });
+    function ms(v, gut) { return v == null ? '<td class="null">–</td>' : '<td' + (v > gut ? ' style="color:#a82400;font-weight:700"' : '') + '>' + (v >= 1000 ? (v / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' s' : v + ' ms') + '</td>'; }
+    $('#tempo').innerHTML = '<thead><tr><th>Seite</th><th>Gerät</th><th>Messungen</th><th>erster Inhalt</th><th>größter Inhalt (LCP)</th><th>Verrutschen (CLS)</th><th>Reaktion (INP)</th><th>ganz geladen</th></tr></thead><tbody>' + (tl.length ? tl.map(function (x) { return '<tr><td class="pfad">' + esc(x.pfad) + '</td><td>' + esc(GERAET[x.geraet] || x.geraet) + '</td>' + zelle(x.n) + ms(x.fcp, 1800) + ms(x.lcp, 2500) + '<td' + (x.cls > 100 ? ' style="color:#a82400;font-weight:700"' : '') + '>' + (x.cls == null ? '–' : x.cls) + '</td>' + ms(x.inp, 200) + ms(x.laden, 4000) + '</tr>'; }).join('') : '<tr><td colspan="8">Noch keine Messungen.</td></tr>') + '</tbody>';
+    var fe = daten.fenster || [], feMax = fe.reduce(function (m, x) { return Math.max(m, x.aufrufe); }, 0);
+    $('#fenster').innerHTML = fe.length ? balken(fe.slice(0, 15).map(function (x) { return [(GERAET[x.geraet] || x.geraet) + ' ' + x.groesse, x.aufrufe]; }), feMax) : '<span>Noch keine Daten</span>';
     var aMax = daten.ausstieg.reduce(function (m, x) { return Math.max(m, x.besucher); }, 0);
     $('#ausstieg').innerHTML = daten.ausstieg.length ? balken(daten.ausstieg.slice(0, 15).map(function (x) { return [x.pfad, x.besucher]; }), aMax) : '<span>Noch keine Daten</span>';
     $('#stand').textContent = 'leonossendorf.de, gezählt ohne Cookies · ' + schoen(daten.von) + ' bis ' + schoen(daten.bis) + ' · Stand ' + new Date(daten.stand).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr';

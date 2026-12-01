@@ -118,4 +118,16 @@
     });
     zeichne(false);
   });
+
+  /* ---------- Golfclub: Vollbild-Film (Lumen 01.12.) ----------
+     Lädt erst, wenn er in Sichtweite kommt, läuft nur, solange er zu sehen ist. Bei „Bewegung aus“ bleibt das Standbild stehen. */
+  [].slice.call(document.querySelectorAll('video[data-rf-film]')).forEach(function (v) {
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && !ruhig()) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else if (!v.paused) v.pause();
+      });
+    }, { threshold: 0.35 }).observe(v);
+  });
 })();
