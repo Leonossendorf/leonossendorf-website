@@ -1102,6 +1102,46 @@ html.js:not(.ruhig) .kasten-feld:not([hidden]){animation:feld-rein .5s cubic-bez
 .psy-kasten .live-schild{position:absolute;left:50%;top:0;transform:translate(-50%,-55%);z-index:2;background:var(--accent);color:#fff;border-radius:99rem;padding:.45em 1em;font:650 .82rem/1.2 var(--sans);white-space:nowrap;box-shadow:0 .4rem 1rem -.3rem rgba(15,36,64,.5);pointer-events:none}
 .psy-kasten .handy.live.vorn .live-schild{font-size:.68rem;padding:.4em .75em}
 html.ruhig .psy-kasten .live-glas iframe{transition:none}
+/* Werbeseite /psychotherapie/entwurf/, erster Bildschirm (01.12.): Überschrift, Zusage, zwei Knöpfe links, echte Ansicht der Demo-Praxis rechts.
+   Am Computer (1366x768) alles ohne Scrollen, am Handy Überschrift, Zusage und Hauptknopf. Das Formular steht direkt darunter. */
+.psy-werbe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:2rem clamp(2rem,4.5vw,4.5rem);align-items:center;padding:6.4rem 0 2.2rem;min-height:min(100svh,50rem)}
+.psy-werbe-text{min-width:0}
+.psy-werbe h1{font-size:clamp(2.2rem,3.9vw,3.7rem);line-height:1.04;hyphens:manual;overflow-wrap:break-word}
+.psy-werbe .psy-zusage{font:var(--kopf-fett) clamp(1.2rem,1.75vw,1.5rem)/1.3 var(--kopf);letter-spacing:-.015em;color:var(--accent);margin-top:1.1rem;max-width:30rem}
+.psy-werbe .knopfzeile{margin-top:1.6rem;gap:.7rem}
+@media (min-width:1200px){.psy-werbe .knopfzeile{flex-wrap:nowrap}.psy-werbe .knopfzeile .knopf{padding-inline:1.35em;font-size:1rem;white-space:nowrap}}
+.psy-werbe .knopf.leer svg{width:1.25em;height:1.25em;flex:none}
+.psy-werbe .haken{margin-top:1.5rem}
+.psy-werbe .wer{margin-top:1.6rem}
+.psy-werbe-demo{display:block;min-width:0;color:var(--ink);text-decoration:none}
+.psy-werbe-demo .geraete{display:grid}
+.psy-werbe-demo .geraete .laptop{display:block;width:92%}
+.psy-werbe-demo .geraete .laptop img{aspect-ratio:1440/900}
+.psy-werbe-demo .geraete .handy.vorn{display:block;width:25%;right:0;bottom:-1.2rem;padding:.35rem;border-radius:1.5rem}
+.psy-werbe-demo .geraete .handy.vorn img{border-radius:1.2rem}
+.psy-werbe-demo .geraete{transition:transform .25s}
+.psy-werbe-demo:hover .geraete{transform:translateY(-4px)}
+.psy-werbe-zeile{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem 1.2rem;margin-top:2rem;font-size:.95rem;color:var(--muted)}
+.psy-werbe-zeile b{font-weight:650;font-size:1.05rem;color:var(--accent)}
+.psy-werbe-demo:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-radius:1rem}
+html.ruhig .psy-werbe-demo .geraete{transition:none}
+.psy-formular{padding-block:1rem clamp(3rem,6vw,5rem)}
+.psy-formular .gastro-form{max-width:44rem;margin-inline:auto}
+html.gross-schrift .psy-werbe{grid-template-columns:1fr;min-height:0}
+@media (max-width:860px){
+  .psy-werbe{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:4.9rem 0 1.5rem;min-height:0}
+  .psy-werbe-text{display:contents}
+  .psy-werbe h1{order:1;font-size:min(2.35rem,8.4vw);max-width:none}
+  .psy-werbe .psy-zusage{order:2;margin-top:.6rem;font-size:1.12rem}
+  .psy-werbe .knopfzeile{order:3;margin-top:1rem;gap:.55rem}
+  .psy-werbe .knopfzeile .knopf{width:100%;justify-content:center}
+  .psy-werbe-demo{order:4;margin-top:2rem}
+  .psy-werbe .haken{order:5;margin-top:2.6rem}
+  .psy-werbe .wer{order:6}.psy-werbe .kontaktwege{order:7}
+  .psy-werbe-demo .geraete .laptop{width:100%}
+  .psy-werbe-demo .geraete .handy.vorn{position:absolute;width:27%;right:-.2rem;bottom:-1rem;order:0}
+  .psy-werbe-zeile{margin-top:1.6rem}
+}
 /* Knopf zur klickbaren Demo-Praxis unter der Einleitung der Leistungsbeispiele */
 .px-kasten .px-probe{margin:0}
 @media (min-width:861px){.px-kasten .px-probe{grid-column:2}}
@@ -1183,6 +1223,45 @@ html.gross-schrift .px-vorschau-bild{width:min(100%,16rem)}
 html.ruhig .px-vorschau{transition:none}
 html.kontrast .px-vorschau{background:#fff;box-shadow:0 0 0 2px #000}
 html.kontrast .px-vorschau-text i{color:#000;text-decoration:underline}
+/* --- Askel 01.12.: erster Bildschirm der Werbeseiten /praxis/entwurf/ und /zahnarzt/entwurf/ (Sirius über Lumen).
+   Links Überschrift mit Suchwort und Zusage, zwei große Knöpfe; rechts die echte Demo (Computer und Handy) zum Anklicken.
+   Das Formular (#entwurf) steht direkt darunter. Am Handy: Überschrift, Knöpfe, Demo, dann der Rest. */
+.px-werbe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:2rem clamp(2rem,4.5vw,4.5rem);align-items:center;padding:6.4rem 0 2.6rem}
+.px-werbe .ober{margin-bottom:1rem}
+.px-werbe h1{font-size:clamp(2.2rem,3.6vw,3.7rem);line-height:1.04;max-width:15em}
+.px-werbe .knopfzeile{margin-top:1.6rem;flex-wrap:nowrap}
+@media (min-width:861px){.px-werbe .knopfzeile .knopf.gross{padding-inline:1.45em;white-space:nowrap}}
+@media (min-width:861px) and (max-width:1180px){.px-werbe .knopfzeile{flex-wrap:wrap}}
+.px-werbe-unter{font-size:clamp(1.02rem,1.25vw,1.15rem);line-height:1.5;color:var(--muted);margin-top:1.5rem;max-width:34rem}
+.px-werbe .wer{margin-top:1.5rem}
+.px-werbe-demo{display:block;color:var(--ink);text-decoration:none}
+.px-werbe-geraete{position:relative;display:block;padding:0 9% 2.2rem 0}
+.px-werbe-pc{display:block;padding:.55rem .55rem 1.25rem;border-radius:1rem 1rem .4rem .4rem;background:#11141a;box-shadow:0 2.2rem 3.6rem -2rem rgba(15,36,64,.55);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.px-werbe-pc img{display:block;width:100%;height:auto;border-radius:.35rem}
+.px-werbe-fon{position:absolute;right:0;bottom:0;width:27%;padding:.35rem;border-radius:1.5rem;background:#11141a;box-shadow:0 0 0 1px #2c313b,0 1.6rem 2.6rem -1.4rem rgba(15,36,64,.6);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.px-werbe-fon img{display:block;width:100%;aspect-ratio:390/760;object-fit:cover;object-position:top;border-radius:1.2rem}
+.px-werbe-zeile{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1rem;margin-top:.6rem;font-size:.98rem;color:var(--muted)}
+.px-werbe-zeile b{color:var(--accent);font-weight:650}
+.px-werbe-demo:hover .px-werbe-pc{transform:translateY(-3px)}
+.px-werbe-demo:hover .px-werbe-fon{transform:translateY(-6px)}
+.px-werbe-demo:hover .px-werbe-zeile b{text-decoration:underline;text-underline-offset:.2em}
+.px-werbe-demo:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-radius:1rem}
+.px-werbe-form{padding-block:.5rem clamp(3rem,6vw,5rem)}
+.px-werbe-form .gastro-form{max-width:44rem;margin-inline:auto}
+@media (max-width:860px){
+  .px-werbe{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:5.4rem}
+  .px-werbe-text{display:contents}
+  .px-werbe .ober{order:1}.px-werbe h1{order:2}.px-werbe .knopfzeile{order:3}.px-werbe-bild{order:4;margin-top:1.8rem}
+  .px-werbe-unter{order:5}.px-werbe .wer{order:6}.px-werbe .kontaktwege{order:7}
+  .px-werbe h1{font-size:clamp(2rem,8.4vw,2.6rem)}
+  .px-werbe .knopfzeile{margin-top:1.3rem;flex-wrap:wrap}
+  .px-werbe .knopfzeile .knopf{width:100%;justify-content:center}
+  .px-werbe-zeile{font-size:.95rem}
+}
+html.gross-schrift .px-werbe{grid-template-columns:1fr}
+html.gross-schrift .px-werbe .knopfzeile{flex-wrap:wrap}
+html.ruhig :is(.px-werbe-pc,.px-werbe-fon){transition:none}
+html.kontrast .px-werbe-zeile b{color:#000;text-decoration:underline}
 /* „Eigens gebaut, kein Baukasten“: die zwei Demo-Praxen nebeneinander, darunter drei Punkte */
 .px-zwei{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem clamp(1.5rem,3vw,3rem);margin-bottom:clamp(2.5rem,5vw,4rem)}
 .px-zwei figure{margin:0}
@@ -1397,6 +1476,48 @@ html.gross-schrift .th-auftakt{grid-template-columns:1fr}
 .th-andere a{padding:.65rem 1.15rem;border-radius:99rem;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;background:#fff}
 .th-andere a:hover{border-color:var(--accent);color:var(--accent)}
 html.kontrast .th-andere a,html.kontrast .th-weiser{border-color:#000;color:#000;background:#fff;text-decoration:underline}
+/* --- Chiron 01.12.: erster Bildschirm der Therapie-Seiten (.thh). Überschrift, Zusage, zwei Knöpfe und die echte Demo-Ansicht ohne Scrollen,
+   am Computer (1366 x 768) und am Handy (390 x 664). Keine Bewegung, die von selbst abläuft. --- */
+.thh{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:2rem clamp(2rem,4vw,4.5rem);align-items:center;padding:clamp(5.6rem,7.5vw,6.8rem) 0 clamp(1.6rem,3vw,2.6rem);min-height:min(100svh,52rem)}
+.thh .ober{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 0}
+.thh h1{font-size:clamp(2.3rem,3.7vw,3.7rem);line-height:1.04;margin-top:.7rem;max-width:16ch}
+.thh .frei-zeile{margin:1.1rem 0 0;gap:.3rem 1.4rem}
+.thh .frei-zeile span{font-size:clamp(1.15rem,1.55vw,1.45rem)}
+.thh-satz{font-size:clamp(1.04rem,1.25vw,1.18rem);line-height:1.5;color:var(--muted);margin-top:1.1rem;max-width:33rem}
+.thh .knopfzeile{margin-top:1.5rem;gap:.7rem}
+@media (min-width:861px){.thh .knopfzeile{flex-wrap:nowrap}.thh .knopfzeile .knopf{padding-inline:1.25em;white-space:nowrap}}
+.thh-wa svg{width:1.25em;height:1.25em;flex:none}
+.thh-tel{margin-top:.9rem;color:var(--muted);font-size:.98rem}
+.thh-tel a{color:var(--accent);font-weight:600;white-space:nowrap}
+.thh-buehne{position:relative;border-radius:1.6rem;padding:clamp(1.3rem,2.6vw,2.4rem) clamp(1.3rem,2.6vw,2.4rem) clamp(2rem,3.6vw,3.2rem);background:#1b2536 center/cover no-repeat;overflow:hidden}
+.thh-buehne:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,36,64,.12),rgba(15,36,64,.5))}
+.thh-geraet{position:relative;display:block;margin-right:13%;color:inherit;text-decoration:none;border-radius:.8rem}
+.thh-geraet:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.thh-pc{display:block;border-radius:.75rem;padding:.42rem;background:#11141a;box-shadow:0 2rem 3rem -1.6rem rgba(0,0,0,.75);transition:transform .2s}
+.thh-pc img{display:block;width:100%;height:auto;aspect-ratio:1440/900;object-fit:cover;object-position:top;border-radius:.4rem;background:#fff}
+.thh-fon{position:absolute;right:-15%;bottom:-9%;width:25%;border-radius:1.15rem;padding:.28rem;background:#11141a;box-shadow:0 1.4rem 2.2rem -1rem rgba(0,0,0,.75);transition:transform .2s}
+.thh-fon img{display:block;width:100%;height:auto;aspect-ratio:390/720;object-fit:cover;object-position:top;border-radius:.9rem;background:#fff}
+.thh-zeiger{position:absolute;left:.9rem;bottom:.9rem;display:inline-flex;gap:.4rem;align-items:center;background:#fff;color:#0f2440;border-radius:99rem;padding:.55em 1em;font:650 .92rem/1 var(--sans);box-shadow:0 .6rem 1.4rem -.6rem rgba(0,0,0,.6)}
+.thh-geraet:hover .thh-pc,.thh-geraet:hover .thh-fon{transform:translateY(-3px)}
+.thh-geraet:hover .thh-zeiger{background:var(--accent);color:#fff}
+.thh-titel{margin-top:.85rem;color:var(--muted);font-size:.95rem;line-height:1.45}
+.thh-wahl{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.thh-wahl .pille{padding:.5em .9em;font-size:.92rem;background:#fff}
+.thh-wahl .pille[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.thh-formular{padding-block:.5rem clamp(3rem,6vw,5rem)}
+.thh-formular .gastro-form{max-width:44rem;margin-inline:auto}
+html.ruhig .thh-pc,html.ruhig .thh-fon{transition:none}
+html.kontrast .thh-buehne:before{background:rgba(0,0,0,.55)}html.kontrast .thh-tel a{color:#000;text-decoration:underline}
+@media (max-width:860px){
+  .thh{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:5.2rem;min-height:0}
+  .thh-text{display:contents}
+  .thh .ober{order:1}.thh h1{order:2;font-size:clamp(2rem,8.4vw,2.5rem);margin-top:.5rem}.thh .frei-zeile{order:3;margin-top:.9rem}
+  .thh .knopfzeile{order:4;margin-top:1.2rem;display:grid}.thh .knopfzeile .knopf{width:100%;justify-content:center}
+  .thh-demo{order:5;margin-top:1.8rem}.thh-satz{order:6;margin-top:1.4rem}.thh-tel{order:7}
+  .thh .ober .th-weiser{margin:.5rem 0 0}
+  .thh-geraet{margin-right:16%}.thh-fon{right:-17%}
+}
+html.gross-schrift .thh{grid-template-columns:1fr;min-height:0}
 
 /* ===== Lumen 26.11.: Physio-Seite auf der Startseite verlinkt (Farbe der Zeile beim Überfahren) ===== */
 .weg-physiotherapie{--wf:#0f5c66}
