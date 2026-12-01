@@ -511,7 +511,18 @@
     wText();
   }
   if (['leonossendorf.de', 'www.leonossendorf.de'].indexOf(location.hostname) < 0) return;
-  if (navigator.webdriver || window.top !== window.self || /^\/statistik\//.test(location.pathname)) return;
+  /* Eigene Geräte ausnehmen: einmal eine beliebige Seite mit ?zaehlung=aus öffnen (wieder zählen: ?zaehlung=an). Derselbe Schalter wie in der Datenschutzerklärung. */
+  var zw = /[?&]zaehlung=(aus|an)\b/.exec(location.search);
+  if (zw) {
+    try { if (zw[1] === 'aus') localStorage.setItem('stat-aus', '1'); else localStorage.removeItem('stat-aus'); } catch (e) {}
+    var zh = document.createElement('p');
+    zh.setAttribute('role', 'status');
+    zh.style.cssText = 'position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:99;margin:0;max-width:calc(100% - 2rem);background:#131416;color:#fff;font:600 1rem/1.35 system-ui,sans-serif;padding:.9rem 1.3rem;border-radius:.9rem;box-shadow:0 1rem 2.5rem rgba(0,0,0,.35)';
+    zh.textContent = zw[1] === 'aus' ? 'Dieses Gerät wird ab jetzt nicht mehr mitgezählt.' : 'Dieses Gerät wird wieder mitgezählt.';
+    document.body.appendChild(zh);
+  }
+  /* Nie gezählt: die Auswertung selbst und interne Testseiten (/entwurf-…/, zum Beispiel /entwurf-punkte-k4x9/) */
+  if (navigator.webdriver || window.top !== window.self || /^\/(statistik\/|entwurf-)/.test(location.pathname)) return;
   try { if (localStorage.getItem('stat-aus')) return; } catch (e) {}
   var id = '';
   try { var z = new Uint8Array(12); crypto.getRandomValues(z); for (var i = 0; i < z.length; i++) id += (z[i] < 16 ? '0' : '') + z[i].toString(16); }
