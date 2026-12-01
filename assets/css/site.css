@@ -1805,3 +1805,124 @@ html[data-stil="pizzeria"],html[data-stil="pizzeria"] body.dunkel{--bg:#14100d;-
 .zg-klein .zg-los{padding:.85em 1.4em}
 @media (max-width:860px){.zg-klein{grid-template-columns:1fr}.zg-klein .zg-szene{max-width:11rem}}
 .rf-live .rf-los{text-decoration:none}
+/* ===== Lumen 01.12.: Café (/cafe/ und /cafe/entwurf/). Leitmotiv: Der Entwurf geht aufs Haus. Das NYD Café als Rundgang zum Antippen ===== */
+html[data-stil="cafe"]{--bg:#f3eadb;--ink:#2a1b13;--muted:#6d594b;--line:#dccbb3;--soft:#eadcc6;--accent:#1f4a3a;--on-accent:#f7f0e3;--h1:clamp(2.5rem,4.5vw,4.7rem)}
+.cf-nr{font:700 .8rem/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:1.1rem}
+.cf-lead{font-size:clamp(1.1rem,1.5vw,1.35rem);line-height:1.45;color:var(--muted);max-width:38rem;margin-top:1.3rem}
+.cf-ab{padding-block:clamp(4.5rem,9vw,8.5rem)}
+.cf-unter{font-size:clamp(1.12rem,1.5vw,1.35rem);line-height:1.45;max-width:33rem;margin-top:1.5rem;color:var(--muted)}
+.gastro-weiser{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.3rem 0 0}
+.gastro-weiser .th-weiser{margin-left:0}
+/* Auftakt der Infoseite: Text links, Tisch von oben rechts */
+.cf-held{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100svh}
+.cf-held-text{align-self:center;padding:8rem clamp(1.5rem,4vw,4rem) 4rem var(--rand)}
+.cf-held h1{max-width:none}
+.cf-held-bild{position:relative;overflow:hidden}
+.cf-held-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cf-held-bild:after{content:"";position:absolute;inset:0 auto 0 0;width:20%;background:linear-gradient(90deg,var(--bg),rgba(243,234,219,0))}
+.cf-zettel{list-style:none;display:flex;flex-wrap:wrap;gap:1rem clamp(1.4rem,3vw,3rem);margin:clamp(2rem,4vw,3rem) 0 0;padding:1.3rem 0 0;border-top:1.5px dashed var(--line);font-size:.95rem;color:var(--muted)}
+.cf-zettel b{display:block;font:400 clamp(1.7rem,2.6vw,2.4rem)/1 var(--serif);color:var(--ink);margin-bottom:.25rem}
+/* Rundgang durch das NYD Café */
+.cf-nyd{background:var(--soft)}
+.cf-tour{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(2rem,5vw,5rem);align-items:center;margin-top:clamp(2.5rem,5vw,4rem)}
+.cf-stationen{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
+.cf-stationen li{border-bottom:1.5px solid var(--line)}
+.cf-stationen button{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:0 .6rem;width:100%;text-align:left;background:none;border:0;padding:1.05rem .5rem;font:inherit;color:var(--muted);cursor:pointer;transition:background .2s,padding .2s}
+.cf-stationen small{font:700 .75rem/1 var(--sans);letter-spacing:.1em;padding-top:.6rem}
+.cf-stationen b{font:400 clamp(1.5rem,2.2vw,2rem)/1.1 var(--serif);color:var(--ink)}
+.cf-stationen span{grid-column:2;display:none;margin-top:.55rem;font-size:1.02rem;line-height:1.5;max-width:30rem}
+.cf-stationen button:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.18em}
+.cf-stationen button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.cf-stationen button[aria-pressed="true"]{background:rgba(255,250,241,.7);box-shadow:inset 4px 0 0 var(--accent);padding-left:1.1rem}
+.cf-stationen button[aria-pressed="true"] span{display:block}
+.cf-stationen button[aria-pressed="true"] small{color:var(--accent)}
+.cf-geraete{position:relative;padding:0 6% 7% 0;cursor:pointer}
+.cf-geraete:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-radius:1rem}
+.cf-laptop{position:relative;background:#211712;border-radius:1rem;padding:2rem .6rem .6rem;box-shadow:0 2.5rem 5rem -2rem rgba(42,27,19,.55)}
+.cf-laptop:before{content:"";position:absolute;left:.95rem;top:.75rem;width:.55rem;height:.55rem;border-radius:50%;background:#6b574a;box-shadow:.95rem 0 #6b574a,1.9rem 0 #6b574a}
+.cf-adr{position:absolute;top:.45rem;left:50%;transform:translateX(-50%);font:500 .72rem/1 var(--sans);color:#d9c8b4;background:#372922;padding:.32rem .95rem;border-radius:99rem}
+.cf-schirm{position:relative;overflow:hidden;background:#fff;border-radius:.35rem;aspect-ratio:1200/750}
+.cf-schirm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .18s}
+.cf-schirm img.an{opacity:1}
+.cf-handy{position:absolute;right:0;bottom:0;width:23%;background:#211712;border-radius:clamp(.9rem,1.8vw,1.5rem);padding:clamp(.25rem,.5vw,.4rem);box-shadow:0 1.5rem 3rem -1rem rgba(42,27,19,.65)}
+.cf-handy .cf-schirm{aspect-ratio:520/1125;border-radius:clamp(.7rem,1.4vw,1.15rem)}
+.cf-zeiger{position:absolute;left:47%;top:44%;transform:translate(-50%,-50%) scale(.92);background:var(--accent);color:var(--on-accent);font:600 .95rem/1 var(--sans);padding:.85rem 1.3rem;border-radius:99rem;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.cf-geraete:hover .cf-zeiger,.cf-geraete:focus-visible .cf-zeiger{opacity:1;transform:translate(-50%,-50%)}
+.cf-tour-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.6rem;margin-top:1.4rem}
+.cf-tour-fuss p{color:var(--muted)}
+/* Tageskarte */
+.cf-karte-raster{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.cf-karte-kopf{position:sticky;top:6.5rem}
+.cf-zeile{margin-top:2rem}
+.cf-blatt{position:relative;background:#fffaf1;border:1.5px solid var(--line);padding:clamp(1.7rem,3.6vw,3.4rem);box-shadow:0 2rem 4rem -2.5rem rgba(42,27,19,.45)}
+.cf-blatt:before{content:"";position:absolute;inset:.55rem;border:1px solid var(--line);pointer-events:none}
+.cf-blatt-kopf{font:700 .78rem/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 .6rem}
+.cf-liste+.cf-blatt-kopf{margin-top:2.6rem}
+.cf-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.2rem,3vw,2.6rem)}
+.cf-liste li{padding:.85rem 0;border-bottom:1px dashed var(--line)}
+.cf-liste b{display:block;font:400 clamp(1.25rem,1.7vw,1.5rem)/1.2 var(--serif)}
+.cf-liste i{display:none}
+.cf-liste span{display:block;color:var(--muted);font-size:.95rem;line-height:1.45;margin-top:.2rem}
+.cf-posten{padding:.95rem 0;border-bottom:1px dashed var(--line)}
+.cf-p-kopf{display:flex;align-items:baseline;gap:.7rem;font:400 clamp(1.4rem,2vw,1.8rem)/1.2 var(--serif)}
+.cf-p-kopf b,.cf-p-kopf strong{font-weight:400}
+.cf-p-kopf strong{white-space:nowrap}
+.cf-p-kopf i{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-.25em)}
+.cf-p-kopf small{font:500 .85rem var(--sans);color:var(--muted)}
+.cf-p-unter{color:var(--muted);font-size:.98rem;line-height:1.45;margin-top:.3rem;max-width:36rem}
+.cf-posten.haus strong{color:var(--accent);font:800 1em var(--sans);letter-spacing:-.03em}
+.cf-blatt-fuss{margin-top:1.4rem;font-size:.85rem;color:var(--muted)}
+/* Stempelkarte und Ablauf */
+.cf-dunkel{--bg:#231710;--ink:#f5ecdd;--muted:#c9b8a2;--line:#4a372b;--accent:#e9b872;--on-accent:#231710;background:var(--bg);color:var(--ink)}
+.cf-stempel-raster{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.cf-pass{margin-top:2.6rem;max-width:34rem;background:#e7d3b1;color:#2a1b13;border-radius:1rem;padding:clamp(1.2rem,2.6vw,2rem);box-shadow:0 2rem 4rem -2rem rgba(0,0,0,.7);transform:rotate(-1.5deg);background-image:repeating-linear-gradient(94deg,rgba(60,35,15,.05) 0 1px,transparent 1px 6px)}
+.cf-pass-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;border-bottom:1.5px solid rgba(42,27,19,.35);padding-bottom:.7rem;font-size:.82rem;color:#5b4536}
+.cf-pass-kopf b{font:400 1.7rem/1 var(--serif);color:#2a1b13}
+.cf-felder{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(.3rem,1vw,.7rem);margin:1.3rem 0 1.1rem;padding:0}
+.cf-felder li{position:relative;aspect-ratio:1;border:1.5px dashed rgba(42,27,19,.45);border-radius:50%;display:grid;place-items:center}
+.cf-felder b{font:600 .85rem var(--sans);color:rgba(42,27,19,.5)}
+.cf-abdruck{position:absolute;inset:-7%;display:grid;place-items:center;border-radius:50%;border:2.5px solid #7a2e1c;color:#7a2e1c;background:#e7d3b1;transform:rotate(calc(-15deg + var(--i)*7deg))}
+.cf-abdruck svg{width:58%}
+html.js:not(.ruhig) .cf-abdruck{transition:opacity .16s,transform .24s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i)*.1s)}
+html.js:not(.ruhig) .cf-pass:not(.voll) .cf-abdruck{opacity:0;transform:scale(1.6) rotate(0deg)}
+.cf-pass-fuss{font-size:.9rem;line-height:1.4;color:#5b4536}
+.cf-schritte{list-style:none;margin:0;padding:0}
+.cf-schritte li{padding:1.3rem 0;border-top:1.5px solid var(--line)}
+.cf-schritte li:last-child{border-bottom:1.5px solid var(--line)}
+.cf-s-nr{font:700 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
+.cf-schritte h3{font:400 clamp(1.45rem,2vw,1.85rem)/1.15 var(--serif)}
+.cf-schritte h3+p{color:var(--muted);margin-top:.35rem;line-height:1.5}
+/* Bildbänder */
+.cf-band{position:relative;min-height:min(78svh,46rem);display:grid;align-items:end;overflow:hidden;isolation:isolate;color:#fff}
+.cf-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.cf-band:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(25,15,9,.8) 0%,rgba(25,15,9,.2) 55%,rgba(25,15,9,0) 100%)}
+.cf-band-innen{padding-block:clamp(2.5rem,6vw,5rem)}
+.cf-band-satz{font:400 clamp(2.2rem,5.4vw,5rem)/1.02 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+.cf-band-knopf{margin-top:1.8rem}
+.cf-band .knopf{background:#f7f0e3;border-color:#f7f0e3;color:#2a1b13}
+/* Werbeseite: Zusage und Knopf links, das NYD rechts, Formular direkt darunter */
+.cf-werbe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2rem clamp(2rem,5vw,5rem);align-items:center;padding:6.8rem 0 2.5rem;min-height:min(100svh,54rem)}
+.cf-werbe h1{font-size:clamp(2.3rem,4.2vw,4.1rem);line-height:1.03}
+.cf-werbe h1 strong{font:800 1em/1 var(--sans);letter-spacing:-.04em;color:var(--accent);white-space:nowrap}
+.cf-werbe .knopfzeile{margin-top:1.6rem}
+.cf-werbe .cf-unter{font-size:1.08rem;margin-top:1.7rem}
+.cf-demo-titel{font:600 .95rem/1.35 var(--sans);color:var(--muted);margin-bottom:1rem}
+.cf-formular{padding-block:1rem clamp(3rem,6vw,5rem)}
+.cf-formular .gastro-form{max-width:44rem;margin-inline:auto}
+@media (max-width:860px){
+  .cf-held{grid-template-columns:minmax(0,1fr);min-height:0}
+  .cf-held-bild{order:-1;height:38svh;min-height:15rem}
+  .cf-held-bild:after{inset:auto 0 0 0;width:auto;height:28%;background:linear-gradient(0deg,var(--bg),rgba(243,234,219,0))}
+  .cf-held-text{padding:1rem var(--rand) 3rem}
+  .cf-held h1{max-width:none}
+  .cf-tour,.cf-karte-raster,.cf-stempel-raster{grid-template-columns:minmax(0,1fr)}
+  .cf-buehne{order:-1}
+  .cf-karte-kopf{position:static}
+  .cf-liste{grid-template-columns:minmax(0,1fr)}
+  .cf-pass{transform:none}
+  .cf-werbe{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:5.2rem;min-height:0}
+  .cf-werbe-text{display:contents}
+  .cf-werbe .ober{order:1}.cf-werbe h1{order:2}.cf-werbe .frei-zeile{order:3}.cf-werbe .knopfzeile{order:4}.cf-werbe-demo{order:5;margin-top:2rem}
+  .cf-werbe .cf-unter{order:6}.cf-werbe .wer{order:7}.cf-werbe .kontaktwege{order:8}
+  .cf-zeiger{display:none}
+}
