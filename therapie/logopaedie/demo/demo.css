@@ -228,6 +228,9 @@ figcaption{font-size:.92rem;color:var(--grau);margin-top:.5rem}
 .kosten3>div+div{padding-left:1.6rem}
 .kosten3>div:last-child{border-right:0}
 .kosten3 p{margin:.4rem 0 0;color:var(--tinte-2)}
+/* Lumen 03.12. (Leon: nicht leserlich): im dunklen Abschnitt heller Text statt Dunkel auf Dunkel */
+.dunkel .kosten3 p{color:#d5dcea}
+.dunkel .kosten3>div{border-color:rgba(255,255,255,.2)}
 @media (max-width:760px){.kosten3{grid-template-columns:1fr}.kosten3>div,.kosten3>div+div{padding:1.2rem 0;border-right:0;border-bottom:1px solid var(--linie)}}
 
 /* Fragen */
@@ -255,6 +258,9 @@ figcaption{font-size:.92rem;color:var(--grau);margin-top:.5rem}
 .wege a.haupt{background:var(--koralle)}
 .wege a.haupt:hover{background:var(--koralle-hell)}
 .wege p{margin:0;color:var(--tinte-2)}
+/* Lumen 03.12.: Text auf der Akzentfläche nimmt die Knopf-Textfarbe (bei Osteopathie Weiß auf Rost statt Dunkel auf Rost) */
+.wege a.haupt,.wege a.haupt p{color:var(--knopf-text)}
+.wege a.haupt:hover,.wege a.haupt:hover p{color:var(--knopf-text)}
 .wege span{margin-top:.6rem;font-weight:700;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
 @media (max-width:760px){.wege{grid-template-columns:1fr}.wege a{border-right:0;border-bottom:1px solid var(--linie)}.wege a:last-child{border-bottom:0}}
 
@@ -274,6 +280,7 @@ figcaption{font-size:.92rem;color:var(--grau);margin-top:.5rem}
 
 /* Aufruf vor dem Fuß */
 .ruf{background:var(--koralle);color:var(--knopf-text)}
+.ruf .textlink{color:var(--knopf-text);text-decoration-color:currentColor}
 .ruf-innen{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:stretch}
 .ruf-text{padding:clamp(2.6rem,6vw,5rem) clamp(1.5rem,4vw,4rem) clamp(2.6rem,6vw,5rem) max(clamp(1.1rem,4vw,2.5rem),calc((100vw - 74rem)/2))}
 .ruf-text p{font-size:1.15rem;margin:1rem 0 1.6rem}

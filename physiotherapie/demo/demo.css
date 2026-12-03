@@ -256,6 +256,8 @@ figcaption{font-size:.92rem;color:var(--grau);margin-top:.5rem}
 .wege a.haupt{background:var(--koralle)}
 .wege a.haupt:hover{background:#ff7d61}
 .wege p{margin:0;color:var(--tinte-2)}
+/* Lumen 03.12.: auf der Akzentfläche die dunkelste Tinte, damit der Text klar lesbar ist */
+.wege a.haupt p{color:var(--tinte)}
 .wege span{margin-top:.6rem;font-weight:700;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
 @media (max-width:760px){.wege{grid-template-columns:1fr}.wege a{border-right:0;border-bottom:1px solid var(--linie)}.wege a:last-child{border-bottom:0}}
 
