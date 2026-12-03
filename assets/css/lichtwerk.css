@@ -1,0 +1,74 @@
+/* Lichtwerk (/lichtwerk/, Lumen 03.12.2026). Grundzustand: ruhige Seite ohne 3D (auch ohne JavaScript, ohne WebGL, mit „Bewegung aus“).
+   html.lw-3d: die 3D-Welt läuft; die Texte liegen dann fest über der Bühne und blenden je nach Scrollstand ein (assets/js/lichtwerk.js). */
+body:has(.lw){background:#030407;color:#f2f3f7}
+body:has(.lw) .kopf{position:fixed}
+.lw{position:relative;--lw-rand:clamp(1.2rem,5vw,5.5rem)}
+.lw-buehne,.lw-sprung,.lw-weg{display:none}
+.lw-st{padding:clamp(3rem,9vw,7rem) var(--lw-rand);max-width:74rem;margin:0 auto;display:grid;gap:2rem;align-items:center}
+.lw-st:first-of-type{padding-top:clamp(8rem,20vh,12rem)}
+.lw-text{max-width:34rem}
+.lw h1,.lw h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.02;margin:0;text-wrap:balance}
+.lw h1{font-size:clamp(2.9rem,7.4vw,7.2rem);max-width:13ch}
+.lw h2{font-size:clamp(2.3rem,4.6vw,4.4rem)}
+.lw h1 em,.lw h2 em{font-style:italic}
+.lw-text p{font:400 clamp(1.05rem,1.35vw,1.3rem)/1.5 var(--sans);color:#c3c8d6;margin:1.1rem 0 0;max-width:30rem}
+.lw-ober,.lw p.lw-nr{font:600 .82rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#aeb6cc;margin:0 0 1.4rem}
+.lw p.lw-nr{font-variant-numeric:tabular-nums;letter-spacing:.2em}
+.lw-werk h2{font-size:clamp(2.8rem,6.6vw,6.4rem)}
+.lw-schluss h2{font-size:clamp(2.5rem,5vw,4.8rem)}
+.lw-link{display:inline-flex;gap:.5em;align-items:center;font:600 1.05rem/1 var(--sans);color:#fff;text-decoration:none;padding:.35em 0;border-bottom:1px solid rgba(255,255,255,.5);transition:border-color .2s,gap .2s}
+.lw-link:hover{border-bottom-color:#fff;gap:.8em}
+.lw-link:focus-visible,.lw .knopf:focus-visible,.lw-sprung button:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:.3rem}
+.lw .knopf{background:#fff;border-color:#fff;color:#07080c}
+.lw .knopf:hover{background:#dfe6ff;border-color:#dfe6ff}
+.lw-knoepfe{display:flex;flex-wrap:wrap;gap:1rem 1.8rem;align-items:center;margin-top:2rem!important}
+.lw-scroll,.lw-tipp{display:none}
+.lw-bild{display:block;width:100%;height:auto;border-radius:.5rem;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 3rem 6rem -3rem #000}
+@media (min-width:900px){.lw-st:has(.lw-bild){grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+/* ohne 3D: ein feiner Lichtstrahl und sein Spektrum als Zeichnung über der ersten Station */
+.lw-st.lw-auftakt{position:relative}
+.lw-st.lw-auftakt:after{content:"";display:block;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff 0,#fff 34%,#ff3b2e 44%,#ffb020 54%,#3dff7a 66%,#22c8ff 78%,#7a4bff 92%,transparent 100%);box-shadow:0 0 1.2rem rgba(255,255,255,.35);opacity:.9}
+body:has(.lw) .minifuss{position:relative;z-index:3;background:#030407;color:#aeb6cc;padding:1.2rem 0 1.4rem}
+
+/* ---------- 3D-Welt ---------- */
+html.lw-3d .lw-buehne{display:block;position:fixed;inset:0;z-index:0;background:#030407}
+html.lw-3d .lw-buehne canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.1s ease}
+html.lw-3d.lw-bereit .lw-buehne canvas{opacity:1}
+/* Vorbild bis die Bühne steht: derselbe feine Lichtstrahl wie im ersten 3D-Bild */
+html.lw-3d .lw-vor{position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,transparent 0,rgba(255,247,235,.95) 8%,rgba(255,247,235,.55) 55%,transparent 92%);box-shadow:0 0 1.4rem rgba(255,247,235,.45);transition:opacity .8s}
+html.lw-3d.lw-bereit .lw-vor{opacity:0}
+html.lw-3d .lw-weg{display:block;position:relative;z-index:-1}
+html.lw-3d .lw-st{position:fixed;inset:0;z-index:2;max-width:none;margin:0;padding:0 var(--lw-rand);display:flex;align-items:center;pointer-events:none;opacity:0;will-change:opacity,transform}
+html.lw-3d .lw-st.lw-auftakt{opacity:1;align-items:flex-end;padding-bottom:clamp(4rem,13vh,9rem)}
+html.lw-3d .lw-st.lw-auftakt:after{display:none}
+html.lw-3d .lw-st.lw-werk{align-items:flex-end;padding-bottom:max(11vh,6.5rem)}
+html.lw-3d .lw-st.lw-da .lw-text{pointer-events:auto}
+html.lw-3d .lw-text{max-width:min(36rem,46vw);text-shadow:0 0 2.5rem rgba(0,0,0,.75),0 0 .5rem rgba(0,0,0,.5)}
+html.lw-3d .lw-werk .lw-text{max-width:min(40rem,40vw)}
+html.lw-3d .lw-bild{display:none}
+html.lw-3d .lw-scroll{display:flex;align-items:center;gap:1rem;font:600 .78rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#aeb6cc;margin-top:2.6rem}
+html.lw-3d .lw-scroll i{display:block;width:4.5rem;height:1px;background:linear-gradient(90deg,#fff,rgba(255,255,255,.15));transform-origin:left;animation:lw-zug 2.6s ease-in-out infinite}
+@keyframes lw-zug{0%{transform:scaleX(.15);opacity:.4}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+html.lw-3d .lw-tipp{display:block;font-size:.95rem;color:#aeb6cc;margin-top:1.6rem}
+.lw-nur-finger{display:none}
+@media (hover:none){.lw-nur-maus{display:none}.lw-nur-finger{display:inline}}
+/* Sprungleiste am rechten Rand */
+html.lw-3d .lw-sprung{display:block;position:fixed;right:clamp(.7rem,2vw,1.8rem);top:50%;transform:translateY(-50%);z-index:4}
+.lw-sprung ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem;justify-items:end}
+.lw-sprung button{display:flex;align-items:center;gap:.8rem;background:none;border:0;padding:.55rem .3rem;color:#fff;cursor:pointer;font:600 .78rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.lw-sprung button span{opacity:0;transform:translateX(.5rem);transition:opacity .25s,transform .25s;white-space:nowrap;text-shadow:0 0 1rem #000}
+.lw-sprung button:after{content:"";display:block;width:1.3rem;height:1px;background:rgba(255,255,255,.4);transition:width .3s,background-color .3s,height .3s}
+.lw-sprung button:hover span,.lw-sprung button:focus-visible span{opacity:1;transform:none}
+.lw-sprung button[aria-current="true"]:after{width:2.6rem;background:#fff;height:2px}
+.lw-sprung button:hover:after{background:#fff}
+@media (max-width:860px){
+  html.lw-3d .lw-st,html.lw-3d .lw-st.lw-werk,html.lw-3d .lw-st.lw-auftakt{align-items:flex-end;padding:0 1.25rem clamp(2.6rem,9vh,5rem)}
+  html.lw-3d .lw-st.lw-schluss{padding-bottom:max(9vh,8.5rem)}
+  html.lw-3d .lw-st:before{content:"";position:absolute;left:0;right:0;bottom:0;height:62vh;background:linear-gradient(180deg,transparent,rgba(3,4,7,.82) 62%,rgba(3,4,7,.94));z-index:-1}
+  html.lw-3d .lw-text,html.lw-3d .lw-werk .lw-text{max-width:none}
+  .lw-sprung button span{display:none}
+  .lw-sprung button{padding:.5rem .2rem}
+  .lw-sprung button:after{width:.8rem}.lw-sprung button[aria-current="true"]:after{width:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){html.lw-3d .lw-scroll i{animation:none}}
+html.kontrast .lw-text p,html.kontrast .lw-ober,html.kontrast .lw p.lw-nr{color:#fff}
