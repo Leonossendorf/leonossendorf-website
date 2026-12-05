@@ -1,0 +1,48 @@
+/* Lichtwerk, Konzept A „Punkt für Punkt“ (/lichtwerk/a/, Lumen 05.12.2026): nur das, was dieses Konzept anders gestaltet.
+   Die gemeinsame Gestaltung steht in lichtwerk.css (dort nichts ändern). Handschrift von A: genau wie ein Bauplan. Feine weiße Hilfslinien,
+   kleine klare Beschriftungen, ruhige Sätze in einer Zeile. Stand: ganze Strecke gebaut (Bau 1: Auftakt bis Linie; Bau 2: Wörter der Farben). */
+
+/* ---------- Auftakt: der Leitsatz allein in der Mitte; sein Schlusspunkt wird zum Funken ---------- */
+html.lw-3d .lw-k-a .lw-st.lw-auftakt{align-items:center;justify-content:center;text-align:center;padding:0 var(--lw-rand) 5vh}
+html.lw-3d .lw-k-a .lw-auftakt .lw-text{max-width:none;display:flex;flex-direction:column;align-items:center}
+html.lw-3d .lw-k-a .lw-auftakt .lw-start{justify-content:center}
+/* --lw-weg (0 bis 1, vom 3D-Teil gesetzt): Beim Scrollen verlöschen die Buchstaben in Leserichtung, als flösse ihr Licht in den Schlusspunkt */
+html.lw-3d .lw-k-a .lw-auftakt h1{-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--lw-weg,0)*140% - 40%),#000 calc(var(--lw-weg,0)*140%));mask-image:linear-gradient(90deg,transparent calc(var(--lw-weg,0)*140% - 40%),#000 calc(var(--lw-weg,0)*140%))}
+html.lw-3d .lw-k-a .lw-auftakt .lw-ober,html.lw-3d:not(.lw-gewaehlt) .lw-k-a .lw-auftakt .lw-start{opacity:calc(1 - var(--lw-fort,0));transition:none}
+/* Der Schlusspunkt als eigene runde Fläche (so lässt er sich genau messen); er ist eine Spur heller als die Schrift und atmet langsam */
+html.lw-3d .lw-k-a .lw-satzpunkt{display:inline-block;width:.132em;height:.132em;margin-left:.03em;border-radius:50%;background:#fff;color:transparent;overflow:hidden;vertical-align:baseline;box-shadow:0 0 .2em rgba(255,255,255,.5);animation:lwa-atem 4s ease-in-out infinite;user-select:none}
+@keyframes lwa-atem{50%{background:#d5d9e4;box-shadow:0 0 .08em rgba(255,255,255,.2)}}
+
+/* ---------- Sätze: ruhig, eine Zeile, unten in der Mitte; das Geschehen gehört in die Mitte darüber ---------- */
+html.lw-3d .lw-k-a .lw-zeile .lw-text{max-width:min(64rem,90vw)}
+html.lw-3d .lw-k-a .lw-zeile h2{font-size:clamp(2rem,3.9vw,3.7rem)}
+html.lw-3d .lw-k-a .lw-bruch h2{font-size:clamp(2.4rem,5vw,4.8rem)}
+/* kleine Zeile unter dem Satz */
+html.lw-3d .lw-k-a .lw-klein-zeile{font:400 clamp(.98rem,1.2vw,1.14rem)/1.4 var(--sans);letter-spacing:.02em;color:#b9c0d2;margin:.85rem 0 0}
+
+/* ---------- Schilder im Raum ---------- */
+/* Wünsche: klein und weiß an ihrem Punkt, das Stichwort eine Spur heller; ein haarfeiner Strich führt vom Punkt zum Wort */
+.lw-k-a .lw-schild.lw-wunsch{font:400 clamp(.86rem,1.02vw,1rem)/1.2 var(--sans);letter-spacing:.015em;color:rgba(206,213,230,.84)}
+.lw-k-a .lw-wunsch em{display:inline;font-style:normal;color:#fff}
+.lw-k-a .lw-schild:is(.lw-nach-rechts,.lw-marke){padding-left:1.75rem}
+.lw-k-a .lw-schild.lw-nach-links{padding-right:1.75rem}
+.lw-k-a .lw-schild:is(.lw-nach-rechts,.lw-nach-links,.lw-marke):before{content:"";position:absolute;top:50%;width:1.3rem;height:1px}
+.lw-k-a .lw-schild:is(.lw-nach-rechts,.lw-marke):before{left:0;background:linear-gradient(90deg,rgba(255,255,255,.6),rgba(255,255,255,.14))}
+.lw-k-a .lw-schild.lw-nach-links:before{right:0;background:linear-gradient(270deg,rgba(255,255,255,.6),rgba(255,255,255,.14))}
+/* Beschriftung am Funken: wie eine Maßangabe */
+.lw-k-a .lw-schild.lw-marke{font:600 .7rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#b3bace}
+/* am Handy steht die Beschriftung mittig unter dem Funken, ohne Strich */
+.lw-k-a .lw-schild.lw-marke.lw-mittig{padding-left:0}
+.lw-k-a .lw-schild.lw-marke.lw-mittig:before{display:none}
+
+/* Wörter der Farben: ein Wort je Farbe mit einem Hauch dieser Farbe (--lw-f); darunter, sobald die Farbe in ihrer Bahn ankommt, ihr Platz auf der Website */
+.lw-k-a .lw-schild.lw-farbe{font:500 clamp(.98rem,1.14vw,1.1rem)/1.15 var(--sans);letter-spacing:.04em;color:var(--lw-f,#fff)}
+.lw-k-a .lw-farbe b{font-weight:500}
+.lw-k-a .lw-farbe i{position:absolute;left:50%;top:calc(100% + .3rem);transform:translateX(-50%);font:400 .82rem/1.2 var(--sans);font-style:normal;letter-spacing:.02em;color:#c6ccdb;white-space:nowrap;opacity:0}
+
+@media (max-width:860px){
+  html.lw-3d .lw-k-a .lw-st.lw-auftakt{padding:0 1.25rem 4vh}
+  .lw-k-a .lw-schild.lw-wunsch{font-size:.84rem}
+  .lw-k-a .lw-schild.lw-marke{font-size:.64rem;letter-spacing:.18em}
+}
+@media (prefers-reduced-motion:reduce){html.lw-3d .lw-k-a .lw-satzpunkt{animation:none}}

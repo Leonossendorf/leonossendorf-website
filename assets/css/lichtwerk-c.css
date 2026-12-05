@@ -1,0 +1,50 @@
+/* Lichtwerk, Konzept C „Einklang“ (/lichtwerk/c/): nur das, was dieses Konzept anders gestaltet. Die gemeinsame Gestaltung steht in lichtwerk.css (dort nichts ändern).
+   Handschrift von C: leicht und einladend, wie Notizen am Rand einer Partitur.
+   - Wünsche: kleine kursive Zeilen im Raum, mit einem haarfeinen Strich zu ihrem Punkt.
+   - Namen der Farben: klein, gesperrt, in der Farbe ihres Bands, mit einem haarfeinen Strich in derselben Farbe (wie die Bezeichnung einer Stimme).
+   - Der eine Hinweis zum Mitspielen: zwei kurze kursive Zeilen links neben den Saiten (am Handy mittig darunter).
+   Stand 05.12.2026 (Bau 2, ganze Strecke): kleine Zeile unter dem Satz, Plätze der Sätze „farben“ (links) und „richtung“ (rechts) am Computer,
+   Liste der ruhigen Fassung, Auftakt (der Leitsatz verblasst von links nach rechts), Schilder. */
+
+/* Kleine Zeile unter dem großen Satz */
+.lw-unter{font:400 clamp(1.05rem,1.3vw,1.25rem)/1.5 var(--sans);color:#c3c8d6;margin:1rem 0 0}
+html.lw-3d .lw-zeile .lw-unter{font-size:clamp(1rem,1.15vw,1.15rem);color:#b9c0d2;margin-top:.9rem;letter-spacing:.01em}
+/* Der Satz weicht dem Geschehen aus: Der Fächer läuft nach rechts unten (Satz links), die Farben lenken links beginnend ein (Satz rechts). Am Handy bleibt er unten in der Mitte. */
+@media (min-width:861px){
+  html.lw-3d .lw-st.lw-zeile.lw-nach-links{justify-content:flex-start;text-align:left}
+  html.lw-3d .lw-st.lw-zeile.lw-nach-rechts{justify-content:flex-end;text-align:right}
+  html.lw-3d .lw-zeile:is(.lw-nach-links,.lw-nach-rechts) .lw-text{max-width:min(31rem,40vw)}
+  html.lw-3d .lw-zeile:is(.lw-nach-links,.lw-nach-rechts) h2{font-size:clamp(2.1rem,4.2vw,4rem)}
+}
+/* Ruhige Fassung: Wünsche und Namen der Farben als kurze Zeile */
+.lw-liste{font:italic 400 clamp(1.05rem,1.3vw,1.2rem)/1.6 var(--serif);color:#aeb6cc;margin:1.1rem 0 0;max-width:34rem}
+
+/* ---------- Auftakt: Der Leitsatz steht kurz allein, mittig. Beim Scrollen verblasst er als Ganzes, weich und leicht unscharf, als vergehe er im Dunkeln
+   (--lw-weg setzt der 3D-Teil); danach entzündet sich im Dunkeln der Funke. Bewusst anders als A (Buchstaben verlöschen bis zum Schlusspunkt) und B (Satz zieht nach oben weg). ---------- */
+html.lw-3d .lw-st.lw-auftakt{align-items:center;justify-content:center;text-align:center;padding:0 var(--lw-rand) clamp(1rem,5vh,3.5rem);transform:none}
+html.lw-3d .lw-auftakt .lw-text{max-width:min(62rem,92vw);text-shadow:none}
+html.lw-3d .lw-auftakt h1{margin:0 auto;opacity:calc(1 - var(--lw-weg,0));filter:blur(calc(var(--lw-weg,0)*6px));transform:scale(calc(1 + var(--lw-weg,0)*.035))}
+html.lw-3d .lw-auftakt .lw-ober{opacity:calc(1 - var(--lw-weg,0)*4)}
+html.lw-3d .lw-auftakt .lw-start{justify-content:center}
+html.lw-3d:not(.lw-gewaehlt) .lw-auftakt .lw-start{opacity:calc(1 - var(--lw-weg,0)*4);transition:none}
+
+/* ---------- Schilder im Raum: Wünsche ---------- */
+.lw-schild.lw-wunsch{display:flex;align-items:center;gap:.6em;font:italic 400 clamp(1.08rem,1.4vw,1.34rem)/1.2 var(--serif);letter-spacing:.005em;color:#eef0f7}
+.lw-wunsch:before,.lw-wunsch.lw-links:after{content:"";flex:none;width:1.5em;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.12))}
+.lw-wunsch.lw-links:before{display:none}
+.lw-wunsch.lw-links:after{background:linear-gradient(270deg,rgba(255,255,255,.55),rgba(255,255,255,.12))}
+.lw-wunsch.lw-mittig:before,.lw-wunsch.lw-mittig:after{display:none}
+@media (max-width:860px){.lw-schild.lw-wunsch{font-size:1.02rem}}
+/* Mittig unter dem Punkt (Handy hochkant): in zwei kurzen Zeilen, damit das Schild neben dem Funken und der Linie Platz hat */
+.lw-schild.lw-wunsch.lw-mittig{display:block;white-space:normal;width:max-content;max-width:9.6em;text-align:center}
+
+/* ---------- Schilder im Raum: Namen der Farben (die Farbe setzt der 3D-Teil je Band) ---------- */
+.lw-schild.lw-farbe{display:flex;align-items:center;gap:.7em;font:600 clamp(.92rem,1.06vw,1.04rem)/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-shadow:0 0 1rem rgba(1,1,2,1),0 0 .3rem rgba(1,1,2,.95)}
+.lw-farbe:before{content:"";flex:none;width:1.9em;height:1px;background:currentColor;opacity:.75}
+.lw-farbe.lw-unten{flex-direction:column;gap:.55em}
+.lw-farbe.lw-unten:before{width:1px;height:1.1em}
+@media (max-width:860px){.lw-schild.lw-farbe{font-size:.92rem;letter-spacing:.16em}.lw-farbe:before{width:1.2em}}
+
+/* ---------- Der eine Hinweis zum Mitspielen ---------- */
+.lw-schild.lw-mitspielen{font:italic 400 clamp(1.05rem,1.3vw,1.24rem)/1.3 var(--serif);color:#e9ecf5;text-align:right;white-space:nowrap}
+.lw-mitspielen.lw-mittig{text-align:center}

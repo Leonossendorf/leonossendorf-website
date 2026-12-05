@@ -192,3 +192,35 @@ html.lw-3d .lw-schluss .lw-text{max-height:calc(100svh - 11rem);box-shadow:0 0 0
 html.lw-3d .lw-zeile .lw-text,html.lw-3d .lw-werk .lw-text{position:relative}
 html.lw-3d .lw-zeile .lw-text:before,html.lw-3d .lw-werk .lw-text:before{content:"";position:absolute;inset:-2.2rem -4.5rem;z-index:-1;background:radial-gradient(closest-side,rgba(1,1,2,.72),rgba(1,1,2,.45) 55%,transparent);pointer-events:none}
 .lw-form :is(input[type=text],input[type=email],input[type=tel],textarea){background-color:rgba(255,255,255,.085);border-bottom-color:rgba(255,255,255,.5)}
+
+/* ---------- 05.12.2026: Gemeinsames der Konzepte A, B, C (tools/seiten_lichtwerk_k.py). Die Konzepte gestalten sich selbst in lichtwerk-a.css, -b.css, -c.css. ---------- */
+/* Umschalter zum Vergleichen (nur solange Leons Wahl offen ist) */
+.lw-wahl{position:fixed;z-index:31;left:50%;top:.95rem;transform:translateX(-50%);display:flex;align-items:center;gap:.15rem;padding:.25rem .3rem .25rem .95rem;border-radius:99rem;background:rgba(6,7,11,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);font:600 .76rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#aeb6cc;white-space:nowrap}
+.lw-wahl span{margin-right:.45rem}
+.lw-wahl a{display:grid;place-items:center;min-width:2.2rem;height:2.2rem;padding:0 .7rem;border-radius:99rem;color:#fff;text-decoration:none;transition:background-color .2s,color .2s}
+.lw-wahl a:hover{background:rgba(255,255,255,.14)}
+.lw-wahl a[aria-current="page"]{background:#fff;color:#07080c}
+.lw-wahl a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lw-wahl .lw-wahl-alt{letter-spacing:.04em;text-transform:none;font-weight:500;font-size:.84rem;color:#c3c8d6;margin-left:.25rem}
+html.lw-fest .lw-wahl,html.menue-offen .lw-wahl{display:none}
+@media (max-width:860px){.lw-wahl{top:4.15rem;font-size:.7rem;padding-left:.75rem}.lw-wahl a{min-width:2rem;height:2rem;padding:0 .55rem}}
+/* Formular für Unternehmen oder Marken: Name und Unternehmen/Marke nebeneinander */
+.lw-zwei.lw-voll{align-items:start}
+.lw-zwei.lw-voll label{font:600 .95rem/1.3 var(--sans);color:#e8ebf3}
+@media (max-width:560px){.lw-zwei.lw-voll{align-items:end}.lw-zwei.lw-voll label{font-size:.9rem}html.lw-3d .lw-schluss .lw-art{font-size:.94rem;line-height:1.4}html.lw-3d .lw-form{gap:1rem}}
+/* Schilder: Wörter, die im Raum hängen (Werkzeug schild() in den Konzept-Quellen). Eigenes Aussehen je Konzept über eigene Klassen in lichtwerk-<k>.css. */
+.lw-schilder{display:none}
+html.lw-3d .lw-schilder{display:block;position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+html.lw-3d.lw-fest .lw-schilder{display:none}
+.lw-schild{position:absolute;left:0;top:0;visibility:hidden;opacity:0;white-space:nowrap;will-change:transform,opacity;font:500 clamp(.95rem,1.25vw,1.2rem)/1.25 var(--sans);letter-spacing:.01em;color:#fff;text-shadow:0 0 .9rem rgba(1,1,2,.95),0 0 .25rem rgba(1,1,2,.9)}
+/* Seitliches Wischen auf dem Touchpad neigt das Bild und darf nicht „Seite zurück“ auslösen */
+html.lw-3d,html.lw-3d body{overscroll-behavior-x:none}
+/* Nur in der ruhigen Fassung (ohne 3D) sichtbar: z. B. die Wünsche und die Namen der Farben als kurze Liste */
+html.lw-3d .lw-nur-ruhig{display:none}
+/* Konzepte A, B, C: Am oberen Rand läuft das Licht nicht hart hinter Name, Umschalter und Menü durch (Wunsch aus dem Bau, 05.12.).
+   Stärke je Konzept über --lw-oben (0 = aus), Höhe über --lw-oben-h; beides an .lw-k-a / .lw-k-b / .lw-k-c in der eigenen Datei setzbar. */
+html.lw-3d .lw[data-lw-konzept] .lw-buehne::after{content:"";position:absolute;left:0;right:0;top:0;height:var(--lw-oben-h,8rem);background:linear-gradient(#020203 0,#020203 36%,rgba(2,2,3,.45) 68%,rgba(2,2,3,0));opacity:var(--lw-oben,.85);transition:opacity .7s;pointer-events:none}
+@media (max-width:560px){html.lw-3d .lw[data-lw-konzept] .lw-buehne::after{height:var(--lw-oben-h,11.5rem);background:linear-gradient(#020203 0,#020203 52%,rgba(2,2,3,.45) 78%,rgba(2,2,3,0))}}
+/* Am Handy etwas mehr Luft über der Formularkarte, damit der Schlussfunke dort frei stehen kann (Wunsch aller drei Bau-Helfer, 05.12.).
+   Am Formular darf ein Konzept den dunklen Verlauf oben weich zurücknehmen: .lw-k-a:has(.lw-schluss.lw-da){--lw-oben:.35} in der eigenen Datei. */
+@media (max-width:860px){html.lw-3d .lw[data-lw-konzept] .lw-schluss .lw-text{max-height:calc(100svh - 10rem)}}
