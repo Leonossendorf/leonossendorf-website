@@ -153,3 +153,6 @@ html.lw-3d .lw-k-h .lw-weiter span:after{content:" ↓";letter-spacing:0}
   .lw-k-h .lw-schild.lw-versteckt{font-size:.92rem}
 }
 @media (prefers-reduced-motion:reduce){html.lw-3d .lw-k-h .lw-weiter.lw-gross{animation:none}}
+/* H 06.12. abends: ein neuer Spruch ploppt auf (kurz hell und unscharf, dann klar) */
+.lw-k-h .lw-schild.lw-versteckt.lw-plopp{animation:lwh-plopp .7s ease-out}
+@keyframes lwh-plopp{0%{filter:blur(3px) brightness(2.2)}100%{filter:none}}
