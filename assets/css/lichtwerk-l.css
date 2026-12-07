@@ -1,0 +1,187 @@
+/* Lichtwerk, Konzept L „Zündung“ (/lichtwerk/l/, Lumen 07.12.2026): Kopie der Gestaltung von H, am Ende die Änderungen von L
+   (Schilder der Umsetzungen ohne Strich neben ihrem Licht; nachgebessert: lange Sätze dort am Computer in zwei ausgewogenen Zeilen). Darunter der Kopf von H.
+   Ursprünglich: Konzept H (/lichtwerk/h/, 06.12.2026): Gestaltung von F (davor E), am Ende die Änderungen von H.
+   Ursprünglich: Konzept F (/lichtwerk/f/): Kopie der Gestaltung von E.
+   Ursprünglich: Konzept E (/lichtwerk/e/, Lumen 05.12.2026 nachmittags): Gestaltung von D, am Ende die Änderungen von E (größere Schilder, Ideenwolke, einladenderes Formular).
+   Ursprünglich: Konzept D (/lichtwerk/d/): Gestaltung von Konzept A, dazu am Ende, was D anders macht (Wunsch wird Antwort, Formular).
+   Ursprünglich: Konzept A „Punkt für Punkt“: nur das, was dieses Konzept anders gestaltet.
+   Die gemeinsame Gestaltung steht in lichtwerk.css (dort nichts ändern). Handschrift von A: genau wie ein Bauplan. Feine weiße Hilfslinien,
+   kleine klare Beschriftungen, ruhige Sätze in einer Zeile. Stand: ganze Strecke gebaut (Bau 1: Auftakt bis Linie; Bau 2: Wörter der Farben). */
+
+/* ---------- Auftakt: der Leitsatz allein in der Mitte; sein Schlusspunkt wird zum Funken ---------- */
+html.lw-3d .lw-k-l .lw-st.lw-auftakt{align-items:center;justify-content:center;text-align:center;padding:0 var(--lw-rand) 5vh}
+html.lw-3d .lw-k-l .lw-auftakt .lw-text{max-width:none;display:flex;flex-direction:column;align-items:center}
+html.lw-3d .lw-k-l .lw-auftakt .lw-start{justify-content:center}
+/* --lw-weg (0 bis 1, vom 3D-Teil gesetzt): Beim Scrollen verlöschen die Buchstaben in Leserichtung, als flösse ihr Licht in den Schlusspunkt */
+html.lw-3d .lw-k-l .lw-auftakt h1{-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--lw-weg,0)*140% - 40%),#000 calc(var(--lw-weg,0)*140%));mask-image:linear-gradient(90deg,transparent calc(var(--lw-weg,0)*140% - 40%),#000 calc(var(--lw-weg,0)*140%))}
+html.lw-3d .lw-k-l .lw-auftakt .lw-ober,html.lw-3d:not(.lw-gewaehlt) .lw-k-l .lw-auftakt .lw-start{opacity:calc(1 - var(--lw-fort,0));transition:none}
+/* Der Schlusspunkt als eigene runde Fläche (so lässt er sich genau messen); er ist eine Spur heller als die Schrift und atmet langsam */
+html.lw-3d .lw-k-l .lw-satzpunkt{display:inline-block;width:.132em;height:.132em;margin-left:.03em;border-radius:50%;background:#fff;color:transparent;overflow:hidden;vertical-align:baseline;box-shadow:0 0 .2em rgba(255,255,255,.5);animation:lwl-atem 4s ease-in-out infinite;user-select:none}
+@keyframes lwl-atem{50%{background:#d5d9e4;box-shadow:0 0 .08em rgba(255,255,255,.2)}}
+
+/* ---------- Sätze: ruhig, eine Zeile, unten in der Mitte; das Geschehen gehört in die Mitte darüber ---------- */
+html.lw-3d .lw-k-l .lw-zeile .lw-text{max-width:min(64rem,90vw)}
+html.lw-3d .lw-k-l .lw-zeile h2{font-size:clamp(2rem,3.9vw,3.7rem)}
+html.lw-3d .lw-k-l .lw-bruch h2{font-size:clamp(2.4rem,5vw,4.8rem)}
+/* kleine Zeile unter dem Satz */
+html.lw-3d .lw-k-l .lw-klein-zeile{font:400 clamp(.98rem,1.2vw,1.14rem)/1.4 var(--sans);letter-spacing:.02em;color:#b9c0d2;margin:.85rem 0 0}
+
+/* ---------- Schilder im Raum ---------- */
+/* Wünsche: klein und weiß an ihrem Punkt, das Stichwort eine Spur heller; ein haarfeiner Strich führt vom Punkt zum Wort */
+.lw-k-l .lw-schild.lw-wunsch{font:400 clamp(.86rem,1.02vw,1rem)/1.2 var(--sans);letter-spacing:.015em;color:rgba(206,213,230,.84)}
+.lw-k-l .lw-wunsch em{display:inline;font-style:normal;color:#fff}
+.lw-k-l .lw-schild:is(.lw-nach-rechts,.lw-marke){padding-left:1.75rem}
+.lw-k-l .lw-schild.lw-nach-links{padding-right:1.75rem}
+.lw-k-l .lw-schild:is(.lw-nach-rechts,.lw-nach-links,.lw-marke):before{content:"";position:absolute;top:50%;width:1.3rem;height:1px}
+.lw-k-l .lw-schild:is(.lw-nach-rechts,.lw-marke):before{left:0;background:linear-gradient(90deg,rgba(255,255,255,.6),rgba(255,255,255,.14))}
+.lw-k-l .lw-schild.lw-nach-links:before{right:0;background:linear-gradient(270deg,rgba(255,255,255,.6),rgba(255,255,255,.14))}
+/* Beschriftung am Funken: wie eine Maßangabe */
+.lw-k-l .lw-schild.lw-marke{font:600 .7rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#b3bace}
+/* am Handy steht die Beschriftung mittig unter dem Funken, ohne Strich */
+.lw-k-l .lw-schild.lw-marke.lw-mittig{padding-left:0}
+.lw-k-l .lw-schild.lw-marke.lw-mittig:before{display:none}
+
+/* Wörter der Farben: ein Wort je Farbe mit einem Hauch dieser Farbe (--lw-f); darunter, sobald die Farbe in ihrer Bahn ankommt, ihr Platz auf der Website */
+.lw-k-l .lw-schild.lw-farbe{font:500 clamp(.98rem,1.14vw,1.1rem)/1.15 var(--sans);letter-spacing:.04em;color:var(--lw-f,#fff)}
+.lw-k-l .lw-farbe b{font-weight:500}
+.lw-k-l .lw-farbe i{position:absolute;left:50%;top:calc(100% + .3rem);transform:translateX(-50%);font:400 .82rem/1.2 var(--sans);font-style:normal;letter-spacing:.02em;color:#c6ccdb;white-space:nowrap;opacity:0}
+
+@media (max-width:860px){
+  html.lw-3d .lw-k-l .lw-st.lw-auftakt{padding:0 1.25rem 4vh}
+  .lw-k-l .lw-schild.lw-wunsch{font-size:.84rem}
+  .lw-k-l .lw-schild.lw-marke{font-size:.64rem;letter-spacing:.18em}
+}
+@media (prefers-reduced-motion:reduce){html.lw-3d .lw-k-l .lw-satzpunkt{animation:none}}
+
+/* ---------- D: An der Linie wird aus dem Wunsch meine Antwort ----------
+   Beide Sätze liegen übereinander in derselben Zelle (das Schild ist so breit wie der längere und springt nicht). --lw-w (0 bis 1) setzt der 3D-Teil. */
+.lw-k-l .lw-schild.lw-paar{display:inline-grid;justify-items:start}
+.lw-k-l .lw-schild.lw-paar.lw-nach-links{justify-items:end;text-align:right}
+.lw-k-l .lw-paar>span{grid-area:1/1;white-space:nowrap}
+.lw-k-l .lw-paar .lw-roh{opacity:calc(1 - var(--lw-w,0));transform:translateY(calc(var(--lw-w,0) * -.45em))}
+.lw-k-l .lw-paar .lw-konkret{opacity:var(--lw-w,0);transform:translateY(calc((1 - var(--lw-w,0)) * .45em));color:#fff;font-weight:500}
+@media (max-width:860px){.lw-k-l .lw-schild.lw-paar{justify-items:center;text-align:center}.lw-k-l .lw-paar>span{white-space:normal;max-width:15.5rem}}
+
+/* ---------- D: Formular, edel und persönlich (Leon 05.12.: „sieht etwas unclean aus, so rummelig ... Es soll edel und persönlich aussehen“) ----------
+   Nur Linien statt Kästen, alle kurzen Felder gleich gebaut und gleich hoch, ein ruhiges Raster, ein Gruß mit Namen. */
+html.lw-3d .lw-k-l .lw-schluss .lw-text{max-width:min(62rem,92vw)}
+.lw-form-d .lw-links h2{font-size:clamp(2.2rem,3.6vw,3.4rem)}
+.lw-form-d .lw-links .lw-art{color:#cdd3e1;max-width:24rem}
+.lw-form-d .lw-gruss{font:400 .78rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#8d96ad;margin:.2rem 0 0;display:flex;align-items:center;gap:.8rem}
+.lw-form-d .lw-gruss:before{content:"";width:2.2rem;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,.55))}
+.lw-form-d .lw-rechts{gap:1.5rem}
+.lw-form-d .lw-raster{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 1.6rem;align-items:end}
+.lw-form-d .lw-kontakt{border:0;padding:0;margin:0;min-width:0}
+.lw-form-d label{font:500 .74rem/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#9aa3b9;white-space:nowrap;margin:0 0 .5rem}
+.lw-form-d label .lw-hilfe{letter-spacing:.04em;text-transform:none;font-size:.82rem}
+.lw-form-d :is(input[type=text],input[type=email],input[type=tel],textarea){height:2.9rem;background-color:transparent;border-radius:0;padding:.45rem 0 .5rem;font-size:1.12rem;border-bottom:1px solid rgba(255,255,255,.3)}
+.lw-form-d textarea{height:auto;min-height:3.2rem;resize:none}
+.lw-form-d :is(input,textarea):hover{background-color:transparent;border-bottom-color:rgba(255,255,255,.55)}
+.lw-form-d :is(input[type=text],input[type=email],input[type=tel],textarea):focus{background-color:transparent}
+.lw-form-d textarea::placeholder{color:rgba(205,211,225,.42);font-style:italic}
+.lw-form-d .lw-hinweis{font:400 .84rem/1.35 var(--sans);color:#8d96ad;margin:.6rem 0 0}
+.lw-form-d .lw-absenden{margin-top:.5rem}
+/* am Handy: zwei Felder nebeneinander wie am Computer (sonst passt das Formular nicht auf einen Bildschirm), Beschriftung klein und ohne Sperrung, damit sie in eine Zeile passt */
+@media (max-width:560px){
+  .lw-form-d .lw-raster{gap:1rem .9rem}
+  .lw-form-d .lw-rechts{gap:1rem}
+  .lw-form-d .lw-gruss{display:none}
+  .lw-form-d label{font-size:.8rem;letter-spacing:0;text-transform:none;color:#aab2c6;margin-bottom:.25rem}
+  .lw-form-d :is(input[type=text],input[type=email],input[type=tel]){height:2.5rem;font-size:1rem}
+  .lw-form-d textarea{min-height:2.7rem}
+  .lw-form-d .lw-hinweis{font-size:.78rem;margin-top:.45rem}
+}
+/* Wörter an der Linie: ein dunkler Schatten hält sie lesbar, wo sie über der hellen Linie stehen */
+.lw-k-l .lw-schild.lw-paar{text-shadow:0 0 .6em #000,0 0 1.2em #000}
+
+/* ================= E ================= */
+/* größere Schilder (Leon 05.12.: „Text wie erste idee müssen etwas größer“) */
+.lw-k-l .lw-schild.lw-marke{font-size:.9rem;letter-spacing:.2em}
+.lw-k-l .lw-schild.lw-wunsch{font-size:clamp(1.02rem,1.22vw,1.18rem)}
+.lw-k-l .lw-schild.lw-antwort{color:#fff;font-weight:500}
+/* versteckte Wünsche der Ideenwolke: hell, mit einem Hauch Licht */
+.lw-k-l .lw-schild.lw-versteckt{color:#fff;text-shadow:0 0 .8em rgba(0,0,0,.9),0 0 1.6em rgba(150,190,255,.35)}
+@media (max-width:860px){
+  .lw-k-l .lw-schild.lw-wunsch{font-size:.96rem}
+  .lw-k-l .lw-schild.lw-marke{font-size:.78rem;letter-spacing:.16em}
+}
+
+/* Formular, einladender (Leon 05.12.: „Das kontaktformular soll einladender aussehen“): Felder als weiche, helle Flächen statt bloßer Linien,
+   Beschriftungen als Fragen in normaler Schrift, die Hervorhebung im Titel in den Farben des Lichts, ein großes Feld für Ideen, ein warmer Schein um die Karte. */
+html.lw-3d .lw-k-l .lw-schluss .lw-text{box-shadow:0 0 0 1px rgba(0,0,0,.4),0 -1.5rem 5rem -2rem rgba(255,255,255,.22),0 2rem 6rem -2.5rem rgba(140,120,255,.4)}
+.lw-form-e .lw-links h2 em{background:linear-gradient(95deg,#ff8a6a 0%,#ffd36b 28%,#7cf0a8 52%,#6cc4ff 74%,#b496ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.lw-form-e label{font:500 .95rem/1.3 var(--sans);letter-spacing:0;text-transform:none;color:#e4e8f1;margin:0 0 .45rem}
+.lw-form-e :is(input[type=text],input[type=email],input[type=tel],textarea){height:3.1rem;padding:.7rem .95rem;background-color:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.13);border-radius:.8rem;font-size:1.06rem;transition:border-color .2s,background-color .2s,box-shadow .3s}
+.lw-form-e textarea{height:auto;min-height:6.2rem;line-height:1.45}
+.lw-form-e :is(input,textarea):hover{background-color:rgba(255,255,255,.09);border-color:rgba(255,255,255,.24)}
+.lw-form-e :is(input[type=text],input[type=email],input[type=tel],textarea):focus{background-color:rgba(255,255,255,.1);border-color:rgba(255,255,255,.55);box-shadow:0 0 0 3px rgba(140,170,255,.16),0 .8rem 2rem -1rem rgba(140,170,255,.55);background-image:none}
+.lw-form-e :is(input[type=text],input[type=email],input[type=tel],textarea):not(:placeholder-shown):not(:focus){border-color:rgba(255,255,255,.4)}
+.lw-form-e textarea::placeholder{color:rgba(225,230,240,.45);font-style:normal}
+.lw-form-e .lw-raster{gap:1.2rem 1rem}
+.lw-form-e .lw-rechts{gap:1.25rem}
+.lw-form-e .knopf{box-shadow:0 0 0 1px rgba(255,255,255,.6),0 0 2.6rem -.3rem rgba(170,150,255,.65)}
+@media (max-width:560px){
+  .lw-form-e label{font-size:.86rem;margin-bottom:.3rem;color:#d4d9e5}
+  .lw-form-e :is(input[type=text],input[type=email],input[type=tel]){height:2.75rem;padding:.55rem .75rem;font-size:1rem;border-radius:.65rem}
+  .lw-form-e textarea{min-height:4.4rem;padding:.6rem .75rem}
+  .lw-form-e .lw-raster{gap:.9rem .7rem}
+  .lw-form-e .lw-rechts{gap:.95rem}
+}
+
+/* ================= H ================= */
+/* Die Sätze der Geschichte größer und auffälliger als die Sprüche der Wolke (Leon 05.12.: „Manche lesen die aufploppenden sprüche und nicht den main story text“) */
+html.lw-3d .lw-k-l .lw-zeile h2{font-size:clamp(2.6rem,5.4vw,5.4rem);text-shadow:0 0 2.4rem rgba(0,0,0,.9),0 0 1.2rem rgba(150,180,255,.18)}
+html.lw-3d .lw-k-l .lw-zeile .lw-text{max-width:min(72rem,92vw)}
+html.lw-3d .lw-k-l .lw-klein-zeile{font-size:clamp(1.05rem,1.35vw,1.3rem);color:#cfd5e4}
+/* Schlüsselwort bleibt stehen: der Rest verblasst zuerst (--lw-rest), das Wort leuchtet dabei auf (--lw-glanz), beides setzt der 3D-Teil */
+.lw-k-l .lw-rest{opacity:var(--lw-rest,1)}
+.lw-k-l .lw-bleibt{display:inline-block;transform:scale(calc(1 + var(--lw-glanz,0) * .07));text-shadow:0 0 calc(var(--lw-glanz,0) * 1.6em) rgba(255,248,235,.95),0 0 calc(var(--lw-glanz,0) * .5em) #fff}
+/* Sprüche der Wolke: zurückhaltender als die Geschichte */
+.lw-k-l .lw-schild.lw-versteckt{font-size:clamp(.95rem,1.08vw,1.06rem);color:rgba(236,240,250,.9)}
+/* Wörter der Farben: stehen unter ihrer eigenen Bahn und leuchten in ihr, ohne Striche und ohne Legende */
+.lw-k-l .lw-schild.lw-farbe{font-size:clamp(1.05rem,1.3vw,1.25rem);letter-spacing:.03em}
+.lw-k-l .lw-farbe b{text-shadow:0 0 .9em var(--lw-f),0 0 .25em rgba(0,0,0,.8)}
+.lw-k-l .lw-farbe i{font-size:.9rem;color:#dfe4ef}
+.lw-k-l .lw-farbe.lw-leit b{font-size:1.25em}
+.lw-k-l .lw-farbe.lw-leit i{font-size:1rem;color:#fff}
+/* Hinweis zum Scrollen deutlicher: größer, mit Pfeil, der nach unten zieht */
+html.lw-3d .lw-k-l .lw-weiter{font-size:.86rem;gap:1rem;background:rgba(4,5,9,.55);padding:.55rem 1.1rem .55rem .7rem;border:1px solid rgba(255,255,255,.18);border-radius:99rem;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+html.lw-3d .lw-k-l .lw-weiter.lw-gross{font-size:.95rem;border-color:rgba(255,255,255,.4);animation:lwl-zieh 1.8s ease-in-out infinite}
+html.lw-3d .lw-k-l .lw-weiter span:after{content:" ↓";letter-spacing:0}
+@keyframes lwl-zieh{50%{transform:translate(-50%,.35rem)}}
+@media (max-width:860px){
+  html.lw-3d .lw-k-l .lw-zeile h2{font-size:clamp(2.25rem,9vw,3rem)}
+  html.lw-3d .lw-k-l .lw-weiter{font-size:.74rem;letter-spacing:.14em}
+  .lw-k-l .lw-schild.lw-versteckt{font-size:.92rem}
+}
+@media (prefers-reduced-motion:reduce){html.lw-3d .lw-k-l .lw-weiter.lw-gross{animation:none}}
+/* H 07.12.: der große Hinweis bleibt eine Leiste in einer Zeile (vorher stand der Pfeil-Knopf darüber, und die Leiste wuchs über die kleine Zeile unter dem Satz) */
+html.lw-3d.lw-gewaehlt .lw-k-l .lw-weiter.lw-gross{flex-direction:row;bottom:clamp(.9rem,2.6vh,1.6rem)}   /* der allererste Hinweis am Auftakt bleibt wie er war */
+html.lw-3d.lw-gewaehlt .lw-k-l .lw-weiter.lw-gross i{width:1.3rem;height:2.1rem}
+/* H 06.12. abends: ein neuer Spruch ploppt auf (kurz hell und unscharf, dann klar) */
+.lw-k-l .lw-schild.lw-versteckt.lw-plopp{animation:lwl-plopp .7s ease-out}
+@keyframes lwl-plopp{0%{filter:blur(3px) brightness(2.2)}100%{filter:none}}
+
+/* ================= L ================= */
+/* Die acht Umsetzungen: Das Schild schwebt neben seinem Licht, ohne Strich (Leon zu den Strichen: „sehen zu billig aus“), etwas Abstand zum Schein des Lichts */
+.lw-k-l .lw-schild.lw-komet:before{display:none}
+.lw-k-l .lw-schild.lw-komet.lw-nach-rechts{padding-left:1.25rem}
+.lw-k-l .lw-schild.lw-komet.lw-nach-links{padding-right:1.25rem}
+.lw-k-l .lw-schild.lw-komet{text-shadow:0 0 .9rem rgba(1,1,2,.95),0 0 .3rem rgba(1,1,2,.9),0 0 2.2rem rgba(1,1,2,.7)}
+/* L nachgebessert: lange Sätze am Computer in zwei ausgewogenen Zeilen (das Schild steht erst, wenn es neben sein Licht passt; so passt es früher und steht länger) */
+@media (min-width:861px){
+  .lw-k-l .lw-schild.lw-komet{white-space:normal;max-width:19rem;text-wrap:balance;line-height:1.3}
+  .lw-k-l .lw-schild.lw-komet.lw-nach-links{text-align:right}
+}
+/* am Handy: höchstens zwei Zeilen, am Bildrand auf der Seite des Lichts (das Schild darf die Mitte mit dem Strahl nie erreichen) */
+@media (max-width:860px){
+  .lw-k-l .lw-schild.lw-komet{white-space:normal;max-width:min(10.6rem,42vw);font-size:.92rem;line-height:1.25}
+  .lw-k-l .lw-schild.lw-komet.lw-nach-rechts,.lw-k-l .lw-schild.lw-komet.lw-nach-links{padding:0}
+  .lw-k-l .lw-schild.lw-komet.lw-rand-rechts{text-align:right}
+  .lw-k-l .lw-schild.lw-komet.lw-rand-links{text-align:left}
+}
+/* aus H 07.12. nachts übernommen: In der Wolke tritt die Sprungleiste zurück und reagiert nicht auf die Maus (am Rand dreht man die Wolke; vorher klappten dort ihre Beschriftungen auf) */
+.lw-k-l .lw-sprung{transition:opacity .6s}
+html.lw-l-wolke .lw-k-l .lw-sprung{opacity:.22;pointer-events:none}
+/* aus H 07.12. nachts übernommen: am Handy steht die lange Unterzeile des Leitpfeilers in zwei Zeilen („vom Entwurf bis zum Zuhause / aus einer Hand“), so bleibt sie nah an ihrem Band */
+@media (max-width:860px){.lw-k-l .lw-farbe.lw-leit i{white-space:normal;width:12.2rem;text-align:center;line-height:1.3}}

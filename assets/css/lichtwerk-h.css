@@ -153,6 +153,16 @@ html.lw-3d .lw-k-h .lw-weiter span:after{content:" ↓";letter-spacing:0}
   .lw-k-h .lw-schild.lw-versteckt{font-size:.92rem}
 }
 @media (prefers-reduced-motion:reduce){html.lw-3d .lw-k-h .lw-weiter.lw-gross{animation:none}}
+/* H 07.12.: der große Hinweis bleibt eine Leiste in einer Zeile (vorher stand der Pfeil-Knopf darüber, und die Leiste wuchs über die kleine Zeile unter dem Satz) */
+html.lw-3d.lw-gewaehlt .lw-k-h .lw-weiter.lw-gross{flex-direction:row;bottom:clamp(.9rem,2.6vh,1.6rem)}   /* der allererste Hinweis am Auftakt bleibt wie er war */
+html.lw-3d.lw-gewaehlt .lw-k-h .lw-weiter.lw-gross i{width:1.3rem;height:2.1rem}
 /* H 06.12. abends: ein neuer Spruch ploppt auf (kurz hell und unscharf, dann klar) */
 .lw-k-h .lw-schild.lw-versteckt.lw-plopp{animation:lwh-plopp .7s ease-out}
 @keyframes lwh-plopp{0%{filter:blur(3px) brightness(2.2)}100%{filter:none}}
+/* H 07.12. nachts: In der Wolke tritt die Sprungleiste zurück und reagiert nicht auf die Maus (am Rand dreht man die Wolke; vorher klappten dort ihre Beschriftungen auf) */
+.lw-k-h .lw-sprung{transition:opacity .6s}
+html.lw-h-wolke .lw-k-h .lw-sprung{opacity:.22;pointer-events:none}
+/* H 07.12. nachts: am Handy steht die lange Unterzeile des Leitpfeilers in zwei Zeilen („vom Entwurf bis zum Zuhause / aus einer Hand“), so bleibt sie nah an ihrem Band */
+@media (max-width:860px){.lw-k-h .lw-farbe.lw-leit i{white-space:normal;width:12.2rem;text-align:center;line-height:1.3}}
+/* H 07.12. nachts: am Handy stehen die Sätze der Umsetzungen zweizeilig und mit dunklem Schatten über ihrem Lichtkörper (nie quer über dem hellen Strahl) */
+@media (max-width:860px){.lw-k-h .lw-schild.lw-antwort{white-space:normal;width:11.2rem;text-align:center;line-height:1.3;text-shadow:0 0 .6em #000,0 0 1.2em #000,0 0 .2em #000}}
