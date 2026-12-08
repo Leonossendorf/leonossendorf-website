@@ -37,7 +37,8 @@
   }
   function frei(d) { return d.getDay() === 0 || d.getDay() === 6 || feiertag(d); }
   function werktag(d) { var x = new Date(d); while (frei(x)) x = plus(x, 1); return x; }
-  /* Tage, an denen die Beispielkanzlei Termine anbietet: Werktage, aber nicht Heiligabend und Silvester */
+  function werktagZurueck(d) { var x = new Date(d); while (frei(x)) x = plus(x, -1); return x; }
+  /* Tage, an denen die Beispielkanzlei Termine und Rückrufe anbietet: Werktage, aber nicht Heiligabend und Silvester */
   function sprechtag(d) { var x = werktag(d); while ((x.getMonth() === 11 && (x.getDate() === 24 || x.getDate() === 31)) || frei(x)) x = plus(x, 1); return x; }
   /* Rechnerisches Fristende: Tag des Ereignisses plus Frist (§ 187 Abs. 1, § 188 Abs. 2 BGB; beim Bußgeldbescheid § 43 StPO i. V. m. § 46 Abs. 1 OWiG, gleiches Ergebnis);
      fällt das Ende auf einen Samstag, Sonntag oder allgemeinen Feiertag, gilt der nächste Werktag (§ 193 BGB, § 222 Abs. 2 ZPO, § 43 Abs. 2 StPO). Berücksichtigt sind nur die bundesweiten Feiertage. */
@@ -48,9 +49,12 @@
   function werktage(ab, n) { var l = [], d = sprechtag(ab); while (l.length < n) { l.push(d); d = sprechtag(plus(d, 1)); } return l; }
 
   /* Die Daten im Beispielblatt oben auf der Seite auf heute beziehen */
-  $$('[data-kz-tag]').forEach(function (el) { el.textContent = dat(plus(heute(), +el.getAttribute('data-kz-tag'))); });
-  $$('[data-kz-frist]').forEach(function (el) { var p = el.getAttribute('data-kz-frist').split(','); el.textContent = dat(fristende(plus(heute(), +p[0]), +p[1])); });
+  /* Zugang: ein Werktag vor n Tagen; Klagefrist: daraus berechnet; Terminwunsch und Rückruf: nur Tage, an denen die Beispielkanzlei arbeitet.
+     Dieselbe Rechnung steht in tools/seiten_kanzlei.py für den Stand ohne JavaScript. */
+  $$('[data-kz-zugang]').forEach(function (el) { el.textContent = dat(werktagZurueck(plus(heute(), +el.getAttribute('data-kz-zugang')))); });
+  $$('[data-kz-klagefrist]').forEach(function (el) { var p = el.getAttribute('data-kz-klagefrist').split(','); el.textContent = dat(fristende(werktagZurueck(plus(heute(), +p[0])), +p[1])); });
   $$('[data-kz-termin]').forEach(function (el) { el.textContent = dat(sprechtag(plus(heute(), +el.getAttribute('data-kz-termin')))); });
+  $$('[data-kz-rueckruf]').forEach(function (el) { el.textContent = kurz(sprechtag(plus(heute(), +el.getAttribute('data-kz-rueckruf')))); });
 
   /* ---------- Impressum, Zeile für Zeile ---------- */
   var imp = $('[data-kz-impressum]');
@@ -93,7 +97,7 @@
   ];
   var ANLASS = {
     arbeit: [
-      { w: 'kuendigung', t: 'Ich habe eine Kündigung erhalten', k: 'Kündigung erhalten', frist: { tage: 21, frage: 'Wann haben Sie die Kündigung erhalten?', was: 'Zugang', name: 'Klagefrist', norm: '§ 4 Satz 1 KSchG', satz: 'Eine Klage gegen die Kündigung muss innerhalb von drei Wochen nach Zugang der schriftlichen Kündigung beim Arbeitsgericht eingehen (§ 4 Satz 1 KSchG).' },
+      { w: 'kuendigung', t: 'Ich habe eine Kündigung erhalten', k: 'Kündigung erhalten', frist: { tage: 21, frage: 'Wann haben Sie die Kündigung erhalten?', was: 'Zugang', name: 'Klagefrist', norm: '§ 4 Satz 1 KSchG', schub: '§ 193 BGB, § 222 Abs. 2 ZPO', satz: 'Eine Klage gegen die Kündigung muss innerhalb von drei Wochen nach Zugang der schriftlichen Kündigung beim Arbeitsgericht eingehen (§ 4 Satz 1 KSchG).' },
         docs: ['Kündigungsschreiben', 'Arbeitsvertrag', 'Die letzten drei Gehaltsabrechnungen', 'Abmahnungen, falls vorhanden'] },
       { w: 'abmahnung', t: 'Ich habe eine Abmahnung erhalten', k: 'Abmahnung erhalten', docs: ['Abmahnung', 'Arbeitsvertrag', 'Schriftwechsel mit dem Arbeitgeber'] },
       { w: 'aufhebung', t: 'Mir wurde ein Aufhebungsvertrag angeboten', k: 'Aufhebungsvertrag angeboten', docs: ['Entwurf des Aufhebungsvertrags', 'Arbeitsvertrag', 'Die letzten drei Gehaltsabrechnungen'] },
@@ -114,7 +118,7 @@
       { w: 'sonst', t: 'Etwas anderes', k: 'Sonstiges', docs: ['Schriftwechsel, soweit vorhanden'] }
     ],
     erbe: [
-      { w: 'erbfall', t: 'Ein Erbfall ist eingetreten', k: 'Erbfall eingetreten', frist: { tage: 42, frage: 'Seit wann wissen Sie, dass Sie Erbin oder Erbe sind?', was: 'Kenntnis', name: 'Ausschlagungsfrist', norm: '§ 1944 Abs. 1 und 2 BGB', satz: 'Eine Erbschaft kann nur innerhalb von sechs Wochen ausgeschlagen werden. Die Frist beginnt, sobald der Erbe von dem Anfall und dem Grund der Berufung Kenntnis erlangt (§ 1944 Abs. 1 und 2 BGB).' },
+      { w: 'erbfall', t: 'Ein Erbfall ist eingetreten', k: 'Erbfall eingetreten', frist: { tage: 42, frage: 'Seit wann wissen Sie, dass Sie Erbin oder Erbe sind?', was: 'Kenntnis', name: 'Ausschlagungsfrist', norm: '§ 1944 Abs. 1 und 2 BGB', schub: '§ 193 BGB', satz: 'Eine Erbschaft kann nur innerhalb von sechs Wochen ausgeschlagen werden. Die Frist beginnt, sobald der Erbe von dem Anfall und dem Grund der Berufung Kenntnis erlangt (§ 1944 Abs. 1 und 2 BGB).' },
         docs: ['Sterbeurkunde', 'Testament oder Erbvertrag, falls vorhanden', 'Schreiben des Nachlassgerichts', 'Überblick über Vermögen und Schulden'] },
       { w: 'pflichtteil', t: 'Es geht um den Pflichtteil', k: 'Pflichtteil', docs: ['Sterbeurkunde', 'Testament mit Eröffnungsprotokoll', 'Schriftwechsel mit den Erben'] },
       { w: 'gestalten', t: 'Ich möchte ein Testament oder einen Erbvertrag aufsetzen', k: 'Testament oder Erbvertrag gestalten', weiche: true, docs: ['Angaben zu Familie und Vermögen', 'Frühere Testamente, falls vorhanden'] },
@@ -122,7 +126,7 @@
     ],
     verkehr: [
       { w: 'unfall', t: 'Ich hatte einen Unfall', k: 'Unfall', docs: ['Unfallbericht oder Mitteilung der Polizei', 'Fotos vom Unfallort und vom Schaden', 'Angaben zur Versicherung der Gegenseite', 'Kostenvoranschlag oder Gutachten, falls vorhanden'] },
-      { w: 'bussgeld', t: 'Ich habe einen Bußgeldbescheid bekommen', k: 'Bußgeldbescheid', ohneGegner: true, frist: { tage: 14, frage: 'Wann wurde der Bescheid zugestellt?', was: 'Zustellung', name: 'Einspruchsfrist', norm: '§ 67 Abs. 1 Satz 1 OWiG', satz: 'Gegen den Bußgeldbescheid kann innerhalb von zwei Wochen nach Zustellung Einspruch eingelegt werden (§ 67 Abs. 1 Satz 1 OWiG).' },
+      { w: 'bussgeld', t: 'Ich habe einen Bußgeldbescheid bekommen', k: 'Bußgeldbescheid', ohneGegner: true, frist: { tage: 14, frage: 'Wann wurde der Bescheid zugestellt?', was: 'Zustellung', name: 'Einspruchsfrist', norm: '§ 67 Abs. 1 Satz 1 OWiG', schub: '§ 43 Abs. 2 StPO, § 46 Abs. 1 OWiG', satz: 'Gegen den Bußgeldbescheid kann innerhalb von zwei Wochen nach Zustellung Einspruch eingelegt werden (§ 67 Abs. 1 Satz 1 OWiG).' },
         docs: ['Bußgeldbescheid mit dem Umschlag (Zustelldatum)', 'Anhörungsbogen, falls vorhanden'] },
       { w: 'fuehrerschein', t: 'Es geht um den Führerschein', k: 'Führerschein', ohneGegner: true, docs: ['Schreiben der Behörde', 'Führerschein'] },
       { w: 'sonst', t: 'Etwas anderes', k: 'Sonstiges', docs: ['Schriftwechsel, soweit vorhanden'] }
@@ -244,8 +248,9 @@
     if (z.weg !== 'anwalt') return null;
     if (an && an.frist && a.zugang) {
       var zu = ausIso(a.zugang); if (!zu) return null;
-      var ende = fristende(zu, an.frist.tage), rest = tageBis(ende);
-      return { zugang: zu, ende: ende, rest: rest, spec: an.frist, eilig: rest <= 10, vorbei: rest < 0 };
+      var roh = plus(zu, an.frist.tage), ende = werktag(roh), rest = tageBis(ende);
+      /* roh: der letzte Tag der Frist nach dem Kalender; verschoben: er fiel auf Samstag, Sonntag oder Feiertag, das Ende liegt deshalb auf dem nächsten Werktag */
+      return { zugang: zu, roh: roh, ende: ende, verschoben: iso(roh) !== iso(ende), rest: rest, spec: an.frist, eilig: rest <= 10, vorbei: rest < 0 };
     }
     if (a.frist === 'bald') return { eilig: true, frei: 'laut Anfrage in den nächsten sieben Tagen' };
     if (a.frist === 'spaeter') return { eilig: false, frei: 'ja, aber nicht in den nächsten sieben Tagen' };
@@ -265,7 +270,7 @@
       if (a.weiche === 'anwalt') zeile('Hinweis', 'erst anwaltliche Beratung gewünscht', 'Beurkundung später im Notariat');
       if (f && f.spec) {
         zeile(f.spec.was, dat(f.zugang));
-        zeile(f.spec.name, dat(f.ende), f.spec.norm + ', rechnerisch' + (f.vorbei ? ' · bereits abgelaufen' : ' · noch ' + f.rest + (f.rest === 1 ? ' Tag' : ' Tage')), f.vorbei ? 'abgelaufen' : f.eilig ? 'eilig' : 'Frist läuft');
+        zeile(f.spec.name, dat(f.ende), f.spec.norm + ', rechnerisch' + (f.verschoben ? ' · verschoben von ' + kurz(f.roh) + ' (' + f.spec.schub + ')' : '') + (f.vorbei ? ' · bereits abgelaufen' : ' · noch ' + f.rest + (f.rest === 1 ? ' Tag' : ' Tage')), f.vorbei ? 'abgelaufen' : f.eilig ? 'eilig' : 'Frist läuft');
       } else if (f && f.frei) zeile('Frist', f.frei, '', f.eilig ? 'eilig' : '');
       if (a.gegner !== undefined) zeile('Gegenseite', a.gegner || 'noch nicht bekannt', a.gegner ? 'Kollisionsprüfung offen' : 'im Rückruf erfragen');
       if (a.rsv) zeile('Rechtsschutz', a.rsv === 'ja' ? 'ja' : a.rsv === 'nein' ? 'nein' : 'unklar', a.rsv === 'ja' ? 'Deckungsanfrage vorbereiten' : a.rsv === 'nein' ? 'Kosten der Erstberatung vorab nennen' : '');
@@ -303,7 +308,6 @@
     }
     return r;
   }
-  function werktagZurueck(d) { var x = new Date(d); while (frei(x)) x = plus(x, -1); return x; }
 
   var alteZeilen = {}, eingangStand = null;
   function zeichneEingang() {
@@ -344,7 +348,9 @@
     var f = frist(); if (!f || !f.spec) return '';
     var kopfzeile = f.vorbei ? 'Die Frist ist rechnerisch am ' + dat(f.ende) + ' abgelaufen.' : 'Rechnerisches Fristende: ' + dat(f.ende) + (f.rest === 0 ? ' (heute)' : ', also in ' + f.rest + (f.rest === 1 ? ' Tag' : ' Tagen')) + '.';
     var folge = f.vorbei ? 'Bitte rufen Sie die Kanzlei noch heute an. Ob die Frist tatsächlich versäumt ist, prüft die Kanzlei.' : f.eilig ? 'Ihre Anfrage wird als eilig markiert. Die Kanzlei meldet sich bevorzugt.' : 'Die Kanzlei sieht die Frist auf einen Blick.';
-    return '<div class="kz-frist' + (f.eilig || f.vorbei ? ' eilig' : '') + '" role="status"><b>' + esc(kopfzeile) + '</b><p>' + esc(f.spec.satz) + '</p><p>' + esc(folge) + '</p><small>Regionale Feiertage sind nicht berücksichtigt. Maßgeblich ist die Prüfung durch die Kanzlei.</small></div>';
+    /* Fiel der letzte Tag der Frist auf Samstag, Sonntag oder Feiertag, sagt der Kasten das dazu, damit das spätere Datum nachvollziehbar ist */
+    var schub = f.verschoben ? '<p>' + esc('Der letzte Tag der Frist fiele auf ' + (feiertag(f.roh) ? 'einen Feiertag' : f.roh.getDay() === 6 ? 'einen Samstag' : 'einen Sonntag') + ' (' + dat(f.roh) + '). Die Frist endet deshalb erst mit Ablauf des nächsten Werktags (' + f.spec.schub + ').') + '</p>' : '';
+    return '<div class="kz-frist' + (f.eilig || f.vorbei ? ' eilig' : '') + '" role="status"><b>' + esc(kopfzeile) + '</b><p>' + esc(f.spec.satz) + '</p>' + schub + '<p>' + esc(folge) + '</p><small>Regionale Feiertage sind nicht berücksichtigt. Maßgeblich ist die Prüfung durch die Kanzlei.</small></div>';
   }
 
   function zeichneSchritt() {
