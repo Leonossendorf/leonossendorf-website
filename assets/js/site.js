@@ -42,7 +42,9 @@
   document.addEventListener('visibilitychange', sichern);
   function dauer(ms) { var s = Math.round(ms / 1000); return s < 60 ? s + ' Sek' : (s < 3600 ? Math.floor(s / 60) + ':' + zwei(s % 60) + ' Min' : Math.floor(s / 3600) + ':' + zwei(Math.floor(s % 3600 / 60)) + ' Std'); }
   function zusammenhang() {
-    var z = ['--- Zusammenhang ---', 'Anfrage von: ' + location.pathname + ' („' + document.title + '“)'];
+    /* 08.12. (Leon): Seiten stehen in der Mail immer als ganze Adresse zum Anklicken, nie nur als Pfad */
+    var voll = function (p) { return 'https://leonossendorf.de' + p; };
+    var z = ['--- Zusammenhang ---', 'Anfrage von: ' + voll(location.pathname) + ' („' + document.title + '“)'];
     var her = spur.anzeige ? 'Google-Anzeige' : (spur.k.source ? 'Kampagne' : (spur.ref ? 'Verweis von ' + spur.ref : 'direkt aufgerufen (Link aus Brief oder Mail, Lesezeichen oder eingetippt)'));
     var kk = Object.keys(spur.k).map(function (n) { return n + '=' + spur.k[n]; }).join(', ');
     if (kk) her += ' (' + kk + ')';
@@ -50,9 +52,9 @@
     if (klickJetzt && mStand() === 'ja') spur.klick = klickJetzt;
     if (spur.klick || klickJetzt) her += '\nKlick-Kennung der Anzeige: ' + (spur.klick || klickJetzt);
     z.push('Gekommen über: ' + her);
-    z.push('Erste Seite: ' + spur.lande + ' · Besuch seit ' + dauer(Date.now() - spur.start));
+    z.push('Erste Seite: ' + voll(spur.lande) + ' · Besuch seit ' + dauer(Date.now() - spur.start));
     z.push('Weg: ' + spur.seiten.map(function (s) {
-      return s.p + ' [' + dauer(s === jetzt ? Date.now() - s.t : (s.d || 0)) + (s.ab && s.ab.length ? '; gesehen: ' + s.ab.join(', ') : '') + ']';
+      return voll(s.p) + ' [' + dauer(s === jetzt ? Date.now() - s.t : (s.d || 0)) + (s.ab && s.ab.length ? '; gesehen: ' + s.ab.join(', ') : '') + ']';
     }).join(' → '));
     if (spur.dinge.length) z.push('Gemacht: ' + spur.dinge.join('; '));
     if (window.ANGEBOT_STAND) z.push('Angebot: ' + window.ANGEBOT_STAND());
