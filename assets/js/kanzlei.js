@@ -1,6 +1,7 @@
-/* leonossendorf.de/kanzlei/ – Demo „Beispielkanzlei“ (Cicero, 08.12.2026).
-   Zwei Wege: Anwaltskanzlei (geführte Erstanfrage) und Notariat (Termin vorbereiten). Jede Antwort bestimmt die nächsten Fragen
-   und wird rechts als Zeile im „Eingang im Sekretariat“ notiert. Alles läuft nur im Browser, gesendet wird nichts.
+/* Ablauf „Anfrage und Termin“ der Beispielkanzlei Varnholt Thalberg (Cicero, 08.12.2026). Läuft an zwei Stellen mit demselben Skript:
+   auf leonossendorf.de/kanzlei/ (links die Website der Kanzlei, rechts die E-Mail, die im Sekretariat ankommt) und in der Beispielkanzlei /kanzlei/demo/anfrage/.
+   Zwei Wege: anwaltliche Anfrage und Notartermin. Jede Antwort bestimmt die nächsten Fragen und wird als Zeile in der E-Mail notiert.
+   Termine: Kalender mit freien und schon vergebenen Zeiten. Alles läuft nur im Browser, gesendet wird nichts.
    Rechtsangaben (Fristen, Fundstellen) geprüft am 08.12.2026, Quellen: .lumen-bau/auftrag/kanzlei/quellen.txt
    Bewegung: nur kurze Übergänge nach einem Klick; mit „Bewegung aus“ (html.ruhig) steht alles still. */
 (function () {
@@ -40,8 +41,8 @@
   function werktagZurueck(d) { var x = new Date(d); while (frei(x)) x = plus(x, -1); return x; }
   /* Tage, an denen die Beispielkanzlei Termine und Rückrufe anbietet: Werktage, aber nicht Heiligabend und Silvester */
   function sprechtag(d) { var x = werktag(d); while ((x.getMonth() === 11 && (x.getDate() === 24 || x.getDate() === 31)) || frei(x)) x = plus(x, 1); return x; }
-  /* Rechnerisches Fristende: Tag des Ereignisses plus Frist (§ 187 Abs. 1, § 188 Abs. 2 BGB; beim Bußgeldbescheid § 43 StPO i. V. m. § 46 Abs. 1 OWiG, gleiches Ergebnis);
-     fällt das Ende auf einen Samstag, Sonntag oder allgemeinen Feiertag, gilt der nächste Werktag (§ 193 BGB, § 222 Abs. 2 ZPO, § 43 Abs. 2 StPO). Berücksichtigt sind nur die bundesweiten Feiertage. */
+  /* Rechnerisches Fristende: Tag des Ereignisses plus Frist (§ 187 Abs. 1, § 188 Abs. 2 BGB; beim Bußgeldbescheid § 43 StPO i. V. m. § 46 Abs. 1 OWiG, gleiches Ergebnis);
+     fällt das Ende auf einen Samstag, Sonntag oder allgemeinen Feiertag, gilt der nächste Werktag (§ 193 BGB, § 222 Abs. 2 ZPO, § 43 Abs. 2 StPO). Berücksichtigt sind nur die bundesweiten Feiertage. */
   function fristende(zugang, tage) { return werktag(plus(zugang, tage)); }
   function tageBis(d) { return Math.round((d - heute()) / 864e5); }
   function iso(d) { return d.getFullYear() + '-' + zwei(d.getMonth() + 1) + '-' + zwei(d.getDate()); }
@@ -55,6 +56,29 @@
   $$('[data-kz-klagefrist]').forEach(function (el) { var p = el.getAttribute('data-kz-klagefrist').split(','); el.textContent = dat(fristende(werktagZurueck(plus(heute(), +p[0])), +p[1])); });
   $$('[data-kz-termin]').forEach(function (el) { el.textContent = dat(sprechtag(plus(heute(), +el.getAttribute('data-kz-termin')))); });
   $$('[data-kz-rueckruf]').forEach(function (el) { el.textContent = kurz(sprechtag(plus(heute(), +el.getAttribute('data-kz-rueckruf')))); });
+
+  /* ---------- Handy-Rahmen, in dem die Beispielkanzlei läuft ----------
+     Der iframe entsteht erst, wenn der Rahmen ins Bild kommt, und wird auf 390 px Handy-Breite umgerechnet. Das Bild darunter bleibt Platzhalter und Ersatz ohne JavaScript. */
+  (function () {
+    var rahmen = $$('.handy.live');
+    if (!rahmen.length || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
+    function baue(f) {
+      var u = new URL(f.getAttribute('data-live'), location.href);
+      if (html.classList.contains('ruhig')) u.searchParams.set('ruhig', '1');
+      if (html.classList.contains('grosstext') || html.classList.contains('gross-schrift')) u.searchParams.set('gross', '1');
+      if (html.classList.contains('kontrast')) u.searchParams.set('kontrast', '1');
+      var r = document.createElement('div'); r.className = 'live-rahmen';
+      r.innerHTML = '<div class="live-glas"><iframe title="Beispiel-Kanzlei zum Ausprobieren: ' + esc(f.getAttribute('data-titel') || '') + '"></iframe></div>';
+      f.appendChild(r);
+      var glas = r.firstChild, i = glas.firstChild;
+      function mass() { var k = glas.clientWidth / 390; if (!k) return; i.style.width = '390px'; i.style.height = Math.round(glas.clientHeight / k) + 'px'; i.style.transform = 'scale(' + k + ')'; }
+      new ResizeObserver(mass).observe(glas); mass();
+      i.addEventListener('load', function () { f.classList.add('geladen'); });
+      i.src = u.pathname + u.search + u.hash;
+    }
+    var nah = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { nah.unobserve(e.target); baue(e.target); } }); }, { rootMargin: '300px 0px' });
+    rahmen.forEach(function (f) { nah.observe(f); });
+  })();
 
   /* ---------- Impressum, Zeile für Zeile ---------- */
   var imp = $('[data-kz-impressum]');
@@ -85,7 +109,7 @@
   if (!demo) return;
   var buehne = $('[data-kz-schritt]', demo), akte = $('[data-kz-akte]', demo), leer = $('[data-kz-leer]', demo), status = $('[data-kz-status]', demo),
       akteFuss = $('[data-kz-akte-fuss]', demo), zaehler = $('[data-kz-zaehler]', demo), balken = $('[data-kz-balken]', demo), echo = $('[data-kz-echo]', demo),
-      unter = $('[data-kz-unter]', demo), seite = $('.kz-seite', demo);
+      unter = $('[data-kz-unter]', demo), betreff = $('[data-kz-betreff]', demo), seite = $('.kz-seite', demo) || demo;
 
   var GEBIETE = [
     { w: 'arbeit', t: 'Arbeit', u: 'Kündigung, Abmahnung, Aufhebungsvertrag, Lohn', dez: 'Arbeitsrecht', gegen: 'Arbeitgeber', bsp: 'Muster Logistik GmbH' },
@@ -97,7 +121,7 @@
   ];
   var ANLASS = {
     arbeit: [
-      { w: 'kuendigung', t: 'Ich habe eine Kündigung erhalten', k: 'Kündigung erhalten', frist: { tage: 21, frage: 'Wann haben Sie die Kündigung erhalten?', was: 'Zugang', name: 'Klagefrist', norm: '§ 4 Satz 1 KSchG', schub: '§ 193 BGB, § 222 Abs. 2 ZPO', satz: 'Eine Klage gegen die Kündigung muss innerhalb von drei Wochen nach Zugang der schriftlichen Kündigung beim Arbeitsgericht eingehen (§ 4 Satz 1 KSchG).' },
+      { w: 'kuendigung', t: 'Ich habe eine Kündigung erhalten', k: 'Kündigung erhalten', frist: { tage: 21, frage: 'Wann haben Sie die Kündigung erhalten?', was: 'Zugang', name: 'Klagefrist', norm: '§ 4 Satz 1 KSchG', schub: '§ 193 BGB, § 222 Abs. 2 ZPO', satz: 'Eine Klage gegen die Kündigung muss innerhalb von drei Wochen nach Zugang der schriftlichen Kündigung beim Arbeitsgericht eingehen (§ 4 Satz 1 KSchG).' },
         docs: ['Kündigungsschreiben', 'Arbeitsvertrag', 'Die letzten drei Gehaltsabrechnungen', 'Abmahnungen, falls vorhanden'] },
       { w: 'abmahnung', t: 'Ich habe eine Abmahnung erhalten', k: 'Abmahnung erhalten', docs: ['Abmahnung', 'Arbeitsvertrag', 'Schriftwechsel mit dem Arbeitgeber'] },
       { w: 'aufhebung', t: 'Mir wurde ein Aufhebungsvertrag angeboten', k: 'Aufhebungsvertrag angeboten', docs: ['Entwurf des Aufhebungsvertrags', 'Arbeitsvertrag', 'Die letzten drei Gehaltsabrechnungen'] },
@@ -118,7 +142,7 @@
       { w: 'sonst', t: 'Etwas anderes', k: 'Sonstiges', docs: ['Schriftwechsel, soweit vorhanden'] }
     ],
     erbe: [
-      { w: 'erbfall', t: 'Ein Erbfall ist eingetreten', k: 'Erbfall eingetreten', frist: { tage: 42, frage: 'Seit wann wissen Sie, dass Sie Erbin oder Erbe sind?', was: 'Kenntnis', name: 'Ausschlagungsfrist', norm: '§ 1944 Abs. 1 und 2 BGB', schub: '§ 193 BGB', satz: 'Eine Erbschaft kann nur innerhalb von sechs Wochen ausgeschlagen werden. Die Frist beginnt, sobald der Erbe von dem Anfall und dem Grund der Berufung Kenntnis erlangt (§ 1944 Abs. 1 und 2 BGB).' },
+      { w: 'erbfall', t: 'Ein Erbfall ist eingetreten', k: 'Erbfall eingetreten', frist: { tage: 42, frage: 'Seit wann wissen Sie, dass Sie Erbin oder Erbe sind?', was: 'Kenntnis', name: 'Ausschlagungsfrist', norm: '§ 1944 Abs. 1 und 2 BGB', schub: '§ 193 BGB', satz: 'Eine Erbschaft kann nur innerhalb von sechs Wochen ausgeschlagen werden. Die Frist beginnt, sobald der Erbe von dem Anfall und dem Grund der Berufung Kenntnis erlangt (§ 1944 Abs. 1 und 2 BGB).' },
         docs: ['Sterbeurkunde', 'Testament oder Erbvertrag, falls vorhanden', 'Schreiben des Nachlassgerichts', 'Überblick über Vermögen und Schulden'] },
       { w: 'pflichtteil', t: 'Es geht um den Pflichtteil', k: 'Pflichtteil', docs: ['Sterbeurkunde', 'Testament mit Eröffnungsprotokoll', 'Schriftwechsel mit den Erben'] },
       { w: 'gestalten', t: 'Ich möchte ein Testament oder einen Erbvertrag aufsetzen', k: 'Testament oder Erbvertrag gestalten', weiche: true, docs: ['Angaben zu Familie und Vermögen', 'Frühere Testamente, falls vorhanden'] },
@@ -126,7 +150,7 @@
     ],
     verkehr: [
       { w: 'unfall', t: 'Ich hatte einen Unfall', k: 'Unfall', docs: ['Unfallbericht oder Mitteilung der Polizei', 'Fotos vom Unfallort und vom Schaden', 'Angaben zur Versicherung der Gegenseite', 'Kostenvoranschlag oder Gutachten, falls vorhanden'] },
-      { w: 'bussgeld', t: 'Ich habe einen Bußgeldbescheid bekommen', k: 'Bußgeldbescheid', ohneGegner: true, frist: { tage: 14, frage: 'Wann wurde der Bescheid zugestellt?', was: 'Zustellung', name: 'Einspruchsfrist', norm: '§ 67 Abs. 1 Satz 1 OWiG', schub: '§ 43 Abs. 2 StPO, § 46 Abs. 1 OWiG', satz: 'Gegen den Bußgeldbescheid kann innerhalb von zwei Wochen nach Zustellung Einspruch eingelegt werden (§ 67 Abs. 1 Satz 1 OWiG).' },
+      { w: 'bussgeld', t: 'Ich habe einen Bußgeldbescheid bekommen', k: 'Bußgeldbescheid', ohneGegner: true, frist: { tage: 14, frage: 'Wann wurde der Bescheid zugestellt?', was: 'Zustellung', name: 'Einspruchsfrist', norm: '§ 67 Abs. 1 Satz 1 OWiG', schub: '§ 43 Abs. 2 StPO, § 46 Abs. 1 OWiG', satz: 'Gegen den Bußgeldbescheid kann innerhalb von zwei Wochen nach Zustellung Einspruch eingelegt werden (§ 67 Abs. 1 Satz 1 OWiG).' },
         docs: ['Bußgeldbescheid mit dem Umschlag (Zustelldatum)', 'Anhörungsbogen, falls vorhanden'] },
       { w: 'fuehrerschein', t: 'Es geht um den Führerschein', k: 'Führerschein', ohneGegner: true, docs: ['Schreiben der Behörde', 'Führerschein'] },
       { w: 'sonst', t: 'Etwas anderes', k: 'Sonstiges', docs: ['Schriftwechsel, soweit vorhanden'] }
@@ -140,7 +164,11 @@
     { w: 'beglaubigung', t: 'Beglaubigung', u: 'Unterschrift oder Abschrift', name: 'Beglaubigung' }
   ];
 
-  var z = { weg: 'anwalt', i: 0, a: {}, richtung: 1, fertig: false };
+  /* Startweg: data-kz-start am Rahmen oder ?weg=notar in der Adresse (Beispielkanzlei: Knopf „Notartermin vorbereiten“) */
+  var startWeg = demo.getAttribute('data-kz-start') || 'anwalt';
+  try { if (new URLSearchParams(location.search).get('weg') === 'notar') startWeg = 'notar'; } catch (e) {}
+  var ZIEL = demo.getAttribute('data-kz-cta') || '';
+  var z = { weg: startWeg, i: 0, a: {}, richtung: 1, fertig: false };
   function finde(liste, w) { for (var n = 0; n < liste.length; n++) if (liste[n].w === w) return liste[n]; return null; }
   function gebiet() { return finde(GEBIETE, z.a.gebiet); }
   function anlass() { return z.a.gebiet && ANLASS[z.a.gebiet] ? finde(ANLASS[z.a.gebiet], z.a.anlass) : null; }
@@ -184,13 +212,13 @@
         s.push({ id: 'ort', typ: 'wahl', frage: 'Wo soll der Termin stattfinden?', opt: [{ w: 'kanzlei', t: 'Im Notariat' }, { w: 'auswaerts', t: 'Zu Hause, im Krankenhaus oder im Pflegeheim' }] });
       } else if (a.vorgang === 'firma') {
         s.push({ id: 'was', typ: 'wahl', frage: 'Was steht an?', opt: [{ w: 'gmbh', t: 'Eine GmbH gründen' }, { w: 'ug', t: 'Eine UG (haftungsbeschränkt) gründen' }, { w: 'aenderung', t: 'Eine Änderung zum Handelsregister anmelden', u: 'Zum Beispiel Geschäftsführung oder Sitz' }] });
-        if (a.was === 'gmbh' || a.was === 'ug') s.push({ id: 'form', typ: 'wahl', frage: 'Vor Ort oder per Video?', hilfe: 'Die Gründung einer GmbH oder UG kann auch im Online-Verfahren der Bundesnotarkammer beurkundet werden (§ 2 Abs. 3 GmbHG).', opt: [{ w: 'ort', t: 'Im Notariat' }, { w: 'online', t: 'Online per Videokommunikation' }] });
+        if (a.was === 'gmbh' || a.was === 'ug') s.push({ id: 'form', typ: 'wahl', frage: 'Vor Ort oder per Video?', hilfe: 'Die Gründung einer GmbH oder UG kann auch im Online-Verfahren der Bundesnotarkammer beurkundet werden (§ 2 Abs. 3 GmbHG).', opt: [{ w: 'ort', t: 'Im Notariat' }, { w: 'online', t: 'Online per Videokommunikation' }] });
       } else if (a.vorgang === 'beglaubigung') {
         s.push({ id: 'bwas', typ: 'wahl', frage: 'Was soll beglaubigt werden?', opt: [{ w: 'unterschrift', t: 'Eine Unterschrift unter einem Dokument' }, { w: 'abschrift', t: 'Die Abschrift (Kopie) einer Urkunde' }] });
         if (a.bwas === 'unterschrift') s.push({ id: 'personen', typ: 'wahl', frage: 'Wie viele Personen unterschreiben?', opt: [{ w: '1', t: 'Eine Person' }, { w: '2', t: 'Zwei Personen' }, { w: '3', t: 'Drei oder mehr' }] });
       }
       if (!(a.vorgang === 'beglaubigung' && a.bwas === 'abschrift'))
-        s.push({ id: 'sprache', typ: 'wahl', frage: 'Verstehen alle Beteiligten Deutsch?', hilfe: 'Wer nicht hinreichend Deutsch versteht, bekommt die Niederschrift im Termin übersetzt (§ 16 BeurkG). Das Notariat plant dann einen Dolmetscher ein.', opt: [{ w: 'ja', t: 'Ja' }, { w: 'nein', t: 'Nein, eine Übersetzung wird gebraucht' }] });
+        s.push({ id: 'sprache', typ: 'wahl', frage: 'Verstehen alle Beteiligten Deutsch?', hilfe: 'Wer nicht hinreichend Deutsch versteht, bekommt die Niederschrift im Termin übersetzt (§ 16 BeurkG). Das Notariat plant dann einen Dolmetscher ein.', opt: [{ w: 'ja', t: 'Ja' }, { w: 'nein', t: 'Nein, eine Übersetzung wird gebraucht' }] });
       s.push({ id: 'docs', typ: 'liste', frage: 'Das bringen Sie mit', hilfe: 'Bitte ankreuzen, was schon bereitliegt. Die Liste richtet sich nach Ihren Antworten.' });
       s.push({ id: 'termin', typ: 'termin' });
     }
@@ -226,21 +254,27 @@
     return l;
   }
 
-  /* Zeitfenster je nach Antworten */
+  /* Kalender je nach Antworten: drei Tage, an denen die Beispielkanzlei arbeitet, mit freien und schon vergebenen Zeiten.
+     Das Muster der vergebenen Zeiten ist fest, damit die Demo bei jedem Aufruf gleich aussieht. */
   function fenster() {
-    var a = z.a, l = [], d, f = frist();
+    var a = z.a, f = frist(), tage, zeiten, belegt, eilig = !!(f && f.eilig), erster = true;
     if (z.weg === 'anwalt') {
-      var art = a.terminart || 'rueckruf';
-      d = werktage(plus(heute(), 1), 2);
-      if (art === 'rueckruf') l = [[d[0], '9 bis 11 Uhr'], [d[0], '14 bis 16 Uhr'], [d[1], '9 bis 11 Uhr'], [d[1], '16 bis 18 Uhr']];
-      else { d = werktage(plus(heute(), f && f.eilig ? 1 : 2), 3); l = [[d[0], '10:00 Uhr'], [d[0], '15:30 Uhr'], [d[1], '9:00 Uhr'], [d[2], '11:00 Uhr']]; }
-      return l.map(function (x, n) { return { w: iso(x[0]) + ' ' + x[1], tag: x[0], t: kurz(x[0]) + ', ' + x[1], bevorzugt: !!(f && f.eilig && n === 0) }; });
+      if ((a.terminart || 'rueckruf') === 'rueckruf') { tage = werktage(plus(heute(), 1), 3); zeiten = ['9 bis 11 Uhr', '11 bis 13 Uhr', '14 bis 16 Uhr', '16 bis 18 Uhr']; belegt = ['0100', '0010', '1000']; }
+      else { tage = werktage(plus(heute(), eilig ? 1 : 2), 3); zeiten = ['9:00 Uhr', '10:30 Uhr', '14:00 Uhr', '15:30 Uhr', '17:00 Uhr']; belegt = ['10100', '01001', '00010']; }
+    } else {
+      eilig = false;
+      tage = werktage(plus(heute(), a.vorgang === 'immo' ? 17 : a.vorgang === 'beglaubigung' ? 1 : 6), 3);
+      if (a.vorgang === 'beglaubigung') { zeiten = ['8:30 Uhr', '12:15 Uhr', '16:45 Uhr']; belegt = ['010', '001', '100']; }
+      else { zeiten = ['9:00 Uhr', '10:00 Uhr', '14:30 Uhr', '16:00 Uhr']; belegt = ['0100', '1001', '0010']; }
     }
-    var vor = a.vorgang === 'immo' ? 17 : a.vorgang === 'beglaubigung' ? 1 : 6;
-    d = werktage(plus(heute(), vor), 4);
-    var zeiten = a.vorgang === 'beglaubigung' ? ['8:30 Uhr', '12:15 Uhr', '16:45 Uhr', '8:30 Uhr'] : ['10:00 Uhr', '14:30 Uhr', '9:00 Uhr', '16:00 Uhr'];
-    return d.map(function (x, n) { return { w: iso(x) + ' ' + zeiten[n], tag: x, t: kurz(x) + ', ' + zeiten[n] }; });
+    return tage.map(function (d, n) {
+      return { tag: d, slots: zeiten.map(function (zt, m) {
+        var weg = belegt[n].charAt(m) === '1', vor = eilig && !weg && erster; if (!weg) erster = false;
+        return { w: iso(d) + ' ' + zt, tag: d, zeit: zt, t: kurz(d) + ', ' + zt, belegt: weg, bevorzugt: vor };
+      }) };
+    });
   }
+  function alleSlots() { var l = []; fenster().forEach(function (t) { t.slots.forEach(function (x) { if (!x.belegt) l.push(x); }); }); return l; }
 
   /* Die Frist, wie sie sich aus den Antworten ergibt */
   function frist() {
@@ -301,10 +335,10 @@
       zeile('Unterlagen', da.length + ' von ' + alle.length + ' liegen vor', da.length < alle.length ? 'fehlt: ' + alle.filter(function (_, n) { return da.indexOf(n) < 0; }).map(function (x) { return x.replace(/, (falls|soweit|gegebenenfalls|dazu|noch|um die|Grundbuchblatt)\b.*$/, '').replace(/ \(.*$/, ''); }).join('; ') : 'vollständig');
     }
     if (a.termin) {
-      var art = z.weg === 'anwalt' ? { rueckruf: 'Rückruf', kanzlei: 'Termin in der Kanzlei', video: 'Videotermin' }[a.terminart || 'rueckruf'] : 'Terminwunsch';
-      zeile(art, a.termin.t, a.termin.bevorzugt ? 'bevorzugt, weil eine Frist läuft' : '');
+      var art = z.weg === 'anwalt' ? { rueckruf: 'Rückruf', kanzlei: 'Termin in der Kanzlei', video: 'Videotermin' }[a.terminart || 'rueckruf'] : 'Termin';
+      zeile(art, a.termin.t, (z.weg === 'anwalt' ? 'im Kalender der Kanzlei eingetragen' : 'im Kalender vorgemerkt') + (a.termin.bevorzugt ? ' · bevorzugt, weil eine Frist läuft' : ''));
       if (z.weg === 'notar' && a.vorgang === 'immo') zeile('Vertragstext', 'spätestens ' + dat(werktagZurueck(plus(a.termin.tag, -14))), 'zwei Wochen vor dem Termin an die Beteiligten');
-      zeile('Kontakt', a.name + ', ' + a.telefon);
+      zeile('Kontakt', a.name, [a.telefon, a.email].filter(Boolean).join(' · '));
     }
     return r;
   }
@@ -312,6 +346,7 @@
   var alteZeilen = {}, eingangStand = null;
   function zeichneEingang() {
     var r = eingang(), neu = {}, letzte = null, f = frist();
+    if (!akte) return;
     /* Unverändert (zum Beispiel beim zweiten Aufruf nach dem Schrittwechsel): stehen lassen, damit Markierung und Notiz nicht abbrechen */
     var ganz = JSON.stringify(r) + '|' + z.fertig + '|' + z.weg;
     if (ganz === eingangStand) return;
@@ -322,14 +357,17 @@
       return '<div class="kz-az' + (frisch ? ' neu' : '') + (x.m ? ' hat-marke' : '') + '"><dt>' + esc(x.k) + '</dt><dd>' + esc(x.v) + (x.m ? ' <b class="kz-marke kz-m-' + esc(x.m.replace(/[^a-zäöü]/gi, '').toLowerCase()) + '">' + esc(x.m) + '</b>' : '') + (x.z ? '<small>' + esc(x.z) + '</small>' : '') + '</dd></div>';
     }).join('');
     alteZeilen = neu;
-    leer.hidden = r.length > 0;
-    akteFuss.hidden = !z.fertig;
+    if (leer) leer.hidden = r.length > 0;
+    if (akteFuss) akteFuss.hidden = !z.fertig;
+    if (betreff) { var g0 = gebiet(), v0 = vorgang(); betreff.textContent = z.weg === 'anwalt' ? 'Neue Anfrage' + (g0 ? ' · ' + g0.dez : '') : 'Notartermin' + (v0 ? ' · ' + v0.name : ''); }
     var eilig = !!(f && (f.eilig || f.vorbei));
-    status.textContent = !r.length ? 'noch leer' : z.fertig ? (eilig ? 'vollständig · eilig' : 'vollständig') : (eilig ? 'wird ausgefüllt · eilig' : 'wird ausgefüllt');
-    status.className = 'kz-akte-status' + (eilig ? ' eilig' : '') + (z.fertig ? ' fertig' : '');
+    if (status) {
+      status.textContent = !r.length ? 'noch leer' : z.fertig ? (eilig ? 'eilig' : 'vollständig') : (eilig ? 'eilig' : 'entsteht gerade');
+      status.className = 'kz-akte-status' + (eilig ? ' eilig' : '') + (z.fertig ? ' fertig' : '');
+    }
     demo.classList.toggle('kz-eilt', eilig);
     if (echo) {
-      echo.textContent = letzte && !z.fertig ? 'Im Sekretariat notiert: ' + letzte.k + ' · ' + letzte.v + (letzte.m ? ' (' + letzte.m + ')' : '') : '';
+      echo.textContent = letzte && !z.fertig ? 'In der E-Mail an die Kanzlei: ' + letzte.k + ' · ' + letzte.v + (letzte.m ? ' (' + letzte.m + ')' : '') : '';
       echo.classList.remove('neu'); void echo.offsetWidth; if (letzte) echo.classList.add('neu');
     }
   }
@@ -360,7 +398,7 @@
     schritt = s[z.i];
     if (schritt.typ === 'wahl') h = kopf(schritt.frage, schritt.hilfe) + optionen(schritt);
     else if (schritt.typ === 'weiche') {
-      h = kopf('Dafür gibt es in dieser Kanzlei zwei Wege.', 'Ein Testament kann zur Niederschrift eines Notars errichtet werden (§ 2232 BGB). Ein Erbvertrag muss notariell beurkundet werden (§ 2276 Abs. 1 BGB).')
+      h = kopf('Dafür gibt es in dieser Kanzlei zwei Wege.', 'Ein Testament kann zur Niederschrift eines Notars errichtet werden (§ 2232 BGB). Ein Erbvertrag muss notariell beurkundet werden (§ 2276 Abs. 1 BGB).')
         + '<div class="kz-opts"><button type="button" class="kz-opt" data-weiche="notar"><span><b>Direkt den Termin im Notariat vorbereiten</b><small>Mit Checkliste und Terminwunsch</small></span><i aria-hidden="true">→</i></button>'
         + '<button type="button" class="kz-opt" data-weiche="anwalt" aria-pressed="' + (a.weiche === 'anwalt' ? 'true' : 'false') + '"><span><b>Erst anwaltlich beraten lassen</b><small>Zum Beispiel bei mehreren Erben oder einem Unternehmen</small></span><i aria-hidden="true">→</i></button></div>';
     } else if (schritt.typ === 'datum') {
@@ -371,7 +409,7 @@
         + '<div data-frist-kasten>' + fristKasten() + '</div>' + weiter('Weiter', !a.zugang);
     } else if (schritt.typ === 'text') {
       var g = gebiet() || GEBIETE[5];
-      h = kopf('Wer ist die Gegenseite?', 'Die Kanzlei prüft vor dem ersten Gespräch, ob ein Interessenwiderstreit besteht, etwa weil sie in derselben Sache schon die Gegenseite beraten oder vertreten hat (§ 43a Abs. 4 BRAO, § 3 BORA).')
+      h = kopf('Wer ist die Gegenseite?', 'Die Kanzlei prüft vor dem ersten Gespräch, ob ein Interessenwiderstreit besteht, etwa weil sie in derselben Sache schon die Gegenseite beraten oder vertreten hat (§ 43a Abs. 4 BRAO, § 3 BORA).')
         + '<label class="kz-feld"><span>' + esc(g.gegen.charAt(0).toUpperCase() + g.gegen.slice(1)) + '</span><input type="text" data-gegner autocomplete="off" value="' + esc(a.gegner || '') + '"></label>'
         + '<p class="kz-bsp-zeile"><button type="button" class="kz-link" data-beispiel="' + esc(g.bsp) + '">Beispiel einsetzen</button></p>'
         + '<div class="kz-weiter"><button type="button" class="knopf" data-weiter>Weiter <span class="pfeil" aria-hidden="true">→</span></button><button type="button" class="kz-link" data-ohne>Noch nicht bekannt</button></div>';
@@ -379,45 +417,52 @@
       var l = unterlagen(), da = a.docs || [];
       h = kopf(schritt.frage, schritt.hilfe) + '<ul class="kz-check">' + l.map(function (x, n) {
         return '<li><label><input type="checkbox" data-doc="' + n + '"' + (da.indexOf(n) >= 0 ? ' checked' : '') + '><span>' + esc(x) + '</span></label></li>';
-      }).join('') + '</ul>' + (z.weg === 'notar' && a.vorgang === 'beglaubigung' && a.bwas !== 'abschrift' ? '<p class="kz-notiz">Die Unterschrift wird vor dem Notar geleistet oder anerkannt (§ 40 Abs. 1 BeurkG). Bitte unterschreiben Sie deshalb erst im Termin.</p>' : '')
+      }).join('') + '</ul>' + (z.weg === 'notar' && a.vorgang === 'beglaubigung' && a.bwas !== 'abschrift' ? '<p class="kz-notiz">Die Unterschrift wird vor dem Notar geleistet oder anerkannt (§ 40 Abs. 1 BeurkG). Bitte unterschreiben Sie deshalb erst im Termin.</p>' : '')
         + (z.weg === 'notar' && a.vorgang === 'immo' ? '<p class="kz-notiz">Den Grundbuchauszug fordert das Notariat selbst an.</p>' : '') + weiter('Weiter');
     } else if (schritt.typ === 'termin') {
-      var f = fenster(), anw = z.weg === 'anwalt', art = a.terminart || 'rueckruf';
-      if (z.wahlSlot && !f.some(function (x) { return x.w === z.wahlSlot.w; })) z.wahlSlot = null;
+      var kal = fenster(), anw = z.weg === 'anwalt', art = a.terminart || 'rueckruf';
+      if (z.wahlSlot && !alleSlots().some(function (x) { return x.w === z.wahlSlot.w; })) z.wahlSlot = null;
       var gew = z.wahlSlot ? z.wahlSlot.w : '';
-      var hinweis = anw ? '' : (a.vorgang === 'immo' ? 'Beim Grundstückskauf soll das Notariat einem Verbraucher den beabsichtigten Vertragstext im Regelfall zwei Wochen vor der Beurkundung zur Verfügung stellen (§ 17 Abs. 2a Satz 2 Nr. 2 und Satz 3 BeurkG). Die Vorschläge beginnen deshalb erst danach.' : a.vorgang === 'beglaubigung' ? 'Eine Beglaubigung dauert meist nur wenige Minuten. Dafür gibt es kurze Zeitfenster.' : 'Vor dem Termin erhalten Sie den Entwurf zur Durchsicht.');
-      h = kopf(anw ? 'Wie und wann erreicht die Kanzlei Sie?' : 'Wann passt Ihnen der Termin?', hinweis)
+      var hinweis = anw ? '' : (a.vorgang === 'immo' ? 'Beim Grundstückskauf soll das Notariat einem Verbraucher den beabsichtigten Vertragstext im Regelfall zwei Wochen vor der Beurkundung zur Verfügung stellen (§ 17 Abs. 2a Satz 2 Nr. 2 und Satz 3 BeurkG). Die freien Termine beginnen deshalb erst danach.' : a.vorgang === 'beglaubigung' ? 'Eine Beglaubigung dauert meist nur wenige Minuten. Dafür gibt es kurze Termine.' : 'Vor dem Termin erhalten Sie den Entwurf zur Durchsicht.');
+      h = kopf(anw ? 'Wählen Sie Ihren Termin.' : 'Wählen Sie Ihren Termin im Notariat.', hinweis)
         + (anw ? '<div class="kz-seg" role="group" aria-label="Art des Termins">' + [['rueckruf', 'Rückruf'], ['kanzlei', 'In der Kanzlei'], ['video', 'Per Video']].map(function (x) { return '<button type="button" data-art="' + x[0] + '" aria-pressed="' + (art === x[0] ? 'true' : 'false') + '">' + x[1] + '</button>'; }).join('') + '</div>' : '')
-        + '<div class="kz-slots" role="group" aria-label="Zeitfenster">' + f.map(function (x) { return '<button type="button" class="kz-slot" data-slot="' + esc(x.w) + '" aria-pressed="' + (gew === x.w ? 'true' : 'false') + '">' + esc(x.t) + (x.bevorzugt ? '<small>bevorzugt, weil eine Frist läuft</small>' : '') + '</button>'; }).join('') + '</div>'
-        + '<div class="kz-zwei-felder"><label class="kz-feld"><span>Name</span><input type="text" data-name autocomplete="off" value="' + esc(a.name || '') + '"></label><label class="kz-feld"><span>Telefon</span><input type="tel" data-telefon autocomplete="off" value="' + esc(a.telefon || '') + '"></label></div>'
+        + '<div class="kz-kal"><p class="kz-kal-kopf"><i aria-hidden="true"></i><b>Freie Termine</b> direkt aus dem Kalender der Kanzlei</p><div class="kz-kal-tage" role="group" aria-label="Freie Termine">'
+        + kal.map(function (t) {
+          return '<div class="kz-tag"><p><b>' + WT[t.tag.getDay()] + '</b> ' + zwei(t.tag.getDate()) + '.' + zwei(t.tag.getMonth() + 1) + '.</p>' + t.slots.map(function (x) {
+            return x.belegt ? '<button type="button" class="kz-slot belegt" disabled aria-label="' + esc(x.t) + ', schon vergeben"><s>' + esc(x.zeit.replace(' bis ', '–')) + '</s><small>vergeben</small></button>'
+              : '<button type="button" class="kz-slot" data-slot="' + esc(x.w) + '" aria-label="' + esc(x.t) + (x.bevorzugt ? ', vorgezogen, weil eine Frist läuft' : '') + '" aria-pressed="' + (gew === x.w ? 'true' : 'false') + '">' + esc(x.zeit.replace(' bis ', '–')) + (x.bevorzugt ? '<small>vorgezogen</small>' : '') + '</button>';
+          }).join('') + '</div>';
+        }).join('') + '</div><p class="kz-kal-fuss">Was gebucht ist, steht sofort im Kalender der Kanzlei und ist für andere vergeben.</p></div>'
+        + '<div class="kz-felder"><label class="kz-feld"><span>Name</span><input type="text" data-name autocomplete="off" value="' + esc(a.name || '') + '"></label><label class="kz-feld"><span>Telefon</span><input type="tel" data-telefon autocomplete="off" value="' + esc(a.telefon || '') + '"></label>'
+        + '<label class="kz-feld kz-feld-breit"><span>E-Mail <small>für die Bestätigung</small></span><input type="email" data-email autocomplete="off" value="' + esc(a.email || '') + '"></label></div>'
         + '<p class="kz-bsp-zeile"><button type="button" class="kz-link" data-person>Beispiel einsetzen</button></p><p class="kz-fehler" data-fehler role="alert"></p>'
-        + weiter(anw ? 'Anfrage absenden' : 'Termin anfragen');
+        + weiter(anw ? 'Termin buchen' : 'Termin vormerken');
     }
     buehne.innerHTML = h + (z.i > 0 ? '<button type="button" class="kz-zurueck" data-zurueck><span aria-hidden="true">←</span> Zurück</button>' : '');
   }
 
   function fertig() {
     var a = z.a, anw = z.weg === 'anwalt', f = frist(), v = vorgang(), l = unterlagen(), fehlt = l.filter(function (_, n) { return (a.docs || []).indexOf(n) < 0; });
-    var h = '<h3 class="kz-frage" id="kz-frage" tabindex="-1">' + (anw ? 'Ihre Anfrage ist eingegangen.' : 'Ihr Terminwunsch ist eingegangen.') + '</h3>';
+    var h = '<h3 class="kz-frage" id="kz-frage" tabindex="-1">' + (anw ? ((a.terminart || 'rueckruf') === 'rueckruf' ? 'Ihr Rückruf ist eingetragen.' : 'Ihr Termin ist gebucht.') : 'Ihr Termin ist vorgemerkt.') + '</h3>';
     if (anw) {
-      var art = { rueckruf: 'Die Kanzlei ruft Sie an', kanzlei: 'Ihr Termin in der Kanzlei', video: 'Ihr Videotermin' }[a.terminart || 'rueckruf'];
-      h += '<p class="kz-hilfe">' + esc(art + ': ' + a.termin.t + '.') + (f && f.eilig ? ' Wegen der laufenden Frist wird Ihre Anfrage bevorzugt bearbeitet.' : '') + '</p>';
+      var art = { rueckruf: 'Die Kanzlei ruft Sie an', kanzlei: 'Termin in der Kanzlei', video: 'Videotermin' }[a.terminart || 'rueckruf'];
+      h += '<p class="kz-gebucht"><b>' + esc(a.termin.t) + '</b><span>' + esc(art) + '</span></p><p class="kz-hilfe">' + (a.email ? esc('Die Bestätigung geht an ' + a.email + '.') : 'Die Kanzlei bestätigt den Termin telefonisch.') + (f && f.eilig ? ' Wegen der laufenden Frist wird Ihre Anfrage bevorzugt bearbeitet.' : '') + '</p>';
       if (fehlt.length) h += '<p class="kz-klein">Bitte halten Sie nach Möglichkeit bereit:</p><ul class="kz-punkte">' + fehlt.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
       if (a.rsv === 'ja') h += '<p class="kz-notiz">Halten Sie bitte auch den Versicherungsschein Ihrer Rechtsschutzversicherung bereit.</p>';
     } else {
       var ablauf = {
         immo: ['Das Notariat fordert den Grundbuchauszug an und erstellt den Entwurf.', 'Der Entwurf geht an alle Beteiligten. Fragen klärt das Notariat vor dem Termin.', 'Im Termin wird der Vertrag vorgelesen, erläutert und unterschrieben.', 'Danach veranlasst das Notariat die Eintragungen im Grundbuch.'],
-        testament: ['In einem Vorgespräch klärt das Notariat, was geregelt werden soll.', 'Sie erhalten den Entwurf zur Durchsicht.', 'Im Termin wird die Urkunde vorgelesen, erläutert und unterschrieben.', 'Das Notariat meldet die Verwahrangaben an das Zentrale Testamentsregister der Bundesnotarkammer (§ 34a BeurkG).'],
-        vorsorge: ['Sie erhalten den Entwurf zur Durchsicht.', 'Im Termin wird die Vollmacht vorgelesen, erläutert und unterschrieben.', 'Auf Wunsch wird sie im Zentralen Vorsorgeregister der Bundesnotarkammer registriert (§ 78a BNotO).'],
+        testament: ['In einem Vorgespräch klärt das Notariat, was geregelt werden soll.', 'Sie erhalten den Entwurf zur Durchsicht.', 'Im Termin wird die Urkunde vorgelesen, erläutert und unterschrieben.', 'Das Notariat meldet die Verwahrangaben an das Zentrale Testamentsregister der Bundesnotarkammer (§ 34a BeurkG).'],
+        vorsorge: ['Sie erhalten den Entwurf zur Durchsicht.', 'Im Termin wird die Vollmacht vorgelesen, erläutert und unterschrieben.', 'Auf Wunsch wird sie im Zentralen Vorsorgeregister der Bundesnotarkammer registriert (§ 78a BNotO).'],
         firma: ['Das Notariat entwirft Gesellschaftsvertrag und Anmeldung.', a.form === 'online' ? 'Die Beurkundung findet per Videokommunikation statt.' : 'Die Beurkundung findet im Notariat statt.', 'Das Notariat meldet die Gesellschaft elektronisch zum Handelsregister an.'],
         beglaubigung: a.bwas === 'abschrift' ? ['Sie legen die Urkunde im Original vor.', 'Das Notariat fertigt die Abschrift und beglaubigt sie.'] : ['Sie weisen sich aus.', 'Sie unterschreiben vor dem Notar.', 'Den Beglaubigungsvermerk erhalten Sie in der Regel sofort.']
       }[a.vorgang] || [];
       if (a.vorgang === 'firma' && a.was === 'aenderung') ablauf = ['Das Notariat entwirft die Anmeldung.', 'Im Termin wird die Unterschrift beglaubigt.', 'Das Notariat reicht die Anmeldung elektronisch beim Handelsregister ein.'];
-      h += '<p class="kz-hilfe">' + esc((v ? v.name : 'Termin') + ', Wunschtermin ' + a.termin.t + '. Das Notariat bestätigt den Termin.') + '</p><p class="kz-klein">So geht es weiter:</p><ol class="kz-ablauf">' + ablauf.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
+      h += '<p class="kz-gebucht"><b>' + esc(a.termin.t) + '</b><span>' + esc(v ? v.name : 'Termin im Notariat') + '</span></p><p class="kz-hilfe">' + esc('Das Notariat bestätigt den Termin' + (a.email ? ' an ' + a.email : ' telefonisch') + '.') + '</p><p class="kz-klein">So geht es weiter:</p><ol class="kz-ablauf">' + ablauf.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
       if (fehlt.length) h += '<p class="kz-klein">Zum Termin fehlt noch:</p><ul class="kz-punkte">' + fehlt.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
     }
-    h += '<div class="kz-ende"><a class="knopf" href="#anfrage">So etwas für meine Kanzlei anfragen <span class="pfeil" aria-hidden="true">→</span></a>'
-      + '<button type="button" class="kz-link" data-neu>Noch einmal von vorn</button><button type="button" class="kz-link" data-anderer>' + (anw ? 'Das Notariat ausprobieren' : 'Die Anwaltskanzlei ausprobieren') + '</button></div>';
+    h += '<div class="kz-ende">' + (ZIEL ? '<a class="knopf" href="' + esc(ZIEL) + '">So etwas für meine Kanzlei anfragen <span class="pfeil" aria-hidden="true">→</span></a>' : '')
+      + '<button type="button" class="kz-link" data-neu>Noch einmal von vorn</button><button type="button" class="kz-link" data-anderer>' + (anw ? 'Notartermin ausprobieren' : 'Anwaltliche Anfrage ausprobieren') + '</button></div>';
     return h;
   }
 
@@ -426,9 +471,9 @@
   function zeichne(fokus) {
     var s = schritte(), n = s.length, pos = z.fertig ? n : Math.min(z.i, n - 1);
     var offen = !z.fertig && (s[n - 1].typ !== 'termin');   /* die Zahl der Schritte steht erst fest, wenn der Weg klar ist */
-    zaehler.textContent = z.fertig ? 'Abgeschlossen' : 'Schritt ' + (pos + 1) + (offen ? '' : ' von ' + n);
-    balken.style.transform = 'scaleX(' + (z.fertig ? 1 : Math.max(.06, pos / (offen ? Math.max(n, 6) : n))).toFixed(3) + ')';
-    unter.textContent = z.weg === 'anwalt' ? 'Rechtsanwälte und Notar · Erstanfrage' : 'Rechtsanwälte und Notar · Notariat';
+    if (zaehler) zaehler.textContent = z.fertig ? 'Abgeschlossen' : 'Schritt ' + (pos + 1) + (offen ? '' : ' von ' + n);
+    if (balken) balken.style.transform = 'scaleX(' + (z.fertig ? 1 : Math.max(.06, pos / (offen ? Math.max(n, 6) : n))).toFixed(3) + ')';
+    if (unter) unter.textContent = z.weg === 'anwalt' ? 'varnholt-thalberg.example/anfrage' : 'varnholt-thalberg.example/notartermin';
     $$('[data-kz-weg]', demo).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-kz-weg') === z.weg ? 'true' : 'false'); });
     var fertigZeichnen = function () {
       zeichneSchritt();
@@ -473,21 +518,25 @@
     if (b.hasAttribute('data-ohne')) { setze('gegner', ''); vor(); return; }
     if (b.hasAttribute('data-art')) { a.terminart = b.getAttribute('data-art'); merkeKontakt(); delete a.termin; z.richtung = 1; ersterLauf = true; zeichne(false); ersterLauf = false; var neuB = $('[data-art="' + a.terminart + '"]', buehne); if (neuB) neuB.focus({ preventScroll: true }); return; }
     if (b.hasAttribute('data-slot')) {
-      var f = fenster(), w2 = b.getAttribute('data-slot'); merkeKontakt();
-      f.forEach(function (x) { if (x.w === w2) z.wahlSlot = x; });
+      var w2 = b.getAttribute('data-slot'); merkeKontakt();
+      alleSlots().forEach(function (x) { if (x.w === w2) z.wahlSlot = x; });
       $$('.kz-slot', buehne).forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
       var fz = $('[data-fehler]', buehne); if (fz) fz.textContent = '';
       return;
     }
-    if (b.hasAttribute('data-person')) { $('[data-name]', buehne).value = 'Alex Beispiel'; $('[data-telefon]', buehne).value = '01234 567890'; if (!z.wahlSlot) { var erster = $('.kz-slot', buehne); if (erster) erster.click(); } $('[data-fehler]', buehne).textContent = ''; $('[data-weiter]', buehne).focus(); return; }
+    if (b.hasAttribute('data-person')) { $('[data-name]', buehne).value = 'Alex Beispiel'; $('[data-telefon]', buehne).value = '01234 567890'; $('[data-email]', buehne).value = 'alex@beispiel.example'; if (!z.wahlSlot) { var erster = $('.kz-slot[data-slot]', buehne); if (erster) erster.click(); } $('[data-fehler]', buehne).textContent = ''; $('[data-weiter]', buehne).focus(); return; }
     if (b.hasAttribute('data-weiter')) {
       if (schritt.typ === 'text') { setze('gegner', $('[data-gegner]', buehne).value.trim()); vor(); }
       else if (schritt.typ === 'liste') { z.a.docs = $$('[data-doc]', buehne).filter(function (c) { return c.checked; }).map(function (c) { return +c.getAttribute('data-doc'); }); vor(); }
       else if (schritt.typ === 'termin') {
-        var name = $('[data-name]', buehne).value.trim(), tel = $('[data-telefon]', buehne).value.trim(), fehler = $('[data-fehler]', buehne);
-        if (!z.wahlSlot) { fehler.textContent = 'Bitte ein Zeitfenster wählen.'; return; }
-        if (!name || !tel) { fehler.textContent = 'Bitte Name und Telefonnummer eintragen. Für die Demo genügt „Beispiel einsetzen“.'; (name ? $('[data-telefon]', buehne) : $('[data-name]', buehne)).focus(); return; }
-        a.name = name; a.telefon = tel; a.termin = z.wahlSlot; z.fertig = true; z.richtung = 1; zeichne(true);
+        var name = $('[data-name]', buehne).value.trim(), tel = $('[data-telefon]', buehne).value.trim(), mail = $('[data-email]', buehne).value.trim(), fehler = $('[data-fehler]', buehne);
+        var rueck = z.weg === 'anwalt' && (a.terminart || 'rueckruf') === 'rueckruf';
+        if (!z.wahlSlot) { fehler.textContent = 'Bitte einen freien Termin wählen.'; return; }
+        if (!name) { fehler.textContent = 'Bitte den Namen eintragen. Für die Demo genügt „Beispiel einsetzen“.'; $('[data-name]', buehne).focus(); return; }
+        if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { fehler.textContent = 'Bitte die E-Mail-Adresse prüfen.'; $('[data-email]', buehne).focus(); return; }
+        if (rueck && !tel) { fehler.textContent = 'Für den Rückruf braucht die Kanzlei eine Telefonnummer.'; $('[data-telefon]', buehne).focus(); return; }
+        if (!tel && !mail) { fehler.textContent = 'Bitte Telefon oder E-Mail eintragen.'; $('[data-telefon]', buehne).focus(); return; }
+        a.name = name; a.telefon = tel; a.email = mail; a.termin = z.wahlSlot; z.fertig = true; z.richtung = 1; zeichne(true);
       } else if (schritt.typ === 'datum') { if (a.zugang) vor(); }
       return;
     }
@@ -495,7 +544,7 @@
     if (b.hasAttribute('data-neu')) { z = { weg: z.weg, i: 0, a: {}, richtung: -1, fertig: false }; alteZeilen = {}; zeichne(true); return; }
     if (b.hasAttribute('data-anderer')) { z = { weg: z.weg === 'anwalt' ? 'notar' : 'anwalt', i: 0, a: {}, richtung: 1, fertig: false }; alteZeilen = {}; zeichne(true); return; }
   });
-  function merkeKontakt() { var n = $('[data-name]', buehne), t = $('[data-telefon]', buehne); if (n) z.a.name = n.value; if (t) z.a.telefon = t.value; z.wahlSlot = null; }
+  function merkeKontakt() { var n = $('[data-name]', buehne), t = $('[data-telefon]', buehne), m = $('[data-email]', buehne); if (n) z.a.name = n.value; if (t) z.a.telefon = t.value; if (m) z.a.email = m.value; z.wahlSlot = null; }
   function datum(w) {
     if (!ausIso(w) || ausIso(w) > heute()) return;
     setze('zugang', w);
@@ -510,9 +559,9 @@
     if (t.hasAttribute('data-doc')) { z.a.docs = $$('[data-doc]', buehne).filter(function (c) { return c.checked; }).map(function (c) { return +c.getAttribute('data-doc'); }); zeichneEingang(); }
   });
   demo.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && e.target.matches('input[type="text"], input[type="tel"]')) { e.preventDefault(); var w = $('[data-weiter]', buehne); if (w) w.click(); }
+    if (e.key === 'Enter' && e.target.matches('input[type="text"], input[type="tel"], input[type="email"]')) { e.preventDefault(); var w = $('[data-weiter]', buehne); if (w) w.click(); }
   });
-  demo.addEventListener('input', function (e) { if (e.target.matches('[data-name], [data-telefon]')) { var f = $('[data-fehler]', buehne); if (f) f.textContent = ''; } });
+  demo.addEventListener('input', function (e) { if (e.target.matches('[data-name], [data-telefon], [data-email]')) { var f = $('[data-fehler]', buehne); if (f) f.textContent = ''; } });
 
   zeichne(false);
 })();

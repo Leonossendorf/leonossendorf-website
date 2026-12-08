@@ -1,0 +1,60 @@
+{
+ "lizenz": "Unsplash-Lizenz (freie Nutzung, auch gewerblich)",
+ "bilder": {
+  "hero": {
+   "fotograf": "Edan Cohen",
+   "seite": "https://unsplash.com/photos/white-printer-paper-on-table-hbeMT1oeSPw",
+   "id": "hbeMT1oeSPw"
+  },
+  "hero-m": {
+   "fotograf": "Edan Cohen",
+   "seite": "https://unsplash.com/photos/white-printer-paper-on-table-hbeMT1oeSPw",
+   "id": "hbeMT1oeSPw"
+  },
+  "fueller": {
+   "fotograf": "Andres Vera",
+   "seite": "https://unsplash.com/photos/a-pen-sitting-on-top-of-a-pile-of-papers-d8-78LclvmQ",
+   "id": "d8-78LclvmQ"
+  },
+  "raum": {
+   "fotograf": "Annie Spratt",
+   "seite": "https://unsplash.com/photos/wooden-desk-with-model-ship-and-lamp-by-window-Rjp8UxEIJ38",
+   "id": "Rjp8UxEIJ38"
+  },
+  "tisch": {
+   "fotograf": "Amihai Loven",
+   "seite": "https://unsplash.com/photos/wooden-desk-with-office-supplies-IA4mXpyGbB0",
+   "id": "IA4mXpyGbB0"
+  },
+  "portal": {
+   "fotograf": "Haberdoedas",
+   "seite": "https://unsplash.com/photos/an-ornate-arched-doorway-with-stone-steps-and-railings-cnP6p_T-rAw",
+   "id": "cnP6p_T-rAw"
+  },
+  "person1": {
+   "fotograf": "LinkedIn Sales Solutions",
+   "seite": "https://unsplash.com/photos/man-standing-beside-wall-pAtA8xe_iVM",
+   "id": "pAtA8xe_iVM"
+  },
+  "person2": {
+   "fotograf": "Ky Nang",
+   "seite": "https://unsplash.com/photos/a-person-in-a-suit-P_5gBfc2N6w",
+   "id": "P_5gBfc2N6w"
+  },
+  "person3": {
+   "fotograf": "Ernest Flowers",
+   "seite": "https://unsplash.com/photos/a-man-with-a-beard-and-glasses-wearing-a-dark-blazer-over-a-grey-shirt-jBbLUkDX09Y",
+   "id": "jBbLUkDX09Y"
+  },
+  "studier": {
+   "fotograf": "Sylvester Sabo",
+   "seite": "https://unsplash.com/photos/a-desk-in-front-of-a-window-with-a-lamp-on-it-3Hc4MWxjNRs",
+   "id": "3Hc4MWxjNRs"
+  },
+  "studier-m": {
+   "fotograf": "Sylvester Sabo",
+   "seite": "https://unsplash.com/photos/a-desk-in-front-of-a-window-with-a-lamp-on-it-3Hc4MWxjNRs",
+   "id": "3Hc4MWxjNRs"
+  }
+ }
+}
