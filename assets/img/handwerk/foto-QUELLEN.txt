@@ -1,0 +1,37 @@
+Beispielfotos der Station "Anfrage mit Foto" (tools/handwerk/st_foto.py)
+Alle Fotos von Unsplash, geholt am 08.12.2026 über den Unsplash-Anschluss (Download wurde bei Unsplash gemeldet).
+Lizenz: Unsplash License, https://unsplash.com/license
+(kostenlos, auch gewerblich, ohne Erlaubnis und ohne Namensnennung nutzbar; Fotos nicht unverändert weiterverkaufen,
+keine konkurrierende Bildersammlung). Namensnennung machen wir freiwillig in der Bildunterschrift auf der Seite.
+Bearbeitung: auf 1200 px Breite verkleinert, als WebP gespeichert, dazu eine kleine Fassung (-klein.webp, 360 px) für die Auswahl.
+Geprüft: keine erkennbaren Personen, keine Markennamen im Bild.
+
+foto-heizkoerper.webp, foto-heizkoerper-klein.webp
+  Motiv: alter gusseiserner Heizkörper, weiß gestrichen, mit Roststellen
+  Fotograf: Julian Hochgesang (https://unsplash.com/@julianhochgesang)
+  Foto: https://unsplash.com/photos/white-and-black-space-heater-5JLVX9pHjHY
+  Unsplash-ID: 5JLVX9pHjHY
+
+foto-riss.webp, foto-riss-klein.webp
+  Motiv: Risse in einer weiß gestrichenen Ziegelwand, Putz abgeplatzt
+  Fotograf: Oleg Stepanov (https://unsplash.com/@youhhou)
+  Foto: https://unsplash.com/photos/white-and-brown-concrete-wall-50QCy-3VsBk
+  Unsplash-ID: 50QCy-3VsBk
+
+foto-sicherungskasten.webp, foto-sicherungskasten-klein.webp  (ersetzt am 08.12.2026, siehe unten)
+  Motiv: alter Sicherungskasten in einer Flurwand (Wand halb gelb, halb rot gestrichen), Deckel fehlt, Leitungen offen,
+         der Putz rund um den Kasten ist abgeplatzt. Typisches Motiv aus einem alten Wohnhaus.
+  Fotograf: Eugene Chystiakov (https://unsplash.com/@eugenechystiakov)
+  Foto: https://unsplash.com/photos/exposed-electrical-panel-on-a-cracked-wall-mxvFZZp4N48
+  Unsplash-ID: mxvFZZp4N48
+  Geholt am 08.12.2026 über den Unsplash-Anschluss (download_asset, Download bei Unsplash gemeldet).
+  Bearbeitung: Original 4160 x 5200 (hochkant) auf 3:2 quer zugeschnitten (volle Breite, Kasten mittig), dann 1200 x 800 und 360 x 240, WebP.
+  Geprüft: keine Personen, kein Herstellername, keine Marke im Bild.
+  Vorher stand hier ein Foto von Peter Schulz (Unsplash-ID uKtiicv5R38, Schaltanlage eines stillgelegten Tagebau-Baggers).
+  Ersetzt, weil es nach Industrie-Anlage aussah und nicht nach einem Haus.
+
+foto-fliese.webp, foto-fliese-klein.webp
+  Motiv: Fliesenwand, unten fehlen Fliesen, der Mörtel liegt frei
+  Fotograf: K Adams (https://unsplash.com/@kadams77)
+  Foto: https://unsplash.com/photos/a-blue-and-white-tiled-wall-next-to-a-brick-wall-qNaVpC0hnE8
+  Unsplash-ID: qNaVpC0hnE8
