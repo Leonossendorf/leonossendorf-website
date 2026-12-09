@@ -8,6 +8,9 @@
    krasser sein … detailliert, gut aussehen, 3D sein, hochwertig aussehen vor allem. Das ist ja mein Image, mein CI.“ „wichtig ist, den Reveal-Effekt noch nicht
    vorwegzunehmen, mit dem Prisma später“. „Gib 3 neue Konzepte.“ → 8 Siegel · 9 Licht ▲ werk · 10 Krone, gezeichnet von /assets/js/lichtwerk-glas.js
    (echter 3D-Glaskörper, bewusst ohne Lichtstrahl und Farbfächer). Beim Klick auf Starten blendet das Stylesheet Name und Prisma aus.
+   Runde 4 (10.12.): „8 ist am besten, aber da fehlt jetzt irgendwie das Licht. Das Licht, was sich bricht, soll irgendwie rein. Das Bunte soll irgendwie rein.“
+   „Krone sieht awkward aus, Licht DREIECK Werk ist am schlechtesten“. „baue 3 weitere Konzepte mit jeweils coolem Lichteffekt. Es soll aber weiterhin eher wie ein
+   Logo oder Zusatz zu Lichtwerk aussehen und nicht den Reveal später vorwegnehmen.“ → 9 und 10 gelöscht; neu im Aufbau von 8: 11 Strahl · 12 Lichtlinie · 13 Farbglas.
    6 und 7 zeichnet /assets/js/lichtwerk-prisma.js (echtes Glas, echte Lichtbrechung). Beide sind kein eigenes Deckblatt: Sie liegen im Auftakt selbst.
    Ton: Die Knöpfe der Einladung klicken die echten Startknöpfe des Lichtwerks (data-lw-los / data-lw-leise), noch im Klick des Besuchers. Nichts spielt von selbst. */
 (function () {
@@ -41,7 +44,7 @@
 
   /* 6 und 7: das Prisma */
   if (n === '6' || n === '7') { prisma(); return; }
-  if (n === '8' || n === '9' || n === '10') { glas(); return; }
+  if (n === '8' || n === '11' || n === '12' || n === '13') { glas(); return; }
 
   if (!box) { html.classList.remove('lwi-an'); return; }
   var vorbei = false;
@@ -71,31 +74,42 @@
     knoepfe(function () { box.classList.add('lwi-tritt'); setTimeout(function () { ende(); }, ruhig ? 0 : 650); });
   }
 
-  /* 8 Siegel, 9 Licht ▲ werk, 10 Krone: der Glaskörper sitzt im Namen selbst. Sobald das Lichtwerk bereit ist, dreht er sich in seine Lage, ein Licht streicht
-     einmal über das Glas, dann erscheinen Name, Überschrift und Knöpfe. Danach wiegt er sich kaum merklich und neigt sich zum Mauszeiger.
-     Beim Klick auf Starten und beim ersten Scrollen verschwindet er mit dem Namen; dann wird auch nicht mehr gezeichnet. */
+  /* 8 Siegel, 11 Strahl, 12 Lichtlinie, 13 Farbglas: Der Glaskörper steht links am Namen. Sobald das Lichtwerk bereit ist, dreht er sich in seine Lage, ein
+     Licht streicht einmal über das Glas, dann erscheinen Name, Überschrift und Knöpfe. Danach wiegt er sich kaum merklich und neigt sich zum Mauszeiger.
+     11: Ein weißer Lichtfaden läuft ins Glas, rechts tritt ein kurzer Farbfächer aus; mit der Maus wandert der Fächer ein wenig.
+     12: Die Linie zeichnet das Stylesheet. 13: farbige Lichter und Kanten im Glas, dazu ein Farbschein auf den Buchstaben (--lwg-p).
+     Beim Klick auf Starten und beim ersten Scrollen verschwindet alles mit dem Namen; dann wird auch nicht mehr gezeichnet. */
   function glas() {
     var sec = document.querySelector('.lw-auftakt'), bild = q.get('bild') === '1';
     if (!sec || !ober || !window.LWGlas) { signatur(); return; }
     var cv = document.createElement('canvas'); cv.className = 'lwg';
     var g = window.LWGlas(cv); if (!g) { signatur(); return; }
-    var BY = '<span class="lwi-by" aria-hidden="true"><i>by</i> Leon Oßendorf</span>', AN = '<span class="lwg-anker" aria-hidden="true"></span>', SR = '<span class="lwg-sr">Lichtwerk by Leon Oßendorf</span>';
     ober.classList.add('lwg-ober');
-    if (n === '8') ober.innerHTML = SR + AN + '<span class="lwg-name" aria-hidden="true"><span class="lwi-wort">Lichtwerk</span><span class="lwi-by"><i>by</i> Leon Oßendorf</span></span>';
-    else if (n === '9') ober.innerHTML = SR + '<span class="lwg-zeile" aria-hidden="true"><span class="lwg-h lwg-l"><span class="lwi-wort">Licht</span></span>' + AN + '<span class="lwg-h lwg-r"><span class="lwi-wort">werk</span></span></span>' + BY;
-    else ober.innerHTML = SR + AN + '<span class="lwi-wort" aria-hidden="true">Lichtwerk</span>' + BY;
+    ober.innerHTML = '<span class="lwg-sr">Lichtwerk by Leon Oßendorf</span><span class="lwg-anker" aria-hidden="true"></span><span class="lwg-name" aria-hidden="true"><span class="lwi-wort">Lichtwerk</span>'
+      + (n === '12' ? '<span class="lwg-linie"></span>' : '') + '<span class="lwi-by"><i>by</i> Leon Oßendorf</span></span>';
     ober.querySelector('.lwg-anker').appendChild(cv);
+    var name = ober.querySelector('.lwg-name');
     if (bild) html.setAttribute('data-lwi-bild', '1');
     /* Grundlage je Konzept: Gieren und Nicken in Ruhe, wie weit das Glas beim Erscheinen herumschwingt, wie stark es der Maus folgt */
-    var L = { '8': { gier: -.5, nick: .22, dreh: 1.1, maus: .2 }, '9': { gier: -.36, nick: .17, dreh: 2.5, maus: .16 }, '10': { gier: -.56, nick: .25, dreh: 1.7, maus: .3 } }[n];
-    var mx = 0, my = 0, zx = 0, zy = 0, tL = -1, aktiv = true, weg = false;
-    g.setze({ h: .62, zoom: 1.505, ab: [0, .25] });   /* Zeichenfläche = 140 % der Ankerbreite; die Ankerbreite entspricht 2,15 Einheiten (so breit steht das gedrehte Prisma) */
+    var L = { '8': { gier: -.5, nick: .22, dreh: 1.1, maus: .2 }, '11': { gier: -.5, nick: .22, dreh: .8, maus: .12 }, '12': { gier: -.5, nick: .22, dreh: 1.1, maus: .16 }, '13': { gier: -.38, nick: .19, dreh: 1.5, maus: .34 } }[n];
+    var mx = 0, my = 0, zx = 0, zy = 0, tL = -1, aktiv = true, weg = false, schmal = window.matchMedia('(max-width:760px)').matches, pAlt = -99;
+    g.setze({ h: .62, zoom: 1.505, ab: [0, .25] });   /* Zeichenfläche: 140 % der Ankerbreite hoch; die Ankerbreite entspricht 2,15 Einheiten (so breit steht das gedrehte Prisma) */
+    if (n === '11') g.setze({ strahl: [1, 1, 1], fa: .15, fl: schmal ? 1.05 : 1.3, sl: schmal ? 1.05 : 1.5, fort: 0 });
+    if (n === '13') g.setze({ bunt: 1, disp: .17 });
     g.jeBild = function (sek) {
-      var t = bild || ruhig ? 9 : (tL < 0 ? 0 : sek - tL), e = 1 - Math.pow(1 - Math.min(1, t / 1.8), 3), wieg = ruhig || bild ? 0 : 1;
+      var fest = bild || ruhig, t = fest ? 9 : (tL < 0 ? 0 : sek - tL), e = 1 - Math.pow(1 - Math.min(1, t / 1.8), 3), wieg = fest ? 0 : 1;
       mx += (zx - mx) * .07; my += (zy - my) * .07;
-      g.ruhe = t > 2.2 && Math.abs(zx - mx) + Math.abs(zy - my) < .01;   /* nur noch das langsame Wiegen: weniger Bilder je Sekunde genügen */
+      g.ruhe = t > 2.6 && Math.abs(zx - mx) + Math.abs(zy - my) < .01;   /* nur noch das langsame Wiegen: weniger Bilder je Sekunde genügen */
       g.lage(L.gier + (1 - e) * L.dreh + mx * L.maus + wieg * .07 * Math.sin(sek / 2.7), L.nick + my * L.maus * .45 + wieg * .028 * Math.sin(sek / 3.6 + 1), 0);
-      g.licht(tL < 0 && !bild && !ruhig ? 0 : Math.min(1, t / .6), (1 - e) * 1.5 + mx * .22);   /* das Studio dreht sich einmal ums Glas: Die Lichter streichen darüber */
+      g.licht(tL < 0 && !fest ? 0 : Math.min(1, t / .6), (1 - e) * 1.5 + mx * .22);   /* das Studio dreht sich einmal ums Glas: Die Lichter streichen darüber */
+      if (n === '11') {
+        g.wert('fort', fest ? 1 : Math.max(0, Math.min(1, (t - .5) / 1.5)));          /* der Faden läuft hinein, dann fächern sich die Farben auf */
+        g.wert('sw', .325 + my * .06 + wieg * .012 * Math.sin(sek / 3.1)); g.wert('fd', .36 - my * .05 + mx * .05);
+      }
+      if (n === '13') {
+        var p = Math.round((22 + mx * 26 + wieg * 5 * Math.sin(sek / 2.7) - (1 - e) * 70) * 5) / 5;   /* Farbschein auf den Buchstaben, in Prozent der Wortbreite */
+        if (p !== pAlt) { pAlt = p; name.style.setProperty('--lwg-p', p + '%'); }
+      }
     };
     function sicht() {
       var f = parseFloat(sec.style.getPropertyValue('--lw-fort')) || 0, a = !weg && f < .995;

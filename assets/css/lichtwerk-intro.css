@@ -13,6 +13,11 @@
    „Gib 3 neue Konzepte.“ → 8 Siegel (Glasprisma links am Namen) · 9 Licht ▲ werk (Prisma mitten im Wort) · 10 Krone (großes Prisma über dem Namen).
    Alle drei: echter 3D-Glaskörper (/assets/js/lichtwerk-glas.js), kein Lichtstrahl, kein Farbfächer (das bleibt dem Prisma später in der Reise vorbehalten).
    6 und 7 bleiben nur zum Vergleich erreichbar.
+   Runde 4 (10.12.), Leon: „8 ist am besten, aber da fehlt jetzt irgendwie das Licht. Das Licht, was sich bricht, soll irgendwie rein. Das Bunte soll irgendwie rein.“
+   „Krone sieht awkward aus, Licht DREIECK Werk ist am schlechtesten, das nimmt den leichten Klang von Lichtwerk raus.“ „Los, baue 3 weitere Konzepte mit jeweils
+   coolem Lichteffekt. Es soll aber weiterhin eher wie ein Logo oder Zusatz zu Lichtwerk aussehen und nicht den Reveal später vorwegnehmen.“
+   → 9 und 10 gelöscht, 7 nicht mehr erreichbar. Neu, alle im Aufbau von 8: 11 Strahl (weißer Faden hinein, kurzer Farbfächer heraus) · 12 Lichtlinie (eine feine
+   Linie läuft durchs Glas und liegt farbig unter dem Namen) · 13 Farbglas (die Farben liegen im Glas, ein Farbschein wandert über die Buchstaben).
    Wortmarke überall gleich: „Lichtwerk“ in Instrument Serif, darunter „by“ kursiv und „Leon Oßendorf“ in Inter. */
 .lwi{display:none}
 html[data-lwi="5"] .lwi-5{display:flex}
@@ -66,7 +71,7 @@ html[data-lwi="1"] .lw-auftakt h1,html[data-lwi="6"] .lw-auftakt h1{font-size:cl
 html[data-lwi="6"] .lw-auftakt .lw-ober,html[data-lwi="7"] .lw-auftakt .lw-ober{text-transform:none;letter-spacing:0;color:#f3f5f8}
 /* gestaffelt erscheinen (die Inszenierung aus dem Lichtspalt, aber ohne zweites Deckblatt): erst das Licht, dann Name, Überschrift, Knöpfe.
    Nur „backwards“: Nach dem Erscheinen gelten wieder die normalen Regeln, sonst würde das Verblassen beim Scrollen nicht mehr greifen. */
-html[data-lwi="6"]:not(.lwp-los) .lw-auftakt .lw-text>*,html[data-lwi="7"]:not(.lwp-los) .lw-auftakt .lw-text>*,html[data-lwi="8"]:not(.lwp-los) .lw-auftakt .lw-text>*,html[data-lwi="9"]:not(.lwp-los) .lw-auftakt .lw-text>*,html[data-lwi="10"]:not(.lwp-los) .lw-auftakt .lw-text>*{opacity:0!important}
+html[data-lwi]:not([data-lwi="1"]):not([data-lwi="5"]):not(.lwp-los) .lw-auftakt .lw-text>*{opacity:0!important}
 html.lwp-los .lw-auftakt .lw-ober{animation:lwi-auf 1s .55s cubic-bezier(.2,.7,.2,1) backwards}
 html.lwp-los .lw-auftakt h1{animation:lwi-auf 1.1s .8s cubic-bezier(.2,.7,.2,1) backwards}
 html.lwp-los .lw-auftakt .lw-start{animation:lwi-auf 1s 1.15s cubic-bezier(.2,.7,.2,1) backwards}
@@ -88,46 +93,43 @@ html[data-lwi="7"] .lw-auftakt .lwp-anker{position:absolute;right:clamp(8rem,23v
 /* Beim Klick auf „Mit Musik starten“ oder „Ohne Ton“ verschwinden Name und Prisma (Leon 10.12.: „Wenn man auf Starten klickt, muss das Lichtwerk by mit Prisma verschwinden“) */
 html[data-lwi].lw-gewaehlt .lw-auftakt .lw-ober,html[data-lwi].lw-gewaehlt .lw-auftakt .lwp{opacity:0!important;transform:translateY(-.5rem) scale(.97);filter:blur(7px);transition:opacity .75s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.4,0,.2,1),filter .75s!important;pointer-events:none}
 
-/* 8, 9, 10: das Prisma als echter Glaskörper, fest am Namen */
+/* 8, 11, 12, 13: das Prisma als echter Glaskörper, links fest am Namen, beides zusammen mittig */
 .lwg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.lw-auftakt .lw-ober.lwg-ober{text-transform:none;letter-spacing:0;color:#f3f5f8;font-weight:400}
+html[data-lwi] .lw-auftakt .lw-ober.lwg-ober{text-transform:none;letter-spacing:0;color:#f3f5f8;font-weight:400;display:flex;align-items:center;justify-content:center;gap:.16em;font-size:clamp(3.3rem,5.9vw,5.2rem);--lwg-b:2.35em;margin-bottom:clamp(1.9rem,4.6vh,3rem)}
 html.lwp-los .lw-auftakt .lw-ober.lwg-ober{animation:none}
-.lwg-anker{position:relative;display:block;flex:none;width:var(--lwg-b);height:calc(var(--lwg-b)*.76);pointer-events:none}
+.lwg-anker{position:relative;z-index:2;display:block;flex:none;width:var(--lwg-b);height:calc(var(--lwg-b)*.76);pointer-events:none}
 .lwg{position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1;transform:translate(-50%,-50%);filter:drop-shadow(0 0 1.1rem rgba(140,180,255,.2))}
 .lwg-ober .lwi-wort{font-size:1em;line-height:.9}
 .lwg-ober .lwi-by{font-size:max(.86rem,.225em);margin-top:.14em}
-html[data-lwi="8"] .lw-auftakt h1,html[data-lwi="9"] .lw-auftakt h1,html[data-lwi="10"] .lw-auftakt h1{font-size:clamp(2.3rem,4.9vw,4.5rem)}
-html[data-lwi="8"].lwp-los .lw-auftakt h1,html[data-lwi="9"].lwp-los .lw-auftakt h1,html[data-lwi="10"].lwp-los .lw-auftakt h1{animation-delay:1.45s}
-html[data-lwi="8"].lwp-los .lw-auftakt .lw-start,html[data-lwi="9"].lwp-los .lw-auftakt .lw-start,html[data-lwi="10"].lwp-los .lw-auftakt .lw-start{animation-delay:1.8s}
-@keyframes lwg-da{from{opacity:0}}
-
-/* 8 Siegel: Glasprisma links, Name rechts daneben, zusammen mittig. Ein Licht streicht einmal über Glas und Namen. */
-html[data-lwi="8"] .lw-auftakt .lw-ober{display:flex;align-items:center;justify-content:center;gap:.16em;font-size:clamp(3.3rem,5.9vw,5.2rem);--lwg-b:2.35em;margin-bottom:clamp(1.9rem,4.6vh,3rem)}
-.lwg-name{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:.1em .12em .12em 0;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 55%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 55%);-webkit-mask-size:230% 100%;mask-size:230% 100%;-webkit-mask-position:0 0;mask-position:0 0}
+.lw-auftakt .lwg-ober~h1{font-size:clamp(2.3rem,4.9vw,4.5rem)}
+html.lwp-los .lw-auftakt .lwg-ober~h1{animation-delay:1.45s}
+html.lwp-los .lw-auftakt .lwg-ober~.lw-start{animation-delay:1.8s}
+/* der Name wird von links nach rechts freigewischt, als streiche das Licht darüber */
+.lwg-name{position:relative;z-index:3;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:.1em .12em .12em 0;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 55%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 55%);-webkit-mask-size:230% 100%;mask-size:230% 100%;-webkit-mask-position:0 0;mask-position:0 0}
 html.lwp-los .lwg-name{animation:lwg-wisch 1.25s .6s cubic-bezier(.3,.55,.2,1) backwards}
 @keyframes lwg-wisch{from{-webkit-mask-position:100% 0;mask-position:100% 0}}
+.lwg-linie{display:none}
 
-/* 9 Licht ▲ werk: Das Prisma steht mitten im Wort, zwischen Licht und Werk. Die Worthälften kommen aus dem Glas hervor. */
-html[data-lwi="9"] .lw-auftakt .lw-ober{display:flex;flex-direction:column;align-items:center;font-size:clamp(3.5rem,7.2vw,6.5rem);--lwg-b:1.5em;margin-bottom:clamp(1.9rem,4.6vh,3rem)}
-.lwg-zeile{display:flex;align-items:baseline;justify-content:center}
-.lwg-zeile .lwg-anker{margin:0 .02em 0 .04em}
-.lwg-h{display:block;overflow:hidden;padding:.14em .03em .2em;margin:-.14em 0 -.2em}
-html.lwp-los .lwg-l .lwi-wort{animation:lwg-aus-l 1.15s .8s cubic-bezier(.2,.75,.2,1) backwards}
-html.lwp-los .lwg-r .lwi-wort{animation:lwg-aus-r 1.15s .8s cubic-bezier(.2,.75,.2,1) backwards}
-html[data-lwi="9"].lwp-los .lwg-ober>.lwi-by{animation:lwi-auf .9s 1.5s cubic-bezier(.2,.7,.2,1) backwards}
-html[data-lwi="9"] .lwg-ober>.lwi-by{margin-top:.3em}
-@keyframes lwg-aus-l{from{transform:translateX(104%)}}
-@keyframes lwg-aus-r{from{transform:translateX(-104%)}}
+/* 11 Strahl: Ein feiner weißer Lichtfaden fällt von links ins Glas, rechts tritt ein kurzer Farbfächer aus und läuft auf den Namen zu.
+   Die Zeichenfläche ist breiter (Platz für Faden und Fächer), der Name steht etwas weiter rechts und liegt über dem Licht. */
+html[data-lwi="11"] .lw-auftakt .lw-ober.lwg-ober{gap:.62em}
+html[data-lwi="11"] .lwg{width:270%;aspect-ratio:270/140}
+html[data-lwi="11"].lwp-los .lwg-name{animation-delay:1.25s}
+html[data-lwi="11"].lwp-los .lw-auftakt .lwg-ober~h1{animation-delay:1.9s}
+html[data-lwi="11"].lwp-los .lw-auftakt .lwg-ober~.lw-start{animation-delay:2.2s}
 
-/* 10 Krone: großes Glasprisma über dem Namen; es dreht sich mit der Maus */
-html[data-lwi="10"] .lw-auftakt .lw-ober{display:flex;flex-direction:column;align-items:center;font-size:clamp(3rem,5.2vw,4.5rem);--lwg-b:clamp(10rem,30vh,16rem);margin-bottom:clamp(1.5rem,3.6vh,2.4rem)}
-html[data-lwi="10"] .lwg-anker{margin-bottom:.62em}
-html[data-lwi="10"].lwp-los .lwg-anker{animation:lwg-sink 1.6s cubic-bezier(.2,.7,.2,1) backwards}
-html[data-lwi="10"].lwp-los .lwg-ober>.lwi-wort{animation:lwi-auf 1s .75s cubic-bezier(.2,.7,.2,1) backwards}
-html[data-lwi="10"].lwp-los .lwg-ober>.lwi-by{animation:lwi-auf .9s 1.05s cubic-bezier(.2,.7,.2,1) backwards}
-html[data-lwi="10"] .lw-auftakt h1{font-size:clamp(2.2rem,4.3vw,3.9rem)}
-html[data-lwi="10"].lw-3d .lw-k-o .lw-st.lw-auftakt{padding-bottom:9vh}
-@keyframes lwg-sink{from{opacity:0;transform:translateY(-1.8rem) scale(.9)}}
+/* 12 Lichtlinie: Eine einzige feine Linie. Links weiß, sie läuft durchs Glas und liegt rechts in den Farben des Lichts unter „Lichtwerk“. */
+html[data-lwi="12"] .lwg-name{z-index:1;-webkit-mask-image:none;mask-image:none;animation:none!important}
+html[data-lwi="12"].lwp-los .lwg-name .lwi-wort{animation:lwi-auf 1s 1s cubic-bezier(.2,.7,.2,1) backwards}
+html[data-lwi="12"].lwp-los .lwg-name .lwi-by{animation:lwi-auf .9s 1.25s cubic-bezier(.2,.7,.2,1) backwards}
+html[data-lwi="12"] .lwg-linie{display:block;position:relative;height:2px;border-radius:2px;--x0:calc(var(--lwg-b) + 1.1em);--x1:calc(var(--x0) - .62em);width:calc(100% + var(--x0) - .12em);margin:.15em 0 .09em calc(0px - var(--x0));
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9) 55%,#fff) 0 0/var(--x1) 100% no-repeat,linear-gradient(90deg,#fff 0,#ff6a4d 11%,#ffb43a 24%,#ffe84d 38%,#52f08a 53%,#38c8ff 68%,#5a6cff 82%,rgba(160,90,255,0) 100%) var(--x1) 0/calc(100% - var(--x1)) 100% no-repeat}
+html[data-lwi="12"] .lwg-linie::after{content:"";position:absolute;inset:-6px 0;background:inherit;filter:blur(7px);opacity:.8}
+html[data-lwi="12"].lwp-los .lwg-linie{animation:lwg-zieh 1.5s .45s cubic-bezier(.35,.5,.2,1) backwards}
+@keyframes lwg-zieh{from{clip-path:inset(-14px 100% -14px 0)}to{clip-path:inset(-14px -1px -14px 0)}}
+
+/* 13 Farbglas: Die Farben liegen im Glas selbst (Kanten und Facetten). Ein weicher Farbschein fällt auf die Buchstaben und wandert mit Maus und Glas. */
+html[data-lwi="13"] .lwg-name .lwi-wort{padding:.14em .05em .18em 0;margin:-.14em 0 -.18em;text-shadow:none;background:linear-gradient(102deg,#f6f7fa calc(var(--lwg-p,22%) - 26%),#ffa48a calc(var(--lwg-p,22%) - 17%),#ffdd7a calc(var(--lwg-p,22%) - 8.5%),#8dffb6 var(--lwg-p,22%),#7fd6ff calc(var(--lwg-p,22%) + 8.5%),#a999ff calc(var(--lwg-p,22%) + 17%),#f6f7fa calc(var(--lwg-p,22%) + 26%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 
 /* Vorschaubild geteilter Links aus 8 (?intro=8&bild=1) */
 html[data-lwi-bild] .lw-auftakt .lw-ober.lwg-ober{font-size:8.4rem;margin:0;gap:.2em}
@@ -141,9 +143,10 @@ html[data-lwi-bild] .lwp-name .lwi-by{font-size:1.5rem;margin-top:1rem}
 html[data-lwi-bild].lw-3d .lw-k-o .lw-st.lw-auftakt{padding:9vh 0 0 3rem;background:#020203}
 
 @media (max-width:760px){
-  html[data-lwi="8"] .lw-auftakt .lw-ober{font-size:clamp(2.4rem,11vw,3.1rem);--lwg-b:2.1em;gap:.08em}
-  html[data-lwi="9"] .lw-auftakt .lw-ober{font-size:clamp(2.8rem,13.6vw,3.9rem)}
-  html[data-lwi="10"] .lw-auftakt .lw-ober{font-size:clamp(2.9rem,13vw,3.6rem);--lwg-b:clamp(9rem,26vh,12.5rem)}
+  html[data-lwi] .lw-auftakt .lw-ober.lwg-ober{font-size:clamp(2.4rem,11vw,3.1rem);--lwg-b:2.1em;gap:.08em}
+  html[data-lwi="11"] .lw-auftakt .lw-ober.lwg-ober{gap:.5em;--lwg-b:1.9em;padding-left:.5em}
+  html[data-lwi="12"] .lw-auftakt .lw-ober.lwg-ober{padding-left:.5em}
+  html[data-lwi="12"] .lwg-linie{--x0:calc(var(--lwg-b) + .7em)}
   .lwi-laedt{bottom:9vh}
   .lwi-wahl .lw-los{font-size:1rem}
   html[data-lwi="6"] .lw-auftakt .lw-ober{gap:.8rem}
