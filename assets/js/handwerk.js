@@ -8,6 +8,8 @@
      HW.wecke(el)               startet eine Station sofort (z. B. nach einem Tipp); HW.beobachte(wurzel) für später eingefügte Stationen
      HW.ereignis(name, wert, el) Ereignis für die Besucherzählung (nur, wenn window.lzEreignis existiert)
      HW.zuAnfrage(text)         springt zum Formular #anfrage und schreibt text in das Feld „Worum geht es?“
+     HW.springe(ziel)           weicher Sprung zu einem Element (oder '#id'), das danach oben stehen bleibt, auch wenn Stationen darüber
+                                nachladen und ihre Höhe ändern (siehe „Sprünge und ruhiger Stand“ unten). Stationen nehmen das statt scrollIntoView.
    Eine Station ist ein Element mit data-hw-station="<name>" (optional data-hw-braucht="3d holz leser").
    Sie wird geladen, wenn sie sich dem Bild nähert oder angetippt wird: erst handwerk-rahmen.js (immer), dann die Pakete aus
    data-hw-braucht, dann /assets/js/handwerk-<name>.js, das HW.station('<name>', fn) aufruft.
@@ -125,6 +127,96 @@
     return HW;
   }
 
+  /* ---------------------------------------------------------- Sprünge und ruhiger Stand (Leon 10.12., Punkt 6; Helfer H2)
+     Leon: „Die Scrolls funktionieren manchmal nicht richtig, vor allem wenn die Seite nicht ganz vorgeladen ist. Dann wird man zu weit
+     oben zu früh rausgelassen.“ Gemessen bei 1,5 Mbit/s und leerem Speicher: Ein weicher Sprung (Knopf zu einer Station, Erstentwurf,
+     Menü „Kontakt“) fliegt an allen Stationen vorbei. Der Vorlauf weckte dabei jede, alle luden gleichzeitig und änderten beim Start
+     ihre Höhe (bis zu 600 px, z. B. dz_vorteile, bausatz, fenster). Der Sprung endete an der alten Stelle, das Ziel lag danach bis
+     über 400 px daneben. Darum:
+     1. HW.springe(ziel): weicher Sprung; verschiebt sich das Ziel unterwegs, wird es neu angeflogen. Nach der Ankunft hält die Seite
+        das Ziel oben, bis der Besucher selbst scrollt, tippt, klickt oder eine Taste drückt (höchstens HALTEN ms).
+     2. Was beim schnellen Vorbeifliegen (Sprung, schnelles Wischen, Ziehen am Rollbalken) in den Vorlauf gerät, wird erst geweckt,
+        wenn die Seite wieder ruhig steht, und nur, wenn es dann noch in der Nähe ist. Kein Laden „im Vorbeiflug“ mehr.
+     3. Browser ohne eigenes „scroll anchoring“ (Safari): Ändert eine Station ganz oberhalb des Bildes ihre Höhe, bleibt das Bild stehen.
+     Jeder Link <a href="#…"> auf ein Ziel in dieser Seite läuft über HW.springe (außer data-hw-wunsch: der geht über HW.zuAnfrage,
+     und außer Links, deren Klick eine Station schon selbst behandelt hat). Nie wird die Seite festgehalten, gegen den Besucher. */
+  var VORLAUF = 900, HALTEN = 12000, springt = null, schnellBis = 0, letztY = 0, letztT = 0, ruheUhr = 0, aufgeschoben = [];
+  function jetzt() { return window.performance && performance.now ? performance.now() : Date.now(); }
+  function maxY() { return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
+  function abstand(z) { try { return parseFloat(getComputedStyle(z).scrollMarginTop) || 0; } catch (e) { return 0; } }
+  function zielY(z) { return Math.round(Math.min(maxY(), Math.max(0, window.pageYOffset + z.getBoundingClientRect().top - abstand(z)))); }
+  function sofortY(y) { var a = html.style.scrollBehavior; html.style.scrollBehavior = 'auto'; window.scrollTo(0, y); html.style.scrollBehavior = a; }
+  function weichY(y) { if (ruhig()) return sofortY(y); try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { sofortY(y); } }
+  function eilig() { return (springt && springt.fliegt) || jetzt() < schnellBis; }
+  function nahe(el) { var r = el.getBoundingClientRect(); return r.top < window.innerHeight + VORLAUF + 40 && r.bottom > -VORLAUF - 40; }
+  function nachholen() {   // nach dem Vorbeiflug: nur wecken, was jetzt wirklich in der Nähe ist
+    if (eilig()) return;
+    aufgeschoben = [];
+    sicherNahe();
+  }
+  /* Sicherheitsnetz (Dädalus 10.12., Meldung F2: „foto lädt beim Scrollen manchmal gar nicht“): Wachsen Stationen darüber beim Laden,
+     verschiebt sich die Seite unter dem Vorlauf-Beobachter weg, und ein Eintritt kann verloren gehen. Darum prüft die Seite selbst nach,
+     wenn das Scrollen zur Ruhe kommt, wenn sich eine Höhe ändert und einmal je Sekunde, solange noch Stationen schlafen:
+     Jede ungeweckte Station in der Nähe wird geweckt (vor der ersten Bedienung nur, was schon im Bild ist). */
+  var nachUhr = 0;
+  function sicherNahe() {
+    if (eilig()) return;
+    var offen = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-hw-station]'), function (el) {
+      if (el.__hwGeweckt || !el.__hwBeobachtet) return;
+      offen++;
+      if (bewegt ? nahe(el) : imBild(el)) wecke(el);
+    });
+    clearTimeout(nachUhr);
+    if (offen) nachUhr = setTimeout(sicherNahe, 1000);
+  }
+  function springe(ziel, sofort) {
+    if (typeof ziel === 'string') { try { ziel = document.getElementById(decodeURIComponent(ziel.replace(/^#/, ''))); } catch (e) { ziel = null; } }
+    if (!ziel || !ziel.getBoundingClientRect) return false;
+    var t = jetzt(), y = zielY(ziel);
+    springt = { ziel: ziel, y: y, start: t, still: t, letzt: window.pageYOffset, fliegt: !sofort && !ruhig() && Math.abs(window.pageYOffset - y) > 2, ankunft: t };
+    if (springt.fliegt) weichY(y); else sofortY(y);
+    requestAnimationFrame(sprungSchritt);
+    return true;
+  }
+  function sprungEnde() { if (!springt) return; springt = null; nachholen(); }
+  function sprungSchritt() {
+    var s = springt; if (!s) return;
+    if (!s.ziel.isConnected) return sprungEnde();
+    var t = jetzt(), y = window.pageYOffset, soll = zielY(s.ziel);
+    if (s.fliegt) {
+      if (Math.abs(y - s.letzt) > 0.5) s.still = t;
+      s.letzt = y;
+      if (Math.abs(soll - s.y) > 2) { s.y = soll; s.still = t; weichY(soll); }   // Ziel hat sich unterwegs verschoben: neu anfliegen
+      if (Math.abs(y - s.y) < 2 || t - s.still > 240 || t - s.start > 5000) { s.fliegt = false; s.ankunft = t; nachholen(); }
+    } else {
+      if (Math.abs(y - soll) > 2) sofortY(soll);   // darüber hat sich etwas verschoben: Ziel bleibt oben stehen
+      if (t - s.ankunft > HALTEN) { springt = null; return; }
+    }
+    requestAnimationFrame(sprungSchritt);
+  }
+  /* Der Besucher übernimmt: Halten sofort aus */
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) { window.addEventListener(t, function () { if (springt) sprungEnde(); }, { passive: true, capture: true }); });
+  window.addEventListener('scroll', function () {
+    var t = jetzt(), y = window.pageYOffset, dt = t - letztT;
+    if (dt > 0 && dt < 250 && Math.abs(y - letztY) / dt > 2.5) schnellBis = t + 180;   // schneller als 2500 px/s: Vorbeiflug
+    letztY = y; letztT = t;
+    clearTimeout(ruheUhr); ruheUhr = setTimeout(nachholen, 220);
+  }, { passive: true });
+  /* 3. Eigener ruhiger Stand nur, wo der Browser es nicht selbst kann (Safari). Chrome und Firefox halten das Bild von selbst. */
+  var hoehen = window.WeakMap ? new WeakMap() : null;
+  var standRO = (hoehen && window.ResizeObserver && !(window.CSS && CSS.supports && CSS.supports('overflow-anchor', 'auto'))) ? new ResizeObserver(function (es) {
+    var liste = [];
+    es.forEach(function (e) { var el = e.target, h = el.offsetHeight, a = hoehen.get(el); hoehen.set(el, h); if (a != null && h !== a) liste.push({ r: el.getBoundingClientRect(), d: h - a }); });
+    if (springt || !liste.length || window.pageYOffset <= 0) return;
+    liste.sort(function (p, q) { return p.r.top - q.r.top; });
+    var schub = 0;
+    liste.forEach(function (x) { if (x.r.bottom - schub - x.d <= 1) schub += x.d; });   // lag die Station vorher ganz über dem Bild?
+    if (schub) sofortY(window.pageYOffset + schub);
+  }) : null;
+
+  var hoehenUhr = 0, hoehenRO = window.ResizeObserver ? new ResizeObserver(function () { clearTimeout(hoehenUhr); hoehenUhr = setTimeout(sicherNahe, 120); }) : null;
+
   /* Vorlauf 900 px, aber erst, wenn der Besucher die Seite bewegt hat (Zusammenbau 08.12.): Ohne Bedienung lädt nur, was schon im Bild ist.
      So kommt three.js nicht mit dem ersten Seitenaufbau, sondern erst bei der ersten Annäherung an eine 3D-Station. */
   var bewegt = false, wartend = [];
@@ -138,9 +230,10 @@
   var beobachter = window.IntersectionObserver ? new IntersectionObserver(function (eintraege) {
     eintraege.forEach(function (e) {
       if (!e.isIntersecting) return;
+      if (eilig()) { if (aufgeschoben.indexOf(e.target) < 0) aufgeschoben.push(e.target); return; }   // im Vorbeiflug: später
       if (bewegt || imBild(e.target)) wecke(e.target); else if (wartend.indexOf(e.target) < 0) wartend.push(e.target);
     });
-  }, { rootMargin: '900px 0px 900px 0px' }) : null;
+  }, { rootMargin: VORLAUF + 'px 0px ' + VORLAUF + 'px 0px' }) : null;
 
   function beobachte(wurzel) {
     var liste = (wurzel || document).querySelectorAll('[data-hw-station]');
@@ -151,6 +244,8 @@
       el.addEventListener('pointerdown', tipp, { once: true, passive: true });
       el.addEventListener('focusin', tipp, { once: true });
       if (beobachter) beobachter.observe(el); else wecke(el);
+      if (standRO) standRO.observe(el);
+      if (hoehenRO) hoehenRO.observe(el);
     });
   }
 
@@ -169,7 +264,7 @@
       var alt_ = feld.value.trim();
       feld.value = alt_ && alt_.indexOf(text) < 0 ? alt_ + '\n\n' + text : text;
     }
-    ziel.scrollIntoView({ behavior: ruhig() ? 'auto' : 'smooth', block: 'start' });
+    springe(ziel);
     var name = ziel.querySelector('input[name="name"]');
     if (name) setTimeout(function () { try { name.focus({ preventScroll: true }); } catch (e) { name.focus(); } }, ruhig() ? 0 : 450);
     return true;
@@ -181,8 +276,26 @@
     beiRuhigWechsel: function (fn) { return anmelden(fn, 'ruhig'); },
     beiKlassenWechsel: function (fn) { return anmelden(fn, ''); },
     lade: lade, station: station, wecke: wecke, beobachte: beobachte,
-    ereignis: ereignis, zuAnfrage: zuAnfrage
+    ereignis: ereignis, zuAnfrage: zuAnfrage, springe: springe
   };
+
+  /* Links auf Ziele in dieser Seite: über HW.springe (siehe oben). Der Sprung-Link der Website („Zum Inhalt springen“) bleibt, wie er ist. */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || a.hasAttribute('data-hw-wunsch') || a.classList.contains('sprung')) return;
+    var id = a.getAttribute('href').slice(1), z = null;
+    if (!id) return;
+    try { z = document.getElementById(decodeURIComponent(id)); } catch (x) { z = null; }
+    if (!z) return;
+    e.preventDefault();
+    springe(z);
+    try { if (history.replaceState) history.replaceState(null, '', '#' + id); } catch (x) { }
+    if (e.detail === 0) {   // mit der Tastatur ausgelöst: dort weitermachen, wo der Sprung hinführt
+      if (!z.hasAttribute('tabindex')) z.setAttribute('tabindex', '-1');
+      try { z.focus({ preventScroll: true }); } catch (x) { }
+    }
+  });
 
   /* Knopf „Das will ich auf meiner Website“ (a.hw-knopf-gross[data-hw-wunsch], aus handwerk.st_betrieb): Text ins Formular, dorthin springen.
      Ohne JavaScript ist es ein normaler Link auf #anfrage. */
@@ -201,6 +314,12 @@
       if (/^\d$/.test(t)) n.textContent = '0' + t;
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { schauraum(); beobachte(); });
-  else { schauraum(); beobachte(); }
+  function startHash() {   // Seite mit #ziel geöffnet (nicht neu geladen, nicht zurück): Ziel oben halten, während darüber nachgeladen wird
+    var art = ''; try { art = (performance.getEntriesByType('navigation')[0] || {}).type || ''; } catch (e) { }
+    if (!location.hash || location.hash.length < 2 || art === 'reload' || art === 'back_forward') return;
+    var z = null; try { z = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { }
+    if (z && document.querySelector('main.hw')) springe(z, true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { schauraum(); beobachte(); startHash(); sicherNahe(); });
+  else { schauraum(); beobachte(); startHash(); sicherNahe(); }
 })();

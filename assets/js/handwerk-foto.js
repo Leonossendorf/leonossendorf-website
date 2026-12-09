@@ -1,146 +1,154 @@
-/* handwerk-foto.js: Station 4 „Anfrage mit Foto“ (Neubau Schauraum, Helfer B, 09.12.2026). Ohne three.js, ohne Fragen-Rahmen.
-   Ablauf ohne „Weiter“: Foto antippen (Beispiel) oder eigenes laden (Objekt-Adresse, verlässt das Gerät nicht) ->
-   sofort ins Foto tippen setzt den Ring (verschiebbar: Ring ziehen, Pfeiltasten) -> zwei Fragen als Knöpfe -> absenden (Vorführung).
-   Rechts füllt sich das helle Anfrage-Blatt mit jeder Wahl. Absenden geht auch ohne Markierung. Kein Schophuis-Bezug. */
+/* handwerk-foto.js: Station 4 „Anfrage mit Foto“ (Neubau nach Leons Kritik 10.12., Helfer F2). Ohne three.js, ohne Fragen-Rahmen.
+   Links „Probier es aus“: festes Übungsfoto (Dach). Tippen setzt den Ring, Ring ziehen oder Pfeiltasten verschieben ihn.
+   „Eigenes Foto nehmen“ lädt ein Foto nur in den Browser (Objekt-Adresse, verlässt das Gerät nicht).
+   Rechts ein Stapel heller Blätter: vier fertige Beispiel-Anfragen; sobald markiert ist, liegt „Deine Anfrage“ obenauf.
+   Durchblättern über die Reiter unter dem Stapel oder durch Tippen auf ein Blatt dahinter. Es wird nichts verschickt. */
 (function () {
   'use strict';
 
   var BILD = '/assets/img/handwerk/';
-  var FOTOS = {
-    heizkoerper: { titel: 'Heizkörper', alt: 'alter weißer Heizkörper mit Roststellen', w: 1200, h: 800, von: 'Julian Hochgesang' },
-    riss: { titel: 'Riss in der Wand', alt: 'Risse in einer weiß gestrichenen Ziegelwand, der Putz ist abgeplatzt', w: 1200, h: 801, von: 'Oleg Stepanov' },
-    sicherungskasten: { titel: 'Sicherungskasten', alt: 'alter Sicherungskasten mit offenen Leitungen in einer Flurwand', w: 1200, h: 800, von: 'Eugene Chystiakov' },
-    fliese: { titel: 'Fliesen', alt: 'Fliesenwand, unten fehlen Fliesen und der Mörtel liegt frei', w: 1200, h: 800, von: 'K Adams' }
-  };
+  var DACH = { src: BILD + 'foto-dach.webp', w: 1500, h: 1000, von: 'Juan Pablo',
+    alt: 'Übungsfoto: Ziegeldach, ein einzelner Ziegel ist gebrochen und liegt verschoben auf den anderen' };
   var TEXT = {
-    eile: { sofort: 'Sofort', woche: 'Diese Woche', zeit: 'Hat Zeit' },
-    melden: { anruf: 'Anruf', whatsapp: 'per WhatsApp', mail: 'per E-Mail' }
+    dach: { auftrag: 'Tipp auf den kaputten Ziegel. Den Ring kannst du danach verschieben.', titel: 'Dachziegel gebrochen',
+      gewerk: 'Dachdecker', nachricht: '„Ein Ziegel ist gebrochen und verrutscht. Regnet es da rein?“', eile: 'Diese Woche', melden: 'per WhatsApp', offen: false },
+    eigen: { auftrag: 'Tipp auf die Stelle, um die es geht. Den Ring kannst du danach verschieben.', titel: 'Schaden mit Foto',
+      gewerk: 'Dein Gewerk', nachricht: 'Hier steht, was dein Kunde dazu schreibt.', eile: 'Sofort, diese Woche oder hat Zeit',
+      melden: 'Anruf, WhatsApp oder E-Mail', offen: true }
   };
+  var TIEF_MAX = 3;   // so viele Blätter schauen hinter dem vorderen hervor
 
   HW.station('foto', function (el, HW) {
     function $(s) { return el.querySelector(s); }
+    function alle(s) { return Array.prototype.slice.call(el.querySelectorAll(s)); }
     var rahmen = $('[data-hw-fo-rahmen]'), img = $('[data-hw-fo-img]'), tipp = $('[data-hw-fo-tipp]');
-    var quelle = $('[data-hw-fo-quelle]'), stand = $('[data-hw-fo-stand]'), fehler = $('[data-hw-fo-fehler]');
-    var blatt = $('[data-hw-fo-blatt]'), bbild = $('[data-hw-fo-bbild]'), bimg = $('[data-hw-fo-bimg]'), bring = $('[data-hw-fo-bring]');
-    var senden = $('[data-hw-fo-senden]'), neu = $('[data-hw-fo-neu]'), gesendet = $('[data-hw-fo-gesendet]');
-    var eigenKachel = el.querySelector('.hw-fo-eigen'), eigenText = $('[data-hw-fo-eigen-text]');
-    var z = { foto: 'heizkoerper', ring: null, eile: null, melden: null, fertig: false }, eigen = null, gezaehlt = false;
+    var auftrag = $('[data-hw-fo-auftrag]'), quelle = $('[data-hw-fo-quelle]'), stand = $('[data-hw-fo-stand]'), hin = $('[data-hw-fo-hin]');
+    var fehler = $('[data-hw-fo-fehler]'), zurueck = $('[data-hw-fo-zurueck]'), eigenText = $('[data-hw-fo-eigen-text]');
+    var stapel = $('[data-hw-fo-stapel]'), deins = $('[data-hw-fo-blatt="deins"]'), reiterDeins = $('.hw-fo-reiter-deins');
+    var bbild = $('[data-hw-fo-bbild]'), bimg = $('[data-hw-fo-bimg]'), bring = $('[data-hw-fo-bring]'), bquelle = $('[data-hw-fo-bquelle]');
+    var z = { ring: null, eigen: null }, gezaehlt = false;
+    var reihe = alle('[data-hw-fo-blatt]').map(function (b) { return b.getAttribute('data-hw-fo-blatt'); }).filter(function (id) { return id !== 'deins'; });
 
-    /* Der Ring: Knopf im Foto (Tastatur über das Foto selbst, siehe unten) */
+    /* ---------- Stapel: vorderes Blatt wählen ---------- */
+    function ordne() {
+      reihe.forEach(function (id, i) {
+        var b = $('[data-hw-fo-blatt="' + id + '"]');
+        if (!b) return;
+        b.style.setProperty('--hw-fo-tiefe', String(Math.min(i, TIEF_MAX)));
+        b.style.zIndex = String(20 - i);
+        b.classList.toggle('hw-fo-hinten', i > 0);
+        b.classList.toggle('hw-fo-weg', i > TIEF_MAX);
+        if (i > 0) b.setAttribute('aria-hidden', 'true'); else b.removeAttribute('aria-hidden');
+      });
+      alle('[data-hw-fo-zeige]').forEach(function (r) { r.setAttribute('aria-pressed', String(r.getAttribute('data-hw-fo-zeige') === reihe[0])); });
+    }
+    function zeige(id) {
+      var i = reihe.indexOf(id);
+      if (i < 0) return;
+      if (i > 0) { reihe.splice(i, 1); reihe.unshift(id); }
+      ordne();
+    }
+    el.addEventListener('click', function (e) {
+      var r = e.target.closest('[data-hw-fo-zeige]');
+      if (r && el.contains(r)) { zeige(r.getAttribute('data-hw-fo-zeige')); HW.ereignis('Foto-Anfrage: Blatt', r.getAttribute('data-hw-fo-zeige'), el); return; }
+      var b = e.target.closest('.hw-fo-blatt.hw-fo-hinten');
+      if (b && el.contains(b)) zeige(b.getAttribute('data-hw-fo-blatt'));
+    });
+
+    /* Solange niemand etwas anfasst und der Stapel im Bild ist, blättert er langsam selbst weiter (nicht bei „Bewegung aus“).
+       So sieht man beim Vorbeiscrollen, dass es mehrere Beispiele gibt. Jede Berührung der Station hält das für immer an. */
+    var auto = null, angefasst = false, sichtbar = false, drueber = false;
+    function autoAus() { if (auto) { clearInterval(auto); auto = null; } }
+    function autoPruefen() {
+      if (angefasst || !sichtbar || drueber || HW.ruhig() || reihe[0] === 'deins') { autoAus(); return; }
+      if (!auto) auto = setInterval(function () { if (reihe[0] === 'deins') { autoAus(); return; } reihe.push(reihe.shift()); ordne(); }, 4500);
+    }
+    function halt() { angefasst = true; autoAus(); }
+    el.addEventListener('pointerdown', halt, true);
+    el.addEventListener('keydown', halt, true);
+    var rechts = $('.hw-fo-rechts');
+    rechts.addEventListener('mouseenter', function () { drueber = true; autoPruefen(); });
+    rechts.addEventListener('mouseleave', function () { drueber = false; autoPruefen(); });
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (e) { sichtbar = e[0].isIntersecting; autoPruefen(); }, { threshold: 0.6 }).observe(stapel);
+    }
+
+    /* ---------- Das eigene Blatt ---------- */
+    function text() { return z.eigen ? TEXT.eigen : TEXT.dach; }
+    function fuelleBlatt() {
+      var t = text();
+      $('[data-hw-fo-titel]').textContent = t.titel;
+      ['gewerk', 'nachricht', 'eile', 'melden'].forEach(function (k) {
+        var r = deins.querySelector('[data-hw-fo-z="' + k + '"]');
+        r.querySelector('dd').textContent = t[k];
+        r.classList.toggle('hw-b-offen', t.offen);
+      });
+    }
+    function blattAuf() {
+      if (!deins.hidden) return;
+      deins.hidden = false; reiterDeins.hidden = false;
+      reihe.unshift('deins'); ordne();
+      if (!HW.ruhig()) { deins.classList.remove('hw-fo-neu'); void deins.offsetWidth; deins.classList.add('hw-fo-neu'); }
+    }
+    function blattZu() {
+      deins.hidden = true; reiterDeins.hidden = true;
+      var i = reihe.indexOf('deins'); if (i >= 0) reihe.splice(i, 1);
+      ordne();
+    }
+
+    /* ---------- Ring und Foto ---------- */
     var ring = document.createElement('span');
     ring.className = 'hw-fo-ring'; ring.hidden = true; ring.setAttribute('aria-hidden', 'true');
     rahmen.appendChild(ring);
     rahmen.tabIndex = 0;
     rahmen.setAttribute('role', 'button');
-    rahmen.setAttribute('aria-describedby', 'hw-fo-stand');
     stand.id = 'hw-fo-stand';
+    rahmen.setAttribute('aria-describedby', 'hw-fo-stand');
 
-    function aktuell() {
-      if (z.foto === 'eigen' && eigen) return { src: eigen.url, w: eigen.w, h: eigen.h, alt: 'Dein Foto', titel: 'Dein Foto', datei: eigen.datei };
-      var o = FOTOS[z.foto] || FOTOS.heizkoerper;
-      return { src: BILD + 'foto-' + z.foto + '.webp', w: o.w, h: o.h, alt: 'Beispielfoto: ' + o.alt, titel: o.titel, von: o.von, datei: 'foto-' + z.foto + '.jpg' };
-    }
-    /* Kurzes Aufleuchten einer Zeile auf dem Blatt, wenn sie sich ändert */
-    function leuchte(x) {
-      if (!x || HW.ruhig()) return;
-      x.classList.remove('hw-b-neu'); void x.offsetWidth; x.classList.add('hw-b-neu');
-      setTimeout(function () { x.classList.remove('hw-b-neu'); }, 1100);
-    }
-    function zeile(key, text) {
-      var r = el.querySelector('[data-hw-fo-z="' + key + '"]');
-      if (!r) return;
-      r.hidden = !text; r.querySelector('dd').textContent = text || '';
-      leuchte(r);
-    }
     function lageRing() {
       var an = !!z.ring;
-      ring.hidden = !an; bring.hidden = !an; tipp.hidden = an;
+      ring.hidden = !an; tipp.hidden = an; hin.hidden = !an;
       if (an) {
         var l = (z.ring.x * 100).toFixed(2) + '%', t = (z.ring.y * 100).toFixed(2) + '%';
         ring.style.left = l; ring.style.top = t; bring.style.left = l; bring.style.top = t;
       }
-      rahmen.setAttribute('aria-label', an ? 'Foto mit Markierung. Pfeiltasten verschieben die Markierung, Entfernen nimmt sie weg.' : 'Foto. Eingabetaste setzt eine Markierung in die Mitte.');
-      stand.textContent = an ? 'Stelle markiert. Tipp woanders hin oder zieh den Ring, um ihn zu verschieben.' : 'Noch keine Stelle markiert. Du kannst auch ohne Markierung absenden.';
-      zeile('stelle', an ? 'im Foto markiert' : 'nicht markiert');
+      rahmen.setAttribute('aria-label', an ? 'Foto mit Markierung. Pfeiltasten verschieben den Ring.' : 'Foto. Eingabetaste setzt einen Ring in die Mitte, Pfeiltasten verschieben ihn danach.');
+      stand.textContent = an ? 'Markiert. Deine Anfrage liegt jetzt oben auf dem Stapel.' : '';
     }
     function zeigeFoto() {
-      var a = aktuell(), ar = (a.w / a.h).toFixed(4);
+      var a = z.eigen ? { src: z.eigen.url, w: z.eigen.w, h: z.eigen.h, alt: 'Dein Foto' } : DACH;
+      var ar = (a.w / a.h).toFixed(4);
       rahmen.style.setProperty('--hw-fo-ar', ar); bbild.style.setProperty('--hw-fo-ar', ar);
-      if (img.getAttribute('src') !== a.src) { img.src = a.src; img.width = a.w; img.height = a.h; bimg.src = a.src; bimg.width = a.w; bimg.height = a.h; }
-      img.alt = a.alt; bimg.alt = a.alt + (z.ring ? '. Ein Ring markiert die Stelle.' : '');
-      quelle.textContent = a.von ? 'Beispielfoto: ' + a.titel + '. Foto: ' + a.von + ', Unsplash' : 'Dein Foto. Es bleibt auf deinem Gerät.';
-      $('[data-hw-fo-titel]').textContent = 'Schaden mit Foto: ' + a.titel;
-      $('[data-hw-fo-datei-name]').textContent = a.datei;
-      Array.prototype.forEach.call(el.querySelectorAll('[data-hw-fo-foto]'), function (k) { k.setAttribute('aria-pressed', String(k.getAttribute('data-hw-fo-foto') === z.foto)); });
-      if (eigenKachel) eigenKachel.classList.toggle('hw-fo-an', z.foto === 'eigen');
-      leuchte(bbild);
+      if (img.getAttribute('src') !== a.src) { img.src = a.src; bimg.src = a.src; }
+      img.width = a.w; img.height = a.h; bimg.width = a.w; bimg.height = a.h;
+      img.alt = a.alt; bimg.alt = a.alt + '. Ein Ring markiert die Stelle.';
+      quelle.textContent = z.eigen ? 'Dein Foto. Es bleibt auf deinem Gerät.' : 'Foto: ' + DACH.von + ', Unsplash';
+      bquelle.textContent = z.eigen ? '' : 'Foto: ' + DACH.von + ', Unsplash';
+      auftrag.textContent = text().auftrag;
+      zurueck.hidden = !z.eigen;
+      eigenText.textContent = z.eigen ? 'Anderes Foto nehmen' : 'Eigenes Foto nehmen';
+      fuelleBlatt();
     }
-    function geaendert() {
-      if (!z.fertig) return;
-      z.fertig = false;
-      blatt.classList.remove('hw-b-eingang');
-      $('[data-hw-fo-art]').textContent = 'Neue Anfrage über deine Website';
-      $('[data-hw-fo-zeit]').innerHTML = 'Mittwoch<br>21:05 Uhr';
-      senden.disabled = false; senden.textContent = 'Anfrage absenden'; neu.hidden = true;
-      gesendet.textContent = 'Vorführung: Gesendet wird nichts.';
+    function markiere(x, y) {
+      var erst = !z.ring;
+      z.ring = { x: Math.min(0.97, Math.max(0.03, x)), y: Math.min(0.97, Math.max(0.03, y)) };
+      lageRing();
+      if (erst) { blattAuf(); zeige('deins'); }
+      if (erst && !gezaehlt) { gezaehlt = true; HW.ereignis('Foto-Anfrage: Stelle markiert', z.eigen ? 'eigenes Foto' : 'Übungsfoto', el); }
     }
+    function neuesFoto() { z.ring = null; lageRing(); blattZu(); zeigeFoto(); }
 
-    /* ---------- Foto wählen ---------- */
-    el.addEventListener('click', function (e) {
-      var k = e.target.closest('[data-hw-fo-foto]');
-      if (k && el.contains(k)) {
-        var id = k.getAttribute('data-hw-fo-foto');
-        if (id !== z.foto) { z.foto = id; z.ring = null; geaendert(); zeigeFoto(); lageRing(); }
-        return;
-      }
-      var c = e.target.closest('.hw-b-chip');
-      if (c && el.contains(c)) {
-        var art = c.hasAttribute('data-hw-fo-eile') ? 'eile' : 'melden', w = c.getAttribute('data-hw-fo-' + art);
-        z[art] = z[art] === w ? null : w;   // nochmal tippen nimmt die Wahl zurück
-        Array.prototype.forEach.call(el.querySelectorAll('[data-hw-fo-' + art + ']'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hw-fo-' + art) === z[art])); });
-        geaendert();
-        zeile(art, z[art] ? TEXT[art][z[art]] : '');
-      }
-    });
-    var datei = $('[data-hw-fo-datei]');
-    if (datei) datei.addEventListener('change', function () {
-      var d = datei.files && datei.files[0];
-      function melde(t) { fehler.textContent = t; fehler.hidden = !t; }
-      if (!d) return;
-      if (!/^image\//.test(d.type || '')) { melde('Das ist kein Foto. Nimm ein Bild, zum Beispiel ein JPG.'); return; }
-      var url = URL.createObjectURL(d), probe = new Image();
-      probe.onload = function () {
-        if (eigen) URL.revokeObjectURL(eigen.url);
-        var n = String(d.name || 'foto.jpg');
-        eigen = { url: url, w: probe.naturalWidth || 4, h: probe.naturalHeight || 3, datei: n.length > 40 ? n.slice(0, 18) + '…' + n.slice(-18) : n };
-        z.foto = 'eigen'; z.ring = null; melde(''); geaendert(); zeigeFoto(); lageRing();
-        var bildchen = eigenKachel.querySelector('.hw-fo-eigen-bild');
-        bildchen.innerHTML = ''; var mini = new Image(); mini.src = url; mini.alt = ''; bildchen.appendChild(mini);
-        eigenText.textContent = 'Dein Foto';
-        HW.ereignis('Foto-Anfrage: eigenes Foto', 'ja', el);
-      };
-      probe.onerror = function () { URL.revokeObjectURL(url); melde('Dieses Foto kann dein Browser nicht anzeigen. Nimm ein anderes, zum Beispiel ein JPG.'); };
-      probe.src = url;
-    });
-
-    /* ---------- Markieren: tippen, Ring ziehen, Tastatur ---------- */
     function anteil(e) {
       var r = rahmen.getBoundingClientRect();
       return { x: (e.clientX - r.left) / Math.max(1, r.width), y: (e.clientY - r.top) / Math.max(1, r.height) };
     }
-    function markiere(x, y) {
-      var erst = !z.ring;
-      z.ring = { x: Math.min(0.96, Math.max(0.04, x)), y: Math.min(0.96, Math.max(0.04, y)) };
-      geaendert(); lageRing();
-      if (erst && !gezaehlt) { gezaehlt = true; HW.ereignis('Foto-Anfrage: Stelle markiert', z.foto, el); }
-    }
     var zug = null;
     rahmen.addEventListener('pointerdown', function (e) {
       if (e.button > 0) return;
-      var p = anteil(e), nahAmRing = false;
-      if (z.ring) { var r = rahmen.getBoundingClientRect(); nahAmRing = Math.hypot((p.x - z.ring.x) * r.width, (p.y - z.ring.y) * r.height) < 34; }
-      zug = { id: e.pointerId, x0: e.clientX, y0: e.clientY, bewegt: false, amRing: nahAmRing, maus: e.pointerType === 'mouse' };
-      if (nahAmRing) { try { rahmen.setPointerCapture(e.pointerId); } catch (x) {} rahmen.classList.add('hw-fo-zieht'); }
+      var p = anteil(e), nah = false;
+      if (z.ring) { var r = rahmen.getBoundingClientRect(); nah = Math.hypot((p.x - z.ring.x) * r.width, (p.y - z.ring.y) * r.height) < 36; }
+      zug = { id: e.pointerId, x0: e.clientX, y0: e.clientY, bewegt: false, amRing: nah };
+      if (nah) { try { rahmen.setPointerCapture(e.pointerId); } catch (x) {} rahmen.classList.add('hw-fo-zieht'); e.preventDefault(); }
     });
     rahmen.addEventListener('pointermove', function (e) {
       if (!zug || e.pointerId !== zug.id || !zug.amRing) return;
@@ -153,36 +161,46 @@
       if (!war.bewegt && Math.max(Math.abs(e.clientX - war.x0), Math.abs(e.clientY - war.y0)) < 8) { var p = anteil(e); markiere(p.x, p.y); }
     });
     rahmen.addEventListener('pointercancel', function () { zug = null; rahmen.classList.remove('hw-fo-zieht'); });
+    /* Am Handy: Ring ziehen darf die Seite nicht mitscrollen; sonst scrollt ein Finger die Seite wie gewohnt */
+    rahmen.addEventListener('touchmove', function (e) { if (zug && zug.amRing) e.preventDefault(); }, { passive: false });
     rahmen.addEventListener('keydown', function (e) {
       var d = e.shiftKey ? 0.1 : 0.03, x = z.ring ? z.ring.x : 0.5, y = z.ring ? z.ring.y : 0.5;
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); markiere(x, y); return; }
-      if ((e.key === 'Delete' || e.key === 'Backspace') && z.ring) { e.preventDefault(); z.ring = null; geaendert(); lageRing(); return; }
       if (!z.ring) return;
       if (e.key === 'ArrowLeft') x -= d; else if (e.key === 'ArrowRight') x += d;
       else if (e.key === 'ArrowUp') y -= d; else if (e.key === 'ArrowDown') y += d; else return;
       e.preventDefault(); markiere(x, y);
     });
 
-    /* ---------- Absenden (Vorführung) ---------- */
-    senden.addEventListener('click', function () {
-      z.fertig = true;
-      blatt.classList.add('hw-b-eingang');
-      $('[data-hw-fo-art]').textContent = 'Eingegangen';
-      $('[data-hw-fo-zeit]').textContent = 'gerade eben';
-      senden.disabled = true; senden.textContent = 'Abgeschickt';
-      neu.hidden = false;
-      gesendet.textContent = z.ring ? 'Rechts siehst du, was bei dir ankommt. Gesendet wurde nichts.' : 'Auch ohne Markierung kommt das Foto an. Gesendet wurde nichts.';
-      try { neu.focus({ preventScroll: true }); } catch (x) {}
-      HW.ereignis('Foto-Anfrage: abgeschickt', z.ring ? 'mit Markierung' : 'ohne Markierung', el);
+    hin.addEventListener('click', function () {
+      zeige('deins');
+      (HW.springe ? HW.springe(stapel) : stapel.scrollIntoView({ block: 'start' }));
     });
-    neu.addEventListener('click', function () {
-      z.ring = null; z.eile = null; z.melden = null;
-      Array.prototype.forEach.call(el.querySelectorAll('.hw-b-chip'), function (b) { b.setAttribute('aria-pressed', 'false'); });
-      zeile('eile', ''); zeile('melden', '');
-      geaendert(); lageRing();
+
+    /* ---------- Eigenes Foto (bleibt im Browser) ---------- */
+    var datei = $('[data-hw-fo-datei]');
+    function melde(t) { fehler.textContent = t; fehler.hidden = !t; }
+    datei.addEventListener('change', function () {
+      var d = datei.files && datei.files[0];
+      if (!d) return;
+      if (!/^image\//.test(d.type || '')) { melde('Das ist kein Foto. Nimm ein Bild, zum Beispiel ein JPG.'); datei.value = ''; return; }
+      var url = URL.createObjectURL(d), probe = new Image();
+      probe.onload = function () {
+        if (z.eigen) URL.revokeObjectURL(z.eigen.url);
+        z.eigen = { url: url, w: probe.naturalWidth || 4, h: probe.naturalHeight || 3 };
+        melde(''); neuesFoto(); datei.value = '';
+        try { rahmen.focus({ preventScroll: true }); } catch (x) {}
+        HW.ereignis('Foto-Anfrage: eigenes Foto', 'ja', el);
+      };
+      probe.onerror = function () { URL.revokeObjectURL(url); datei.value = ''; melde('Dieses Foto kann dein Browser nicht anzeigen. Nimm ein anderes, zum Beispiel ein JPG.'); };
+      probe.src = url;
+    });
+    zurueck.addEventListener('click', function () {
+      if (z.eigen) { URL.revokeObjectURL(z.eigen.url); z.eigen = null; }
+      melde(''); neuesFoto();
       try { rahmen.focus({ preventScroll: true }); } catch (x) {}
     });
 
-    zeigeFoto(); lageRing();
+    ordne(); zeigeFoto(); lageRing();
   });
 })();

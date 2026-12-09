@@ -199,7 +199,7 @@
 
   if (typeof HW.station !== 'function') return;
   HW.station('dz_schichten', function (el, HW) {
-    var pult = el.querySelector('.hw-pult'), SCHAU = pult.innerHTML;
+    var pult = el.querySelector('.hw-pult'), check = el.querySelector('[data-hw-dz_schichten-check]');
     var zahl = HW.zahl(el.querySelector('[data-hw-zahl]'));
     var haus = HW.haus || { neigung: 38, ueberstand: 0.3 };
     var z = { stufe: START, wahl: -1, modus: 'aufbau', marken: [] };
@@ -279,7 +279,7 @@
       else zahl.zeige(7, 'Schichten', 0);
     }
     function waehle(i, quelle) {
-      z.wahl = i;
+      z.modus = 'aufbau'; z.wahl = i;
       if (i >= 0 && i < 7 && AB[i] > z.stufe) oeffne(AB[i], quelle);   // eine verdeckte Schicht in der Liste gewählt: bis zu ihr aufschneiden
       buehne.tu(marken);
       zeigeWahl();
@@ -289,6 +289,7 @@
       var ort = pult.querySelector('[data-hw-dz_schichten-zoll]');
       zoll = ort ? HW.zollstock(ort, { name: 'Aufschneiden', min: 1, max: 7, schritt: 1, wert: z.stufe, einheit: 'von 7', nachkomma: 0, knopf: 1, teilung: 0.1 },
         function (w, info) {
+          if (z.modus !== 'aufbau') { z.modus = 'aufbau'; buehne.tu(marken); zeigeWahl(); }
           if (oeffne(w, 'zoll') || info.fertig) {
             if (z.wahl >= 0 && z.wahl < 7 && AB[z.wahl] > z.stufe) z.wahl = -1;   // gewählte Schicht ist wieder zugedeckt
             buehne.tu(marken); zeigeWahl();
@@ -300,52 +301,29 @@
     }
     pult.addEventListener('click', function (e) {
       var k = e.target.closest('[data-hw-dz_schichten-lage]');
-      if (k && pult.contains(k)) { waehle(+k.getAttribute('data-hw-dz_schichten-lage'), 'liste'); return; }
-      if (e.target.closest('[data-hw-dz_schichten-aufbau]')) zumAufbau();
+      if (k && pult.contains(k)) waehle(+k.getAttribute('data-hw-dz_schichten-lage'), 'liste');
     });
-    function zumAufbau() {
-      pult.innerHTML = SCHAU;
-      el.setAttribute('data-hw-schritt', 'schau'); el.removeAttribute('data-hw-frage');
-      teil1();
-      var h = pult.querySelector('[data-hw-dz_schichten-teil1] h3');
-      if (h) { try { h.focus({ preventScroll: true }); } catch (x) { h.focus(); } }
-      var r = el.querySelector('.hw-st-werk').getBoundingClientRect();
-      if (r.top < -2 || r.top > window.innerHeight * 0.5) window.scrollTo({ top: window.scrollY + r.top, behavior: HW.ruhig() ? 'auto' : 'smooth' });
-    }
 
     /* ---------- Teil 2: Dach-Check ---------- */
     function frageVon(id) { for (var i = 0; i < FRAGEN.length; i++) if (FRAGEN[i].id === id) return FRAGEN[i]; return null; }
-    fuehrung = HW.fuehrung(el, {
-      fragen: FRAGEN.map(function (f) { return { id: f.id, art: 'janein', frage: f.frage, hinweis: f.hinweis }; }),
-      beiStart: function () {
-        z.modus = 'check'; z.marken = []; zoll = null;
-        if (tween) tween.ende();
-        zahl.leer();
-        buehne.tu(marken);
-      },
-      beiFrage: function (id) {
+    fuehrung = HW.fuehrung(check, {
+      satz: 'Schon mit „Nein“ ausgefüllt. Tipp an, was auf dein Dach zutrifft: Das Ergebnis darunter ändert sich sofort.',
+      fragen: FRAGEN.map(function (f) { return { id: f.id, art: 'janein', frage: f.frage, hinweis: f.hinweis, start: false }; }),
+      beiStart: function () {},
+      beiFrage: function (id, a) {
         var f = frageVon(id);
-        z.marken = f && f.teil ? [f.teil] : [];
+        z.modus = 'check'; z.marken = f && f.teil ? [f.teil] : [];
+        if (tween) tween.ende();
         buehne.tu(marken);
-        if (id === FRAGEN[0].id) {   // von Frage 1 zurück zum Aufbau
-          var reihe = pult.querySelector('.hw-frage-knoepfe');
-          if (reihe && !reihe.querySelector('[data-hw-dz_schichten-aufbau]')) reihe.insertAdjacentHTML('afterbegin', '<button type="button" class="hw-knopf-still" data-hw-dz_schichten-aufbau>Zurück</button>');
-        }
       },
-      zettel: function (a) {
-        var e = auswerten(a);
-        z.marken = []; e.ja.forEach(function (f) { if (f.teil && z.marken.indexOf(f.teil) < 0) z.marken.push(f.teil); });
-        buehne.tu(marken);
-        HW.ereignis('Dach-Check: Ergebnis', ERGEBNIS[e.stufe].wort, el);
-        return zettel(a, e);
+      beiAntwort: function (id, wert, a, info) {
+        if (info.fest) HW.ereignis('Dach-Check: ' + id, wert ? 'Ja' : 'Nein', el);
       },
+      zettel: function (a) { return zettel(a, auswerten(a)); },
       beiZettel: function (seite) {
         if (seite !== 'vorn') return;
-        var reihe = pult.querySelector('.hw-zettel-vorn .hw-zettel-knoepfe');
-        if (!reihe) return;
-        var std = reihe.querySelector('[data-hw-wende]');
-        if (std && pult.querySelector('.hw-zettel-vorn [data-hw-dz_schichten-tat]')) std.style.display = 'none';
-        if (!reihe.querySelector('[data-hw-dz_schichten-aufbau]')) reihe.insertAdjacentHTML('beforeend', '<button type="button" class="hw-knopf-still" data-hw-dz_schichten-aufbau>Zum Dachaufbau</button>');
+        var reihe = check.querySelector('.hw-zettel-vorn > .hw-zettel-knoepfe'), std = reihe && reihe.querySelector('[data-hw-wende]');
+        if (std) std.hidden = !!check.querySelector('.hw-zettel-vorn [data-hw-dz_schichten-tat]');
       }
     });
 
@@ -403,7 +381,7 @@
         '<p class="hw-st-dz_schichten-ergtext">' + HW.esc(erg.text) + '</p>' +
         '<div class="hw-zettel-zeichnung">' + skizze(e) + '</div>' +
         '<dl class="hw-zeilen">' + zeilen + '</dl>' +
-        (erg.knopf ? '<div class="hw-st-dz_schichten-tat" data-hw-dz_schichten-tat><button type="button" class="hw-knopf" data-hw-wende>' + HW.esc(erg.knopf) + '</button>' +
+        (erg.knopf ? '<div class="hw-st-dz_schichten-tat" data-hw-dz_schichten-tat><button type="button" class="hw-knopf-haupt" data-hw-wende>' + HW.esc(erg.knopf) + '</button>' +
           '<p class="hw-hinweis">So sieht dein Kunde den Knopf. Tipp ihn an, dann siehst du, was bei dir ankommt.</p></div>' : '') +
         '<p class="hw-hinweis">25 Jahre und zwei Jahre sind Faustregeln. Fragen und Grenzen legt dein Betrieb fest.</p>';
       var hinten =

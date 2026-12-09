@@ -1,10 +1,10 @@
 /* handwerk-bausatz.js: Station Bausatz (Stations-Bauer, 08.12.2026; Neubau Schauraum Helfer B, 09.12.2026).
    Neu 09.12. (Leon): Beispielpreis „alles aus einer Hand“ (Holz, Abbund, Dach, Fundamente, Lieferung, Aufbau, Planung) mit Aufschlüsselung,
    eigene runde Beispielsätze (PREIS unten, nicht HWHolz.BEISPIEL_SAETZE und nichts von Schophuis). Seite 1 fragt zusätzlich das Dach.
-   Neben dem Planer das helle Anfrage-Blatt (.hw-b-blatt), das sich mit jeder Antwort füllt (Schaustand: fertiges Beispiel).
+   P2, 10.12. (Leon 13/14): sofort startklar, alle Fragen untereinander, meine Empfehlung vorausgewählt; Modell, Preis (große Zahl) und
+   das helle Blatt des Rahmens folgen jeder Änderung. Kein eigenes Anfrage-Blatt mehr (das Blatt des Rahmens zeigt Ergebnis und Anfrage).
    Seite 1: Carport. Seite 2 (data-hw-bausatz-seite="dz"): vorweg „Was soll es werden?“ mit Terrassendach, Gartenhaus, Dachgaube.
-   Ablauf: Schaustand (fertiges Beispiel in Material) -> „Selbst planen“ -> alles wird helle Risslinie -> je Frage ein Maß.
-   Jede Antwort macht ihre Bauteile zu Holz, die große Zahl zeigt den Wert der Frage. Beim Ziehen wächst das Modell;
+   Die bearbeitete Frage zeigt ihre Maßlinie im Modell. Beim Ziehen wächst das Modell;
    kommt ein Holz dazu (z. B. ein Sparren), leuchtet es kurz als Risslinie auf und wird Holz.
    „Zerlegen“ (Schaustand und Ergebnis) hebt die Baugruppen geordnet in Ebenen und schreibt die Nummern der Stückliste daran.
    Modelle aus HWHolz, Stückliste aus HWHolz.gruppieren (steckt in m.zeilen), Richtpreis aus HWHolz.preis mit HWHolz.BEISPIEL_SAETZE.
@@ -13,11 +13,8 @@
   'use strict';
 
   /* ---------- Bauarten: Fragen, Startwerte, welche Baugruppen zu welcher Frage gehören ---------- */
-  var BILD = {
-    terrassendach: '<svg viewBox="0 0 48 36"><path d="M5 4v28M5 9l36 7M37 15v17M2 32h44"/></svg>',
-    gartenhaus: '<svg viewBox="0 0 48 36"><path d="M9 32V17L24 6l15 11v15zM20 32V22h8v10M3 32h42"/></svg>',
-    dachgaube: '<svg viewBox="0 0 48 36"><path d="M3 33h42M6 33V22h36v11M3 22 12 8h24l9 14M19 16v-6h10v6M17 10h14M22 15v-3h4v3"/></svg>'
-  };
+  var Z = HW.riss.bild;
+  var BILD = { terrassendach: Z.terrassendach(), gartenhaus: Z.gartenhaus(), dachgaube: Z.gaube('schlepp') };
   var ART = {
     carport: {
       name: 'Carport', datei: 'carport',
@@ -36,7 +33,7 @@
       dach: 'Trapezblech'
     },
     terrassendach: {
-      name: 'Terrassendach', datei: 'terrassendach', text: 'Terrassen\u00addach', bild: BILD.terrassendach,
+      name: 'Terrassendach', datei: 'terrassendach', text: 'Terrassen\u00addach', info: 'An der Hauswand, mit Glasdach.', bild: BILD.terrassendach,
       kamera: { richtung: [-0.62, 1, 0.5] },
       fragen: {
         b: { frage: 'Wie breit soll es an der Hauswand sein?', zoll: { name: 'Breite', min: 3, max: 8, schritt: 0.05, wert: 4, einheit: 'm', nachkomma: 2 },
@@ -52,7 +49,7 @@
       dach: 'Glas (Beispiel)'
     },
     gartenhaus: {
-      name: 'Gartenhaus', datei: 'gartenhaus', text: 'Gartenhaus', bild: BILD.gartenhaus,
+      name: 'Gartenhaus', datei: 'gartenhaus', text: 'Gartenhaus', info: 'Holzständer, Satteldach, eine Tür.', bild: BILD.gartenhaus,
       kamera: 'iso',
       fragen: {
         b: { frage: 'Wie breit soll es werden?', zoll: { name: 'Breite', min: 2, max: 5, schritt: 0.05, wert: 3, einheit: 'm', nachkomma: 2 },
@@ -68,7 +65,7 @@
       dach: 'Schiefer (Beispiel)'
     },
     dachgaube: {
-      name: 'Dachgaube', datei: 'dachgaube', text: 'Dachgaube', bild: BILD.dachgaube,
+      name: 'Dachgaube', datei: 'dachgaube', text: 'Dachgaube', info: 'Schleppgaube für mehr Stehhöhe unterm Dach.', bild: BILD.dachgaube,
       kamera: 'iso',
       fragen: {
         b: { frage: 'Wie breit soll die Gaube werden?', zoll: { name: 'Breite', min: 1.5, max: 6, schritt: 0.05, wert: 3, einheit: 'm', nachkomma: 2 },
@@ -85,11 +82,11 @@
     }
   };
   var DZ_ARTEN = ['terrassendach', 'gartenhaus', 'dachgaube'];
-  /* Dach des Carports (nur Seite 1). „Mein Vorschlag“: Trapezblech, positiv begründet, fest an der Option (Rahmen). */
+  /* Dach des Carports (nur Seite 1). „Meine Empfehlung“: Trapezblech, positiv begründet, fest an der Option (Rahmen). */
   var DACH = [
-    { wert: 'trapez', text: 'Trapezblech', info: 'Gewellte Stahlbleche, leicht und robust.', bild: '<svg viewBox="0 0 48 36"><path d="M3 21h4l3-6h5l3 6h5l3-6h5l3 6h5l3-6h4M3 25h42v5H3z"/></svg>' },
-    { wert: 'blech', text: 'Stehfalzblech', info: 'Glatte Bahnen mit hochgefalzten Rändern, sehr edel.', bild: '<svg viewBox="0 0 48 36"><path d="M3 21h42M9 21v-6M19 21v-6M29 21v-6M39 21v-6M3 25h42v5H3z"/></svg>' },
-    { wert: 'bahn', text: 'Dachbahn mit Begrünung', info: 'Kunststoffbahn, darauf kann ein Gründach wachsen.', bild: '<svg viewBox="0 0 48 36"><path d="M3 17h42v4H3zM8 17c1-4 3-4 4 0M18 17c1-4 3-4 4 0M28 17c1-4 3-4 4 0M38 17c1-4 3-4 4 0M3 25h42v5H3z"/></svg>' }
+    { wert: 'trapez', text: 'Trapezblech', info: 'Gekantete Stahlbleche, leicht und robust.', bild: Z.trapez() },
+    { wert: 'blech', text: 'Stehfalzblech', info: 'Glatte Bahnen mit hochgefalzten Rändern, sehr edel.', bild: Z.stehfalz() },
+    { wert: 'bahn', text: 'Dachbahn mit Begrünung', info: 'Kunststoffbahn, darauf wächst ein Gründach.', bild: Z.gruendach() }
   ];
   var DACH_GRUND = 'Hält Jahrzehnte, ist in einem Tag montiert und das günstigste Dach, das ganz dicht bleibt.';
   function dachName(w) { for (var i = 0; i < DACH.length; i++) if (DACH[i].wert === w) return DACH[i].text; return ''; }
@@ -137,18 +134,14 @@
     function A() { return ART[art]; }
     function start(name) { var f = ART[name].fragen; return { b: f.b.zoll.wert, t: f.t.zoll.wert, h: f.h.zoll.wert, dach: 'trapez' }; }
     var z = start(art);
-    var offen = {}, jetzt = null, dach = true, zerlegt = false, schritt = 'schau';
+    var jetzt = null, dach = true, zerlegt = false;
     var zahl = HW.zahl(el.querySelector('[data-hw-zahl]'));
     var knopfZerlegen = el.querySelector('[data-hw-bausatz-zerlegen]');
     var ohne3d = !(window.HW3D && HW3D.kannWebGL());   // ohne 3D bleibt das Standbild, Zerlegen gibt es dann nicht
-    var m = A().modell(z, dach), fuehrung = null, abgleich = false;
+    var m = A().modell(z, dach), fuehrung = null;
 
-    /* ---------- Bühne ---------- */
-    function farben(b, dauer) {
-      var t = A().teile;
-      Object.keys(t).forEach(function (id) { t[id].forEach(function (g) { b.plan(g, !!offen[id], { dauer: dauer }); }); });
-      b.zeige('Eindeckung', dach && !zerlegt);
-    }
+    /* ---------- Bühne: immer das fertige Ergebnis in Material; die gerade bearbeitete Frage zeigt ihre Maßlinie ---------- */
+    function farben(b) { b.zeige('Eindeckung', dach && !zerlegt); }
     function idVon(teil) { return 't' + m.teile.indexOf(teil); }
     function masse(b) {
       var x = m.masse, liste = [], txt = [];
@@ -197,7 +190,7 @@
     function kamera() { return A().kamera; }
     var buehne = HW.buehne(el.querySelector('[data-hw-buehne]'), { label: (dz ? 'Bausatz' : 'Carport') + ' als 3D-Modell' }, function (b) {
       b.laden(m, { kamera: kamera(), fahrt: false });
-      farben(b, 0);
+      farben(b);
       if (zerlegt) b.explosion(1, { dauer: 0 });
       masse(b);
     });
@@ -206,34 +199,34 @@
       m = A().modell(z, dach);
       buehne.tu(function (b) {
         b.laden(m, neueArt ? { kamera: kamera() } : undefined);
-        farben(b, 0);
+        farben(b);
+        if (zerlegt) b.explosion(1, { dauer: 0 });
         if (!neueArt) aufleuchten(b, alt);
         masse(b);
       });
     }
-    /* Kommt beim Ziehen ein Holz dazu, leuchtet es kurz als Risslinie auf und wird dann Holz (nur bei Gruppen, die schon Material sind) */
+    /* Kommt beim Ziehen ein Holz dazu (z. B. ein Sparren), leuchtet es kurz als Risslinie auf und wird dann Holz */
     function aufleuchten(b, alt) {
-      var vorher = {}, t = A().teile, zuFrage = {};
-      Object.keys(t).forEach(function (id) { t[id].forEach(function (g) { zuFrage[g] = id; }); });
+      var vorher = {};
       alt.teile.forEach(function (x) { vorher[x.gruppe] = (vorher[x.gruppe] || 0) + 1; });
       var jetztZahl = {};
       m.teile.forEach(function (x) { jetztZahl[x.gruppe] = (jetztZahl[x.gruppe] || 0) + 1; });
       Object.keys(jetztZahl).forEach(function (g) {
         var mehr = jetztZahl[g] - (vorher[g] || 0);
-        if (mehr <= 0 || (zuFrage[g] && offen[zuFrage[g]])) return;
+        if (mehr <= 0) return;
         var neu = m.teile.filter(function (x) { return x.gruppe === g; }).slice(-mehr);
         var wer = function (spec) { return neu.indexOf(spec) >= 0; };
         b.plan(wer, true, { dauer: 0 });
         b.plan(wer, false, { dauer: 600 });
       });
     }
-    function teileZahl() { zahl.zeige(HWHolz.kennzahlen(m.teile).teile, 'Holzteile'); }
-    teileZahl();
+    /* Große Zahl: der Beispielpreis, in dem alles steckt (zählt bei jeder Änderung mit) */
+    function preisZahl() { zahl.zeige(preis().rund, '€ Beispielpreis, netto'); }
 
     /* ---------- Zerlegen ---------- */
     function knopfZeigen() {
       if (!knopfZerlegen) return;
-      knopfZerlegen.hidden = ohne3d || !(schritt === 'schau' || schritt === 'zettel');
+      knopfZerlegen.hidden = ohne3d;
       knopfZerlegen.textContent = zerlegt ? 'Zusammensetzen' : 'Zerlegen';
       knopfZerlegen.setAttribute('aria-pressed', zerlegt ? 'true' : 'false');
     }
@@ -296,46 +289,9 @@
       }).join('') + '</tbody></table>';
     }
 
-    /* ---------- Das helle Anfrage-Blatt neben dem Planer: füllt sich mit jeder Antwort ---------- */
-    var blatt = el.querySelector('[data-hw-bs-blatt]'), offenAnzeige = {};
-    function leuchte(x) {
-      if (!x || HW.ruhig()) return;
-      x.classList.remove('hw-b-neu'); void x.offsetWidth; x.classList.add('hw-b-neu');
-      setTimeout(function () { x.classList.remove('hw-b-neu'); }, 1100);
-    }
-    function blattZeilen() {
-      var f = A().fragen, r = [];
-      r.push(['von', 'Von', dz ? 'Petra Beispiel, 49479 Ibbenbüren' : 'Ben Beispiel, 48477 Hörstel', false]);
-      r.push(['wunsch', 'Wunsch', titel(), false]);
-      ['b', 't', 'h'].forEach(function (key) { r.push([key, f[key].zeile, offenAnzeige[key] ? '' : wert(key), true]); });
-      if (art === 'carport') r.push(['dach', 'Dach', offenAnzeige.dach ? '' : dachName(z.dach), false]);
-      else if (A().dach) r.push(['dach', 'Dach', A().dach, false]);
-      var k = HWHolz.kennzahlen(m.teile);
-      r.push(['holz', 'Holz', k.teile + ' Teile, ' + HW.zahlText(k.m3, 2) + NB + 'm³', true]);
-      return r;
-    }
-    var vorher = {};
-    function blattZeigen(still) {
-      if (!blatt) return;
-      var dl = blatt.querySelector('[data-hw-bs-zeilen]'), p = preis();
-      dl.innerHTML = blattZeilen().map(function (r) {
-        return '<div data-hw-bs-z="' + r[0] + '"' + (r[2] ? '' : ' class="hw-b-offen"') + '><dt>' + HW.esc(r[1]) + '</dt><dd' + (r[3] ? ' class="hw-b-ziffern"' : '') + '>' + HW.esc(r[2] || 'noch offen') + '</dd></div>';
-      }).join('');
-      blatt.querySelector('[data-hw-bs-titel]').textContent = titel();
-      var pw = blatt.querySelector('[data-hw-bs-preis]');
-      pw.textContent = HW.euro(p.rund);
-      blatt.querySelector('[data-hw-bs-posten]').innerHTML = postenHTML(p);
-      if (!still) {
-        blattZeilen().forEach(function (r) { if (vorher[r[0]] !== undefined && vorher[r[0]] !== r[2]) leuchte(dl.querySelector('[data-hw-bs-z="' + r[0] + '"]')); });
-        if (vorher.preis !== undefined && vorher.preis !== p.rund) leuchte(blatt.querySelector('.hw-b-preis'));
-      }
-      if (still === true && Object.keys(vorher).length) return;   // beim Ziehen nicht merken: beim Loslassen leuchtet, was sich geändert hat
-      vorher = {}; blattZeilen().forEach(function (r) { vorher[r[0]] = r[2]; }); vorher.preis = p.rund;
-    }
-
     /* ---------- Fragen ---------- */
     function massFrage(key) {
-      var q = A().fragen[key], f = { id: key, art: 'mass', frage: q.frage, zoll: kopie(q.zoll) };
+      var q = A().fragen[key], f = { id: key, art: 'mass', frage: q.frage, zoll: kopie(q.zoll), gruppe: dz ? 'Maße' : undefined };
       if (q.vorschlag) f.vorschlag = q.vorschlag; else f.hinweis = q.hinweis;
       return f;
     }
@@ -343,10 +299,10 @@
     if (!dz) fragen.push({ id: 'dach', art: 'wahl', frage: 'Womit soll das Dach gedeckt werden?', optionen: DACH, vorschlag: 'trapez', begruendung: DACH_GRUND });
     if (dz) fragen.unshift({
       id: 'art', art: 'wahl', frage: 'Was soll es werden?',
-      optionen: DZ_ARTEN.map(function (a) { return { wert: a, text: ART[a].text, bild: ART[a].bild }; }),
+      optionen: DZ_ARTEN.map(function (a) { return { wert: a, text: ART[a].text, info: ART[a].info, bild: ART[a].bild }; }),
       vorschlag: 'terrassendach', begruendung: 'Mit drei Maßen fertig geplant, und an der Hauswand sofort ein trockener Platz draußen.'
     });
-    /* Die Maß-Fragen folgen der gewählten Bauart: Text, Grenzen und Startwert umschreiben (der Rahmen liest sie erst beim Zeigen) */
+    /* Die Maß-Fragen folgen der gewählten Bauart: Text, Grenzen und Startwert umschreiben und neu bauen */
     function fragenAnpassen() {
       ['b', 't', 'h'].forEach(function (key) {
         var f = fragen.filter(function (x) { return x.id === key; })[0], n = massFrage(key);
@@ -356,80 +312,43 @@
     }
     function artWechsel(neu) {
       if (neu === art || !ART[neu]) return;
-      art = neu; z = start(art); offen = { b: true, t: true, h: true }; offenAnzeige = { b: true, t: true, h: true };
+      art = neu; z = start(art); dach = !!A().dach || art === 'dachgaube';
       fragenAnpassen();
+      if (fuehrung) ['b', 't', 'h'].forEach(function (k) { fuehrung.frageNeu(k); fuehrung.setzeAntwort(k, z[k]); });
       neuLaden(true);
-      blattZeigen();
-    }
-    function zahlFrage(id) {
-      if (id === 'art') { zahl.leer(); return; }
-      if (id === 'dach') { zahl.zeige(preis().rund, '€ Beispielpreis'); return; }
-      var q = A().fragen[id];
-      zahl.zeige(z[id], q.zahl, q.zoll.nachkomma);
     }
 
     fuehrung = HW.fuehrung(el, {
       fragen: fragen,
       beiStart: function (a) {
-        schritt = 'frage';
         if (zerlegt) zerlegen(false, true);
         var neueArt = dz && a.art && a.art !== art;
         if (dz) { art = a.art || 'terrassendach'; fragenAnpassen(); }
-        z = start(art);
-        offen = { b: true, t: true, h: true }; jetzt = null; dach = false;
-        offenAnzeige = { b: true, t: true, h: true, dach: true };
+        z = start(art); if (!dz) z.dach = a.dach;
+        jetzt = null; dach = true;
         neuLaden(neueArt);
-        buehne.tu(function (b) { farben(b, 300); });
-        knopfZeigen();
-        el.removeAttribute('data-hw-bs-fertig');
-        blattZeigen(true);
+        preisZahl(); knopfZeigen();
       },
       beiFrage: function (id) {
-        schritt = 'frage'; jetzt = id;
-        // Passt die gemerkte Antwort nicht mehr (andere Bauart oder Neu planen), den Zollstock auf den eigenen Stand setzen
-        if (id !== 'art' && id !== 'dach' && fuehrung) {
-          var w = fuehrung.antworten()[id], zs = fuehrung.zoll();
-          if (zs && w !== z[id]) { abgleich = true; try { zs.setze(z[id], false); } finally { abgleich = false; } }
-        }
-        if (id === 'dach' && !dach) { dach = true; neuLaden(false); }
-        buehne.tu(function (b) { farben(b, 0); masse(b); });
-        zahlFrage(id);
-        knopfZeigen();
+        jetzt = id;
+        buehne.tu(masse);
       },
       beiAntwort: function (id, wert, a, info) {
-        if (id === 'art') { artWechsel(wert); if (info.fest) HW.ereignis('Bausatz: Bauart', ART[art].name, el); return; }
+        if (id === 'art') { artWechsel(wert); preisZahl(); if (info.fest) HW.ereignis('Bausatz: Bauart', ART[art].name, el); return; }
         if (id === 'dach') {
-          var anders = z.dach !== wert; z.dach = wert; offenAnzeige.dach = false;
-          if (anders || !dach) { dach = true; neuLaden(false); }
-          zahlFrage(id); blattZeigen();
+          var anders = z.dach !== wert; z.dach = wert;
+          if (anders) neuLaden(false);
+          preisZahl();
           if (info.fest) HW.ereignis('Bausatz: Dach', dachName(wert), el);
           return;
         }
-        if (abgleich) { z[id] = wert; return; }
-        var vorher2 = offen[id];
-        z[id] = wert; offen[id] = false; offenAnzeige[id] = false;
-        if (!info.fest || vorher2) neuLaden(false);
-        if (vorher2) buehne.tu(function (b) { A().teile[id].forEach(function (g) { b.plan(g, true, { dauer: 0 }); b.plan(g, false); }); });
-        zahlFrage(id);
-        blattZeigen(!info.fest);
+        if (z[id] !== wert) { z[id] = wert; neuLaden(false); }
+        preisZahl();
         if (info.fest) HW.ereignis('Bausatz: ' + A().fragen[id].zoll.name, A().fragen[id].zoll.einheit === '°' ? Math.round(wert) + '°' : HW.meter(wert), el);
       },
-      zettel: function (a) {
-        schritt = 'zettel'; jetzt = null; offen = {}; offenAnzeige = {}; dach = !!A().dach;
-        m = A().modell(z, dach);
-        buehne.tu(function (b) { b.laden(m); farben(b, 0); masse(b); });
-        teileZahl();
-        knopfZeigen();
-        el.setAttribute('data-hw-bs-fertig', '');
-        blattZeigen(true);
-        return zettel();
-      },
-      beiZettel: function () {}
+      zettel: function () { return zettel(); }
     });
-    // „Neu planen“ und „Zurück“ zur ersten Frage: Blatt wieder sichtbar (der Rahmen ruft beiStart bzw. beiFrage)
-    var beobachter = new MutationObserver(function () { if (el.getAttribute('data-hw-schritt') !== 'zettel') el.removeAttribute('data-hw-bs-fertig'); });
-    beobachter.observe(el, { attributes: true, attributeFilter: ['data-hw-schritt'] });
-    blattZeigen(true);
+    preisZahl();
 
     /* ---------- Zettel ---------- */
     /* Draufsicht aus dem Modell: jedes Holz als Umriss von oben, höhere Hölzer decken tiefere ab. Dazu zwei Maßlinien (außen). */

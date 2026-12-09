@@ -1,10 +1,10 @@
 /* handwerk-dz_dachrechner.js: Station 3 der Unterseite Dachdecker und Zimmerer, „Der Richtpreis steht, bevor du rechnest.“
-   Ablauf: Schaustand (Haus aus HW.haus, mit Tonziegeln gedeckt und gedämmt, Zahl „141 m² Dachfläche“) -> „Selbst planen“ ->
-   Deckung und Dämmung werden helle Risslinie -> Frage 1 Deckung (Reihen laufen beim Umschalten von der Traufe zum First neu hoch,
+   Ablauf (P2, 10.12.): sofort startklar (Haus aus HW.haus, mit Tonziegeln gedeckt und gedämmt, Richtpreis als große Zahl).
+   Untereinander: Hausmaße (gelten für alle Dach-Schritte), Deckung (Reihen laufen beim Umschalten von der Traufe zum First neu hoch,
    Hinweis, ob die Deckung zur Neigung passt, mit Quelle; Zahl: erst Dachfläche, dann Stückzahl bzw. Menge) -> Frage 2 Dämmung ->
    Zettel mit Zeichnung, Materialliste, Richtpreis als Spanne (eigene runde Beispielpreise je m²) und Wende zur Anfrage.
    Bei „Weiß ich nicht“ zur Dämmung zwei Zeilen „ohne Dämmung“ und „mit Dämmung“ statt einer sehr weiten Spanne (08.12.).
-   „Maße ändern“ ändert das gemeinsame Haus (HW.haus) für alle Dach-Stationen, immer nur ein Maß auf einmal.
+   Die Hausmaße oben ändern das gemeinsame Haus (HW.haus) für alle Dach-Stationen.
    Neu 09.12. (N1): Haus aus handwerk-dz_haus.js auf Schauraum-Niveau (vorher heller Kasten mit flachen Fenstern).
    Braucht: data-hw-braucht="holz dz_weg dz_haus" (three.js, HW3D, HWHolz für die Sparren, das gemeinsame Haus); rahmen (HW.zollstock, HW.fuehrung, HW.zahl, HW.buehne, HW.haus) lädt der Kern. */
 (function () {
@@ -29,24 +29,25 @@
   };
 
   /* Deckungen. rdn = Regeldachneigung (darüber ohne Zusatzmaßnahme regensicher), min = kleinste zulässige Neigung. */
+  var ZB = HW.riss.bild;
   var DECKUNG = [
     { wert: 'ton', text: 'Tonziegel', stoff: 'tonziegel', muster: 'ziegel', rdn: 22, min: 10, jeM2: 12, einheit: 'Tonziegel', mehr: 'Tonziegeln',
       wer: 'Flachdachziegel aus Ton', quelle: Q.baunetzZiegel, quelleName: 'BauNetz Wissen',
-      bild: '<svg viewBox="0 0 48 36"><path d="M3 11q4.5 6 9 0t9 0t9 0t9 0t9 0M3 20q4.5 6 9 0t9 0t9 0t9 0t9 0M3 29q4.5 6 9 0t9 0t9 0t9 0t9 0"/></svg>' },
+      bild: ZB.deckung('ton') },
     { wert: 'dachstein', text: 'Dachstein aus Beton', stoff: 'dachstein', muster: 'ziegel', rdn: 22, min: 10, jeM2: 10.5, einheit: 'Dachsteine', mehr: 'Dachsteinen',
       wer: 'Dachsteine aus Beton mit hoch liegendem Falz', quelle: Q.bmi, quelleName: 'Datenblatt BMI',
-      bild: '<svg viewBox="0 0 48 36"><path d="M3 8h42v24H3zM3 16h42M3 24h42M16 8v8M30 8v8M9 16v8M23 16v8M37 16v8M16 24v8M30 24v8"/></svg>' },
+      bild: ZB.deckung('dachstein') },
     { wert: 'schiefer', text: 'Schiefer', stoff: 'schiefer', muster: 'schiefer', rdn: 25, min: 15, einheit: 'm² Schiefer', mehr: 'Schiefer',
       wer: 'Schiefer in altdeutscher Deckung', quelle: Q.schiefer, quelleName: 'BauNetz Wissen',
-      bild: '<svg viewBox="0 0 48 36"><path d="M3 8h42M3 8v9a6 6 0 0 0 10.5 0V8m0 9a6 6 0 0 0 10.5 0V8m0 9a6 6 0 0 0 10.5 0V8m0 9a6 6 0 0 0 10.5 0V8M8 19v9a6 6 0 0 0 10.5 0v-9m0 9a6 6 0 0 0 10.5 0v-9m0 9a6 6 0 0 0 10.5 0v-9"/></svg>' },
+      bild: ZB.deckung('schiefer') },
     { wert: 'zink', text: 'Zink mit Stehfalz', stoff: 'zink', muster: 'blech', rdn: 3, min: 3, einheit: 'Blechbahnen', mehr: 'Stehfalz aus Zink',
       wer: 'Zink mit Stehfalz', quelle: Q.zink, quelleName: 'RHEINZINK',
-      bild: '<svg viewBox="0 0 48 36"><path d="M3 6h42v26H3zM11 6v26M13 6v26M23 6v26M25 6v26M35 6v26M37 6v26"/></svg>' }
+      bild: ZB.deckung('zink') }
   ];
   var DAEMMUNG = [
-    { wert: 'ja', text: 'Ja', bild: '<svg viewBox="0 0 48 36"><path d="M4 6v24M44 6v24M8 6v24M40 6v24M8 9l32 4L8 17l32 4L8 25l32 4"/></svg>' },
-    { wert: 'nein', text: 'Nein', bild: '<svg viewBox="0 0 48 36"><path d="M4 6v24M44 6v24M8 6v24M40 6v24"/></svg>' },
-    { wert: 'offen', text: 'Weiß ich nicht', bild: '<svg viewBox="0 0 48 36"><path d="M4 6v24M44 6v24M8 6v24M40 6v24M19 14a5 5 0 1 1 6 5v3M25 27v1"/></svg>' }
+    { wert: 'ja', text: 'Ja', info: 'Zwischen den Sparren, mit Dampfbremse.', bild: ZB.daemmung('ja') },
+    { wert: 'nein', text: 'Nein', bild: ZB.daemmung('nein') },
+    { wert: 'offen', text: 'Weiß ich nicht', info: 'Der Betrieb rechnet beides.', bild: ZB.daemmung('offen') }
   ];
   function deckung(w) { for (var i = 0; i < DECKUNG.length; i++) if (DECKUNG[i].wert === w) return DECKUNG[i]; return DECKUNG[0]; }
 
@@ -56,7 +57,7 @@
 
   HW.station('dz_dachrechner', function (el, HW) {
     var haus = HW.haus, pult = el.querySelector('[data-hw-pult]'), zahl = HW.zahl(el.querySelector('[data-hw-zahl]'));
-    var z = { deckung: 'ton', daemmung: 'ja' }, offen = {}, jetzt = 'schau', timer = [], m = null, fue = null, panel = null;
+    var z = { deckung: 'ton', daemmung: 'ja' }, offen = {}, jetzt = null, timer = [], m = null, fue = null;
 
     /* ---------- Rechnen (Meter, m², Euro) ---------- */
     function werte() {
@@ -106,7 +107,7 @@
       masse(b);
     }
     function masse(b) {
-      if ((jetzt !== 'deckung' && jetzt !== 'masse') || !m) { b.masse([]); return; }
+      if ((jetzt !== 'deckung' && jetzt !== 'haus') || !m) { b.masse([]); return; }
       var P = m.punkte;
       b.masse([{ von: P.traufeL, bis: P.traufeR, versatz: [0, -700, -200] }, { von: P.traufeL, bis: P.firstL, versatz: [-700, 0, 0] }]);
     }
@@ -135,152 +136,68 @@
     function mengeZeigen() { var r = werte(); zahl.zeige(r.menge, r.d.einheit); }
     function zahlZeigen() {
       var r = werte();
-      if (jetzt === 'zettel') zahl.zeige(r.von, 'bis ' + HW.zahlText(r.bis, 0) + ' € ' + (r.zwei ? 'ohne Dämmung, netto' : 'Richtpreis, netto'), 0);
-      else if (jetzt === 'daemmung') {
-        if (z.daemmung === 'nein') mengeZeigen(); else zahl.zeige(Math.ceil(r.Ad), z.daemmung === 'ja' ? 'm² Dämmung' : 'm² Dämmung, noch offen');
-      }
-      else if (jetzt === 'deckung' && !offen.deckung) mengeZeigen();
-      else zahl.zeige(r.A, 'm² Dachfläche', 0);
+      // Die große Zahl ist der Richtpreis; nur beim Ändern der Hausmaße zeigt sie die Dachfläche
+      if (jetzt === 'haus') zahl.zeige(r.A, 'm² Dachfläche', 0);
+      else zahl.zeige(r.von, 'bis ' + HW.zahlText(r.bis, 0) + ' € ' + (r.zwei ? 'ohne Dämmung, netto' : 'Richtpreis, netto'), 0);
     }
 
-    /* ---------- Hauszeile „Dein Haus aus Station 2“ mit „Maße ändern“ ---------- */
-    function hausZeile() {
-      return '<p class="hw-st-dz_dachrechner-haus">Dein Haus aus Schritt 2: <b data-hw-dr-haustext>' + HW.esc(haus.text()) + '</b>' +
-        '<button type="button" class="hw-knopf-still" data-hw-dr-masse>Maße ändern</button></p>';
-    }
-    function hausZeileRein() { if (!pult.querySelector('.hw-st-dz_dachrechner-haus')) pult.insertAdjacentHTML('afterbegin', hausZeile()); }
-    function hausTexte() { Array.prototype.forEach.call(el.querySelectorAll('[data-hw-dr-haustext]'), function (b) { b.textContent = haus.text(); }); }
-    var k0 = pult.querySelector('[data-hw-dr-masse]'); if (k0) k0.hidden = false;
-    hausTexte();
-    var schauHTML = pult.innerHTML;
-
-    /* Hinweis zur Neigung in der Frage „Womit soll gedeckt werden?“ */
+    /* ---------- Hinweis zur Neigung unter den Deckungen (wird bei jeder Änderung neu geschrieben) ---------- */
     function passtZeigen() {
-      var p = pult.querySelector('.hw-st-dz_dachrechner-passt'); if (!p) return;
+      var sec = pult.querySelector('.hw-frage[data-hw-frage-id="deckung"]'); if (!sec) return;
+      var p = sec.querySelector('.hw-st-dz_dachrechner-passt');
+      if (!p) { p = document.createElement('p'); p.className = 'hw-st-dz_dachrechner-passt'; p.setAttribute('aria-live', 'polite'); sec.appendChild(p); }
       var x = passtSatz(deckung(z.deckung)); p.innerHTML = x.html; p.setAttribute('data-hw-dr-stufe', x.st);
     }
+    function hausWert() { return { breite: haus.breite, laenge: haus.laenge, neigung: haus.neigung }; }
 
-    /* ---------- Führung ---------- */
+    /* ---------- Führung: Haus (aus Schritt 1, gilt für alle Dach-Schritte), Deckung, Dämmung ---------- */
+    var eigen = false;   // true, solange der Zollstock dieser Station das Haus ändert (dann nicht zurückschreiben)
     fue = HW.fuehrung(el, {
       fragen: [
-        { id: 'deckung', art: 'wahl', frage: 'Womit soll gedeckt werden?', optionen: DECKUNG, vorschlag: 'ton',
+        { id: 'haus', gruppe: 'Dein Haus', art: 'mass', frage: 'Wie groß ist das Haus?',
+          zoll: [{ key: 'breite', name: 'Hausbreite', label: 'Breite', min: 6, max: 12, schritt: 0.01, wert: haus.breite, einheit: 'm', nachkomma: 2, knopf: 0.1 },
+                 { key: 'laenge', name: 'Hauslänge', label: 'Länge', min: 6, max: 14, schritt: 0.01, wert: haus.laenge, einheit: 'm', nachkomma: 2, knopf: 0.1 },
+                 { key: 'neigung', name: 'Dachneigung', label: 'Dachneigung', min: 25, max: 50, schritt: 1, wert: haus.neigung, einheit: '°', nachkomma: 0, knopf: 1, teilung: 1 }],
+          hinweis: 'Kommt aus Schritt 1 und gilt für alle Dach-Schritte auf dieser Seite.' },
+        { id: 'deckung', gruppe: 'Dein Dach', art: 'wahl', frage: 'Womit soll gedeckt werden?', optionen: DECKUNG, vorschlag: 'ton',
           begruendung: 'Passt zu deiner Dachneigung und hält viele Jahrzehnte.' },
-        { id: 'daemmung', art: 'wahl', frage: 'Soll das Dach dabei gedämmt werden?', optionen: DAEMMUNG, vorschlag: 'ja',
+        { id: 'daemmung', gruppe: 'Dein Dach', art: 'wahl', frage: 'Soll das Dach dabei gedämmt werden?', optionen: DAEMMUNG, vorschlag: 'ja',
           begruendung: 'Wird die Deckung erneuert, verlangt das Gesetz meist auch eine Dämmung. Das Gerüst steht dann sowieso.' }
       ],
       beiStart: function (a) {
-        stoppReihen(); panel = null;
+        stoppReihen();
         z.deckung = a.deckung; z.daemmung = a.daemmung; offen = {}; jetzt = null;
-        neuLaden(); offen = { deckung: true, daemmung: true };
-        buehne.tu(function (b) { anwenden(b, 300); });
+        if (fue) fue.setzeAntwort('haus', hausWert(), true);
+        neuLaden(); passtZeigen(); zahlZeigen();
       },
       beiFrage: function (id) {
-        jetzt = id; hausZeileRein();
-        var w = pult.querySelector('.hw-wahlen'); if (w) w.classList.add('hw-st-dz_dachrechner-wahlen');
-        if (id === 'deckung') {
-          var feld = pult.querySelector('.hw-frage-feld');
-          if (feld) feld.insertAdjacentHTML('beforeend', '<p class="hw-st-dz_dachrechner-passt" aria-live="polite"></p>');
-          passtZeigen();
-        }
+        jetzt = id;
         buehne.tu(function (b) { anwenden(b, 0); });
         zahlZeigen();
       },
       beiAntwort: function (id, wert, a, info) {
+        if (id === 'haus') { eigen = true; try { haus.setze(wert); } finally { eigen = false; } return; }
         if (id === 'deckung') {
-          var neu = wert !== z.deckung || offen.deckung;
-          z.deckung = wert; offen.deckung = false;
+          var neu = wert !== z.deckung;
+          z.deckung = wert;
           if (neu) reihenLaufen();
-          passtZeigen(); mengeZeigen();
+          passtZeigen(); zahlZeigen();
         } else {
-          z.daemmung = wert; offen.daemmung = false;
+          z.daemmung = wert;
           buehne.tu(function (b) { anwenden(b, 300); });
           zahlZeigen();
         }
         if (info.fest) HW.ereignis('Dachrechner: ' + (id === 'deckung' ? 'Deckung' : 'Dämmung'), String(wert), el);
       },
-      zettel: function (a) {
-        z.deckung = a.deckung; z.daemmung = a.daemmung; offen = {}; jetzt = 'zettel';
-        buehne.tu(function (b) { anwenden(b, 300); });
-        zahlZeigen();
-        HW.ereignis('Dachrechner: Richtpreis', deckung(z.deckung).text, el);
-        return zettel();
-      },
-      beiZettel: function () { hausZeileRein(); }
+      zettel: function () { return zettel(); }
     });
 
-    /* ---------- Maße ändern: ein Maß auf einmal, gilt für alle Dach-Stationen ---------- */
-    var MASSE = [
-      { key: 'breite', text: 'Breite', zoll: { name: 'Hausbreite', label: 'Breite', min: 6, max: 12, schritt: 0.01, einheit: 'm', nachkomma: 2, knopf: 0.1 } },
-      { key: 'laenge', text: 'Länge', zoll: { name: 'Hauslänge', label: 'Länge', min: 6, max: 14, schritt: 0.01, einheit: 'm', nachkomma: 2, knopf: 0.1 } },
-      { key: 'neigung', text: 'Neigung', zoll: { name: 'Dachneigung', label: 'Dachneigung', min: 25, max: 50, schritt: 1, einheit: '°', nachkomma: 0, knopf: 1, teilung: 1 } }
-    ];
-    var vorher = null;
-    function panelAuf() {
-      vorher = { schritt: el.getAttribute('data-hw-schritt'), frage: jetzt };
-      if (vorher.schritt === 'schau') schauHTML = pult.innerHTML;
-      jetzt = 'masse'; buehne.tu(masse); zahlZeigen();
-      el.setAttribute('data-hw-schritt', 'frage');
-      var s = '<div class="hw-frage hw-st-dz_dachrechner-masse"><h3 tabindex="-1">Welches Maß willst du ändern?</h3>' +
-        '<div class="hw-st-dz_dachrechner-masswahl" role="group" aria-label="Maß wählen">';
-      MASSE.forEach(function (x, i) { s += '<button type="button" class="hw-st-dz_dachrechner-mw" data-hw-dr-mass="' + i + '" aria-pressed="' + (i === 0) + '">' + x.text + '</button>'; });
-      s += '</div><div class="hw-frage-feld" data-hw-dr-zoll></div>' +
-        '<p class="hw-hinweis">Die Maße gelten auch für Dachstuhl, Dachfenster und Dachaufbau auf dieser Seite.</p>' +
-        '<div class="hw-frage-knoepfe"><button type="button" class="hw-knopf" data-hw-dr-fertig>Fertig</button></div></div>';
-      pult.innerHTML = s;
-      panel = pult.querySelector('.hw-st-dz_dachrechner-masse');
-      zollFuer(0);
-      var h = panel.querySelector('h3'); try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); }
-      // sichtbar machen: am Handy Werkbank an den oberen Rand (Modell oben, Maß darunter), am Computer nur, wenn etwas aus dem Bild ragt
-      var art = HW.ruhig() ? 'auto' : 'smooth';
-      if (window.innerWidth <= 860) { var w = el.querySelector('.hw-st-werk').getBoundingClientRect(); if (Math.abs(w.top) > 2) window.scrollTo({ top: window.scrollY + w.top, behavior: art }); }
-      else { var q = panel.getBoundingClientRect(); if (q.top < 0 || q.bottom > window.innerHeight) panel.scrollIntoView({ block: 'center', behavior: art }); }
-    }
-    function zollFuer(i) {
-      var x = MASSE[i], ort = panel.querySelector('[data-hw-dr-zoll]'); ort.innerHTML = '';
-      Array.prototype.forEach.call(panel.querySelectorAll('[data-hw-dr-mass]'), function (k) { k.setAttribute('aria-pressed', String(+k.getAttribute('data-hw-dr-mass') === i)); });
-      var d = document.createElement('div'); ort.appendChild(d);
-      var o = {}; for (var k in x.zoll) o[k] = x.zoll[k]; o.wert = haus[x.key];
-      HW.zollstock(d, o, function (w) { var u = {}; u[x.key] = w; haus.setze(u); });
-    }
-    function panelZu() {
-      if (!panel) return false;
-      panel = null; var v = vorher || { schritt: 'schau' };
-      jetzt = v.frage === 'masse' ? 'schau' : v.frage;
-      if (v.schritt === 'zettel') fue.zettel();
-      else if (v.schritt === 'frage') fue.frage(v.frage === 'daemmung' ? 1 : 0);
-      else {
-        el.setAttribute('data-hw-schritt', 'schau'); pult.innerHTML = schauHTML; hausTexte(); jetzt = 'schau';
-        buehne.tu(function (b) { anwenden(b, 0); }); zahlZeigen();
-        var k = pult.querySelector('[data-hw-dr-masse]'); if (k) { try { k.focus({ preventScroll: true }); } catch (e) { k.focus(); } }
-      }
-      return true;
-    }
-    pult.addEventListener('click', function (e) {
-      var k = e.target.closest('button'); if (!k || !pult.contains(k)) return;
-      if (k.hasAttribute('data-hw-dr-masse')) panelAuf();
-      else if (k.hasAttribute('data-hw-dr-mass')) zollFuer(+k.getAttribute('data-hw-dr-mass'));
-      else if (k.hasAttribute('data-hw-dr-fertig')) panelZu();
-    });
-    pult.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel) { e.preventDefault(); panelZu(); } });
-
-    /* Das Haus ändert sich (hier oder in einer anderen Station): Modell, Zahlen, Texte und ein offener Zettel ziehen mit */
+    /* Das Haus ändert sich (hier oder in einer anderen Station): Modell, Zahlen, Hinweis und Blatt ziehen mit */
     haus.beiAenderung(function () {
-      hausTexte(); stoppReihen(); neuLaden(); zahlZeigen(); passtZeigen();
-      if (el.getAttribute('data-hw-schritt') === 'zettel' && !panel) zettelErneuern();
+      stoppReihen(); neuLaden(); zahlZeigen(); passtZeigen();
+      if (!eigen) fue.setzeAntwort('haus', hausWert());
+      else fue.erneuern();
     });
-    function zettelErneuern() {
-      var zt = zettel(), vorn = pult.querySelector('.hw-zettel-vorn'), hinten = pult.querySelector('.hw-zettel-hinten');
-      if (vorn) {
-        Array.prototype.slice.call(vorn.children).forEach(function (c) { if (!c.classList.contains('hw-zettel-knoepfe')) vorn.removeChild(c); });
-        vorn.insertAdjacentHTML('afterbegin', zt.vorn);
-      }
-      if (hinten) {
-        var kopf = hinten.querySelector('.hw-anfrage-kopf'), kinder = Array.prototype.slice.call(hinten.children), letzterHinweis = null;
-        kinder.forEach(function (c) { if (c.matches('p.hw-hinweis')) letzterHinweis = c; });
-        kinder.forEach(function (c) { if (c !== kopf && c !== letzterHinweis && !c.classList.contains('hw-zettel-knoepfe')) hinten.removeChild(c); });
-        if (kopf) kopf.insertAdjacentHTML('afterend', zt.hinten);
-      }
-    }
 
     zahlZeigen();
 

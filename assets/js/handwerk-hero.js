@@ -4,8 +4,10 @@
    Das Haus baut handwerk-schau-modell.js, Raum, Licht, Kamera und Bedienung handwerk-schau-buehne.js.
 
    Wege aus einem Thema heraus (Leon 09.12.: „literally locked“ darf nie wieder vorkommen):
-   dasselbe Thema in der Leiste noch einmal · neben das Haus klicken · Esc · Knopf „Zurück zum ganzen Haus“ beim Text ·
-   Knopf „Ganzes Haus“ am Modell · mit Mausrad, Fingern oder „−“ ganz herauszoomen · ein anderes Thema wählen wechselt direkt.
+   dasselbe Thema in der Leiste noch einmal · neben das Haus klicken · Esc · Knopf „Ganzes Haus“ (mit Pfeil) am Modell ·
+   mit Mausrad, Fingern oder „−“ ganz herauszoomen · ein anderes Thema wählen wechselt direkt.
+   Nachbesserung H2 10.12. (Leon: „rummelig“): beim Text nur noch Nummer, Name, EIN Satz und dieselben zwei Knöpfe; der zweite Knopf
+   („Am Haus ausprobieren“) wird mit Thema zum Weg zum passenden Planer. Schilder am Modell zeigen den kurzen Namen wie die Leiste.
 
    Gewähltes Gewerk (Bauplan Abschnitt 4): html[data-hw-gewerk] und Ereignis „hw-gewerk“ { id, quelle: 'hero' }.
    Kommt das Ereignis von woanders (z. B. Abschnitt „gewerke“) und der Hero ist gut zu sehen, zeigt er das passende Thema. */
@@ -121,7 +123,7 @@
     var marke = [], teil = {};
     if (api) TH.forEach(function (th) {
       var tx = th.text, m = neu('button', null, '<span class="hw-hero-nr">' + zz(th.nr) + '</span><span class="hw-hero-wort"></span>'); m.type = 'button'; m.setAttribute('tabindex', '-1'); m.setAttribute('aria-hidden', 'true');
-      m.querySelector('.hw-hero-wort').textContent = tx.marke || tx.name;
+      m.querySelector('.hw-hero-wort').textContent = tx.marke || tx.kurz || tx.name;
       m.addEventListener('click', function () { waehle(th.id, 'schild'); });
       m.addEventListener('pointerenter', function () { th.knopf.classList.add('hw-h-ueber'); }); m.addEventListener('pointerleave', function () { th.knopf.classList.remove('hw-h-ueber'); });
       marken.appendChild(m);
@@ -204,21 +206,23 @@
       TH.forEach(function (t) { t.knopf.setAttribute('aria-pressed', t === th ? 'true' : 'false'); });
       if (th) {
         var tx = th.text;
-        q('zahl').textContent = zz(th.nr) + ' / ' + zz(TH.length - 1); q('wer').textContent = tx.wer; q('name').textContent = tx.name; q('kunde').textContent = tx.kunde; q('du').textContent = tx.du;
-        if (tx.ziel) { weiter.hidden = false; weiter.setAttribute('href', tx.ziel); q('weitertext').textContent = tx.zielText || 'Weiter'; } else weiter.hidden = true;
+        q('zahl').textContent = zz(th.nr); q('wort').textContent = tx.name; q('wer').textContent = tx.wer || ''; q('themasatz').textContent = tx.satz || '';
+        if (tx.ziel) { weiter.setAttribute('href', tx.ziel); q('weitertext').textContent = tx.zielText || 'Weiter'; }
         if (schmal.matches && leiste.scrollTo) leiste.scrollTo({ left: Math.max(0, th.knopf.offsetLeft - 20), behavior: HW.ruhig() ? 'auto' : 'smooth' });
         hinweis.classList.add('hw-h-weg');
         ansage.textContent = 'Thema ' + tx.name + ' gewählt. Mit Escape zurück zum ganzen Haus.';
       } else if (quelle) ansage.textContent = 'Ganzes Haus.';
-      satz.hidden = !!th; box.hidden = !th; box.classList.remove('hw-h-neu'); if (th) { void box.offsetWidth; box.classList.add('hw-h-neu'); }
+      satz.hidden = !!th; box.hidden = !th; box.classList.remove('hw-h-neu'); weiter.classList.remove('hw-h-neu');
+      if (th) { void box.offsetWidth; box.classList.add('hw-h-neu'); weiter.classList.add('hw-h-neu'); }
       hero.classList.toggle('hw-hero-thema-an', !!th);
+      if (!api) bedien.hidden = !th;   // ohne 3D: „Ganzes Haus“ führt trotzdem aus dem Thema zurück (die Zoom-Knöpfe blendet hero.css aus)
       fotoZeit.forEach(clearTimeout); fotoZeit = []; sucher.classList.remove('hw-h-an', 'hw-h-blitz');
       if (th && th.sucher && api) {
         var st = sucher.querySelector('span'), still = HW.ruhig(); st.textContent = 'Foto 1 von 3';
         fotoZeit.push(setTimeout(function () { sucher.classList.add('hw-h-an'); }, still ? 0 : 1300));
         [1, 2, 3].forEach(function (n) { fotoZeit.push(setTimeout(function () { st.textContent = 'Foto ' + n + ' von 3'; sucher.classList.remove('hw-h-blitz'); void sucher.offsetWidth; sucher.classList.add('hw-h-blitz'); }, (still ? 0 : 1300) + n * 900)); });
       }
-      if (api) probier.hidden = !!th;   // der zweite Knopf startet nur; zurück führt der Knopf beim Thementext
+      probier.hidden = !!(th && th.text.ziel); weiter.hidden = !(th && th.text.ziel);   // zweiter Knopf: ohne Thema „Am Haus ausprobieren“, mit Thema der Weg zum Planer
       haupt.setAttribute('data-hw-wunsch', d.wunsch + (th ? ' Angesehen im Modell: ' + th.text.name + '.' : ''));
       if (th && quelle !== 'gewerk') {   // gewähltes Gewerk für die Abschnitte darunter (Bauplan Abschnitt 4)
         document.documentElement.dataset.hwGewerk = th.text.gewerk;

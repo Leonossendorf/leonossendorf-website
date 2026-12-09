@@ -24,305 +24,305 @@
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
         <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 120 0 120 120 0 120 0 10600 0 0 10600 120 0 10600 120 120 10600 0 120"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="3" OrderNumber="3" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="3" OrderNumber="3" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000003-0000-4000-8000-000000003deb}"><Position>
-          <ReferencePoint X="-4500" Y="-220" Z="-413.227"/>
+          <ReferencePoint X="-4300" Y="-220" Z="-256.97"/>
           <XVector X="0.788011" Y="0" Z="0.615661"/>
           <YVector X="-0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="4" OrderNumber="4" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="4" OrderNumber="4" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000004-0000-4000-8000-000000005cda}"><Position>
-          <ReferencePoint X="4500" Y="-300" Z="-413.227"/>
+          <ReferencePoint X="4300" Y="-300" Z="-256.97"/>
           <XVector X="-0.788011" Y="0" Z="0.615661"/>
           <YVector X="0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="5" OrderNumber="5" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="5" OrderNumber="5" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000005-0000-4000-8000-000000007bc9}"><Position>
-          <ReferencePoint X="-4500" Y="240" Z="-413.227"/>
+          <ReferencePoint X="-4300" Y="240" Z="-256.97"/>
           <XVector X="0.788011" Y="0" Z="0.615661"/>
           <YVector X="-0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="6" OrderNumber="6" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="6" OrderNumber="6" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000006-0000-4000-8000-000000009ab8}"><Position>
-          <ReferencePoint X="4500" Y="160" Z="-413.227"/>
+          <ReferencePoint X="4300" Y="160" Z="-256.97"/>
           <XVector X="-0.788011" Y="0" Z="0.615661"/>
           <YVector X="0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="7" OrderNumber="7" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="7" OrderNumber="7" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000007-0000-4000-8000-00000000b9a7}"><Position>
-          <ReferencePoint X="-4500" Y="1040" Z="-413.227"/>
+          <ReferencePoint X="-4300" Y="1040" Z="-256.97"/>
           <XVector X="0.788011" Y="0" Z="0.615661"/>
           <YVector X="-0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="8" OrderNumber="8" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="8" OrderNumber="8" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000008-0000-4000-8000-00000000d896}"><Position>
-          <ReferencePoint X="4500" Y="960" Z="-413.227"/>
+          <ReferencePoint X="4300" Y="960" Z="-256.97"/>
           <XVector X="-0.788011" Y="0" Z="0.615661"/>
           <YVector X="0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="9" OrderNumber="9" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="9" OrderNumber="9" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000009-0000-4000-8000-00000000f785}"><Position>
-          <ReferencePoint X="-4500" Y="1840" Z="-413.227"/>
+          <ReferencePoint X="-4300" Y="1840" Z="-256.97"/>
           <XVector X="0.788011" Y="0" Z="0.615661"/>
           <YVector X="-0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="10" OrderNumber="10" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="10" OrderNumber="10" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{0000000a-0000-4000-8000-000000011674}"><Position>
-          <ReferencePoint X="4500" Y="1760" Z="-413.227"/>
+          <ReferencePoint X="4300" Y="1760" Z="-256.97"/>
           <XVector X="-0.788011" Y="0" Z="0.615661"/>
           <YVector X="0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="11" OrderNumber="11" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="11" OrderNumber="11" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{0000000b-0000-4000-8000-000000013563}"><Position>
-          <ReferencePoint X="-4500" Y="2640" Z="-413.227"/>
+          <ReferencePoint X="-4300" Y="2640" Z="-256.97"/>
           <XVector X="0.788011" Y="0" Z="0.615661"/>
           <YVector X="-0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="12" OrderNumber="12" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="12" OrderNumber="12" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{0000000c-0000-4000-8000-000000015452}"><Position>
-          <ReferencePoint X="4500" Y="2560" Z="-413.227"/>
+          <ReferencePoint X="4300" Y="2560" Z="-256.97"/>
           <XVector X="-0.788011" Y="0" Z="0.615661"/>
           <YVector X="0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="13" OrderNumber="13" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="13" OrderNumber="13" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{0000000d-0000-4000-8000-000000017341}"><Position>
-          <ReferencePoint X="-4500" Y="3440" Z="-413.227"/>
+          <ReferencePoint X="-4300" Y="3440" Z="-256.97"/>
           <XVector X="0.788011" Y="0" Z="0.615661"/>
           <YVector X="-0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="14" OrderNumber="14" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="14" OrderNumber="14" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{0000000e-0000-4000-8000-000000019230}"><Position>
-          <ReferencePoint X="4500" Y="3360" Z="-413.227"/>
+          <ReferencePoint X="4300" Y="3360" Z="-256.97"/>
           <XVector X="-0.788011" Y="0" Z="0.615661"/>
           <YVector X="0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="15" OrderNumber="15" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="15" OrderNumber="15" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{0000000f-0000-4000-8000-00000001b11f}"><Position>
-          <ReferencePoint X="-4500" Y="4240" Z="-413.227"/>
+          <ReferencePoint X="-4300" Y="4240" Z="-256.97"/>
           <XVector X="0.788011" Y="0" Z="0.615661"/>
           <YVector X="-0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="16" OrderNumber="16" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="16" OrderNumber="16" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000010-0000-4000-8000-00000001d00e}"><Position>
-          <ReferencePoint X="4500" Y="4160" Z="-413.227"/>
+          <ReferencePoint X="4300" Y="4160" Z="-256.97"/>
           <XVector X="-0.788011" Y="0" Z="0.615661"/>
           <YVector X="0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="17" OrderNumber="17" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="17" OrderNumber="17" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000011-0000-4000-8000-00000001eefd}"><Position>
-          <ReferencePoint X="-4500" Y="5040" Z="-413.227"/>
+          <ReferencePoint X="-4300" Y="5040" Z="-256.97"/>
           <XVector X="0.788011" Y="0" Z="0.615661"/>
           <YVector X="-0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="18" OrderNumber="18" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="18" OrderNumber="18" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000012-0000-4000-8000-000000020dec}"><Position>
-          <ReferencePoint X="4500" Y="4960" Z="-413.227"/>
+          <ReferencePoint X="4300" Y="4960" Z="-256.97"/>
           <XVector X="-0.788011" Y="0" Z="0.615661"/>
           <YVector X="0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="19" OrderNumber="19" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="19" OrderNumber="19" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000013-0000-4000-8000-000000022cdb}"><Position>
-          <ReferencePoint X="-4500" Y="5840" Z="-413.227"/>
+          <ReferencePoint X="-4300" Y="5840" Z="-256.97"/>
           <XVector X="0.788011" Y="0" Z="0.615661"/>
           <YVector X="-0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="20" OrderNumber="20" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="20" OrderNumber="20" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000014-0000-4000-8000-000000024bca}"><Position>
-          <ReferencePoint X="4500" Y="5760" Z="-413.227"/>
+          <ReferencePoint X="4300" Y="5760" Z="-256.97"/>
           <XVector X="-0.788011" Y="0" Z="0.615661"/>
           <YVector X="0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="21" OrderNumber="21" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="21" OrderNumber="21" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000015-0000-4000-8000-000000026ab9}"><Position>
-          <ReferencePoint X="-4500" Y="6640" Z="-413.227"/>
+          <ReferencePoint X="-4300" Y="6640" Z="-256.97"/>
           <XVector X="0.788011" Y="0" Z="0.615661"/>
           <YVector X="-0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="22" OrderNumber="22" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="22" OrderNumber="22" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000016-0000-4000-8000-0000000289a8}"><Position>
-          <ReferencePoint X="4500" Y="6560" Z="-413.227"/>
+          <ReferencePoint X="4300" Y="6560" Z="-256.97"/>
           <XVector X="-0.788011" Y="0" Z="0.615661"/>
           <YVector X="0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="23" OrderNumber="23" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="23" OrderNumber="23" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000017-0000-4000-8000-00000002a897}"><Position>
-          <ReferencePoint X="-4500" Y="7440" Z="-413.227"/>
+          <ReferencePoint X="-4300" Y="7440" Z="-256.97"/>
           <XVector X="0.788011" Y="0" Z="0.615661"/>
           <YVector X="-0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="24" OrderNumber="24" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="24" OrderNumber="24" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000018-0000-4000-8000-00000002c786}"><Position>
-          <ReferencePoint X="4500" Y="7360" Z="-413.227"/>
+          <ReferencePoint X="4300" Y="7360" Z="-256.97"/>
           <XVector X="-0.788011" Y="0" Z="0.615661"/>
           <YVector X="0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="25" OrderNumber="25" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="25" OrderNumber="25" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000019-0000-4000-8000-00000002e675}"><Position>
-          <ReferencePoint X="-4500" Y="8240" Z="-413.227"/>
+          <ReferencePoint X="-4300" Y="8240" Z="-256.97"/>
           <XVector X="0.788011" Y="0" Z="0.615661"/>
           <YVector X="-0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="26" OrderNumber="26" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="26" OrderNumber="26" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{0000001a-0000-4000-8000-000000030564}"><Position>
-          <ReferencePoint X="4500" Y="8160" Z="-413.227"/>
+          <ReferencePoint X="4300" Y="8160" Z="-256.97"/>
           <XVector X="-0.788011" Y="0" Z="0.615661"/>
           <YVector X="0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="27" OrderNumber="27" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="27" OrderNumber="27" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{0000001b-0000-4000-8000-000000032453}"><Position>
-          <ReferencePoint X="-4500" Y="9040" Z="-413.227"/>
+          <ReferencePoint X="-4300" Y="9040" Z="-256.97"/>
           <XVector X="0.788011" Y="0" Z="0.615661"/>
           <YVector X="-0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="28" OrderNumber="28" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="28" OrderNumber="28" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{0000001c-0000-4000-8000-000000034342}"><Position>
-          <ReferencePoint X="4500" Y="8960" Z="-413.227"/>
+          <ReferencePoint X="4300" Y="8960" Z="-256.97"/>
           <XVector X="-0.788011" Y="0" Z="0.615661"/>
           <YVector X="0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="29" OrderNumber="29" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="29" OrderNumber="29" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{0000001d-0000-4000-8000-000000036231}"><Position>
-          <ReferencePoint X="-4500" Y="9840" Z="-413.227"/>
+          <ReferencePoint X="-4300" Y="9840" Z="-256.97"/>
           <XVector X="0.788011" Y="0" Z="0.615661"/>
           <YVector X="-0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="30" OrderNumber="30" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="30" OrderNumber="30" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{0000001e-0000-4000-8000-000000038120}"><Position>
-          <ReferencePoint X="4500" Y="9760" Z="-413.227"/>
+          <ReferencePoint X="4300" Y="9760" Z="-256.97"/>
           <XVector X="-0.788011" Y="0" Z="0.615661"/>
           <YVector X="0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="31" OrderNumber="31" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="31" OrderNumber="31" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{0000001f-0000-4000-8000-00000003a00f}"><Position>
-          <ReferencePoint X="-4500" Y="10300" Z="-413.227"/>
+          <ReferencePoint X="-4300" Y="10300" Z="-256.97"/>
           <XVector X="0.788011" Y="0" Z="0.615661"/>
           <YVector X="-0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
-      <Part SingleMemberNumber="32" OrderNumber="32" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5866.839" Height="200" Width="80" Weight="44.119">
+      <Part SingleMemberNumber="32" OrderNumber="32" Designation="Sparren" Group="Sparren" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="5613.035" Height="200" Width="80" Weight="42.21">
         <Transformations><Transformation GUID="{00000020-0000-4000-8000-00000003befe}"><Position>
-          <ReferencePoint X="4500" Y="10220" Z="-413.227"/>
+          <ReferencePoint X="4300" Y="10220" Z="-256.97"/>
           <XVector X="-0.788011" Y="0" Z="0.615661"/>
           <YVector X="0.615661" Y="0" Z="0.788011"/>
         </Position></Transformation></Transformations>
         <UserAttributes><UserAttribute Name="Bearbeitungen" Value="JackRafterCut,JackRafterCut,BirdsMouth,BirdsMouth"/></UserAttributes>
         <GrainDirection X="1" Y="0" Z="0" Align="no"/><ReferenceSide Side="1" Align="no"/>
-        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5710.582 0 0 5866.839 200 0 5866.839 200 80 5710.582 0 80"/></IndexedFaceSet></Shape>
+        <Shape><IndexedFaceSet convex="true" coordIndex="0 1 2 -1 0 2 3 -1 4 5 6 -1 4 6 7 -1 0 4 7 -1 0 7 1 -1 3 2 6 -1 3 6 5 -1 0 3 5 -1 0 5 4 -1 1 7 6 -1 1 6 2 -1"><Coordinate point="0 0 0 0 0 80 156.257 200 80 156.257 200 0 5456.778 0 0 5613.036 200 0 5613.036 200 80 5456.778 0 80"/></IndexedFaceSet></Shape>
       </Part>
       <Part SingleMemberNumber="33" OrderNumber="33" Designation="Mittelpfette" Group="Pfetten" Material="Fichte/Tanne" TimberGrade="C24" Count="1" Length="10600" Height="200" Width="100" Weight="99.64">
         <Transformations><Transformation GUID="{00000021-0000-4000-8000-00000003dded}"><Position>

@@ -1,11 +1,11 @@
 /* handwerk-dz_gaube.js: Gauben-Planer in Schritt 4 der Unterseite Dachdecker und Zimmerer (Helfer C, 09.12.2026).
    Wird über data-hw-braucht="… dz_gaube" an der Station dz_dachfenster geladen und stellt HW.dzGaube(wurzel) bereit.
    Die Station öffnet den Planer, wenn bei „Was hast du vor?“ die dritte Option „Dachgaube bauen“ gewählt ist.
-   Fünf Fragen, eine nach der anderen (HW.fuehrung auf dem Gauben-Block): Form (Schlepp-, Satteldach-, Flachdachgaube), Breite (Zollstock),
+   Fünf Fragen untereinander, sofort startklar (HW.fuehrung auf dem Gauben-Block, P2 10.12.): Form (Schlepp-, Satteldach-, Flachdachgaube), Breite (Zollstock),
    Lage auf dem Dach, Fenster, Verkleidung. Jede Frage hat genau einen Vorschlag mit positiver Begründung.
    3D (neu 09.12., N1): Haus aus handwerk-dz_haus.js (Schauraum-Niveau, mit Dachfenstern hinten), Gaube mit Wangen, Front, Fenstern mit Flügeln,
    eigener Deckung, Stirnbrett, Rinne und Anschlussblechen,
-   drehbar und zoombar über HW.buehne. Offene Teile stehen als Linie (b.plan), jede Antwort macht ihr Teil zu Material.
+   drehbar und zoombar über HW.buehne. Jede Änderung baut das Modell neu.
    Zettel: Ansicht der Gaube mit Maßen, Angaben, Beispielpreise aufgeschlüsselt, Hinweis zu Baugenehmigung und Statik; Rückseite = Anfrage.
    Faustwerte ohne Quelle (eigene Annahmen): Gaubenfront 0,90 m hinter der Außenwand, Brüstung 45 cm über dem Dach, Dach der Schleppgaube 15°,
    Flachdach 3°, Satteldachgaube mit der Neigung des Hausdachs. Preise: frei gewählte Beispielwerte, netto (PREIS unten). */
@@ -14,26 +14,27 @@
   if (!window.HW) return;
   var NB = ' ';
 
+  var ZB = HW.riss.bild;
   var FORMEN = [
-    { wert: 'schlepp', text: 'Schleppgaube', bild: '<svg viewBox="0 0 48 36"><path d="M3 31 24 8l21 23"/><path d="M14 20h4v-6l16 3v4"/><path d="M18 18h6v4h-6z"/></svg>' },
-    { wert: 'sattel', text: 'Satteldachgaube', bild: '<svg viewBox="0 0 48 36"><path d="M3 31 24 8l21 23"/><path d="M15 23v-6l6-5 6 5v4"/><path d="M18 19h6v3h-6z"/></svg>' },
-    { wert: 'flach', text: 'Flachdachgaube', bild: '<svg viewBox="0 0 48 36"><path d="M3 31 24 8l21 23"/><path d="M13 22v-8h20v6"/><path d="M16 16h12v4H16z"/></svg>' }
+    { wert: 'schlepp', text: 'Schleppgaube', info: 'Ein Dach mit wenig Neigung, viel Stehhöhe.', bild: ZB.gaube('schlepp') },
+    { wert: 'sattel', text: 'Satteldachgaube', info: 'Kleines Spitzdach, wirkt wie ein Haus im Dach.', bild: ZB.gaube('sattel') },
+    { wert: 'flach', text: 'Flachdachgaube', info: 'Gerade Linie, modern und geräumig.', bild: ZB.gaube('flach') }
   ];
   var LAGEN = [
-    { wert: 'links', text: 'Links', bild: '<svg viewBox="0 0 48 36"><path d="M3 30h42M3 30 9 10h30l6 20"/><path d="M12 14h8v6h-8z"/></svg>' },
-    { wert: 'mitte', text: 'Mitte', bild: '<svg viewBox="0 0 48 36"><path d="M3 30h42M3 30 9 10h30l6 20"/><path d="M20 14h8v6h-8z"/></svg>' },
-    { wert: 'rechts', text: 'Rechts', bild: '<svg viewBox="0 0 48 36"><path d="M3 30h42M3 30 9 10h30l6 20"/><path d="M28 14h8v6h-8z"/></svg>' }
+    { wert: 'links', text: 'Links', bild: ZB.gaubeLage('links') },
+    { wert: 'mitte', text: 'Mitte', bild: ZB.gaubeLage('mitte') },
+    { wert: 'rechts', text: 'Rechts', bild: ZB.gaubeLage('rechts') }
   ];
   var FENSTER = [
-    { wert: 'eins', text: 'Ein großes Fenster', bild: '<svg viewBox="0 0 48 36"><path d="M10 6h28v24H10z"/></svg>' },
-    { wert: 'zwei', text: 'Zwei Flügel', bild: '<svg viewBox="0 0 48 36"><path d="M10 6h28v24H10zM24 6v24"/></svg>' },
-    { wert: 'band', text: 'Fensterband über die ganze Breite', bild: '<svg viewBox="0 0 48 36"><path d="M4 10h40v16H4zM14 10v16M24 10v16M34 10v16"/></svg>' }
+    { wert: 'eins', text: 'Ein großes Fenster', info: 'Kippflügel, viel Glas am Stück.', bild: ZB.gaubeFenster('eins') },
+    { wert: 'zwei', text: 'Zwei Flügel', info: 'Beide drehen nach innen auf.', bild: ZB.gaubeFenster('zwei') },
+    { wert: 'band', text: 'Fensterband über die ganze Breite', info: 'Licht von Wange zu Wange.', bild: ZB.gaubeFenster('band') }
   ];
   var VERKLEIDUNG = [
-    { wert: 'schiefer', text: 'Schiefer', stoff: 'schiefer', farbe: '#3d4247', bild: '<svg viewBox="0 0 48 36"><path d="M6 8h36M6 8v9a5 5 0 0 0 9 0V8m0 9a5 5 0 0 0 9 0V8m0 9a5 5 0 0 0 9 0V8m0 9a5 5 0 0 0 9 0V8M10 19v8a5 5 0 0 0 9 0v-8m0 8a5 5 0 0 0 9 0v-8m0 8a5 5 0 0 0 9 0v-8"/></svg>' },
-    { wert: 'zink', text: 'Zink', stoff: 'zink', farbe: '#8f979b', bild: '<svg viewBox="0 0 48 36"><path d="M6 6h36v24H6zM14 6v24M22 6v24M30 6v24M38 6v24"/></svg>' },
-    { wert: 'holz', text: 'Lärchenholz', stoff: 'holz', farbe: '#a98159', bild: '<svg viewBox="0 0 48 36"><path d="M6 6h36v24H6zM6 12h36M6 18h36M6 24h36"/></svg>' },
-    { wert: 'putz', text: 'Putz wie das Haus', stoff: 'putz', farbe: null, bild: '<svg viewBox="0 0 48 36"><path d="M6 6h36v24H6z"/><path d="M12 13h2M22 20h2M32 12h2M16 25h2M34 23h2"/></svg>' }
+    { wert: 'schiefer', text: 'Schiefer', stoff: 'schiefer', farbe: '#3d4247', bild: ZB.verkleidung('schiefer') },
+    { wert: 'zink', text: 'Zink', stoff: 'zink', farbe: '#8f979b', bild: ZB.verkleidung('zink') },
+    { wert: 'holz', text: 'Lärchenholz', stoff: 'holz', farbe: '#a98159', bild: ZB.verkleidung('holz') },
+    { wert: 'putz', text: 'Putz wie das Haus', stoff: 'putz', farbe: null, bild: ZB.verkleidung('putz') }
   ];
   /* Beispielpreise, netto, frei gewählt und rund. Aus keinem Angebot und keiner Preisliste. Dein Betrieb hinterlegt die eigenen. */
   var PREIS = {
@@ -200,13 +201,7 @@
       HW.dzHaus.laden(b, m, { kamera: { richtung: [-0.55, -1, 0.5] } }); farben(b);
     });
     function neu() { m = modell(haus, g); buehne.tu(function (b) { HW.dzHaus.laden(b, m); farben(b); }); }
-    function zahlFrage(id) {
-      if (id === 'breite') zahl.zeige(g.breite, 'm breit', 2);
-      else if (id === 'fenster') zahl.zeige(m.masse.glas, 'm² Glas', 1);
-      else if (id === 'verkleidung') zahl.zeige(m.masse.verkleidung, 'm² Verkleidung', 1);
-      else if (id === 'form') zahl.zeige(m.masse.front / 1000, 'm hohe Front', 2);
-      else zahl.zeige(HW.meter(g.breite), 'Gaube, ' + finde(LAGEN, g.lage).text.toLowerCase());
-    }
+    function zahlFrage() { zahl.zeige('ab ' + HW.zahlText(preis(g, m).von, 0), '€ Richtpreis, netto'); }   // große Zahl: immer der Richtpreis (P2, 10.12.)
     function maxBreite() { return Math.max(2, Math.min(4.5, Math.floor((haus.laenge - 2.4) * 10) / 10)); }
 
     var ctl = HW.fuehrung(wurzel, {
@@ -223,28 +218,20 @@
         { id: 'verkleidung', art: 'wahl', frage: 'Womit soll die Gaube verkleidet werden?', optionen: VERKLEIDUNG, vorschlag: 'schiefer',
           begruendung: 'Hält Jahrzehnte ohne Anstrich und passt zu fast jedem Ziegel.' }
       ],
-      beiStart: function (a) {
-        for (var x in a) g[x] = a[x];
-        offen = { form: true, fenster: true, verkleidung: true };
-        neu();
-      },
+      beiStart: function (a) { for (var x in a) g[x] = a[x]; neu(); zahl.zeige('ab ' + HW.zahlText(preis(g, m).von, 0), '€ Richtpreis, netto'); },
       beiFrage: function (id) { zahlFrage(id); },
       beiAntwort: function (id, wert, a, info) {
         var anders = g[id] !== wert; g[id] = wert;
-        if (TEILE[id] && info.fest) offen[id] = false;
         if (anders || info.fest) neu();
         zahlFrage(id);
         if (info.fest) HW.ereignis('Gaube: ' + id, String(wert), o.station || wurzel);
       },
       zettel: function () {
-        offen = {}; neu();
         var p = preis(g, m);
-        zahl.zeige('ab ' + HW.zahlText(p.von, 0), '€ Richtpreis, netto');
-        HW.ereignis('Gaube: Ergebnis', g.form + ' ' + g.breite, o.station || wurzel);
         return { vorn: vorn(p), hinten: hinten(p), eingang: 'Montag, 6:58 Uhr' };
       }
     });
-    zahl.zeige(HW.meter(g.breite), 'Gaube, mittig');
+    zahlFrage();
     haus.beiAenderung(function () { neu(); });
 
     function titel() { return finde(FORMEN, g.form).text + ', ' + HW.meter(g.breite) + ' breit'; }
@@ -291,7 +278,7 @@
         '<li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5 10a1.8 1.8 0 0 0 2.5 2.5l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.6 4.6 0 0 0 6.5 6.5L14 10"/></svg>foto-dach.jpg</li></ul>';
     }
     return {
-      start: function () { var los = wurzel.querySelector('[data-hw-los]'); if (los) los.click(); else ctl.neu(); },
+      start: function () { ctl.antworten(); },   // der Planer ist sofort startklar (P2, 10.12.)
       ctl: ctl, buehne: buehne
     };
   };

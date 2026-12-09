@@ -2,8 +2,7 @@
    Neu 09.12. (Leon): Klick aufs Fenster im 3D: zu -> gekippt -> ganz auf -> zu. Planer neu gedacht, eine Frage nach der anderen:
    Maße (oder „weiß ich nicht genau“), Aufteilung, Öffnen, Rahmen und Farbe innen/außen, Verglasung, Sicherheit, Rollladen, Einbau,
    Anzahl, Aufmaß-Termin (echte kleine Terminwahl). Daneben das helle Anfrage-Blatt, das sich mit jeder Antwort füllt, mit Beispielpreis.
-   Ablauf: Schaustand (Fenster 1,20 × 1,40 m, zwei Flügel, rechter Flügel gekippt) -> „Selbst planen“ -> alles wird helle Risslinie ->
-   F1 Größe (zwei Zollstöcke), F2 Aufteilung, F3 Öffnungsart, F4 Rahmen-Material. Jede Antwort macht ihr Teil zu Material.
+   Ablauf (P2, 10.12.): sofort startklar, alle Fragen untereinander in Gruppen, meine Empfehlung vorausgewählt; Modell, große Zahl und Blatt folgen jeder Änderung.
    „Kippen“, „Öffnen“, „Schließen“ in der Bühne: Griff dreht, Flügel bewegt sich um seine echten Bänder (HW3D bewege).
    Zettel: Ansicht von innen als Zeichnung mit Maßketten und Öffnungssymbolen (Spitze des Dreiecks zeigt zum Griff), Auswahl, ohne Preis.
    Umgebung: Wandausschnitt von innen (36,5 cm, Laibung, Fensterbank innen und außen), Stück Dielenboden mit Sockelleiste,
@@ -249,43 +248,34 @@
   HW.fensterStellung = stellungSofort;
   if (!HW.station) return;
 
-  /* ---------------------------------------------------------------- Bilder für die Auswahl (48 × 36, Ansicht von innen) */
-  var S = {
-    eins: '<svg viewBox="0 0 48 36"><rect x="13" y="3" width="22" height="30"/><path d="M16 6l16 12-16 12M16 30l8-24 8 24"/></svg>',
-    zwei: '<svg viewBox="0 0 48 36"><rect x="5" y="3" width="38" height="30"/><path d="M24 3v30" stroke-dasharray="2 2.5"/><path d="M8 6l13 12-13 12M40 6l-13 12 13 12"/></svg>',
-    oberlicht: '<svg viewBox="0 0 48 36"><rect x="5" y="3" width="38" height="30"/><path d="M5 12h38M24 12v21" /><path d="M8 15l13 9-13 9M40 15l-13 9 13 9M8 10.5l16-5.5 16 5.5"/></svg>',
-    dk: '<svg viewBox="0 0 48 36"><rect x="13" y="3" width="22" height="30"/><path d="M16 6l16 12-16 12M16 30l8-24 8 24"/></svg>',
-    k: '<svg viewBox="0 0 48 36"><rect x="13" y="3" width="22" height="30"/><path d="M16 30l8-24 8 24"/></svg>',
-    fest: '<svg viewBox="0 0 48 36"><rect x="13" y="3" width="22" height="30"/><rect x="16.5" y="6.5" width="15" height="23"/></svg>',
-    kunststoff: '<svg viewBox="0 0 48 36"><path d="M8 7h32v22H8zM8 14h32M8 22h32M19 7v22M29 7v22"/></svg>',
-    holz: '<svg viewBox="0 0 48 36"><rect x="8" y="7" width="32" height="22"/><path d="M11 13c8-2.5 18 2.5 26 0M11 18.5c8-2.5 18 2.5 26 0M11 24c8-2.5 18 2.5 26 0"/></svg>',
-    holzalu: '<svg viewBox="0 0 48 36"><rect x="8" y="7" width="27" height="22"/><path d="M11 13c7-2.5 15 2.5 21 0M11 18.5c7-2.5 15 2.5 21 0M11 24c7-2.5 15 2.5 21 0M38 5h3v26h-3z"/></svg>'
-  };
-  function ic(d) { return '<svg viewBox="0 0 48 36"><path d="' + d + '"/></svg>'; }
-  var TEILUNG = [{ wert: 'eins', text: 'Ein Flügel', bild: S.eins }, { wert: 'zwei', text: 'Zwei Flügel', bild: S.zwei }, { wert: 'oberlicht', text: 'Zwei Flügel mit Oberlicht', bild: S.oberlicht }];
-  var ART = [{ wert: 'dk', text: 'Drehen und Kippen', info: 'Ganz öffnen oder nur kippen.', bild: S.dk },
-    { wert: 'k', text: 'Nur Kippen', info: 'Griff oben, gut für Bad und Keller.', bild: S.k },
-    { wert: 'fest', text: 'Fest verglast', info: 'Geht nicht auf, lässt viel Licht herein.', bild: S.fest }];
+  /* ---------------------------------------------------------------- Zeichnungen der Auswahl (P2, 10.12.): technische Strichzeichnungen aus HW.riss */
+  var Z = HW.riss.bild;
+  var TEILUNG = [{ wert: 'eins', text: 'Ein Flügel', info: 'Eine große Glasfläche, ein Griff.', bild: Z.fensterTeilung('eins') },
+    { wert: 'zwei', text: 'Zwei Flügel', info: 'In der Mitte ohne Pfosten, ganz offen ein freier Blick.', bild: Z.fensterTeilung('zwei') },
+    { wert: 'oberlicht', text: 'Zwei Flügel mit Oberlicht', info: 'Oben ein Kippflügel zum Lüften.', bild: Z.fensterTeilung('oberlicht') }];
+  var ART = [{ wert: 'dk', text: 'Drehen und Kippen', info: 'Ganz öffnen oder nur kippen.', bild: Z.fensterArt('dk') },
+    { wert: 'k', text: 'Nur Kippen', info: 'Griff oben, gut für Bad und Keller.', bild: Z.fensterArt('k') },
+    { wert: 'fest', text: 'Fest verglast', info: 'Geht nicht auf, lässt viel Licht herein.', bild: Z.fensterArt('fest') }];
   var MATERIAL = [
-    { wert: 'kunststoff', text: 'Kunststoff, weiß', info: 'Innen und außen weiß.', bild: S.kunststoff },
-    { wert: 'kunststoffanthrazit', text: 'Kunststoff, außen anthrazit', info: 'Innen weiß, außen dunkelgrau.', bild: ic('M8 7h32v22H8zM8 14h32M8 22h32M19 7v22M29 7v22M36 5h4v26h-4z') },
-    { wert: 'holz', text: 'Holz', info: 'Kiefer, lasiert. Warm und natürlich.', bild: S.holz },
-    { wert: 'holzalu', text: 'Holz mit Aluminium', info: 'Innen Holz, außen Aluminium anthrazit.', bild: S.holzalu }];
+    { wert: 'kunststoff', text: 'Kunststoff, weiß', info: 'Innen und außen weiß.', bild: Z.profil('kunststoff') },
+    { wert: 'kunststoffanthrazit', text: 'Kunststoff, außen anthrazit', info: 'Innen weiß, außen dunkelgrau.', bild: Z.profil('kunststoffanthrazit') },
+    { wert: 'holz', text: 'Holz', info: 'Kiefer, lasiert. Warm und natürlich.', bild: Z.profil('holz') },
+    { wert: 'holzalu', text: 'Holz mit Aluminium', info: 'Innen Holz, außen Aluminium anthrazit.', bild: Z.profil('holzalu') }];
   var GLAS = [
-    { wert: 'zwei', text: 'Zweifach-Glas', info: 'Zwei Scheiben. Für Keller und Nebenräume.', bild: ic('M18 5v26M28 5v26') },
-    { wert: 'drei', text: 'Dreifach-Glas', info: 'Drei Scheiben. Heute der übliche Standard.', bild: ic('M14 5v26M24 5v26M34 5v26') },
-    { wert: 'schall', text: 'Dreifach mit Schallschutz', info: 'Für Fenster zur Straße.', bild: ic('M14 5v26M24 5v26M34 5v26M40 14c3 2 3 6 0 8M43 11c5 4 5 10 0 14') }];
+    { wert: 'zwei', text: 'Zweifach-Glas', info: 'Zwei Scheiben. Für Keller und Nebenräume.', bild: Z.glas('zwei') },
+    { wert: 'drei', text: 'Dreifach-Glas', info: 'Drei Scheiben. Heute der übliche Standard.', bild: Z.glas('drei') },
+    { wert: 'schall', text: 'Dreifach mit Schallschutz', info: 'Außen Verbundglas. Für Fenster zur Straße.', bild: Z.glas('schall') }];
   var SICHER = [
-    { wert: 'normal', text: 'Normale Beschläge', info: 'Verriegelt rundum, wie bei jedem neuen Fenster.', bild: ic('M15 17V12a9 9 0 0 1 18 0v5M12 17h24v15H12z') },
-    { wert: 'rc2', text: 'Einbruchhemmend (RC2)', info: 'Abschließbarer Griff, Pilzzapfen, stärkeres Glas.', bild: ic('M15 17V12a9 9 0 0 1 18 0v5M12 17h24v15H12zM24 22v5') }];
+    { wert: 'normal', text: 'Normale Beschläge', info: 'Verriegelt rundum, wie bei jedem neuen Fenster.', bild: Z.beschlag('normal') },
+    { wert: 'rc2', text: 'Einbruchhemmend (RC2)', info: 'Abschließbarer Griff, Pilzkopfzapfen, stärkeres Glas.', bild: Z.beschlag('rc2') }];
   var ROLL = [
-    { wert: 'keiner', text: 'Kein Rollladen', bild: ic('M10 5h28v26H10z') },
-    { wert: 'gurt', text: 'Rollladen mit Gurt', info: 'Klassisch, von Hand.', bild: ic('M8 5h32v6H8zM10 11h28v4H10zM10 15h28v4H10zM10 19h28v12H10zM42 8v20') },
-    { wert: 'motor', text: 'Rollladen mit Motor', info: 'Per Schalter, Handy oder Zeitschaltuhr.', bild: ic('M8 5h32v6H8zM10 11h28v4H10zM10 15h28v4H10zM10 19h28v12H10zM43 16a3 3 0 1 0 0 .1') }];
+    { wert: 'keiner', text: 'Kein Rollladen', bild: Z.rollladen('keiner') },
+    { wert: 'gurt', text: 'Rollladen mit Gurt', info: 'Klassisch, von Hand.', bild: Z.rollladen('gurt') },
+    { wert: 'motor', text: 'Rollladen mit Motor', info: 'Per Schalter, Handy oder Zeitschaltuhr.', bild: Z.rollladen('motor') }];
   var EINBAU = [
-    { wert: 'liefern', text: 'Nur liefern', info: 'Du baust selbst ein.', bild: ic('M4 12h24v14H4zM28 16h9l5 5v5H28zM10 30a3 3 0 1 0 0-.1M36 30a3 3 0 1 0 0-.1') },
-    { wert: 'einbau', text: 'Liefern und einbauen', bild: ic('M10 5h28v26H10zM6 18h8M34 18h8') },
-    { wert: 'komplett', text: 'Altes raus, neues rein', info: 'Ausbau, Einbau und Entsorgung.', bild: ic('M10 5h28v26H10zM4 18h6M38 18h6M17 12l14 12M31 12 17 24') }];
+    { wert: 'liefern', text: 'Nur liefern', info: 'Du baust selbst ein.', bild: Z.einbau('liefern') },
+    { wert: 'einbau', text: 'Liefern und einbauen', info: 'Mit dichtem Anschluss an die Wand.', bild: Z.einbau('einbau') },
+    { wert: 'komplett', text: 'Altes raus, neues rein', info: 'Ausbau, Einbau und Entsorgung.', bild: Z.einbau('komplett') }];
   var VOR_ZWEI = 'Zwei schmale Flügel gehen leicht auf und ragen beim Öffnen nur halb so weit in den Raum.';
   var VOR_EINS = 'Bei dieser Breite ist ein Flügel ideal: leicht zu öffnen und mit viel freier Glasfläche.';
   var KURZTAG = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], TAGNAME = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
@@ -316,8 +306,8 @@
     var tage = werktage(5);
     var mod = fensterModell(z, schmal);
 
-    function farben(b, dauer) {
-      Object.keys(TEILE).forEach(function (id) { TEILE[id].forEach(function (g) { b.plan(g, !!offen[id], { dauer: dauer }); }); });
+    function farben(b) {   // P2, 10.12.: alles ist gleich in Material (Empfehlung vorausgewählt), nichts mehr „offen“
+      Object.keys(TEILE).forEach(function (id) { TEILE[id].forEach(function (g) { b.plan(g, false, { dauer: 0 }); }); });
     }
     /* Maßlinien (fein, Kalkweiß): Breite und Höhe der Öffnung, daneben die Größe der Figur. Nur im Schaustand, bei der Größe und am Ende. */
     function masse(b) {
@@ -412,61 +402,16 @@
       return { je: e, gesamt: e * z.anzahl };
     }
 
-    /* ---------- Das helle Anfrage-Blatt: füllt sich mit jeder Antwort ---------- */
-    var blatt = el.querySelector('[data-hw-fe-blatt]'), offenAnzeige = {}, vorher = {};
-    function leuchte(x) {
-      if (!x || HW.ruhig()) return;
-      x.classList.remove('hw-b-neu'); void x.offsetWidth; x.classList.add('hw-b-neu');
-      setTimeout(function () { x.classList.remove('hw-b-neu'); }, 1100);
-    }
     function terminText(t) { if (!t) return ''; var d = tage[t.tag]; return TAGNAME[d.getDay()] + ', ' + d.getDate() + '.' + (d.getMonth() + 1) + '., ' + ZEITEN[t.zeit] + '\u00a0Uhr'; }
     function groesseText() { return z.unbekannt ? 'misst der Betrieb beim Termin' : HW.zahlText(z.b, 2) + ' × ' + HW.meter(z.h); }
-    function zeilen() {
-      return [
-        ['von', 'Von', 'Mia Beispiel, 48485 Neuenkirchen'],
-        ['groesse', 'Größe', offenAnzeige.groesse ? '' : groesseText()],
-        ['teilung', 'Aufteilung', offenAnzeige.teilung ? '' : teilungText()],
-        ['art', 'Öffnen', offenAnzeige.art ? '' : name(ART, z.art)],
-        ['material', 'Rahmen', offenAnzeige.material ? '' : (PROFIL[z.material].name + ', ' + PROFIL[z.material].farbText)],
-        ['glas', 'Glas', offenAnzeige.glas ? '' : name(GLAS, z.glas)],
-        ['sicher', 'Sicherheit', offenAnzeige.sicher ? '' : name(SICHER, z.sicher)],
-        ['rollladen', 'Rollladen', offenAnzeige.rollladen ? '' : name(ROLL, z.rollladen)],
-        ['einbau', 'Einbau', offenAnzeige.einbau ? '' : name(EINBAU, z.einbau)],
-        ['anzahl', 'Anzahl', offenAnzeige.anzahl ? '' : z.anzahl + ' Fenster in dieser Art'],
-        ['termin', 'Aufmaß', offenAnzeige.termin ? '' : (z.termin ? 'gebucht: ' + terminText(z.termin) : 'Donnerstag, 10:00\u00a0Uhr')]
-      ];
-    }
-    function blattZeigen(still) {
-      if (!blatt) return;
-      var dl = blatt.querySelector('[data-hw-fe-zeilen]'), p = preis(), r = zeilen();
-      dl.innerHTML = r.map(function (x) {
-        return '<div data-hw-fe-z="' + x[0] + '"' + (x[2] ? '' : ' class="hw-b-offen"') + '><dt>' + HW.esc(x[1]) + '</dt><dd>' + HW.esc(x[2] || 'noch offen') + '</dd></div>';
-      }).join('');
-      blatt.querySelector('[data-hw-fe-titel]').textContent = z.anzahl + (z.anzahl === 1 ? ' Fenster' : ' Fenster') + (z.unbekannt ? '' : ', ' + HW.zahlText(z.b, 2) + ' × ' + HW.meter(z.h));
-      blatt.querySelector('[data-hw-fe-preis]').textContent = HW.euro(p.gesamt);
-      blatt.querySelector('[data-hw-fe-je]').textContent = z.anzahl > 1 ? z.anzahl + ' × ' + HW.euro(p.je) + ', netto' : 'netto';
-      if (!still) {
-        r.forEach(function (x) { if (vorher[x[0]] !== undefined && vorher[x[0]] !== x[2]) leuchte(dl.querySelector('[data-hw-fe-z="' + x[0] + '"]')); });
-        if (vorher.preis !== undefined && vorher.preis !== p.gesamt) leuchte(blatt.querySelector('.hw-b-preis'));
-      }
-      if (still === true && Object.keys(vorher).length) return;
-      vorher = {}; r.forEach(function (x) { vorher[x[0]] = x[2]; }); vorher.preis = p.gesamt;
-    }
 
     /* ---------- Zahlen ---------- */
     function flaeche() { zahl.zeige(z.b * z.h, 'm² Fenster', 2); }
-    function zahlZu(id) {
-      var a = mod.aufteilung;
+    function zahlZu(id) {   // große Zahl: der Beispielpreis; nur bei der Größe die Fensterfläche
       if (id === 'groesse') { if (z.unbekannt) zahl.zeige('?', 'Maße beim Termin'); else flaeche(); }
-      else if (id === 'teilung') { var g = fluegelBreite(a); if (g) zahl.zeige(g, 'm Flügelbreite', 2); else zahl.zeige('Fest', 'ohne Flügel'); }
-      else if (id === 'art') { var r = reichweite(a); if (r) zahl.zeige(r, 'm in den Raum', 2); else zahl.zeige('Fest', 'geht nicht auf'); }
-      else if (id === 'material') zahl.zeige(a.P.rahmen + (a.felder.some(function (f) { return f.art !== 'F'; }) ? a.P.fluegel : 0), 'mm Rahmen');
-      else if (id === 'glas') zahl.zeige(z.glas === 'zwei' ? 2 : 3, 'Scheiben');
-      else if (id === 'anzahl') zahl.zeige(z.anzahl, z.anzahl === 1 ? 'Fenster' : 'Fenster');
-      else if (id === 'sicher' || id === 'rollladen' || id === 'einbau' || id === 'termin') zahl.zeige(preis().je, '€ je Fenster');
-      else flaeche();
+      else zahl.zeige(preis().gesamt, '€ Beispielpreis, netto');
     }
-    flaeche();
+    function flaecheOderPreis() { zahlZu(jetzt); }
 
     /* ---------- Frage 1: Maße oder „weiß ich nicht genau“ (eigene Zollstöcke im Feld) ---------- */
     function baueGroesse(feld, wert, setze) {
@@ -474,9 +419,9 @@
       feld.innerHTML = '<div class="hw-st-fenster-zoll" data-hw-fe-zb></div><div class="hw-st-fenster-zoll" data-hw-fe-zh></div>' +
         '<button type="button" class="hw-b-chip hw-st-fenster-unbekannt" data-hw-fe-unbekannt aria-pressed="' + !!wert.unbekannt + '">Weiß ich nicht genau</button>';
       var cur = { b: wert.b, h: wert.h, unbekannt: !!wert.unbekannt }, knopf = feld.querySelector('[data-hw-fe-unbekannt]');
-      function melde() { feld.classList.toggle('hw-st-fenster-unklar', cur.unbekannt); knopf.setAttribute('aria-pressed', String(cur.unbekannt)); setze({ b: cur.b, h: cur.h, unbekannt: cur.unbekannt }); }
-      var zb = HW.zollstock(feld.querySelector('[data-hw-fe-zb]'), { name: 'Breite', min: 0.6, max: 2.4, schritt: 0.01, wert: cur.b, einheit: 'm', nachkomma: 2 }, function (w) { cur.b = w; cur.unbekannt = false; melde(); });
-      var zh = HW.zollstock(feld.querySelector('[data-hw-fe-zh]'), { name: 'Höhe', min: 0.6, max: 2.4, schritt: 0.01, wert: cur.h, einheit: 'm', nachkomma: 2 }, function (w) { cur.h = w; cur.unbekannt = false; melde(); });
+      function melde(fest) { feld.classList.toggle('hw-st-fenster-unklar', cur.unbekannt); knopf.setAttribute('aria-pressed', String(cur.unbekannt)); setze({ b: cur.b, h: cur.h, unbekannt: cur.unbekannt }, fest !== false); }
+      var zb = HW.zollstock(feld.querySelector('[data-hw-fe-zb]'), { name: 'Breite', min: 0.6, max: 2.4, schritt: 0.01, wert: cur.b, einheit: 'm', nachkomma: 2 }, function (w, info) { cur.b = w; cur.unbekannt = false; melde(info.fertig); });
+      var zh = HW.zollstock(feld.querySelector('[data-hw-fe-zh]'), { name: 'Höhe', min: 0.6, max: 2.4, schritt: 0.01, wert: cur.h, einheit: 'm', nachkomma: 2 }, function (w, info) { cur.h = w; cur.unbekannt = false; melde(info.fertig); });
       knopf.addEventListener('click', function () {
         cur.unbekannt = !cur.unbekannt;
         if (cur.unbekannt) { cur.b = 1.2; cur.h = 1.4; zb.setze(1.2); zh.setze(1.4); }
@@ -493,7 +438,7 @@
           tage.map(function (d, i) { return '<button type="button" class="hw-b-chip hw-st-fenster-tag" data-hw-fe-tag="' + i + '" aria-pressed="' + (t.tag === i) + '" aria-label="' + TAGNAME[d.getDay()] + ', ' + d.getDate() + '.' + (d.getMonth() + 1) + '."><span>' + KURZTAG[d.getDay()] + '</span><b>' + d.getDate() + '.' + (d.getMonth() + 1) + '.</b></button>'; }).join('') +
           '</div><p class="hw-st-fenster-label" id="hw-fe-zeit">Uhrzeit</p><div class="hw-b-chips" role="group" aria-labelledby="hw-fe-zeit">' +
           ZEITEN.map(function (zt, j) { var weg = t.tag == null || belegt(t.tag, j); return '<button type="button" class="hw-b-chip hw-st-fenster-zeit" data-hw-fe-zeit="' + j + '" aria-pressed="' + (t.zeit === j) + '"' + (weg ? ' disabled' : '') + '>' + zt + (t.tag != null && belegt(t.tag, j) ? '<small>belegt</small>' : '') + '</button>'; }).join('') +
-          '</div><p class="hw-st-fenster-gebucht" aria-live="polite">' + (t.tag != null && t.zeit != null ? 'Gewählt: ' + HW.esc(terminText(t)) + '. Mit „Ergebnis zeigen“ ist er gebucht.' : 'Beispielzeiten. Auf der echten Seite sind es die freien Zeiten aus deinem Kalender.') + '</p>';
+          '</div><p class="hw-st-fenster-gebucht" aria-live="polite">' + (t.tag != null && t.zeit != null ? 'Gewählt: ' + HW.esc(terminText(t)) + '. Der Termin steht in der Anfrage.' : 'Beispielzeiten. Auf der echten Seite sind es die freien Zeiten aus deinem Kalender.') + '</p>';
       }
       male();
       feld.addEventListener('click', function (e) {
@@ -507,25 +452,28 @@
       });
     }
 
-    /* ---------- Führung ---------- */
+    /* ---------- Führung: alle Fragen untereinander, in vier Gruppen (P2, 10.12.) ---------- */
     var FRAGEN = [
-      { id: 'groesse', art: 'frei', frage: 'Wie groß ist das Fenster?', start: { b: 1.2, h: 1.4, unbekannt: false }, baue: baueGroesse,
+      { id: 'groesse', gruppe: 'Größe', art: 'frei', frage: 'Wie groß ist das Fenster?', start: { b: 1.2, h: 1.4, unbekannt: false }, baue: baueGroesse,
         hinweis: 'Ungefähr reicht. Die Figur daneben ist 1,75 m groß, und beim Termin misst der Betrieb genau nach.' },
-      { id: 'teilung', art: 'wahl', frage: 'Wie soll es aufgeteilt sein?', optionen: TEILUNG, vorschlag: 'zwei', begruendung: VOR_ZWEI },
-      { id: 'art', art: 'wahl', frage: 'Wie soll es aufgehen?', optionen: ART, vorschlag: 'dk', begruendung: 'Zum Lüften kippen, zum Putzen ganz öffnen: Das kann jedes Fenster im Haus gut gebrauchen.' },
-      { id: 'material', art: 'wahl', frage: 'Welcher Rahmen, welche Farbe?', optionen: MATERIAL, vorschlag: 'kunststoffanthrazit', begruendung: 'Pflegeleicht wie weißer Kunststoff, und außen passt Anthrazit zu fast jeder Fassade. Dreh das Modell, dann siehst du die Außenseite.' },
-      { id: 'glas', art: 'wahl', frage: 'Welches Glas?', optionen: GLAS, vorschlag: 'drei', begruendung: 'Hält die Wärme am besten im Raum, und die Scheibe bleibt innen auch im Winter angenehm warm.' },
-      { id: 'sicher', art: 'wahl', frage: 'Wie sicher soll es sein?', optionen: SICHER, vorschlag: 'rc2', begruendung: 'Gut für Fenster im Erdgeschoss: Von außen lässt es sich kaum aufhebeln.' },
-      { id: 'rollladen', art: 'wahl', frage: 'Soll ein Rollladen davor?', optionen: ROLL, start: 'keiner' },
-      { id: 'einbau', art: 'wahl', frage: 'Was soll der Betrieb machen?', optionen: EINBAU, vorschlag: 'komplett', begruendung: 'Alles an einem Tag: Das alte Fenster kommt raus, das neue rein, und die Reste nimmt der Betrieb mit.' },
-      { id: 'anzahl', art: 'mass', frage: 'Wie viele Fenster in dieser Art?', zoll: { name: 'Anzahl', min: 1, max: 20, schritt: 1, wert: 4, einheit: 'Stück', nachkomma: 0, knopf: 1, teilung: 1 },
+      { id: 'anzahl', gruppe: 'Größe', art: 'mass', frage: 'Wie viele Fenster in dieser Art?', zoll: { name: 'Anzahl', min: 1, max: 20, schritt: 1, wert: 4, einheit: 'Stück', nachkomma: 0, knopf: 1, teilung: 1 },
         hinweis: 'Fenster in anderen Größen gibst du beim Termin an.' },
-      { id: 'termin', art: 'frei', frage: 'Wann soll der Betrieb zum Aufmaß kommen?', start: { tag: 0, zeit: 0 }, baue: baueTermin }
+      { id: 'teilung', gruppe: 'Aussehen', art: 'wahl', frage: 'Wie soll es aufgeteilt sein?', optionen: TEILUNG, vorschlag: 'zwei', begruendung: VOR_ZWEI },
+      { id: 'art', gruppe: 'Aussehen', art: 'wahl', frage: 'Wie soll es aufgehen?', optionen: ART, vorschlag: 'dk', begruendung: 'Zum Lüften kippen, zum Putzen ganz öffnen: Das kann jedes Fenster im Haus gut gebrauchen.' },
+      { id: 'material', gruppe: 'Aussehen', art: 'wahl', frage: 'Welcher Rahmen, welche Farbe?', optionen: MATERIAL, vorschlag: 'kunststoffanthrazit', begruendung: 'Pflegeleicht wie weißer Kunststoff, und außen passt Anthrazit zu fast jeder Fassade. Dreh das Modell, dann siehst du die Außenseite.' },
+      { id: 'glas', gruppe: 'Ausstattung', art: 'wahl', frage: 'Welches Glas?', optionen: GLAS, vorschlag: 'drei', begruendung: 'Hält die Wärme am besten im Raum, und die Scheibe bleibt innen auch im Winter angenehm warm.' },
+      { id: 'sicher', gruppe: 'Ausstattung', art: 'wahl', frage: 'Wie sicher soll es sein?', optionen: SICHER, vorschlag: 'rc2', begruendung: 'Gut für Fenster im Erdgeschoss: Von außen lässt es sich kaum aufhebeln.' },
+      { id: 'rollladen', gruppe: 'Ausstattung', art: 'wahl', frage: 'Soll ein Rollladen davor?', optionen: ROLL, start: 'keiner' },
+      { id: 'einbau', gruppe: 'Einbau und Termin', art: 'wahl', frage: 'Was soll der Betrieb machen?', optionen: EINBAU, vorschlag: 'komplett', begruendung: 'Alles an einem Tag: Das alte Fenster kommt raus, das neue rein, und die Reste nimmt der Betrieb mit.' },
+      { id: 'termin', gruppe: 'Einbau und Termin', art: 'frei', frage: 'Wann soll der Betrieb zum Aufmaß kommen?', start: { tag: 0, zeit: 0 }, baue: baueTermin }
     ];
     function frage(id) { for (var i = 0; i < FRAGEN.length; i++) if (FRAGEN[i].id === id) return FRAGEN[i]; return null; }
+    /* Die Empfehlung zur Aufteilung hängt von der Breite ab. Hat der Besucher die Aufteilung noch nicht selbst gewählt, wandert die Wahl mit. */
     function vorschlagTeilung(b) {
-      var zwei = b >= 1.2 - 1e-9, f = frage('teilung');
-      f.vorschlag = zwei ? 'zwei' : 'eins'; f.begruendung = zwei ? VOR_ZWEI : VOR_EINS;
+      var zwei = b >= 1.2 - 1e-9, f = frage('teilung'), neu = zwei ? 'zwei' : 'eins';
+      if (f.vorschlag === neu) return false;
+      f.vorschlag = neu; f.begruendung = zwei ? VOR_ZWEI : VOR_EINS;
+      return true;
     }
     var fuehrung = HW.fuehrung(el, {
       fragen: FRAGEN,
@@ -533,50 +481,33 @@
         vorschlagTeilung(a.groesse.b); teilungSelbst = false;
         z.b = a.groesse.b; z.h = a.groesse.h; z.unbekannt = false;
         ['teilung', 'art', 'material', 'glas', 'sicher', 'rollladen', 'einbau', 'anzahl'].forEach(function (k) { z[k] = a[k]; });
-        z.termin = null;
-        offen = { groesse: true, teilung: true, art: true, material: true, rollladen: true }; jetzt = null; stellung = 'zu'; zug++;
-        offenAnzeige = { groesse: true, teilung: true, art: true, material: true, glas: true, sicher: true, rollladen: true, einbau: true, anzahl: true, termin: true };
-        el.removeAttribute('data-hw-fe-fertig');
-        neuLaden();
-        buehne.tu(function (b) { farben(b, 300); });
-        blattZeigen(true);
+        z.termin = a.termin;
+        jetzt = null; stellung = START; zug++;
+        neuLaden(); zahlZu(null);
       },
-      beiFrage: function (id, a) {
+      beiFrage: function (id) {
         jetzt = id;
-        buehne.tu(function (b) { farben(b, 0); masse(b); });
-        if (id === 'teilung' && !teilungSelbst && a.teilung !== frage('teilung').vorschlag) {
-          // Vorschlag hängt von der Breite ab: noch nicht selbst gewählt, also den neuen Vorschlag vorbelegen
-          var i = TEILUNG.map(function (o) { return o.wert; }).indexOf(frage('teilung').vorschlag), r = el.querySelectorAll('.hw-pult input[type=radio]')[i];
-          if (r) { automatik = true; r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); automatik = false; }
-        }
+        buehne.tu(function (b) { masse(b); });
         zahlZu(id);
       },
       beiAntwort: function (id, wert, a, info) {
-        var vorherOffen = offen[id];
-        if (id === 'groesse') { z.b = wert.b; z.h = wert.h; z.unbekannt = !!wert.unbekannt; vorschlagTeilung(wert.b); }
+        if (id === 'groesse') {
+          z.b = wert.b; z.h = wert.h; z.unbekannt = !!wert.unbekannt;
+          if (vorschlagTeilung(wert.b) && fuehrung) {
+            if (!teilungSelbst) { z.teilung = frage('teilung').vorschlag; fuehrung.setzeAntwort('teilung', z.teilung); }
+            fuehrung.frageNeu('teilung');
+          }
+        }
         else if (id === 'termin') z.termin = wert;
         else z[id] = wert;
-        if (id === 'teilung' && !automatik) teilungSelbst = true;
-        offen[id] = false;
-        offenAnzeige[id] = false;
-        if (TEILE[id] || id === 'groesse') neuLaden();
-        if (vorherOffen && TEILE[id]) buehne.tu(function (b) { TEILE[id].forEach(function (g) { b.plan(g, true, { dauer: 0 }); b.plan(g, false); }); });
+        if (id === 'teilung') teilungSelbst = true;
+        if (TEILE[id] || id === 'groesse' || id === 'teilung') neuLaden();
         zahlZu(id);
-        blattZeigen(!info.fest && (id === 'groesse' || id === 'anzahl'));
         if (info.fest) HW.ereignis('Fenster: ' + id, id === 'groesse' ? (wert.unbekannt ? 'unbekannt' : HW.zahlText(wert.b, 2) + ' x ' + HW.zahlText(wert.h, 2)) : (id === 'termin' ? 'gebucht' : String(wert)), el);
       },
-      zettel: function (a) {
-        jetzt = null; offen = {}; offenAnzeige = {};
-        buehne.tu(function (b) { farben(b, 300); masse(b); });
-        flaeche();
-        el.setAttribute('data-hw-fe-fertig', '');
-        blattZeigen(true);
-        return zettel();
-      }
+      zettel: function () { return zettel(); }
     });
-    new MutationObserver(function () { if (el.getAttribute('data-hw-schritt') !== 'zettel') el.removeAttribute('data-hw-fe-fertig'); })
-      .observe(el, { attributes: true, attributeFilter: ['data-hw-schritt'] });
-    blattZeigen(true);
+    zahlZu(null);
 
     /* ---------- Zettel: Ansicht von innen ---------- */
     function zeichnung() {

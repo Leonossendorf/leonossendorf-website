@@ -1,5 +1,6 @@
-/* handwerk-nutzen.js: Station „nutzen“ (Helfer S, Neubau Schauraum 09.12.2026). Ohne three.js.
-   Je Gewerk steht ein fertiger „Fall“ im HTML (aus st_nutzen.py): links der Anruf ohne Angaben, rechts das helle Blatt mit der fertigen Anfrage.
+/* handwerk-nutzen.js: Station „nutzen“ (Helfer S, Neubau Schauraum 09.12.2026; neu 10.12., S2). Ohne three.js.
+   Je Gewerk steht ein fertiger „Fall“ im HTML (aus st_nutzen.py): links „Heute“ (der Anruf), rechts das helle Blatt mit der fertigen Anfrage.
+   Gewechselt wird über die Wand in „gewerke“ (Ereignis) oder die kleine Auswahl „Beispiel für [Gewerk]“ hier.
    Dieses Skript zeigt den Fall des gewählten Gewerks. Das alte Blatt geht, das neue wird aufgelegt (bei „Bewegung aus“ ohne Bewegung).
    Gewähltes Gewerk (bauplan.md Abschnitt 4): html[data-hw-gewerk] und Ereignis 'hw-gewerk' { id, quelle }. Eigene Quelle: 'nutzen'. */
 (function () {
@@ -10,8 +11,7 @@
     metallbau: 'metall', geruestbau: 'geruest', schornsteinfeger: 'schornstein', maurer: 'bau', notdienst: 'schaden', fehlt: 'anderes' };
 
   HW.station('nutzen', function (el, HW) {
-    var leiste = el.querySelector('[data-hw-nz-leiste]');
-    var knoepfe = Array.prototype.slice.call(leiste.querySelectorAll('[data-hw-gewerk]'));
+    var wahl = el.querySelector('[data-hw-nz-wahl]');
     var faelle = {};
     Array.prototype.forEach.call(el.querySelectorAll('[data-hw-nz-fall]'), function (f) { faelle[f.getAttribute('data-hw-nz-fall')] = f; });
     var wunsch = el.querySelector('[data-hw-nz-wunsch]');
@@ -19,21 +19,12 @@
     var uhr = 0, uhr2 = 0;
 
     function kennung(id) { id = String(id || '').toLowerCase(); if (faelle[id]) return id; return GLEICH[id] && faelle[GLEICH[id]] ? GLEICH[id] : null; }
-    function knopf(id) { for (var i = 0; i < knoepfe.length; i++) if (knoepfe[i].getAttribute('data-hw-gewerk') === id) return knoepfe[i]; return null; }
-
-    /* Den gewählten Knopf in der Leiste ins Bild holen (nur die Leiste rollt, nie die Seite) */
-    function zurMitte(k, sofort) {
-      if (!k || leiste.scrollWidth <= leiste.clientWidth + 2) return;
-      var ziel = k.offsetLeft - leiste.offsetLeft - (leiste.clientWidth - k.offsetWidth) / 2;
-      try { leiste.scrollTo({ left: Math.max(0, ziel), behavior: sofort || HW.ruhig() ? 'auto' : 'smooth' }); } catch (e) { leiste.scrollLeft = Math.max(0, ziel); }
-    }
+    function name(id) { var o = wahl && wahl.querySelector('option[value="' + id + '"]'); return o ? o.textContent : ''; }
 
     function zeige(id, bewegt) {
       if (!faelle[id]) return;
-      var k = knopf(id);
-      knoepfe.forEach(function (b) { b.setAttribute('aria-pressed', b === k ? 'true' : 'false'); });
-      zurMitte(k);
-      if (wunsch) wunsch.setAttribute('data-hw-wunsch', wunsch.getAttribute('data-hw-nz-wunsch') + (id !== 'anderes' && k ? ' Mein Gewerk: ' + k.textContent + '.' : ''));
+      if (wahl && wahl.value !== id) wahl.value = id;
+      if (wunsch) wunsch.setAttribute('data-hw-wunsch', wunsch.getAttribute('data-hw-nz-wunsch') + (id !== 'anderes' ? ' Mein Gewerk: ' + name(id) + '.' : ''));
       if (id === aktuell) return;
       var alt = faelle[aktuell], neu = faelle[id];
       aktuell = id;
@@ -51,9 +42,8 @@
       else auflegen();
     }
 
-    leiste.addEventListener('click', function (e) {
-      var k = e.target.closest ? e.target.closest('[data-hw-gewerk]') : null; if (!k) return;
-      var id = k.getAttribute('data-hw-gewerk');
+    if (wahl) wahl.addEventListener('change', function () {
+      var id = wahl.value;
       zeige(id, true);
       document.documentElement.dataset.hwGewerk = id;
       document.dispatchEvent(new CustomEvent('hw-gewerk', { detail: { id: id, quelle: QUELLE } }));
@@ -69,6 +59,5 @@
 
     var schon = kennung(document.documentElement.dataset.hwGewerk);
     if (schon) zeige(schon, false);
-    zurMitte(knopf(aktuell), true);
   });
 })();

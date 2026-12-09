@@ -1,9 +1,8 @@
 /* handwerk-verlegen.js: Station Verlegeplaner für Fliesen und Pflaster (Daedalus, Stationsbau 08.12.2026; Neubau Schauraum Helfer B, 09.12.2026).
-   Neu 09.12.: „Mein Vorschlag“ nur noch über den Rahmen (genau einmal, fest an der Option, positiv begründet), Beispielpreis mit Material
+   Neu 09.12.: „Meine Empfehlung“ nur noch über den Rahmen (genau einmal, fest an der Option, positiv begründet), Beispielpreis mit Material
    und Aufschlüsselung, helles Anfrage-Blatt neben dem Planer, das sich mit jeder Antwort füllt. Keine blauen Linien mehr.
    Ohne three.js: Blick von oben als Canvas in der Bühne, maßstäblich, mit Fugen, Randstücke schraffiert, Maßlinien.
-   Ablauf: Schaustand (Fliesen 30 x 60 cm im Drittelverband auf 4,00 x 3,00 m) -> „Selbst planen“ -> alles wird helle Risslinie ->
-   F1 Was wird verlegt? F2 Wie groß ist die Fläche? F3 Welches Format? F4 Welches Muster? -> Zettel mit Verlegeplan und Stückzahl.
+   Ablauf (P2, 10.12.): sofort startklar, alle Fragen untereinander in Gruppen, meine Empfehlung vorausgewählt; Modell, große Zahl und Blatt folgen jeder Änderung.
    Gerechnet wird wirklich: Jede Platte wird von der Mitte aus gelegt und an der Fläche beschnitten. Ganze Platten und Randstücke
    werden gezählt, jedes Randstück zählt als ganze Platte, dazu 5 % Reserve (üblicher Zuschlag). Beim Musterwechsel legen sich die
    Platten von der Mitte aus neu (Bewegung aus: sofort). Tipp auf eine Platte zeigt ihr Zuschnittmaß. */
@@ -29,20 +28,16 @@
   var RESERVE = 0.05;          // üblicher Zuschlag für Bruch und spätere Reparaturen (Faustregel)
   var SCHAU = { material: 'fliesen', flaeche: { b: 4, l: 3 }, format: 'a', muster: 'drittel' };
 
-  var SVG_FLIESE = '<svg viewBox="0 0 48 36"><path d="M4 6h40v24H4zM24 6v24M4 18h40"/></svg>';
-  var SVG_PFLASTER = '<svg viewBox="0 0 48 36"><path d="M4 6h40v24H4zM4 14h40M4 22h40M14 6v8M30 6v8M22 14v8M38 14v8M8 22v8M26 22v8"/></svg>';
-  var SVG_KREUZ = '<svg viewBox="0 0 48 36"><path d="M4 6h40v24H4zM4 14h40M4 22h40M17 6v24M30 6v24"/></svg>';
-  var SVG_DRITTEL = '<svg viewBox="0 0 48 36"><path d="M4 6h40v24H4zM4 14h40M4 22h40M18 6v8M32 6v8M9 14v8M23 14v8M37 14v8M13 22v8M27 22v8M41 22v8"/></svg>';
-  var SVG_FISCH = '<svg viewBox="0 0 48 36"><path d="M4 6h40v24H4zM8 10l8 8-8 8M16 10l8 8-8 8M24 10l8 8-8 8M32 10l8 8-8 8"/></svg>';
-  var SVG_FORMAT = { a: '<svg viewBox="0 0 48 36"><path d="M8 12h32v14H8z"/></svg>', b: '<svg viewBox="0 0 48 36"><path d="M14 6h22v22H14z"/></svg>', c: '<svg viewBox="0 0 48 36"><path d="M2 15h44v7H2z"/></svg>' };
+  var Z = HW.riss.bild;
   var MUSTER = [
-    { wert: 'kreuz', text: 'Kreuzfuge', bild: SVG_KREUZ },
-    { wert: 'drittel', text: 'Drittelverband', bild: SVG_DRITTEL },
-    { wert: 'fisch', text: 'Fischgrät', bild: SVG_FISCH }
+    { wert: 'kreuz', text: 'Kreuzfuge', info: 'Alle Fugen laufen durch, ruhig und klar.', bild: Z.muster('kreuz') },
+    { wert: 'drittel', text: 'Drittelverband', info: 'Jede Reihe um ein Drittel versetzt.', bild: Z.muster('drittel') },
+    { wert: 'fisch', text: 'Fischgrät', info: 'Im Zickzack, lebendig und sehr belastbar.', bild: Z.muster('fisch') }
   ];
   function musterName(w) { for (var i = 0; i < MUSTER.length; i++) if (MUSTER[i].wert === w) return MUSTER[i].text; return ''; }
   function formatOptionen(mat) {
-    return ['a', 'b', 'c'].map(function (k) { return { wert: k, text: FORMATE[mat][k].text, bild: SVG_FORMAT[k] }; });
+    var max = 0; ['a', 'b', 'c'].forEach(function (k) { max = Math.max(max, FORMATE[mat][k].w, FORMATE[mat][k].h); });
+    return ['a', 'b', 'c'].map(function (k) { var f = FORMATE[mat][k]; return { wert: k, text: f.text, bild: Z.format(f.w, f.h, max) }; });
   }
   function quadratisch(f) { return f.w === f.h; }
   function musterVorschlag(mat, f) {
@@ -305,7 +300,7 @@
     /* ---------- Führung */
     var fragen = [
       { id: 'material', art: 'wahl', frage: 'Was wird verlegt?', start: 'fliesen',
-        optionen: [{ wert: 'fliesen', text: 'Fliesen innen', info: 'Bad, Küche, Flur.', bild: SVG_FLIESE }, { wert: 'pflaster', text: 'Pflaster außen', info: 'Einfahrt, Terrasse, Weg.', bild: SVG_PFLASTER }] },
+        optionen: [{ wert: 'fliesen', text: 'Fliesen innen', info: 'Bad, Küche, Flur.', bild: Z.belag('fliesen') }, { wert: 'pflaster', text: 'Pflaster außen', info: 'Einfahrt, Terrasse, Weg.', bild: Z.belag('pflaster') }] },
       { id: 'flaeche', art: 'mass', frage: 'Wie groß ist die Fläche?',
         zoll: [{ key: 'b', name: 'Breite', min: 1, max: 10, schritt: 0.01, wert: 4, einheit: 'm', nachkomma: 2 },
                { key: 'l', name: 'Länge', min: 1, max: 10, schritt: 0.01, wert: 3, einheit: 'm', nachkomma: 2 }],
@@ -327,11 +322,9 @@
       beiStart: function (a) {
         z.material = a.material; z.b = a.flaeche.b; z.l = a.flaeche.l; z.format = a.format; z.muster = musterVorschlag(z.material, FORMATE[z.material][z.format]).wert;
         musterSelbst = false; F.format.optionen = formatOptionen(z.material); F.format.begruendung = FORMAT_GRUND[z.material];
-        offen = { material: true, flaeche: true, format: true, muster: true }; jetzt = null;
-        offenAnzeige = { material: true, flaeche: true, format: true, muster: true };
-        el.removeAttribute('data-hw-vl-fertig');
+        offen = {}; jetzt = null;
         musterAnpassen();
-        neuRechnen(); legen(false); blattZeigen(true);
+        neuRechnen(); legen(false); zeigeZahl(null);
       },
       beiFrage: function (id) {
         jetzt = id; gewaehlt = null;
@@ -339,30 +332,22 @@
       },
       beiAntwort: function (id, wert, a, info) {
         var vorher = { format: z.format, muster: z.muster, material: z.material };
-        if (id === 'material') { z.material = wert; F.format.optionen = formatOptionen(wert); F.format.begruendung = FORMAT_GRUND[wert]; }
+        if (id === 'material') {
+          z.material = wert; F.format.optionen = formatOptionen(wert); F.format.begruendung = FORMAT_GRUND[wert];
+          if (fuehrung) fuehrung.frageNeu('format');
+        }
         else if (id === 'flaeche') { z.b = wert.b; z.l = wert.l; }
         else if (id === 'format') z.format = wert;
-        else if (id === 'muster') { z.muster = wert; if (!info.fest && wert !== vorher.muster) musterSelbst = true; }
-        if (id === 'material' || id === 'format') musterAnpassen();
-        if (info.fest) offen[id] = false;
-        offenAnzeige[id] = false;
+        else if (id === 'muster') { z.muster = wert; if (wert !== vorher.muster) musterSelbst = true; }
+        if (id === 'material' || id === 'format') { musterAnpassen(); if (fuehrung) fuehrung.frageNeu('muster'); }
         neuRechnen();
         var bewegt = (id === 'muster' && wert !== vorher.muster) || (id === 'format' && wert !== vorher.format) || (id === 'material' && wert !== vorher.material);
-        bewegt = bewegt || (info.fest && id === 'format');
         zeigeZahl(id);
-        legen(bewegt && !info.fest || (info.fest && id === 'format'));
-        blattZeigen(!info.fest && id === 'flaeche');
+        legen(bewegt);
         if (info.fest) HW.ereignis('Verlegen: ' + id, id === 'flaeche' ? HW.zahlText(z.b * z.l, 2) + ' m²' : String(wert), el);
       },
-      zettel: function () {
-        jetzt = null; offen = {}; gewaehlt = null; offenAnzeige = {};
-        zeigeZahl(null); legen(false);
-        el.setAttribute('data-hw-vl-fertig', ''); blattZeigen(true);
-        return zettel();
-      }
+      zettel: function () { return zettel(); }
     });
-    new MutationObserver(function () { if (el.getAttribute('data-hw-schritt') !== 'zettel') el.removeAttribute('data-hw-vl-fertig'); })
-      .observe(el, { attributes: true, attributeFilter: ['data-hw-schritt'] });
 
     /* ---------- Beispielpreis mit Material und das helle Anfrage-Blatt, das sich mit jeder Antwort füllt ---------- */
     function preis() {
@@ -381,39 +366,6 @@
     function postenHTML(p) {
       return '<table><tbody>' + p.posten.map(function (x) { return '<tr><td>' + HW.esc(x.name) + '<small>' + HW.esc(x.text) + '</small></td><td>' + HW.euro(x.betrag) + '</td></tr>'; }).join('') + '</tbody></table>';
     }
-    var blatt = el.querySelector('[data-hw-vl-blatt]'), offenAnzeige = {}, vorherB = {};
-    function leuchte(x) {
-      if (!x || HW.ruhig()) return;
-      x.classList.remove('hw-b-neu'); void x.offsetWidth; x.classList.add('hw-b-neu');
-      setTimeout(function () { x.classList.remove('hw-b-neu'); }, 1100);
-    }
-    function blattZeilen() {
-      var n = zaehle(platten);
-      return [
-        ['von', 'Von', 'Paul Beispiel, 48432 Rheine'],
-        ['material', 'Belag', offenAnzeige.material ? '' : belag().name],
-        ['flaeche', 'Fläche', offenAnzeige.flaeche ? '' : HW.zahlText(z.b, 2) + ' × ' + HW.meter(z.l) + ' = ' + HW.zahlText(z.b * z.l, 2) + NB + 'm²'],
-        ['format', 'Format', offenAnzeige.format ? '' : format().text + ', Fuge ' + belag().fuge + NB + 'mm'],
-        ['muster', 'Muster', offenAnzeige.muster ? '' : musterName(z.muster)],
-        ['menge', 'Bestellen', offenAnzeige.muster || offenAnzeige.format ? '' : n.bestellen + ' ' + stueckName(2) + ' (' + n.rand + ' Randstücke, 5 % Reserve)']
-      ];
-    }
-    function blattZeigen(still) {
-      if (!blatt) return;
-      var dl = blatt.querySelector('[data-hw-vl-zeilen]'), p = preis(), r = blattZeilen();
-      dl.innerHTML = r.map(function (x) { return '<div data-hw-vl-z="' + x[0] + '"' + (x[2] ? '' : ' class="hw-b-offen"') + '><dt>' + HW.esc(x[1]) + '</dt><dd>' + HW.esc(x[2] || 'noch offen') + '</dd></div>'; }).join('');
-      blatt.querySelector('[data-hw-vl-titel]').textContent = belag().name + ', ' + HW.zahlText(z.b * z.l, 1) + NB + 'm²';
-      blatt.querySelector('[data-hw-vl-preis]').textContent = HW.euro(p.rund);
-      blatt.querySelector('[data-hw-vl-posten]').innerHTML = postenHTML(p);
-      if (!still) {
-        r.forEach(function (x) { if (vorherB[x[0]] !== undefined && vorherB[x[0]] !== x[2]) leuchte(dl.querySelector('[data-hw-vl-z="' + x[0] + '"]')); });
-        if (vorherB.preis !== undefined && vorherB.preis !== p.rund) leuchte(blatt.querySelector('.hw-b-preis'));
-      }
-      if (still === true && Object.keys(vorherB).length) return;
-      vorherB = {}; r.forEach(function (x) { vorherB[x[0]] = x[2]; }); vorherB.preis = p.rund;
-    }
-    blattZeigen(true);
-
     /* ---------- Zettel */
     function planBild() {
       // Verlegeplan fürs Papier: eigene kleine Leinwand mit Maßen, als Bild in den Zettel

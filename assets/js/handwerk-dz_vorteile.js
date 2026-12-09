@@ -38,7 +38,7 @@
         if (a) {
           var id = (a.getAttribute('href') || '').slice(1), st = document.getElementById(id);
           HW.ereignis('Vorteile: Ausprobieren', id, el);
-          if (st) { e.preventDefault(); st.scrollIntoView({ block: 'start', behavior: HW.ruhig() ? 'auto' : 'smooth' }); if (history.replaceState) history.replaceState(null, '', '#' + id); }
+          if (st) { e.preventDefault(); (HW.springe ? HW.springe(st) : st.scrollIntoView({ block: 'start' })); if (history.replaceState) history.replaceState(null, '', '#' + id); }
         }
         return;
       }
