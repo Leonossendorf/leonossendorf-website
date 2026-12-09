@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CI-Vorschlag Nachtschicht · Handwerk-Seite</title>
+<link rel="preload" href="fonts/oswald-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="nacht.css">
+</head>
+<body>
+<div class="laserlauf" aria-hidden="true"><i></i></div>
+
+<header class="kopf">
+  <a class="marke" href="#oben">Leon Oßendorf</a>
+  <button class="menue" id="menue" aria-label="Menü öffnen" aria-expanded="false" aria-controls="lade"><span></span><span></span></button>
+</header>
+<nav class="lade" id="lade" aria-label="Seiten">
+  <a href="#oben">Start</a>
+  <a href="#planer">Carport-Planer</a>
+  <a href="#ci">CI-Tafel</a>
+  <a href="dz.html">Dachdecker und Zimmerer</a>
+</nav>
+
+<main>
+<section class="hero" id="oben">
+  <div class="buehne" id="hero-buehne"><canvas></canvas><div class="nacht-masse" aria-hidden="true"></div></div>
+  <div class="hero-text">
+    <h1><span class="duenn">Deine Website macht die</span> <span class="fett">Nachtschicht.</span></h1>
+    <div class="werk">
+      <div class="anzeige" aria-live="off"><b id="zahl">00</b><span id="zahl-text">von 64<br>Hölzern stehen</span></div>
+      <button class="aufbauen" id="aufbauen" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg><span id="aufbauen-text">Aufbauen</span></button>
+      <p class="wink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 12l3.5-3.5M4 12l3.5 3.5M20 12l-3.5-3.5M20 12l-3.5 3.5"/></svg>Zieh an der Halle. Sie dreht sich.</p>
+    </div>
+    <div class="hero-zeile">
+      <p>Ich baue Websites für Handwerksbetriebe. Deine Kunden planen dort selbst, auch abends um zehn. Morgens liegt die fertige Anfrage bei dir.</p>
+      <div class="knoepfe">
+        <a class="knopf haupt" href="#anfrage">Kostenlosen Erstentwurf anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="knopf zweit" href="#planer">Erst ausprobieren</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="riss" aria-hidden="true">
+
+<section class="station" id="planer">
+  <div class="station-kopf">
+    <h2>Der Carport-Planer</h2>
+    <p>So plant dein Kunde auf deiner Website. Eine Frage nach der anderen, und die Halle baut gleich mit.</p>
+  </div>
+
+  <div class="planer" id="planer-kasten">
+    <form class="frage" id="frage" onsubmit="return false">
+      <div class="schritte"><span id="schritt-text">Frage 1 von 3</span><ol aria-hidden="true" id="schritt-linie"><li></li><li></li><li></li><li></li></ol></div>
+      <h3 id="frage-titel">Wie breit soll die Einfahrt sein?</h3>
+      <fieldset class="wahl" id="wahl" aria-labelledby="frage-titel"></fieldset>
+      <div class="fertig" id="fertig">
+        <h3>Fertig geplant. Das landet bei dir.</h3>
+        <p>Dein Kunde schickt ab, und du bekommst alles in einer Mail. Kein Rückruf wegen fehlender Maße.</p>
+        <div class="zettel" id="zettel"></div>
+      </div>
+      <div class="frage-fuss">
+        <button class="knopf haupt" id="weiter" type="button">Weiter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        <button class="knopf still" id="zurueck" type="button" hidden>Zurück</button>
+      </div>
+    </form>
+
+    <div class="schau">
+      <div class="buehne" id="planer-buehne"><canvas></canvas><div class="nacht-masse" aria-hidden="true"></div></div>
+      <span class="schild" id="planer-schild">Carport 3,00 × 6,00 m</span>
+      <div class="gross"><b id="planer-zahl">31</b><span><em>Hölzer</em>in der Stückliste<br><i id="planer-lfm">75,0 m</i> Holz · <i id="planer-m3">0,81 m³</i></span></div>
+      <span class="wink2" aria-hidden="true">Ziehen dreht</span>
+    </div>
+  </div>
+</section>
+
+<hr class="riss" aria-hidden="true">
+
+<section class="tafel" id="ci">
+  <div class="tafel-kopf">
+    <h2>Nachtschicht</h2>
+    <p>Eine Werkhalle bei Nacht, eine Lampe, ein Laser: Die Seite fühlt sich an wie der Vorspann eines Films über gutes Handwerk. Dahinter steckt ein Versprechen, das jeder Betrieb sofort versteht: Die Website arbeitet weiter, wenn du Feierabend hast.</p>
+  </div>
+
+  <div class="tafel-raster">
+    <div class="t-farben">
+      <h3>Farben</h3>
+      <div class="farben">
+        <div class="farbe rahmen" style="background:#08090b"><b>Ruß-Schwarz</b>#08090B<br>Grund</div>
+        <div class="farbe" style="background:#14161a"><b>Graphit</b>#14161A<br>Flächen</div>
+        <div class="farbe" style="background:#8b939c;color:#0d0f11"><b>Blech</b>#8B939C<br>Schilder, Nebentext</div>
+        <div class="farbe hell" style="background:#f4efe7"><b>Kreide</b>#F4EFE7<br>Schrift</div>
+        <div class="farbe hell" style="background:#f7a63b"><b>Glühlicht</b>#F7A63B<br>Hauptknopf</div>
+        <div class="farbe hell" style="background:#3dff77"><b>Laser-Grün</b>#3DFF77<br>Linien, Auswahl</div>
+        <div class="farbe hell" style="background:#d9a968"><b>Holz</b>#D9A968<br>Modelle, Bilder</div>
+        <div class="farbe hell" style="background:#7c9dc9"><b>Stahlblau</b>#7C9DC9<br>Gegenlicht</div>
+      </div>
+    </div>
+
+    <div class="t-schrift">
+      <h3>Schriften</h3>
+      <div class="probe"><small>Oswald 300 und 700 · Überschriften</small><div class="p1"><i>Heute wird</i>gerichtet.</div></div>
+      <div class="probe"><small>Barlow 400 bis 600 · Text und Knöpfe</small><div class="p2">Dein Kunde wählt Maße und Dach. Du bekommst die Stückliste gleich mit.</div></div>
+      <div class="probe"><small>JetBrains Mono 500 · Maße und Zahlen</small><div class="p3">Sparren 8/20 · 5,87 m · 30 Stück</div></div>
+    </div>
+
+    <div class="t-knopf">
+      <h3>Knöpfe</h3>
+      <div class="knopfreihe">
+        <a class="knopf haupt" href="#anfrage">Entwurf anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="knopf zweit" href="#planer">Ausprobieren</a>
+        <a class="knopf still" href="#oben">Nach oben</a>
+      </div>
+      <h3 style="margin-top:22px">Typenschild aus Blech</h3>
+      <div class="knopfreihe"><span class="schild">Pfettendach · 38°</span><span class="schild warm">Mein Vorschlag</span></div>
+    </div>
+
+    <div class="t-form" id="anfrage">
+      <h3>Formularfeld</h3>
+      <div class="feld"><label for="f-name">Wie heißt dein Betrieb?</label><input id="f-name" type="text" placeholder="Zimmerei Beispiel" autocomplete="organization"><small>Mehr brauche ich für den Erstentwurf nicht.</small></div>
+      <div class="feld"><label for="f-mail">E-Mail oder Telefon</label><input id="f-mail" type="text" placeholder="Damit ich dir den Entwurf schicken kann" autocomplete="email"></div>
+    </div>
+
+    <div class="t-teile">
+      <h3>Wiederkehrende Elemente</h3>
+      <div class="teile">
+        <div class="teil"><hr class="riss"><small style="margin-top:34px">Laserlinie: Trenner, Fortschritt am linken Rand und in jedem Planer.</small></div>
+        <div class="teil"><div class="anzeige"><b>38</b><span>Grad<br>Neigung</span></div><small>Messanzeige: Zahlen sehen aus wie auf dem Gerät.</small></div>
+        <div class="teil"><div class="kegel"></div><small>Lichtkegel: Bilder und Bühnen stehen im Licht von oben.</small></div>
+        <div class="teil"><div class="nacht-mass"><i></i><b>Pfosten 14/14</b><span>2,01 m · 8 Stück</span></div><small>Maß-Marke: Der Laser zeigt Maße und Stückzahlen am Modell.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="fuss"><span>CI-Vorschlag „Nachtschicht“ für die Handwerk-Seiten</span><span>Schaubild, keine fertige Seite</span></footer>
+
+<script src="/assets/js/handwerk-three.min.js"></script>
+<script src="/assets/js/handwerk-holz.js"></script>
+<script src="nacht.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>

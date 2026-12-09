@@ -1,0 +1,38 @@
+Quellen zum CI-Vorschlag "Baustelle" (Schaubild, nicht veroeffentlicht)
+
+FOTOS (alle von Unsplash, ueber den Unsplash-Konnektor geladen, Unsplash-Lizenz)
+
+bild/hero.jpg, bild/hero-hoch.jpg
+  Fotograf: Jeriden Villegas (@jeriden94)
+  https://unsplash.com/photos/man-in-orange-and-black-vest-wearing-white-helmet-holding-yellow-and-black-power-tool-VLPUm5wP5Z0
+  Bearbeitet: Ausschnitt, verkleinert.
+
+bild/dach.jpg, bild/dach-hoch.jpg
+  Fotograf: Sergej (@skstrannik)
+  https://unsplash.com/photos/workers-installing-shingles-on-a-steep-roof-bquoYvs3KtQ
+  Bearbeitet: Ausschnitt, verkleinert.
+
+bild/zwinge.jpg (Hintergrundbild auf dem Handy im Hero)
+  Fotograf: William Wendling (@guetrazik)
+  https://unsplash.com/photos/man-holding-gray-metal-hand-tool-PVGYTu5yAAA
+  Bearbeitet: Ausschnitt, verkleinert, abgedunkelt.
+
+bild/schaden.jpg (Beispiel-Anfrage "Foto vom Wasserschaden")
+  Fotograf: hwkaji
+  https://unsplash.com/photos/a-hole-in-the-wall-7_OW61o8K-k
+  Bearbeitet: Ausschnitt, verkleinert. Die pinke Markierung ist gezeichnet.
+
+SCHRIFTEN (alle SIL Open Font License 1.1, Dateien und Lizenztexte im Ordner schrift/)
+
+Big Shoulders Display (Plakatschrift), Patric King, Xotype
+Big Shoulders Stencil Display (Schablone), Patric King, Xotype
+Barlow und Barlow Condensed (Lesetext, Felder, Knoepfe), Jeremy Tribby
+
+3D
+three.js r128 und OrbitControls aus /assets/js/ (MIT-Lizenz). Das Fenster-Modell ist selbst gebaut (fenster3d.js).
+
+ZEICHNUNGEN, SPRAY, KUPPLUNG, PLAKETTE
+Selbst gezeichnet (SVG und CSS). Keine KI-Bilder.
+
+BEISPIELE
+Alle Anfragen, Namen und Preise im Schaubild sind erfundene Beispiele und als Beispiel bezeichnet.

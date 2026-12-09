@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CI-Vorschlag „Blaupause“: Websites für Dachdecker und Zimmerer</title>
+<link rel="preload" href="schrift/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="blaupause.css">
+<script src="papier.js"></script>
+</head>
+<body>
+
+<!-- ============ Blatt 01: Hero ============ -->
+<section class="blatt hero" id="hero" data-dz aria-label="Start">
+  <div class="buehne" id="bp-hero"></div>
+  <div class="rahmen" aria-hidden="true" id="rahmen1"></div>
+
+  <header class="kopf">
+    <a class="name" href="https://leonossendorf.de/">Leon Oßendorf</a>
+    <button class="menue" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="lade">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
+  <nav class="lade" id="lade" hidden aria-label="Seitenmenü">
+    <a href="index.html#station">Carport planen <span>Blatt 02</span></a>
+    <a href="index.html#station">Fenster bauen <span>Blatt 03</span></a>
+    <a href="index.html#station">Fläche verlegen <span>Blatt 04</span></a>
+    <a href="index.html#station">Foto schicken <span>Blatt 05</span></a>
+    <a href="index.html">Für alle Handwerker <span>Blatt 01</span></a>
+    <a href="index.html#tafel">CI-Tafel <span>nur für Leon</span></a>
+  </nav>
+
+  <div class="hero-text">
+    <h1>Vom Sparren zum Auftrag.</h1>
+    <p class="satz">Ich baue Websites für Dachdecker und Zimmerer. Deine Kunden sehen ihr Dach in 3D, rechnen selbst, und du bekommst die fertige Anfrage.</p>
+    <div class="knoepfe">
+      <a class="knopf haupt" href="index.html#anfrage">Kostenlosen Erstentwurf anfragen
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="knopf zweit" href="index.html#station">Erst ausprobieren</a>
+    </div>
+  </div>
+
+  <p class="notiz" aria-hidden="true"><span class="maus">Fahr mit der Lupe über den Dachstuhl</span><span class="finger">Wisch mit dem Finger über den Dachstuhl</span>
+    <svg viewBox="0 0 120 70"><path d="M4 58C30 66 78 56 104 14"/><path d="M88 16l17-4 2 18"/></svg></p>
+
+  <div class="bedienung">
+    <button class="rund" type="button" data-dreh="-45" aria-label="Ansicht nach links drehen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg></button>
+    <button class="bauen" type="button" id="bauen">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14 14 4l11 10"/><path d="M6 12v12h16V12"/><path d="M11 24v-7h6v7"/></svg>
+      <span>Eindecken</span></button>
+    <button class="rund" type="button" data-dreh="45" aria-label="Ansicht nach rechts drehen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></button>
+  </div>
+
+  <div class="knoepfe unten">
+    <a class="knopf haupt" href="index.html#anfrage">Kostenlosen Erstentwurf anfragen</a>
+    <a class="knopf zweit" href="index.html#station">Erst ausprobieren</a>
+  </div>
+
+  <aside class="stempel drei" aria-label="Schriftfeld des Plans">
+    <div><small>Bauherr</small><b>Dein Kunde</b></div>
+    <div><small>Gezeichnet</small><b>auf deiner Website</b></div>
+    <div class="blattfeld"><small>Blatt</small><b class="gross">D1</b></div>
+    <div class="unten"><small>Ansicht</small><b id="st-ansicht">38°</b></div>
+    <div class="unten"><small>Stand</small><b id="st-stand">Plan</b></div>
+  </aside>
+</section>
+
+<script src="/assets/js/handwerk-three.min.js"></script>
+<script src="bp-modell.js"></script>
+<script src="bp.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>

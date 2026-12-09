@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CI-Vorschlag „Werkbank“ · Handwerk-Seite</title>
+<link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="werkbank.css">
+</head>
+<body>
+
+<!-- Filter für Kreide, Stempel, Bleistift und das feine Korn über dem ganzen Bild -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="kreide" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.3 2.12" result="loch"/>
+      <feComposite in="d" in2="loch" operator="in"/>
+    </filter>
+    <filter id="kreide-fein" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75" result="loch"/>
+      <feComposite in="SourceGraphic" in2="loch" operator="in"/>
+    </filter>
+    <filter id="stempel-rau" x="-10%" y="-20%" width="120%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.2" result="loch"/>
+      <feComposite in="d" in2="loch" operator="in"/>
+    </filter>
+    <filter id="stift-rau" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/>
+    </filter>
+    <filter id="korn"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="2"/><feColorMatrix type="saturate" values="0"/></filter>
+    <!-- Klemme des Klemmbretts -->
+    <linearGradient id="kl-blech" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f5f6"/><stop offset=".16" stop-color="#c3c6ca"/><stop offset=".5" stop-color="#9da1a6"/><stop offset=".78" stop-color="#b8bbbf"/><stop offset="1" stop-color="#74787d"/></linearGradient>
+    <linearGradient id="kl-lippe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfbfc"/><stop offset=".3" stop-color="#c9ccd0"/><stop offset=".72" stop-color="#8b8f95"/><stop offset="1" stop-color="#55595e"/></linearGradient>
+    <linearGradient id="kl-rippe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#d0d3d6"/><stop offset="1" stop-color="#6d7176"/></linearGradient>
+    <radialGradient id="kl-niet" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#b4b7bb"/><stop offset="1" stop-color="#565a5f"/></radialGradient>
+    <filter id="kl-buerste" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 1.1" numOctaves="2" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .12  0 0 0 .9 -.32" result="s"/>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s2"/></feMerge>
+    </filter>
+    <symbol id="klemme" viewBox="0 0 176 66">
+      <g filter="url(#kl-buerste)">
+        <path d="M70 20V9a7 7 0 0 1 7-7h22a7 7 0 0 1 7 7v11z M88 6.2a5.2 5.2 0 1 0 .01 0z" fill="url(#kl-blech)" fill-rule="evenodd" stroke="#4d5156" stroke-width=".7"/>
+        <rect x="9" y="15" width="158" height="36" rx="7" fill="url(#kl-blech)" stroke="#4d5156" stroke-width=".7"/>
+        <rect x="24" y="24.5" width="128" height="6" rx="3" fill="url(#kl-rippe)" opacity=".9"/>
+        <rect x="2" y="45" width="172" height="15" rx="6" fill="url(#kl-lippe)" stroke="#44484d" stroke-width=".7"/>
+        <rect x="6" y="47" width="164" height="2" rx="1" fill="#fff" opacity=".7"/>
+      </g>
+      <circle cx="32" cy="37.5" r="4.3" fill="url(#kl-niet)" stroke="#3f4347" stroke-width=".6"/>
+      <circle cx="144" cy="37.5" r="4.3" fill="url(#kl-niet)" stroke="#3f4347" stroke-width=".6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ================= 1. Hero ================= -->
+<section class="wb-hero" id="hero" data-seite="carport" aria-label="Anfragen, die fertig ankommen">
+  <canvas class="wb-schnur" data-schnur="21" style="top:86.2%" aria-hidden="true"></canvas>
+  <div class="wb-bank">
+    <header class="wb-kopf">
+      <a class="wb-marke" href="https://leonossendorf.de/">Leon Oßendorf</a>
+      <button class="wb-menue" type="button" aria-label="Menü öffnen"><span></span></button>
+    </header>
+
+    <div class="wb-ding wb-kraft" data-stups>
+      <i class="wb-klebe" aria-hidden="true"></i>
+      <h1>Anfragen, die fertig ankommen.</h1>
+      <p>Ich baue Websites für Handwerksbetriebe. Deine Kunden planen dort selbst, und du bekommst die Anfrage fertig ausgefüllt: mit Maßen, Material und Foto.</p>
+      <div class="wb-knoepfe">
+        <a class="wb-knopf" href="#anfrage">Kostenlosen Erstentwurf anfragen <span class="pfeil" aria-hidden="true">→</span></a>
+        <button class="wb-zwei" type="button" data-probier>Erst selbst ausprobieren</button>
+      </div>
+    </div>
+
+    <div class="wb-ding wb-brett" data-stups>
+      <div class="wb-durch" aria-hidden="true"></div>
+      <div class="wb-zettel" aria-live="polite">
+        <div class="zt-kopf"><b>Anfrage</b><span>Nr. 0147</span></div>
+        <p class="zt-von">über deine Website · <span data-uhr>19:42</span> Uhr</p>
+        <dl class="zt" data-zeilen></dl>
+        <ul class="zt-dabei"><li>Foto vom Platz</li><li>Telefon für Rückruf</li></ul>
+        <div class="wb-stempel" data-stempel>Anfrage<br>eingegangen<small data-stempelzeit>09.12. · 19:42</small></div>
+      </div>
+      <svg class="wb-klemme" aria-hidden="true"><use href="#klemme"/></svg>
+    </div>
+
+    <div class="wb-ding wb-tablet" id="planer">
+      <div class="wb-schirm">
+        <div class="pl-buehne">
+          <div class="pl-titel"><span data-pl-titel>Carport planen</span><small>So sieht es dein Kunde</small></div>
+          <div class="pl-zahl"><span data-pl-zahl>31</span><small data-pl-zahltext>Holzteile</small></div>
+          <div data-hw-buehne data-pl-buehne></div>
+          <div class="pl-tipp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 4 0 0 0 16 0a8 4 0 0 0-13.5-2.9"/><path d="M6.6 5.6v3.6h3.6"/></svg>Ziehen zum Drehen</div>
+        </div>
+        <form class="pl-wahl" data-pl-wahl onsubmit="return false"></form>
+      </div>
+    </div>
+
+    <div class="wb-ding wb-stift" data-greif aria-hidden="true"><img alt="" data-stift></div>
+
+    <div class="wb-kreide wb-n1" aria-hidden="true">Hier plant dein Kunde.
+      <svg width="90" height="130" viewBox="0 0 90 130" style="left:-46px;top:-130px"><path d="M50 128C20 110 6 72 30 14"/><path d="M10 31L31 12l9 27"/></svg>
+    </div>
+    <div class="wb-kreide wb-n2" aria-hidden="true">Und das liegt dann bei dir.
+      <svg width="80" height="100" viewBox="0 0 80 100" style="left:222px;top:-102px"><path d="M8 96C40 86 60 52 58 8"/><path d="M42 26L59 6l12 24"/></svg>
+    </div>
+    <div class="wb-kreide wb-n3" aria-hidden="true">Weiter unten: vier Planer zum Ausprobieren
+      <svg width="30" height="34" viewBox="0 0 30 34" style="left:496px;top:0;stroke:#a9c4f5"><path d="M14 2v28"/><path d="M4 20l10 11 11-11"/></svg>
+    </div>
+  </div>
+  <div class="wb-licht" aria-hidden="true"></div>
+  <svg class="wb-korn" aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" filter="url(#korn)"/></svg>
+</section>
+
+<!-- ================= 2. Ausschnitt einer Station ================= -->
+<section class="wb-station" id="station" aria-label="Carport planen, Frage 3">
+  <div class="st-raster">
+    <div class="st-bogen">
+      <div class="st-wo"><b>Carport planen</b><span>Frage 3 von 5</span></div>
+      <h2>Was kommt aufs Dach?</h2>
+      <p class="st-hilfe">Du kannst das später noch ändern. Der Preis rechnet sofort mit.</p>
+      <div role="radiogroup" aria-label="Dach wählen" data-st-wahl>
+        <button class="st-opt" type="button" role="radio" aria-checked="false" data-dach="bahn">
+          <i class="st-kasten"></i>
+          <span><span class="st-name">Dachbahn</span><span class="st-was">Dunkle Bahn auf Holzschalung. Am günstigsten.</span></span>
+          <span class="st-preis" data-preis="bahn"></span>
+        </button>
+        <button class="st-opt vorschlag" type="button" role="radio" aria-checked="true" data-dach="trapez">
+          <span class="st-marke">Mein Vorschlag</span>
+          <i class="st-kasten"></i>
+          <span><span class="st-name">Trapezblech</span><span class="st-was">Gewelltes Stahlblech, in einem Tag montiert.</span></span>
+          <span class="st-preis" data-preis="trapez"></span>
+          <span class="st-grund">Hält bei deinem flachen Dach am längsten dicht und braucht keine Pflege.</span>
+        </button>
+        <button class="st-opt" type="button" role="radio" aria-checked="false" data-dach="blech">
+          <i class="st-kasten"></i>
+          <span><span class="st-name">Stehfalzblech</span><span class="st-was">Glattes Blech mit schmalen Falzen. Sieht am edelsten aus.</span></span>
+          <span class="st-preis" data-preis="blech"></span>
+        </button>
+      </div>
+      <div class="st-unten">
+        <button class="wb-knopf" type="button">Weiter <span class="pfeil" aria-hidden="true">→</span></button>
+        <button class="st-zurueck" type="button">Zurück</button>
+      </div>
+    </div>
+
+    <div class="st-rechts">
+      <div class="st-plan">
+        <i class="klebe a" aria-hidden="true"></i><i class="klebe b" aria-hidden="true"></i>
+        <div class="st-plantitel" data-st-name>Carport 3,00 × 6,00 m</div>
+        <div data-hw-buehne data-st-buehne></div>
+        <div class="st-dreh">Ziehen zum Drehen</div>
+      </div>
+      <div class="st-zahlen">
+        <div class="st-gross"><span data-st-zahl>31</span><small>Holzteile, fertig gelistet</small></div>
+        <div class="st-neben"><b data-st-preis>1.450 bis 2.050 €</b>Beispielrechnung mit frei gewählten Sätzen, netto. Deine eigenen Preise trage ich ein.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. CI-Tafel (nur für Leon) ================= -->
+<div class="schnur-trenner" aria-hidden="true"><canvas data-schnur="9"></canvas></div>
+<section class="wb-tafel" id="tafel" aria-label="CI-Tafel">
+  <div class="tf-innen">
+    <div class="tf-kopf">
+      <div><h2>Werkbank</h2><p>CI-Tafel, nur für dich, Leon.</p></div>
+      <div class="tf-idee"><span>Die Seite ist eine Werkbank von oben: Der Kunde plant am Gerät, und daneben füllt sich der Zettel, den der Betrieb bekommt. Holz, Papier, Kreide und Bleistift sind echt, damit sich ein Handwerker sofort zu Hause fühlt.</span></div>
+    </div>
+    <div class="tf-raster">
+      <div class="tf-teil">
+        <h3>Farben und Stoffe</h3>
+        <div class="tf-farben">
+          <div class="tf-farbe"><i style="background-image:url(img/werkbank.webp);background-size:900px auto;background-position:40% 20%"></i><b>Eiche</b>#8A5A36 · Foto</div>
+          <div class="tf-farbe"><i style="background-image:url(img/kraft.webp)"></i><b>Kraftpapier</b>#B9946A · Foto</div>
+          <div class="tf-farbe"><i style="background-image:url(img/leinen.webp);background-size:700px auto"></i><b>Leinen</b>#E7E0D3 · Foto</div>
+          <div class="tf-farbe"><i style="background:#fbf8f1;box-shadow:inset 0 0 0 1px #d5cdbd,-3px 6px 8px rgba(60,40,20,.18)"></i><b>Kreidestaub</b>#F3EFE6</div>
+          <div class="tf-farbe"><i style="background:#25262a"></i><b>Graphit</b>#25262A</div>
+          <div class="tf-farbe"><i style="background:#c5281c"></i><b>Bleistift-Rot</b>#C5281C</div>
+          <div class="tf-farbe"><i style="background:#2f66cf"></i><b>Schlagschnur-Blau</b>#2F66CF</div>
+          <div class="tf-farbe"><i style="background:#3d2517"></i><b>Eiche dunkel</b>#3D2517</div>
+        </div>
+      </div>
+
+      <div class="tf-teil">
+        <h3>Schriften (alle frei, OFL)</h3>
+        <div class="tf-schrift"><span style="font:800 40px/1 var(--kopf);letter-spacing:-.015em">Anfragen 31</span><small>Besley 800 · Überschriften und große Zahlen</small></div>
+        <div class="tf-schrift"><span style="font:500 18px/1.4 var(--text)">Deine Kunden planen selbst. Du bekommst alles fertig.</span><small>Hanken Grotesk · Text und Knöpfe</small></div>
+        <div class="tf-schrift"><span style="font:700 20px/1.2 var(--zettel)">3,64 × 6,50 m · 31 Teile</span><small>Courier Prime · nur Zettel, Maße, Preise</small></div>
+        <div class="tf-schrift" style="border:0"><span style="font:400 24px/1.2 var(--hand);color:var(--rot)">Mein Vorschlag, weil es hält.</span><small>Architects Daughter · nur Anmerkungen</small></div>
+      </div>
+
+      <div class="tf-teil">
+        <h3>Knöpfe</h3>
+        <div class="tf-reihe">
+          <a class="wb-knopf" href="#hero">Kostenlosen Erstentwurf anfragen <span class="pfeil" aria-hidden="true">→</span></a>
+          <button class="wb-zwei" type="button">Erst selbst ausprobieren</button>
+          <button class="wb-menue" type="button" aria-label="Menü (Muster)"><span></span></button>
+        </div>
+        <h3 style="margin-top:26px">Formularfeld</h3>
+        <div class="tf-feld">
+          <label for="tf-breite">Wie breit ist die Einfahrt?</label>
+          <input id="tf-breite" type="text" inputmode="decimal" value="3,00 m">
+          <small>Miss zwischen den Pfosten, nicht außen.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="tf-teil tf-unten">
+      <h3>Was immer wiederkommt</h3>
+      <div class="tf-elemente">
+        <div class="tf-el"><div class="tf-dunkel"><canvas data-schnur="14" style="width:100%;height:44px"></canvas></div>Schlagschnur: trennt Abschnitte, misst im 3D-Bild</div>
+        <div class="tf-el"><div class="tf-dunkel"><span class="wb-kreide" style="position:static;font-size:20px">Hier plant dein Kunde.</span></div>Kreide auf Holz: kurze Hinweise im Hero</div>
+        <div class="tf-el"><div style="justify-content:flex-start;gap:14px;padding-left:6px"><button class="st-opt" style="width:auto;border:0;padding:0" role="radio" aria-checked="true" tabindex="-1"><i class="st-kasten"></i></button><span style="font:400 19px/1.2 var(--hand);color:var(--rot)">Mein Vorschlag</span><svg width="44" height="30" viewBox="0 0 64 30" fill="none" stroke="#c5281c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20C20 6 40 6 58 16"/><path d="M46 6l13 10-15 7"/></svg></div>Bleistift-Haken, Handschrift und Pfeil</div>
+        <div class="tf-el"><div><div class="wb-stempel tf-stempel">Anfrage<br>eingegangen</div></div>Stempel: Bestätigung nach dem Senden</div>
+        <div class="tf-el"><div><i class="tf-klebe"></i><svg width="150" height="56" aria-hidden="true"><use href="#klemme"/></svg></div>Klemme und Malerkrepp: halten Zettel und Pläne</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="/assets/js/handwerk-three.min.js"></script>
+<script src="/assets/js/handwerk-orbit.js"></script>
+<script src="/assets/js/handwerk-3d.js"></script>
+<script src="/assets/js/handwerk-holz.js"></script>
+<script src="werkbank.js"></script>
+</body>
+</html>

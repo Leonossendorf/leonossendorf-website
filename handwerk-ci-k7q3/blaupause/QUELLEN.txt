@@ -1,0 +1,11 @@
+CI-Vorschlag „Blaupause“ (Mock, 09.12.2026)
+
+Fotos: keine. Alles auf der Seite ist selbst gebaut (3D-Modell, Papier, Zeichen, Linien).
+
+Schriften (alle SIL Open Font License 1.1, Lizenztexte im Ordner schrift\):
+- Jost (Überschriften, Fließtext): https://github.com/google/fonts/tree/main/ofl/jost
+- Sofia Sans Condensed (Normschrift für Maße und Beschriftung): https://github.com/google/fonts/tree/main/ofl/sofiasanscondensed
+- Architects Daughter (Rötel-Notizen): https://github.com/google/fonts/tree/main/ofl/architectsdaughter
+Auf die nötigen Zeichen (Latein, Umlaute, ß, €) gekürzt und als woff2 gespeichert.
+
+3D: three.js r128 (MIT), eingebunden aus /assets/js/handwerk-three.min.js. Modell, Texturen, Licht und Linien stammen aus bp-modell.js und bp.js in diesem Ordner.

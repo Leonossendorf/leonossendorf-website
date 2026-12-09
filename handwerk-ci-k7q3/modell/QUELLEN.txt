@@ -1,0 +1,16 @@
+CI-Vorschlag „Modellbau“ (Dädalus / modell, 09.12.2026)
+
+Fotos: keine. Alles Sichtbare ist selbst gebaut (3D mit three.js, Texturen im Browser gezeichnet, CSS).
+KI-Bilder: keine.
+
+Schriften (beide SIL Open Font License 1.1, Lizenztexte liegen im Ordner schrift\):
+- Bricolage Grotesque (variabel 200 bis 800), Mathieu Triay, https://github.com/ateliertriay/bricolage
+  und https://fonts.google.com/specimen/Bricolage+Grotesque
+  Datei: schrift\bricolage-grotesque.woff2 (Kopie von repo\assets\fonts\demo-bricolage.woff2, lag schon im Projekt)
+- Barlow Condensed SemiBold und Bold, Jeremy Tribby, https://github.com/jpt/barlow
+  und https://fonts.google.com/specimen/Barlow+Condensed
+  Dateien: schrift\BarlowCondensed-SemiBold.woff2, schrift\BarlowCondensed-Bold.woff2 (lagen schon in einem anderen Projekt auf diesem Rechner)
+
+Programmteile:
+- three.js r128 (MIT), eingebunden über /assets/js/handwerk-three.min.js, Lizenz: /assets/js/LIZENZ-three.txt
+- studio.js, seite.js, dz.js, stil.css: selbst geschrieben

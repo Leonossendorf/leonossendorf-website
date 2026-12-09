@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CI-Vorschlag „Baustelle“: Websites für Handwerksbetriebe (Schaubild)</title>
+<link rel="preload" href="schrift/big-shoulders-display-100-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="baustelle.css">
+</head>
+<body>
+
+<svg class="svg-lager" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="spray" x="-12%" y="-25%" width="124%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="grob"/>
+      <feDisplacementMap in="SourceGraphic" in2="grob" scale="3.2" result="rand"/>
+      <feGaussianBlur in="rand" stdDeviation="0.7" result="kern"/>
+      <feGaussianBlur in="rand" stdDeviation="4.5" result="nebel"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="3" result="fein"/>
+      <feColorMatrix in="fein" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -11 5.4" result="punkte"/>
+      <feComposite in="nebel" in2="punkte" operator="in" result="spritzer"/>
+      <feColorMatrix in="fein" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 4 -0.3" result="deckung"/>
+      <feComposite in="kern" in2="deckung" operator="in" result="farbe"/>
+      <feMerge><feMergeNode in="spritzer"/><feMergeNode in="farbe"/></feMerge>
+    </filter>
+    <linearGradient id="kg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dfe3e5"/><stop offset=".45" stop-color="#8e9598"/><stop offset="1" stop-color="#3f4447"/></linearGradient>
+    <symbol id="kupplung" viewBox="0 0 58 46">
+      <rect x="9" y="5" width="40" height="36" rx="6" fill="url(#kg)" stroke="#1d1f21" stroke-width="2"/>
+      <rect x="9" y="20.5" width="40" height="5" fill="#1d1f21" opacity=".55"/>
+      <rect x="1" y="13" width="12" height="20" rx="2.5" fill="#7b8285" stroke="#1d1f21" stroke-width="2"/>
+      <rect x="45" y="13" width="12" height="20" rx="2.5" fill="#7b8285" stroke="#1d1f21" stroke-width="2"/>
+      <polygon points="51,16.5 55.5,19.5 55.5,26.5 51,29.5 46.5,26.5 46.5,19.5" fill="#e6e9eb" stroke="#1d1f21" stroke-width="1.4"/>
+      <circle cx="51" cy="23" r="2" fill="#43484b"/>
+      <circle cx="7" cy="23" r="3.2" fill="#e6e9eb" stroke="#1d1f21" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="plakette" viewBox="0 0 140 140">
+      <circle cx="70" cy="70" r="67" fill="#FF5A0A" stroke="#0D0D0F" stroke-width="3.5"/>
+      <g font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="13" text-anchor="middle" fill="#0D0D0F">
+        <text x="70" y="19.5">12</text><text x="70" y="19.5" transform="rotate(30 70 70)">1</text><text x="70" y="19.5" transform="rotate(60 70 70)">2</text><text x="70" y="19.5" transform="rotate(90 70 70)">3</text>
+        <text x="70" y="19.5" transform="rotate(120 70 70)">4</text><text x="70" y="19.5" transform="rotate(150 70 70)">5</text><text x="70" y="19.5" transform="rotate(180 70 70)">6</text><text x="70" y="19.5" transform="rotate(210 70 70)">7</text>
+        <text x="70" y="19.5" transform="rotate(240 70 70)">8</text><text x="70" y="19.5" transform="rotate(270 70 70)">9</text><text x="70" y="19.5" transform="rotate(300 70 70)">10</text><text x="70" y="19.5" transform="rotate(330 70 70)">11</text>
+      </g>
+      <circle cx="70" cy="70" r="46" fill="#FFC400" stroke="#0D0D0F" stroke-width="3"/>
+      <text x="70" y="52" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15.5" fill="#0D0D0F">Erstentwurf</text>
+      <text x="70" y="87" text-anchor="middle" font-family="Big Shoulders, sans-serif" font-weight="900" font-size="40" fill="#0D0D0F">0 €</text>
+      <text x="70" y="103" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15.5" fill="#0D0D0F">kostenlos</text>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="kopf">
+  <a class="kopf-name" href="https://leonossendorf.de/">Leon Oßendorf</a>
+  <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menue"><span></span><span></span><span></span></button>
+</header>
+<nav class="menue" id="menue" aria-label="Menü">
+  <button class="menue-knopf menue-zu" type="button" aria-label="Menü schließen"><span></span><span></span></button>
+  <a href="#oben">Start</a>
+  <a href="#station">Fenster planen</a>
+  <a href="dz.html">Dachdecker und Zimmerer</a>
+  <a href="#ci">CI-Tafel</a>
+  <a class="m-ruf" href="#anfrage">Erstentwurf anfragen</a>
+</nav>
+
+<main>
+<section class="hero" id="oben">
+  <picture class="hero-foto">
+    <source media="(max-width:760px)" srcset="bild/hero-hoch.jpg">
+    <img src="bild/hero.jpg" alt="Ein Zimmerer mit Helm und oranger Warnweste arbeitet an einem langen Holzbalken, daneben liegen Kreissäge, Bohrer und Maßband.">
+  </picture>
+  <div class="hero-schatten"></div>
+  <div class="hero-korn"></div>
+
+  <div class="schild-platz">
+    <span class="rohr r1"></span><span class="rohr r2"></span>
+    <svg class="kupplung k1" aria-hidden="true"><use href="#kupplung"/></svg><svg class="kupplung k2" aria-hidden="true"><use href="#kupplung"/></svg>
+    <svg class="kupplung k3" aria-hidden="true"><use href="#kupplung"/></svg><svg class="kupplung k4" aria-hidden="true"><use href="#kupplung"/></svg>
+    <div class="schild">
+      <i class="schraube s1"></i><i class="schraube s2"></i><i class="schraube s3"></i><i class="schraube s4"></i>
+      <h1><span class="h-band">Hier entsteht</span><span class="h-gross">dein nächster<br>Auftrag.</span></h1>
+      <p class="schild-satz">Ich baue Websites für Handwerksbetriebe. <b>Deine Kunden planen dort selbst, du bekommst die fertige Anfrage.</b></p>
+      <dl class="raster">
+        <div><dt>Bauherr</dt><dd>Dein Kunde. Abends auf dem Sofa.</dd></div>
+        <div><dt>Planung</dt><dd>Macht er selbst, auf deiner Website.</dd></div>
+        <div><dt>Ausführung</dt><dd>Du. Mit allen Maßen in der Hand.</dd></div>
+        <div><dt>Website</dt><dd>Leon Oßendorf. Ab 1.500 €.</dd></div>
+      </dl>
+      <div class="schild-knoepfe">
+        <a class="knopf" href="#anfrage">Kostenlosen Erstentwurf anfragen <svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2"/></svg></a>
+        <a class="knopf zweit" href="#station">Erst ausprobieren</a>
+      </div>
+      <a class="plakette" href="#anfrage" aria-label="Der Erstentwurf ist kostenlos. Zur Anfrage."><svg viewBox="0 0 140 140" aria-hidden="true"><use href="#plakette"/></svg></a>
+    </div>
+  </div>
+
+  <div class="spray-tipp" aria-hidden="true">
+    <span class="spray-wort">Tipp drauf</span>
+    <span class="spray"><svg viewBox="0 0 230 84"><path d="M8 14C58 66 128 76 208 42" stroke-width="9"/><path d="M172 24l38 17-27 30" stroke-width="9"/></svg></span>
+  </div>
+
+  <article class="zettel" id="zettel" aria-hidden="true" aria-label="Fertige Anfrage">
+    <header class="z-kopf"><span class="z-art">Fertige Anfrage</span><span class="z-nr"></span><button class="z-zu" type="button" aria-label="Anfrage schließen">×</button></header>
+    <h2 class="z-titel"></h2>
+    <p class="z-von"></p>
+    <div class="z-bild"></div>
+    <dl class="raster"></dl>
+    <footer class="z-fuss"><p>So kommt jede Anfrage bei dir an: vollständig und ohne Rückfragen.</p><button class="knopf dunkel z-weiter" type="button">Nächste Anfrage</button></footer>
+  </article>
+
+  <div class="handy-platz">
+    <span class="rohr"></span>
+    <svg class="kupplung" aria-hidden="true"><use href="#kupplung"/></svg>
+    <span class="halter"></span>
+    <div class="handy">
+      <div class="handy-glas">
+        <div class="h-uhr" aria-hidden="true">20:15</div>
+        <div class="h-tag" aria-hidden="true">Dienstagabend, dein Betrieb hat zu</div>
+        <div class="h-liste" aria-label="Neue Anfragen. Tipp eine an, dann klappt sie auf."></div>
+        <div class="h-hinweis"><i></i>Tipp eine Anfrage an</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" aria-hidden="true"></div>
+</section>
+
+<script type="application/json" id="anfragen">
+[
+ {"kurz":"Carport 3 × 6 m","text":"Mit allen Maßen und Richtpreis","wann":"19:42","titel":"Carport 3 × 6 m","von":"Von Jana M., heute um 19:42 Uhr. Wünscht einen Rückruf ab 17 Uhr.","bild":"bild-carport",
+  "zeilen":[["Maße","3,00 × 6,00 m, Durchfahrt 2,20 m"],["Dach","Flachdach mit Blech"],["Holz","Fichte, 31 Teile, Liste hängt an"],["Standort","Frei stehend, Boden gepflastert"],["Richtpreis","5.900 € <small>Beispiel. Hat der Kunde schon gesehen.</small>","preis"]]},
+ {"kurz":"Fenster 1,20 × 1,40 m","text":"Zwei Flügel, 3 Stück, Altbau","wann":"19:58","titel":"Fenster 1,20 × 1,40 m","von":"Von Familie K., heute um 19:58 Uhr. Antwort am liebsten per E-Mail.","bild":"bild-fenster",
+  "zeilen":[["Stück","3 gleiche Fenster"],["Öffnung","Zwei Flügel, einer kippt"],["Rahmen","Außen Anthrazit, innen Weiß"],["Einbau","Altbau, alte Fenster raus"],["Richtpreis","3.720 € <small>Beispiel. Für alle drei.</small>","preis"]]},
+ {"kurz":"Foto vom Wasserschaden","text":"Stelle im Foto markiert, eilig","wann":"20:15","titel":"Wasserschaden im Keller","von":"Von Tom B., heute um 20:15 Uhr. Bittet um Rückruf noch heute.","bild":"bild-schaden",
+  "zeilen":[["Wo","Kellerwand, neben dem Fenster"],["Seit wann","Seit zwei Tagen, wird größer"],["Größe","Etwa 40 × 60 cm"],["Markiert","Der Kunde hat die Stelle eingekreist"],["Dringend","Ja, bitte heute anrufen"]]}
+]
+</script>
+<template id="bild-carport">
+  <svg class="zeichnung" viewBox="0 0 444 186" role="img" aria-label="Zeichnung des Carports von der Seite und von vorn, mit Maßen">
+    <text x="24" y="22">Von der Seite</text><text x="312" y="22">Von vorn</text>
+    <rect class="dach" x="12" y="34" width="270" height="8"/><rect class="holz" x="18" y="42" width="258" height="12"/>
+    <rect class="holz" x="24" y="54" width="9" height="86"/><rect class="holz" x="142" y="54" width="9" height="86"/><rect class="holz" x="260" y="54" width="9" height="86"/>
+    <path d="M33 84L58 54M142 84L117 54M151 84L176 54M260 84L235 54"/>
+    <rect class="dach" x="302" y="34" width="138" height="8"/><rect class="holz" x="306" y="42" width="130" height="10"/>
+    <rect class="holz" x="312" y="52" width="9" height="88"/><rect class="holz" x="421" y="52" width="9" height="88"/>
+    <path d="M321 82L346 52M421 82L396 52"/>
+    <line x1="4" y1="140" x2="440" y2="140"/>
+    <path class="mass" d="M24 158H269M24 151v14M269 151v14M312 158H430M312 151v14M430 151v14"/>
+    <text class="m" x="146" y="178" text-anchor="middle">6,00 m</text><text class="m" x="371" y="178" text-anchor="middle">3,00 m</text>
+  </svg>
+</template>
+<template id="bild-fenster">
+  <svg class="zeichnung" viewBox="0 0 444 186" role="img" aria-label="Zeichnung des Fensters von innen: zwei Flügel, der rechte kippt, mit Maßen">
+    <text x="24" y="26">Von innen gesehen</text><text x="24" y="48" style="font-weight:500">Linker Flügel dreht.</text><text x="24" y="68" style="font-weight:500">Rechter dreht und kippt.</text>
+    <rect class="rahmen" x="196" y="12" width="132" height="140"/>
+    <rect class="glas" x="207" y="23" width="51" height="118"/><rect class="glas" x="266" y="23" width="51" height="118"/>
+    <rect x="202" y="18" width="60" height="128"/><rect x="262" y="18" width="60" height="128"/>
+    <path class="duenn" d="M258 23L207 82L258 141M266 23L317 82L266 141M266 23L291.5 141L317 23"/>
+    <rect x="256.500" y="74" width="4" height="16" style="fill:#0d0d0f"/><rect x="263.500" y="74" width="4" height="16" style="fill:#0d0d0f"/>
+    <path class="mass" d="M196 166H328M196 159v14M328 159v14M346 12V152M339 12h14M339 152h14"/>
+    <text class="m" x="262" y="184" text-anchor="middle">1,20 m</text><text class="m" x="358" y="88">1,40 m</text>
+  </svg>
+</template>
+<template id="bild-schaden">
+  <img src="bild/schaden.jpg" alt="Foto vom Kunden: weiße Kellerwand mit gelbbraunem Wasserfleck und einem kleinen Loch im Putz.">
+  <span class="spray" aria-hidden="true"><svg viewBox="0 0 444 186" preserveAspectRatio="none"><path d="M178 76C214 26 332 24 354 80c20 52-52 90-114 82-56-7-92-42-68-78 9-14 25-27 44-33" stroke-width="7"/><path d="M60 40c30 6 58 18 84 36M118 50l27 27-38 3" stroke-width="7"/></svg></span>
+</template>
+
+<section class="station" id="station">
+  <div class="st-kopf">
+    <span class="spray-wort st-nr" aria-hidden="true">02</span>
+    <h2>Fenster planen</h2>
+    <ol class="st-schritte" aria-label="Schritte">
+      <li>Maße</li><li>Öffnung</li><li>Farbe</li><li>Anfrage</li>
+    </ol>
+  </div>
+  <div class="st-inhalt">
+    <form class="st-frage" id="st-frage" onsubmit="return false"></form>
+    <div class="st-rechts">
+      <span class="rohr ra"></span><span class="rohr rb"></span><span class="rohr quer"></span>
+      <svg class="kupplung ka" aria-hidden="true"><use href="#kupplung"/></svg><svg class="kupplung kb" aria-hidden="true"><use href="#kupplung"/></svg>
+      <div class="tafel-schwarz">
+        <div class="buehne" id="buehne">
+          <div class="buehne-hinweis"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14a10 4.5 0 1 0 20 0a10 4.5 0 1 0-20 0M20 6l4 4-5 2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Zum Drehen ziehen</div>
+          <div class="buehne-seiten" role="group" aria-label="Ansicht"><button type="button" data-seite="aussen" aria-pressed="true">Von außen</button><button type="button" data-seite="innen" aria-pressed="false">Von innen</button></div>
+        </div>
+        <div class="st-unten">
+          <div class="st-zahl"><output id="st-zahl" for="st-frage" aria-live="polite">1.240 €</output><span>Richtpreis für dieses Fenster.<br>Beispielrechnung mit Einbau.</span></div>
+          <dl class="raster st-fakten">
+            <div><dt>Maße</dt><dd>1,20 × 1,40 m</dd></div>
+            <div><dt>Öffnung</dt><dd id="f-art">Zwei Flügel, Dreh-Kipp</dd></div>
+            <div><dt>Rahmen</dt><dd id="f-farbe">Außen Anthrazit, innen Weiß</dd></div>
+            <div><dt>Glas</dt><dd>Dreifach</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ci" id="ci">
+  <div class="ci-kopf">
+    <h2>CI-Tafel<br>Baustelle</h2>
+    <p><b>Die Idee:</b> Die Seite ist ein Bauschild vor einer echten Baustelle: schwarze Linien, klare Felder, ein Foto, das nach Arbeit aussieht. Was wichtig ist, wird wie auf dem Asphalt mit Neon-Pink angesprüht, alles andere bleibt Schwarz, Weiß, Gelb und Orange.</p>
+  </div>
+  <div class="ci-raster">
+    <div class="feld b12 ende">
+      <div class="farben">
+        <div class="farbe" style="background:#FFC400"><b>Signalgelb</b><span>#FFC400</span><em>Schildkopf, Auswahl, große Zahl</em></div>
+        <div class="farbe" style="background:#0D0D0F;color:#F4F3EE"><b>Tiefschwarz</b><span>#0D0D0F</span><em>Schrift, Linien, Weiter-Knopf</em></div>
+        <div class="farbe" style="background:#FF5A0A"><b>Warnwesten-Orange</b><span>#FF5A0A</span><em>Nur der Hauptknopf und die Plakette</em></div>
+        <div class="farbe" style="background:#FF2D8E"><b>Markierspray Pink</b><span>#FF2D8E</span><em>Nur gesprüht: Pfeil, Kreis, Vorschlag</em></div>
+        <div class="farbe" style="background:#F4F3EE"><b>Verkehrsweiß</b><span>#F4F3EE</span><em>Schild, Zettel, Felder</em></div>
+        <div class="farbe" style="background:#D6D5CF"><b>Beton hell</b><span>#D6D5CF</span><em>Fläche der Stationen</em></div>
+        <div class="farbe" style="background:#8A8C89"><b>Betongrau</b><span>#8A8C89</span><em>Gerüst, ruhige Flächen</em></div>
+        <div class="farbe" style="background:#1C1D20;color:#F4F3EE"><b>Asphalt</b><span>#1C1D20</span><em>3D-Bühne, Fuß der Seite</em></div>
+      </div>
+    </div>
+    <div class="feld b5">
+      <h3>Plakatschrift: Big Shoulders Display, 900</h3>
+      <p class="probe-plakat">Hier entsteht<br>1.240 €</p>
+      <p class="klein">Überschriften und große Zahlen, immer in Großbuchstaben. Freie Schrift (OFL).</p>
+    </div>
+    <div class="feld b4">
+      <h3>Schablone: Big Shoulders Stencil, 800</h3>
+      <p class="spray-wort probe-schablone">Mein Vorschlag</p>
+      <p class="klein">Nur für wenige gesprühte Worte und die Nummern der Stationen. Freie Schrift (OFL).</p>
+    </div>
+    <div class="feld b3 ende">
+      <h3>Raster und Lesetext: Barlow</h3>
+      <p class="probe-schmal">Zwei Flügel, einer kippt</p>
+      <p class="probe-text" style="margin-top:8px">Barlow Condensed für Felder, Knöpfe und Antworten. Barlow für alles, was man in Ruhe liest. Beide frei (OFL).</p>
+    </div>
+    <div class="feld b4">
+      <h3>Knöpfe</h3>
+      <div class="knopfreihe">
+        <a class="knopf" href="#anfrage">Kostenlosen Erstentwurf anfragen</a>
+        <a class="knopf zweit" href="#station">Erst ausprobieren</a>
+        <a class="knopf dunkel" href="#station">Weiter</a>
+      </div>
+      <p class="klein">Groß, eckig, schwarzer Rand. Orange gibt es nur einmal je Bildschirm.</p>
+    </div>
+    <div class="feld b4" id="anfrage">
+      <h3>Formular</h3>
+      <form class="formular">
+        <div class="formfeld"><label for="ff-name">Dein Name</label><input id="ff-name" name="name" type="text" autocomplete="name" placeholder="Vorname reicht"></div>
+        <div class="formfeld"><label for="ff-weg">Telefon oder E-Mail</label><input id="ff-weg" name="weg" type="text" autocomplete="email"><p class="hilfe">Eins von beiden genügt.</p></div>
+        <button class="knopf" type="submit">Erstentwurf anfragen</button>
+        <p class="form-antwort" role="status"></p>
+      </form>
+    </div>
+    <div class="feld b4 ende">
+      <h3>Antworten mit Vorschlag</h3>
+      <div class="optionen" style="border-width:3px">
+        <label class="option vorschlag gewaehlt"><input type="radio" name="probe" checked><span class="kasten"></span><span class="o-titel">Gewählte Antwort</span><span class="o-grund">Die Begründung steht direkt an der Antwort.</span>
+          <span class="spray o-kreis" aria-hidden="true"><svg viewBox="0 0 80 78"><path d="M40 8C22 7 8 20 9 40c1 19 15 31 33 30 17-1 30-13 29-32C70 20 57 6 36 9" stroke-width="5.5"/></svg></span><span class="spray-wort o-marke" style="font-size:25px">Mein Vorschlag</span></label>
+        <label class="option"><input type="radio" name="probe"><span class="kasten"></span><span class="o-titel">Andere Antwort</span><span class="o-grund">Mit ehrlichem Nachteil.</span></label>
+      </div>
+    </div>
+    <div class="feld b8 letzte">
+      <h3>Wiederkehrende Elemente</h3>
+      <div class="element-reihe">
+        <span class="muster-rohr"><svg aria-hidden="true"><use href="#kupplung"/></svg></span>
+        <span class="muster-band"></span>
+        <span class="spray muster-spray" aria-hidden="true"><svg viewBox="0 0 230 84"><path d="M8 14C58 66 128 76 208 42" stroke-width="9"/><path d="M172 24l38 17-27 30" stroke-width="9"/></svg></span>
+        <svg class="muster-plakette" viewBox="0 0 140 140" aria-hidden="true"><use href="#plakette"/></svg>
+      </div>
+      <ul class="elem-namen">
+        <li><b>Gerüstrohr und Kupplung</b><br>trägt Schild, Handy und 3D-Bühne</li>
+        <li><b>Absperrband</b><br>sparsam, nur als Kante am Rand</li>
+        <li><b>Markierspray</b><br>Pfeil, Kreis und „Mein Vorschlag“</li>
+        <li><b>Prüfplakette</b><br>ein Aufkleber je Seite, für das Angebot</li>
+        <li><b>Bauschild-Raster</b><br>schwarze Linien ordnen alle Fakten</li>
+        <li><b>Echtes Foto</b><br>Arbeit, kein gestelltes Lächeln</li>
+      </ul>
+    </div>
+    <div class="feld b4 ende letzte gelb">
+      <h3>So fühlt es sich an</h3>
+      <p class="idee">Laut und direkt wie ein Plakat am Bauzaun. Man sieht sofort, was gebaut wird und wer es macht.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="/assets/js/handwerk-three.min.js"></script>
+<script src="/assets/js/handwerk-orbit.js"></script>
+<script src="fenster3d.js"></script>
+<script src="baustelle.js"></script>
+</body>
+</html>

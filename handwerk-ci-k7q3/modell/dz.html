@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CI-Vorschlag Modellbau · Websites für Dachdecker und Zimmerer · Leon Oßendorf</title>
+<link rel="preload" href="schrift/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/BarlowCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<header class="kopf">
+  <a class="marke" href="https://leonossendorf.de/">Leon Oßendorf</a>
+  <button class="menue" type="button" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="buehne" id="buehne" data-modell="dz"></div>
+  <div class="unscharf oben" aria-hidden="true"></div><div class="unscharf unten" aria-hidden="true"></div>
+  <div class="schleier" aria-hidden="true"></div>
+  <div class="fahnen" id="fahnen">
+    <div class="sucher" id="sucher" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="mass" id="mass1" aria-hidden="true"><span>10,45 m</span></div><div class="mass" id="mass2" aria-hidden="true"><span>6,03 m</span></div><div class="mass" id="mass3" aria-hidden="true"><span>40°</span></div>
+  </div>
+  <div class="blitz" id="blitz" aria-hidden="true"></div>
+
+  <div class="hero-text">
+    <h1>Zeig das Dach,<br>bevor du es baust.</h1>
+    <p class="hero-satz">Ich baue Websites für Dachdecker und Zimmerer. Dein Kunde sieht dort sein Dach in 3D, rechnet es durch und schickt dir die fertige Anfrage.</p>
+    <div class="knoepfe">
+      <a class="knopf haupt" href="#anfrage">Kostenlosen Erstentwurf anfragen</a>
+      <a class="knopf zweit" href="index.html#station">Erst ausprobieren</a>
+    </div>
+  </div>
+
+  <aside class="zettel" id="zettel" aria-live="polite">
+    <span class="zettel-nadel" aria-hidden="true"></span>
+    <p class="zettel-ruhe"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12h36M2 12l7-6M2 12l7 6M38 12l-7-6M38 12l-7 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ein Dach, alle Schichten. Dreh es und tipp ein Fähnchen an.</span></p>
+    <div class="zettel-inhalt">
+      <h2 class="zettel-titel">Dach</h2>
+      <p class="zettel-text"></p>
+      <p class="zettel-mass"></p>
+      <button class="zettel-zu" type="button" aria-label="Zurück zum ganzen Haus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </aside>
+
+  <div class="lineal hero-lineal" aria-hidden="true"><b>M 1:50</b></div>
+</section>
+
+</main>
+
+<script src="/assets/js/handwerk-three.min.js"></script>
+<script src="studio.js"></script>
+<script src="dz.js"></script>
+</body>
+</html>

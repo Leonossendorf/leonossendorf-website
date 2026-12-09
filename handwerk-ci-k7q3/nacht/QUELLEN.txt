@@ -1,0 +1,20 @@
+CI-Vorschlag "Nachtschicht" (Kürzel nacht), Dädalus, 09.12.2026
+
+FOTOS
+Keine. Alles ist selbst gebaut: 3D-Szene (three.js), Texturen (im Browser gezeichnet), Zeichen (SVG und CSS).
+Keine KI-Bilder.
+
+SCHRIFTEN (alle SIL Open Font License 1.1, Dateien im Ordner fonts/)
+- Oswald (variabel, 200 bis 700): fonts/oswald-var.woff2, Lizenz fonts/OFL-Oswald.txt
+  Quelle: https://github.com/google/fonts/tree/main/ofl/oswald (Copyright 2016 The Oswald Project Authors)
+- Barlow (400, 500, 600): fonts/Barlow-Regular.woff2, Barlow-Medium.woff2, Barlow-SemiBold.woff2, Lizenz fonts/OFL-Barlow.txt
+  Quelle: https://github.com/google/fonts/tree/main/ofl/barlow (Copyright 2017 The Barlow Project Authors)
+- JetBrains Mono (variabel, 100 bis 800): fonts/jetbrains-mono-var.woff2, Lizenz fonts/OFL-JetBrainsMono.txt
+  Quelle: https://github.com/google/fonts/tree/main/ofl/jetbrainsmono (Copyright 2020 The JetBrains Mono Project Authors)
+Die Schriftdateien lagen schon auf diesem Rechner (aus früheren Projekten von Leon), es wurde nichts neu heruntergeladen.
+Der Urheber-Vermerk in den Dateien wurde geprüft (Namenstabelle der Schrift), die Lizenztexte sind der OFL-Standardtext mit diesem Vermerk.
+
+PROGRAMMTEILE
+- three.js r128 (MIT): /assets/js/handwerk-three.min.js, Lizenz /assets/js/LIZENZ-three.txt
+- Holzmodelle: /assets/js/handwerk-holz.js (HWHolz.dachstuhl, HWHolz.carport), eigener Baustein der Handwerk-Seiten
+- nacht.js (Halle, Licht, Lichtkegel, Staub, Laser, Spiegelung, Ziegel), seite.js, nacht.css: für diesen Vorschlag geschrieben

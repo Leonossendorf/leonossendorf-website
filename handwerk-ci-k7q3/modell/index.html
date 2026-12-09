@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CI-Vorschlag Modellbau · Websites für Handwerksbetriebe · Leon Oßendorf</title>
+<link rel="preload" href="schrift/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/BarlowCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<header class="kopf">
+  <a class="marke" href="https://leonossendorf.de/">Leon Oßendorf</a>
+  <button class="menue" type="button" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="buehne" id="buehne" data-modell="haus"></div>
+  <div class="unscharf oben" aria-hidden="true"></div><div class="unscharf unten" aria-hidden="true"></div>
+  <div class="schleier" aria-hidden="true"></div>
+  <div class="fahnen" id="fahnen">
+    <div class="sucher" id="sucher" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="mass" id="mass" aria-hidden="true"><span>3,00 m</span></div>
+  </div>
+  <div class="blitz" id="blitz" aria-hidden="true"></div>
+
+  <div class="hero-text">
+    <h1>Dein Kunde plant.<br>Du baust.</h1>
+    <p class="hero-satz">Ich baue Websites für Handwerksbetriebe. Deine Kunden planen dort selbst, und du bekommst die fertige Anfrage.</p>
+    <div class="knoepfe">
+      <a class="knopf haupt" href="#anfrage">Kostenlosen Erstentwurf anfragen</a>
+      <a class="knopf zweit" href="#station">Erst ausprobieren</a>
+    </div>
+  </div>
+
+  <aside class="zettel" id="zettel" aria-live="polite">
+    <span class="zettel-nadel" aria-hidden="true"></span>
+    <p class="zettel-ruhe"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12h36M2 12l7-6M2 12l7 6M38 12l-7-6M38 12l-7 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ein Haus, alle Gewerke. Dreh es und tipp ein Fähnchen an.</span></p>
+    <div class="zettel-inhalt">
+      <h2 class="zettel-titel">Dach</h2>
+      <p class="zettel-text"></p>
+      <p class="zettel-mass"></p>
+      <button class="zettel-zu" type="button" aria-label="Zurück zum ganzen Haus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </aside>
+
+  <div class="lineal hero-lineal" aria-hidden="true"><b>M 1:50</b></div>
+</section>
+
+<section class="station" id="station">
+  <div class="station-innen">
+    <div class="bogen">
+      <div class="bogen-kopf">
+        <span class="nadelkopf" style="--f:#ffc400" aria-hidden="true"></span>
+        <h2>Carport-Planer</h2>
+        <div class="fortschritt" role="img" aria-label="Frage 2 von 4"><span>Frage</span><ol><li class="war">1</li><li class="ist">2</li><li>3</li><li>4</li></ol></div>
+      </div>
+      <fieldset class="frage">
+        <legend>Wie viele Autos sollen drunter stehen?</legend>
+        <label class="wahl"><input type="radio" name="autos" value="3.0"><span class="wahl-loch" aria-hidden="true"></span><span class="wahl-text"><strong>Ein Auto</strong><em>3,00 m breit</em></span></label>
+        <label class="wahl tipp"><input type="radio" name="autos" value="5.5" checked><span class="wahl-loch" aria-hidden="true"></span><span class="wahl-text"><strong>Zwei Autos</strong><em>5,50 m breit</em><span class="grund">Kostet nur wenig mehr Holz. Zweitwagen, Anhänger oder Fahrräder stehen später auch trocken.</span></span><span class="vorschlag"><i aria-hidden="true"></i>Mein Vorschlag</span></label>
+        <label class="wahl"><input type="radio" name="autos" value="4.2"><span class="wahl-loch" aria-hidden="true"></span><span class="wahl-text"><strong>Ein Auto und Fahrräder</strong><em>4,20 m breit</em></span></label>
+      </fieldset>
+      <div class="bogen-fuss">
+        <button class="knopf leise" type="button">Zurück</button>
+        <button class="knopf haupt" type="button">Weiter</button>
+      </div>
+    </div>
+    <div class="schau">
+      <div class="buehne2" id="buehne2"></div>
+      <div class="schau-zahl">
+        <div class="grossblock"><div class="grosszahl"><span id="zahl-breite">5,50</span><small>m breit</small></div><div class="masskette" aria-hidden="true"></div></div>
+        <p class="schau-neben"><b id="zahl-holz">27</b> Hölzer<br><b id="zahl-dach">36,5</b> m² Dach<br><span>Dreh den Carport mit der Maus oder dem Finger.</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="lineal" aria-hidden="true"><b>M 1:50</b></div>
+</section>
+
+<section class="tafel" id="tafel">
+  <div class="tafel-innen">
+    <div class="tafel-idee">
+      <h2>Modellbau</h2>
+      <p>Die Seite ist ein Architekturmodell auf der Schneidematte: weißer Karton, Birke, Stecknadeln, ein Stahllineal. Der Handwerker sieht sein ganzes Gewerk an einem Haus zum Anfassen, und jede Station ist ein Blatt Karton auf derselben Matte.</p>
+    </div>
+    <div class="tafel-farben">
+      <h3>Farben</h3>
+      <ul class="farben">
+        <li style="--c:#1d5a45"><i></i><b>Mattengrün</b><span>#1D5A45</span></li>
+        <li style="--c:#123a2c"><i></i><b>Mattenschatten</b><span>#123A2C</span></li>
+        <li style="--c:#b0e2be"><i></i><b>Rasterdruck</b><span>#B0E2BE</span></li>
+        <li style="--c:#f3efe5"><i></i><b>Kartonweiß</b><span>#F3EFE5</span></li>
+        <li style="--c:#d9d0bc"><i></i><b>Schnittkante</b><span>#D9D0BC</span></li>
+        <li style="--c:#e4c896"><i></i><b>Birke</b><span>#E4C896</span></li>
+        <li style="--c:#ffc400"><i></i><b>Cutter-Gelb</b><span>#FFC400</span></li>
+        <li style="--c:#e5352b"><i></i><b>Stecknadel-Rot</b><span>#E5352B</span></li>
+        <li style="--c:#32373a"><i></i><b>Bleistiftgrau</b><span>#32373A</span></li>
+        <li style="--c:#c9ced1"><i></i><b>Linealstahl</b><span>#C9CED1</span></li>
+      </ul>
+      <ul class="gewerke">
+        <li style="--f:#f27b2a"><i></i>Dach <span>#F27B2A</span></li>
+        <li style="--f:#3f9df0"><i></i>Fenster <span>#3F9DF0</span></li>
+        <li style="--f:#ffc400"><i></i>Carport <span>#FFC400</span></li>
+        <li style="--f:#27c4b5"><i></i>Boden <span>#27C4B5</span></li>
+        <li style="--f:#e5352b"><i></i>Schaden <span>#E5352B</span></li>
+      </ul>
+      <div class="gruende">
+        <div class="grund-matte"><span>Matte mit Raster: Hero, dunkle Abschnitte</span></div>
+        <div class="grund-karton"><span>Karton mit Raster: Stationen, Formulare</span></div>
+      </div>
+    </div>
+    <div class="tafel-schrift">
+      <h3>Schriften</h3>
+      <p class="probe-gross">Dein Kunde plant.</p>
+      <p class="probe-name">Bricolage Grotesque 800 · Überschriften, Knöpfe (OFL)</p>
+      <p class="probe-text">Deine Kunden planen selbst, die Website rechnet mit, und du bekommst die fertige Anfrage auf den Tisch.</p>
+      <p class="probe-name">Bricolage Grotesque 400 und 600 · Lesetext</p>
+      <p class="probe-ziffer">5,50 m · M 1:50</p>
+      <p class="probe-name">Barlow Condensed 600 und 700 · Maßzahlen wie auf dem Lineal (OFL)</p>
+      <div class="probe-zahl"><span>36,5</span><small>m²</small></div>
+      <div class="masskette" aria-hidden="true"></div>
+      <p class="probe-name">Große Zahl mit Maßkette: steht an jeder 3D-Bühne</p>
+    </div>
+    <div class="tafel-teile">
+      <h3>Knöpfe und Felder</h3>
+      <div class="teile-reihe">
+        <a class="knopf haupt" href="#tafel">Kostenlosen Erstentwurf anfragen</a>
+        <a class="knopf dunkel" href="#tafel">Erst ausprobieren</a>
+        <a class="knopf leise" href="#tafel">Zurück</a>
+      </div>
+      <label class="feld"><span>Wie heißt dein Betrieb?</span><input type="text" value="Zimmerei Beispiel"></label>
+      <h3>Wiederkehrende Elemente</h3>
+      <div class="elemente">
+        <div class="el-fahne"><span class="fahne-muster" style="--f:#3f9df0">Fenster</span><small>Fähnchen: Wegweiser je Gewerk</small></div>
+        <div class="el-vorschlag"><span class="vorschlag stehend"><i></i>Mein Vorschlag</span><small>Rote Nadel: meine Empfehlung</small></div>
+        <div class="el-kante"><span class="kantenprobe">Karton mit Schnittkante</span><small>Jedes Blatt hat eine sichtbare Kante</small></div>
+        <div class="el-kette"><div class="masskette"></div><span class="kettenzahl">5,50 m</span><small>Maßkette unter jeder großen Zahl</small></div>
+        <div class="el-lineal"><div class="lineal klein" aria-hidden="true"><b>M 1:50</b></div><small>Stahllineal: trennt die Abschnitte und zeigt den Fortschritt</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="lineal" aria-hidden="true"><b>M 1:50</b></div>
+</section>
+</main>
+
+<script src="/assets/js/handwerk-three.min.js"></script>
+<script src="studio.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>

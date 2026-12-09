@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CI-Vorschlag „Blaupause“: Websites für Handwerksbetriebe</title>
+<link rel="preload" href="schrift/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="blaupause.css">
+<script src="papier.js"></script>
+</head>
+<body>
+
+<!-- ============ Blatt 01: Hero ============ -->
+<section class="blatt hero" id="hero" aria-label="Start">
+  <div class="buehne" id="bp-hero"></div>
+  <div class="rahmen" aria-hidden="true" id="rahmen1"></div>
+
+  <header class="kopf">
+    <a class="name" href="https://leonossendorf.de/">Leon Oßendorf</a>
+    <button class="menue" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="lade">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
+  <nav class="lade" id="lade" hidden aria-label="Seitenmenü">
+    <a href="#station">Carport planen <span>Blatt 02</span></a>
+    <a href="#station">Fenster bauen <span>Blatt 03</span></a>
+    <a href="#station">Fläche verlegen <span>Blatt 04</span></a>
+    <a href="#station">Foto schicken <span>Blatt 05</span></a>
+    <a href="dz.html">Für Dachdecker und Zimmerer <span>eigener Plan</span></a>
+    <a href="#tafel">CI-Tafel <span>nur für Leon</span></a>
+  </nav>
+
+  <div class="hero-text">
+    <h1>Aus dem Plan wird ein Auftrag.</h1>
+    <p class="satz">Ich baue Websites für Handwerksbetriebe. Deine Kunden planen dort selbst, und du bekommst die fertige Anfrage.</p>
+    <div class="knoepfe">
+      <a class="knopf haupt" href="#anfrage">Kostenlosen Erstentwurf anfragen
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="knopf zweit" href="#station">Erst ausprobieren</a>
+    </div>
+  </div>
+
+  <p class="notiz" aria-hidden="true"><span class="maus">Fahr mit der Lupe über den Plan</span><span class="finger">Wisch mit dem Finger über den Plan</span>
+    <svg viewBox="0 0 120 70"><path d="M4 58C30 66 78 56 104 14"/><path d="M88 16l17-4 2 18"/></svg></p>
+
+  <div class="bedienung">
+    <button class="rund" type="button" data-dreh="-45" aria-label="Ansicht nach links drehen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg></button>
+    <button class="bauen" type="button" id="bauen">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14 14 4l11 10"/><path d="M6 12v12h16V12"/><path d="M11 24v-7h6v7"/></svg>
+      <span>Bauen</span></button>
+    <button class="rund" type="button" data-dreh="45" aria-label="Ansicht nach rechts drehen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></button>
+  </div>
+
+  <div class="knoepfe unten">
+    <a class="knopf haupt" href="#anfrage">Kostenlosen Erstentwurf anfragen</a>
+    <a class="knopf zweit" href="#station">Erst ausprobieren</a>
+  </div>
+
+  <aside class="stempel drei" aria-label="Schriftfeld des Plans">
+    <div><small>Bauherr</small><b>Dein Kunde</b></div>
+    <div><small>Gezeichnet</small><b>auf deiner Website</b></div>
+    <div class="blattfeld"><small>Blatt</small><b class="gross">01</b></div>
+    <div class="unten"><small>Ansicht</small><b id="st-ansicht">38°</b></div>
+    <div class="unten"><small>Stand</small><b id="st-stand">Plan</b></div>
+  </aside>
+</section>
+
+<!-- ============ Blatt 02: eine Station im CI ============ -->
+<section class="blatt abschnitt" id="station" aria-labelledby="st-h">
+  <div class="rahmen" aria-hidden="true"></div>
+  <p class="blattnr"><b>02</b> Carport-Planer</p>
+  <h2 id="st-h">Dein Kunde plant. Das Modell baut mit.</h2>
+  <div class="station-raster">
+    <form class="pause" onsubmit="return false">
+      <p class="schritt"><span id="st-schritt">Frage 1 von 5</span><span>Carport</span></p>
+      <h3>Was soll unter deinen Carport passen?</h3>
+      <fieldset class="wahl">
+        <legend class="nurvorlesen">Größe wählen</legend>
+        <label><input type="radio" name="breite" value="3">
+          <span class="kreuz"><svg viewBox="0 0 22 22"><path d="M4 4l14 14M18 4 4 18"/></svg></span>
+          <span class="titel">Ein Auto</span><span class="mass">3,00 m breit</span>
+          <span class="grund">Günstig und schmal. Die Türen gehen aber nur knapp auf.</span></label>
+        <label class="empfohlen"><input type="radio" name="breite" value="4" checked>
+          <span class="kreuz"><svg viewBox="0 0 22 22"><path d="M4 4l14 14M18 4 4 18"/></svg></span>
+          <span class="titel">Ein Auto und Fahrräder</span><span class="mass">4,00 m breit</span>
+          <span class="grund">Die Türen gehen ganz auf, und die Räder stehen trocken daneben.</span>
+          <span class="vorschlag">Mein Vorschlag</span></label>
+        <label><input type="radio" name="breite" value="6">
+          <span class="kreuz"><svg viewBox="0 0 22 22"><path d="M4 4l14 14M18 4 4 18"/></svg></span>
+          <span class="titel">Zwei Autos</span><span class="mass">6,00 m breit</span>
+          <span class="grund">Zwei Autos nebeneinander. Braucht eine Stützenreihe mehr.</span></label>
+      </fieldset>
+      <p class="hinweis" id="st-hinweis" hidden>Im Mock ist hier Schluss. Im echten Planer kommt jetzt die Frage nach dem Dach.</p>
+      <div class="fuss">
+        <button class="zurueck" type="button">Zurück</button>
+        <button class="knopf weiter" type="button">Weiter
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </form>
+
+    <div class="zeichenbrett">
+      <div class="buehne" id="bp-station"></div>
+      <p class="zahl"><b id="z-teile" class="radiert">70</b><span>Holzteile, alle mit Maß<br>in deiner Anfrage</span></p>
+      <p class="notiz" aria-hidden="true">Zieh am Modell, es dreht sich
+        <svg viewBox="0 0 70 70"><path d="M52 4C60 30 44 52 10 60"/><path d="M24 48 9 60l17 7"/></svg></p>
+      <aside class="stempel" aria-label="Maße des Carports">
+        <div><small>Breite</small><b id="z-breite">4,00 m</b></div>
+        <div><small>Tiefe</small><b>6,00 m</b></div>
+        <div class="unten"><small>Dach</small><b>begrünt</b></div>
+        <div class="unten"><small>Blatt</small><b class="gross">02</b></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Blatt 03: CI-Tafel (nur für Leon) ============ -->
+<section class="blatt abschnitt tafel" id="tafel" aria-labelledby="ta-h">
+  <div class="rahmen" aria-hidden="true"></div>
+  <p class="blattnr"><b>03</b> CI-Tafel „Blaupause“, nur für Leon</p>
+  <div class="tafel-raster">
+    <div>
+      <h3 id="ta-h">Die Idee</h3>
+      <p class="idee">Die ganze Seite ist ein Bauplan auf blauem Lichtpaus-Papier. Wo der Kunde hinsieht oder etwas auswählt, wird aus der weißen Zeichnung das fertige Stück in echten Farben.</p>
+      <h3 style="margin-top:26px">Farben</h3>
+      <div class="farben">
+        <div class="farbe"><i style="background:#0a2459"></i><b>Nachtblau</b><span>#0A2459</span></div>
+        <div class="farbe"><i style="background:#17479e"></i><b>Blaupause</b><span>#17479E</span></div>
+        <div class="farbe"><i style="background:#2c66c9"></i><b>Lichtblau</b><span>#2C66C9</span></div>
+        <div class="farbe"><i style="background:#a9c5f0"></i><b>Pausblau</b><span>#A9C5F0</span></div>
+        <div class="farbe"><i style="background:#f3f1e6"></i><b>Kreideweiß</b><span>#F3F1E6</span></div>
+        <div class="farbe"><i style="background:#f5d55f"></i><b>Skizzengelb</b><span>#F5D55F</span></div>
+        <div class="farbe"><i style="background:#efe3bd"></i><b>Transparentpapier</b><span>#EFE3BD</span></div>
+        <div class="farbe"><i style="background:linear-gradient(90deg,#c7452a 50%,#ff9d82 50%)"></i><b>Rötel</b><span>#C7452A / #FF9D82</span></div>
+      </div>
+      <div class="stoffe">
+        <div class="farbe"><i style="background:#c8935a"></i><b>Lärche</b><span>#C8935A</span></div>
+        <div class="farbe"><i style="background:#b5512f"></i><b>Ziegel</b><span>#B5512F</span></div>
+        <div class="farbe"><i style="background:#f1ede4"></i><b>Putz</b><span>#F1EDE4</span></div>
+        <div class="farbe"><i style="background:#8fb3c4"></i><b>Glas</b><span>#8FB3C4</span></div>
+        <div class="farbe"><i style="background:#6d9247"></i><b>Rasen</b><span>#6D9247</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>Schriften</h3>
+      <div class="schriftprobe">
+        <p class="gross">Dach, Holz, Fenster.</p><small>Jost 800, Überschriften (OFL)</small>
+        <p style="margin-top:14px;font:400 19px/1.45 var(--kopf)">Deine Kunden planen selbst, und du bekommst die fertige Anfrage.</p><small>Jost 400, Fließtext</small>
+        <p class="norm">Breite 4,00 m · Blatt 02 · M 1:100</p><small>Sofia Sans Condensed 600, Normschrift für Maße und Beschriftung (OFL)</small>
+        <p class="hand">Hier misst die Seite mit!</p><small>Architects Daughter, Rötel-Notizen (OFL)</small>
+      </div>
+      <h3 style="margin-top:26px">Formularfeld</h3>
+      <label class="feld" id="anfrage" style="margin-top:0"><span>Dein Betrieb</span><input type="text" value="Zimmerei Beispiel" autocomplete="off">
+        <small>Mehr brauche ich für den ersten Entwurf nicht.</small></label>
+    </div>
+    <div>
+      <h3>Knöpfe</h3>
+      <div class="probe-knoepfe">
+        <a class="knopf haupt" href="#hero">Kostenlosen Erstentwurf anfragen</a>
+        <a class="knopf zweit" href="#station">Erst ausprobieren</a>
+        <button class="rund" type="button" aria-label="Beispiel Drehknopf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></button>
+      </div>
+      <h3 style="margin-top:26px">Wiederkehrende Elemente</h3>
+      <div class="muster">
+        <figure><svg viewBox="0 0 150 56" fill="none" stroke="#f3f1e6" stroke-width="1.3"><path d="M10 34h130M10 14v28M140 14v28"/><path d="M5 39l10-10M135 39l10-10" stroke-width="2"/><text x="75" y="27" text-anchor="middle" fill="#f3f1e6" stroke="none" font-family="Sofia Sans Condensed" font-weight="600" font-size="15" letter-spacing="1">4,00</text></svg>
+          <figcaption>Maßkette. Steht nur dort, wo sie wirklich etwas misst, und ist nie ein Regler.</figcaption></figure>
+        <figure><svg viewBox="0 0 150 56" fill="none" stroke="#f3f1e6" stroke-width="1.3"><path d="M40 28h70" stroke-dasharray="14 4 3 4"/><path d="M40 16v24M110 16v24" stroke-width="3"/><text x="20" y="35" text-anchor="middle" fill="#f3f1e6" stroke="none" font-family="Jost" font-weight="800" font-size="22">A</text><text x="130" y="35" text-anchor="middle" fill="#f3f1e6" stroke="none" font-family="Jost" font-weight="800" font-size="22">A</text></svg>
+          <figcaption>Schnittmarke und Blattnummer gliedern die Seite in Abschnitte.</figcaption></figure>
+        <figure><div class="stempel"><div><small>Bauherr</small><b>Dein Kunde</b></div><div><small>Blatt</small><b>01</b></div><div class="unten breit"><small>Maßstab</small><b>1 : 100</b></div></div>
+          <figcaption>Planstempel. Das Schriftfeld trägt Fakten, Ergebnisse und die Fußzeile.</figcaption></figure>
+        <figure><svg viewBox="0 0 150 56"><rect x="8" y="14" width="124" height="34" fill="#efe3bd" transform="rotate(-2 70 30)"/><rect x="50" y="6" width="44" height="13" fill="#f5d55f" opacity=".85" transform="rotate(3 70 12)"/><text x="70" y="38" text-anchor="middle" fill="#c7452a" font-family="Architects Daughter" font-size="15" transform="rotate(-2 70 30)">Mein Vorschlag</text></svg>
+          <figcaption>Transparentpapier mit Klebestreifen für Fragen und Formulare, Rötel für Empfehlungen.</figcaption></figure>
+        <figure><svg viewBox="0 0 150 56"><defs><filter id="w"><feGaussianBlur stdDeviation="4"/></filter></defs><ellipse cx="75" cy="28" rx="62" ry="13" fill="#f3f1e6" opacity=".22" filter="url(#w)" transform="rotate(-5 75 28)"/><ellipse cx="60" cy="32" rx="40" ry="7" fill="#f3f1e6" opacity=".18" filter="url(#w)"/></svg>
+          <figcaption>Papier mit Wolken, Korn, Falzen und Radierspuren. Blau ist immer der Grund, nie ein Bedienteil.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="/assets/js/handwerk-three.min.js"></script>
+<script src="bp-modell.js"></script>
+<script src="bp.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>

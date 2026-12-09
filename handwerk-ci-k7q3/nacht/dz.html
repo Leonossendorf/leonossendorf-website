@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CI-Vorschlag Nachtschicht · Seite für Dachdecker und Zimmerer</title>
+<link rel="preload" href="fonts/oswald-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="nacht.css">
+<style>:root { --gross: 13.6vw; --gross-handy: 17.6vw; }</style>
+</head>
+<body data-seite="dz">
+<div class="laserlauf" aria-hidden="true"><i></i></div>
+
+<header class="kopf">
+  <a class="marke" href="#oben">Leon Oßendorf</a>
+  <button class="menue" id="menue" aria-label="Menü öffnen" aria-expanded="false" aria-controls="lade"><span></span><span></span></button>
+</header>
+<nav class="lade" id="lade" aria-label="Seiten">
+  <a href="#oben">Nach oben</a>
+  <a href="index.html">Alle Handwerker</a>
+  <a href="index.html#planer">Carport-Planer</a>
+  <a href="index.html#ci">CI-Tafel</a>
+</nav>
+
+<main>
+<section class="hero" id="oben">
+  <div class="buehne" id="hero-buehne"><canvas></canvas><div class="nacht-masse" aria-hidden="true"></div></div>
+  <div class="hero-text">
+    <h1><span class="duenn">Auf deiner Website ist jeden Abend</span> <span class="fett">Richtfest.</span></h1>
+    <div class="werk">
+      <div class="anzeige" aria-live="off"><b id="zahl">00</b><span id="zahl-text">von 64<br>Hölzern stehen</span></div>
+      <button class="aufbauen" id="aufbauen" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg><span id="aufbauen-text">Aufbauen</span></button>
+      <p class="wink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 12l3.5-3.5M4 12l3.5 3.5M20 12l-3.5-3.5M20 12l-3.5 3.5"/></svg>Zieh an der Halle. Sie dreht sich.</p>
+    </div>
+    <div class="hero-zeile">
+      <p>Ich baue Websites für Dachdecker und Zimmerer. Deine Kunden planen ihr Dach dort selbst und sehen es gleich in 3D. Du bekommst die Anfrage mit Maßen und Stückliste.</p>
+      <div class="knoepfe">
+        <a class="knopf haupt" href="index.html#anfrage">Kostenlosen Erstentwurf anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="knopf zweit" href="index.html#planer">Erst ausprobieren</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="fuss"><span>CI-Vorschlag „Nachtschicht“, Hero für die Seite Dachdecker und Zimmerer</span><span>Schaubild, keine fertige Seite</span></footer>
+
+<script>
+window.NACHT_DECKUNG = { seite: 1, anteil: 0.5, treppe: 0.56 };
+window.NACHT_DAUER = 15;
+window.NACHT_BLICK = { az: 0.92, el: 0.115, dist: 31, ziel: [0, 2.7, 0], fov: 29, vx: 0.07, vy: -0.115 };
+window.NACHT_BLICK_HOCH = { az: 0.8, el: 0.12, dist: 38, ziel: [0, 3.3, 0], fov: 44, vx: 0, vy: -0.07 };
+window.NACHT_LASER = { az: 1.35, ab: 2.4 };
+</script>
+<script src="/assets/js/handwerk-three.min.js"></script>
+<script src="/assets/js/handwerk-holz.js"></script>
+<script src="nacht.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>

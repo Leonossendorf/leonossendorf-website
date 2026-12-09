@@ -1,0 +1,43 @@
+CI-Vorschlag "Werkbank" · Quellen
+=================================
+
+Fotos (alle von Unsplash, über den Unsplash-Konnektor geladen, Unsplash-Lizenz)
+------------------------------------------------------------------------------
+img/werkbank.webp, img/werkbank-handy.webp (Holzplatte, Hintergrund im Hero)
+  Fotograf: Jon Moore (@thejmoore)
+  https://unsplash.com/photos/brown-wooden-surface-5fIoyoKlz7A
+  Bearbeitet: zugeschnitten, leicht abgedunkelt und wärmer gestellt.
+
+img/kraft.webp (Kraftpapier mit der Überschrift)
+  Fotograf: Kiwihug (@kiwihug)
+  https://unsplash.com/photos/brown-recycled-paper-texture-qZiXut0ikLc
+
+img/papier.webp, img/durchschlag.webp (Anfrage-Zettel und Durchschlag)
+  Fotograf: Kiwihug (@kiwihug)
+  https://unsplash.com/photos/beige-paper-with-fibrous-texture-3gifzboyZk0
+  Bearbeitet: aufgehellt, Durchschlag rosa getönt.
+
+img/brett.webp (Klemmbrett)
+  Fotograf: Kiwihug (@kiwihug)
+  https://unsplash.com/photos/brown-textile-on-brown-wooden-table-iiXyEE-HVXQ
+  Bearbeitet: zugeschnitten und abgedunkelt.
+
+img/leinen.webp (Hintergrund der Stationen)
+  Fotografin: Annie Spratt (@anniespratt)
+  https://unsplash.com/photos/beige-linen-fabric-texture-background-xTaOPMa6wAE
+
+Keine KI-Bilder. Bleistift, Klemme, Malerkrepp, Stempel, Kreideschrift und
+Schlagschnur sind selbst gebaut (3D, SVG, Canvas), nicht fotografiert.
+
+Schriften (alle SIL Open Font License 1.1, Lizenztexte im Ordner fonts/)
+------------------------------------------------------------------------
+fonts/besley.woff2               Besley (Owen Earl / indestructible type)   OFL-Besley.txt
+fonts/hanken-grotesk.woff2       Hanken Grotesk (Hanken Design Co.)         OFL-HankenGrotesk.txt
+fonts/architects-daughter.woff2  Architects Daughter (Kimberly Geswein)     OFL-ArchitectsDaughter.txt
+fonts/courier-prime-*.woff2      Courier Prime (Alan Dague-Greene)          OFL-CourierPrime.txt
+Quelle der Dateien: Google Fonts (lateinischer Zeichensatz), Lizenztexte aus github.com/google/fonts.
+
+Programmteile
+-------------
+3D über die vorhandenen Dateien der Handwerk-Seite: /assets/js/handwerk-three.min.js
+(three.js r128, MIT-Lizenz), handwerk-orbit.js, handwerk-3d.js, handwerk-holz.js.
