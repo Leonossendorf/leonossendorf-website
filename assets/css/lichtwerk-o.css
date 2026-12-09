@@ -14,7 +14,8 @@ html.lw-3d .lw-k-o .lw-st.lw-auftakt{align-items:center;justify-content:center;t
 html.lw-3d .lw-k-o .lw-auftakt .lw-text{max-width:none;display:flex;flex-direction:column;align-items:center}
 html.lw-3d .lw-k-o .lw-auftakt .lw-start{justify-content:center}
 /* --lw-weg (0 bis 1, vom 3D-Teil gesetzt): Beim Scrollen verlöschen die Buchstaben in Leserichtung, als flösse ihr Licht in den Schlusspunkt */
-html.lw-3d .lw-k-o .lw-auftakt h1{-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--lw-weg,0)*140% - 40%),#000 calc(var(--lw-weg,0)*140%));mask-image:linear-gradient(90deg,transparent calc(var(--lw-weg,0)*140% - 40%),#000 calc(var(--lw-weg,0)*140%))}
+/* 09.12.: Die Maske schneidet alles ab, was über den Kasten der Überschrift hinausragt (Zeilenhöhe 1,02): Leon sah das g von „gibt“ angeschnitten. Innenabstand gibt den Buchstaben Platz, der negative Außenabstand hält die Lage gleich. */
+html.lw-3d .lw-k-o .lw-auftakt h1{padding:.2em .1em .28em;margin:-.2em -.1em -.28em;-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--lw-weg,0)*140% - 40%),#000 calc(var(--lw-weg,0)*140%));mask-image:linear-gradient(90deg,transparent calc(var(--lw-weg,0)*140% - 40%),#000 calc(var(--lw-weg,0)*140%))}
 html.lw-3d .lw-k-o .lw-auftakt .lw-ober,html.lw-3d:not(.lw-gewaehlt) .lw-k-o .lw-auftakt .lw-start{opacity:calc(1 - var(--lw-fort,0));transition:none}
 /* Der Schlusspunkt als eigene runde Fläche (so lässt er sich genau messen); er ist eine Spur heller als die Schrift und atmet langsam */
 html.lw-3d .lw-k-o .lw-satzpunkt{display:inline-block;width:.132em;height:.132em;margin-left:.03em;border-radius:50%;background:#fff;color:transparent;overflow:hidden;vertical-align:baseline;box-shadow:0 0 .2em rgba(255,255,255,.5);animation:lwo-atem 4s ease-in-out infinite;user-select:none}
