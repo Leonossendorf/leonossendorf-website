@@ -1,5 +1,6 @@
 /* Beispielkanzlei „Varnholt Thalberg, Rechtsanwälte und Notar“ – Seitenaufbau. Gehört Cicero. Grundlage (Schriften, Farben, Ablauf): grund.css.
    Erfundene Kanzlei für leonossendorf.de/kanzlei/. Fotos: Unsplash-Lizenz, Liste in img/quellen.json.
+   Seit 09.12.2026: Kontaktformular mit Ansprechperson, Seite Formulare, direkte Wege in die Anfrage (unten in dieser Datei).
    Gestaltung: dunkler Foto-Einstieg, danach Papierweiß mit viel Luft, Überschriften in Literata, Listen mit Linien statt Karten. */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -40,7 +41,7 @@ html.einbett .demo-leiste{display:none}
 .d-bf{position:absolute;right:max(1.3rem,(100% - 74rem)/2);top:100%;background:#fff;color:var(--k-text);border:1px solid var(--k-linie);box-shadow:0 1.2rem 2.5rem -1.2rem rgba(14,20,28,.4);padding:.5rem;display:grid;gap:.2rem;min-width:16rem;z-index:35}
 .d-bf[hidden]{display:none}
 .d-schalt{display:flex;align-items:center;justify-content:space-between;gap:1rem;border:0;background:none;padding:.7rem .8rem;font-weight:500;cursor:pointer;text-align:left}
-.d-schalt i{width:2.6rem;height:1.5rem;border-radius:1rem;background:#b9bec6;position:relative;flex:none;transition:background .2s}
+.d-schalt i{width:2.6rem;height:1.5rem;border-radius:1rem;background:#7b838f;position:relative;flex:none;transition:background .2s}
 .d-schalt i::after{content:"";position:absolute;left:.18rem;top:.18rem;width:1.14rem;height:1.14rem;border-radius:50%;background:#fff;transition:transform .2s}
 .d-schalt[aria-checked="true"] i{background:var(--k-tinte)}
 .d-schalt[aria-checked="true"] i::after{transform:translateX(1.1rem)}
@@ -185,3 +186,129 @@ html.kontrast .d-held::before{background:rgba(8,11,16,.86)}
   .d-breitbild img{aspect-ratio:4/3}
 }
 @media (prefers-reduced-motion:reduce){.auf{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* ---------- Seit 09.12.2026: Ansprechperson, Kontaktformular, Formulare ---------- */
+/* Streifen „geht an …“ mit kleinem Porträt */
+.d-wer{display:flex;align-items:center;gap:.9rem;margin-top:1.2rem;padding:.7rem .9rem;background:#fff;border-left:3px solid var(--k-kupfer);max-width:30rem}
+.d-wer[hidden]{display:none}
+.d-wer img{width:3.2rem;height:4rem;object-fit:cover;flex:none}
+.d-wer-vt{display:grid;place-items:center;width:3.2rem;height:4rem;border:1.5px solid var(--k-tinte);font:600 1rem/1 var(--k-serif);color:var(--k-tinte);flex:none}
+.d-wer>span{display:grid;gap:.05rem;min-width:0}
+.d-wer small{color:var(--k-grau);font-size:.88rem}
+.d-wer b{font:500 1.2rem/1.2 var(--k-serif);color:var(--k-tinte)}
+.d-wer span span{font-size:.92rem;color:var(--k-grau)}
+.d-wer-wechsel .d-wer{background:var(--k-papier);margin-top:1rem}
+.d-wer-wechsel .d-wer:not([hidden]){animation:kd-wer .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes kd-wer{from{opacity:0;transform:translateY(8px)}}
+
+/* Rechtsgebiete: Anlässe als direkte Wege in die Anfrage */
+.d-block .d-anlass-titel{margin-top:1.6rem}
+.d-block ul.d-anlass{list-style:none;padding:0;margin-top:.5rem;border-top:1px solid var(--k-tinte);max-width:30rem}
+.d-anlass li{margin:0}
+.d-anlass a{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:3.2rem;padding:.6rem .3rem;border-bottom:1px solid var(--k-linie);text-decoration:none;font-weight:600;color:var(--k-tinte);transition:padding .2s,background .2s}
+.d-anlass a i,.d-vorgaenge a i{font-style:normal;color:var(--k-kupfer);font-size:1.2rem;transition:transform .2s}
+.d-anlass a:hover{padding-left:.9rem;background:#fff}
+.d-anlass a:hover i,.d-vorgaenge a:hover i{transform:translateX(5px)}
+.d-vorgaenge a{flex:1;display:flex;justify-content:space-between;gap:1rem;text-decoration:none}
+.d-vorgaenge a i{color:var(--k-kupfer-hell)}
+.d-vorgaenge a:hover{color:#fff}
+
+/* Auswahl als Tasten (echte Radio-Felder) */
+.d-wahl{display:flex;flex-wrap:wrap;gap:.5rem}
+.d-wahl label{position:relative;cursor:pointer}
+.d-wahl input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.d-wahl span{display:flex;align-items:center;min-height:3rem;padding:.5rem 1.05rem;border:1.5px solid var(--k-tinte);border-radius:3px;background:#fff;font-weight:600;color:var(--k-tinte);transition:background .15s,color .15s}
+.d-wahl label:hover span{background:#ebe6dc}
+.d-wahl input:checked+span{background:var(--k-tinte);color:#fff}
+.d-wahl input:focus-visible+span{outline:3px solid var(--k-kupfer);outline-offset:3px}
+.d-frage{border:0;padding:0;margin:.3rem 0 1rem;min-width:0}
+.d-frage legend{padding:0;font-weight:600;font-size:.95rem;margin-bottom:.45rem}
+.d-frage legend small,.kd .kz-feld>span small{font-weight:400;color:var(--k-grau)}
+.d-felder{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.d-felder .breit{grid-column:1/-1}
+.d-felder:empty{display:none}
+.kd .kz-feld input[type=file]{padding:.7rem .8rem;border-style:dashed;font-size:1rem;cursor:pointer}
+.d-form-hinweis{color:var(--k-grau);font-size:.98rem;margin-top:.4rem}
+.d-form-fehler{color:var(--k-rot);font-weight:600;min-height:1.5em;margin-top:.6rem}
+.d-form-ende{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.5rem;margin-top:.6rem}
+.d-form-ende>span{color:var(--k-grau);font-size:.92rem;max-width:20rem}
+.d-form-ende a{text-decoration-color:var(--k-kupfer);text-underline-offset:3px}
+.d-danke{border:2px dashed #8a919c;background:#fff;padding:1.3rem 1.4rem 1.5rem;max-width:44rem;outline:0}
+.d-danke[hidden]{display:none}
+.d-danke p{margin-bottom:1.1rem;font-size:1.08rem}
+
+/* Kontakt: links Thema und Felder, rechts die Person, bei der die Nachricht ankommt */
+.d-kontakt{padding-bottom:clamp(3rem,6vw,5rem)}
+.d-kform{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"thema wer" "felder wer";gap:2.2rem clamp(2rem,5vw,5rem);align-items:start}
+.d-kform[hidden]{display:none}
+.d-kthema{grid-area:thema;border:0;padding:0;margin:0;min-width:0}
+.d-kthema legend{padding:0;font:500 1.75rem/1.2 var(--k-serif);color:var(--k-tinte);margin-bottom:1rem}
+.d-kthema .d-wahl span{min-height:3.4rem;padding:.6rem 1.3rem;font-size:1.1rem}
+.d-kfelder{grid-area:felder}
+.d-kwer{grid-area:wer;position:sticky;top:6.5rem;background:var(--k-nacht);color:#fff;overflow:hidden}
+.d-kwer [data-wer][hidden]{display:none}
+.d-kwer [data-wer]:not([hidden]){animation:kd-wer .5s cubic-bezier(.2,.7,.2,1)}
+.d-kwer figure img{width:100%;aspect-ratio:5/3.7;object-fit:cover;object-position:50% 16%}
+.d-kwer-drei{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.d-kwer-drei img{width:100%;aspect-ratio:4/5;object-fit:cover;opacity:.55}
+.d-kwer [data-wer="sek"] .d-kwer-drei img{opacity:.85}
+.d-kwer-text{padding:1.3rem 1.5rem 1.6rem}
+.d-kwer small{display:block;color:var(--k-kupfer-hell);font-size:.95rem}
+.d-kwer b{display:block;font:500 clamp(1.6rem,2.6vw,2rem)/1.15 var(--k-serif);margin-top:.2rem}
+.d-kwer .d-rolle{color:#c6ccd5;margin-top:.35rem}
+.d-kwer dl{margin-top:1.1rem;border-top:1px solid rgba(255,255,255,.2)}
+.d-kwer dl div{display:grid;grid-template-columns:7.2rem 1fr;gap:.8rem;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:.98rem}
+.d-kwer dt{color:#aeb6c1}
+.d-zwischen{font:500 clamp(2rem,4.2vw,3.3rem)/1.1 var(--k-serif);letter-spacing:-.015em;color:var(--k-tinte);margin-bottom:1.6rem}
+
+/* Formulare: links die Liste, rechts das gewählte Formular */
+.d-formulare{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:2rem clamp(2rem,5vw,4.5rem);align-items:start}
+.d-fspalte{position:sticky;top:6.5rem}
+.d-fliste{list-style:none;padding:0;border-top:1px solid var(--k-tinte)}
+.d-fliste a{display:block;padding:.85rem .8rem;border-bottom:1px solid var(--k-linie);text-decoration:none;transition:background .15s,padding .2s}
+.d-fliste b{display:block;font:500 1.22rem/1.25 var(--k-serif);color:var(--k-tinte)}
+.d-fliste span{color:var(--k-grau);font-size:.95rem}
+.d-fliste a:hover{background:#fff;padding-left:1.1rem}
+.d-fliste a[aria-current="true"]{background:var(--k-tinte)}
+.d-fliste a[aria-current="true"] b{color:#fff}
+.d-fliste a[aria-current="true"] span{color:#c6ccd5}
+.d-fmehr{margin-top:1.8rem;font-size:.98rem}
+.d-fmehr p{margin-top:1.2rem}
+.d-fmehr ul{list-style:none;padding:0;margin-top:.3rem}
+.d-fmehr li{margin:.35rem 0}
+.d-fmehr a{text-decoration-color:var(--k-kupfer);text-underline-offset:3px}
+.d-fmehr .d-fklein{color:var(--k-grau);font-size:.9rem;margin-top:.3rem}
+.d-form{background:#fff;border:1px solid var(--k-linie);padding:clamp(1.3rem,3.5vw,2.4rem);scroll-margin-top:6.5rem}
+.d-form[hidden]{display:none}
+.d-form+.d-form{margin-top:2rem}
+html.js .d-form+.d-form{margin-top:0}
+.d-form h2{font:500 clamp(1.7rem,3vw,2.3rem)/1.15 var(--k-serif);color:var(--k-tinte)}
+.d-form-einl{color:var(--k-grau);font-size:1.08rem;margin-top:.5rem;max-width:36rem}
+.d-form h3{font:600 1.05rem/1.3 var(--k-grotesk);color:var(--k-tinte);margin:1.6rem 0 .9rem;padding-top:1.2rem;border-top:1px solid var(--k-linie)}
+.d-form .d-wer-wechsel{margin-bottom:1.6rem}
+.d-form .d-danke{margin-top:1.4rem}
+html.ruhig .d-kwer [data-wer],html.ruhig .d-wer-wechsel .d-wer{animation:none}
+@media (prefers-reduced-motion:reduce){.d-kwer [data-wer]:not([hidden]),.d-wer-wechsel .d-wer:not([hidden]){animation:none}}
+
+/* Fünf Menüpunkte: auf schmalen Bildschirmen rücken sie zusammen */
+@media (min-width:901px) and (max-width:1180px){
+  .d-nav{gap:1.15rem}
+  .d-nav a{font-size:.98rem}
+  .d-nav .knopf{padding:.6em .9em;font-size:.95rem}
+  .d-wort small{display:none}
+}
+@media (max-width:900px){
+  .d-kform{grid-template-columns:1fr;grid-template-areas:"thema" "wer" "felder";gap:1.6rem}
+  .d-kwer{position:static}
+  .d-kwer figure img{aspect-ratio:16/10.5;object-position:50% 14%}
+  .d-kwer-drei img{aspect-ratio:1/1;object-position:50% 12%}
+  .d-kwer-text{padding:1.1rem 1.2rem 1.2rem}
+  .d-kwer dl div{grid-template-columns:6.6rem 1fr;padding:.5rem 0}
+  .d-kthema .d-wahl span{min-height:3.1rem;padding:.5rem 1rem;font-size:1.02rem}
+  .d-formulare{grid-template-columns:1fr}
+  .d-fspalte{position:static}
+  .d-fmehr{display:none}
+}
+@media (max-width:560px){
+  .d-felder{grid-template-columns:1fr}
+  .d-form-ende .knopf{width:100%}
+}

@@ -57,6 +57,11 @@
   $$('[data-kz-termin]').forEach(function (el) { el.textContent = dat(sprechtag(plus(heute(), +el.getAttribute('data-kz-termin')))); });
   $$('[data-kz-rueckruf]').forEach(function (el) { el.textContent = kurz(sprechtag(plus(heute(), +el.getAttribute('data-kz-rueckruf')))); });
 
+  /* Schaustück „Barrierefrei“: Der Schalter steht auf Aus. Ein Klick vergrößert nur die Probezeile daneben, nicht die ganze Seite. */
+  $$('[data-kz-schalter]').forEach(function (b) {
+    b.addEventListener('click', function () { var an = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', an ? 'true' : 'false'); b.parentNode.classList.toggle('an', an); });
+  });
+
   /* ---------- Handy-Rahmen, in dem die Beispielkanzlei läuft ----------
      Der iframe entsteht erst, wenn der Rahmen ins Bild kommt, und wird auf 390 px Handy-Breite umgerechnet. Das Bild darunter bleibt Platzhalter und Ersatz ohne JavaScript. */
   (function () {
@@ -109,15 +114,23 @@
   if (!demo) return;
   var buehne = $('[data-kz-schritt]', demo), akte = $('[data-kz-akte]', demo), leer = $('[data-kz-leer]', demo), status = $('[data-kz-status]', demo),
       akteFuss = $('[data-kz-akte-fuss]', demo), zaehler = $('[data-kz-zaehler]', demo), balken = $('[data-kz-balken]', demo), echo = $('[data-kz-echo]', demo),
-      unter = $('[data-kz-unter]', demo), betreff = $('[data-kz-betreff]', demo), seite = $('.kz-seite', demo) || demo;
+      unter = $('[data-kz-unter]', demo), betreff = $('[data-kz-betreff]', demo), seite = $('.kz-seite', demo) || demo, anEl = $('[data-kz-an]', demo);
+
+  /* Wer die Anfrage bekommt. Derselbe Stand steht in tools/seiten_kanzlei.py (KD_TEAM, KD_WER). */
+  var PERSON = {
+    p1: { n: 'Dr. Henrik Varnholt', r: 'Rechtsanwalt und Notar', b: 'person1-k' },
+    p2: { n: 'Carla Thalberg', r: 'Fachanwältin für Arbeitsrecht', b: 'person2-k' },
+    p3: { n: 'Jonas Evers', r: 'Rechtsanwalt für Familien- und Verkehrsrecht', b: 'person3-k' },
+    sek: { n: 'Sekretariat', r: 'Ordnet Ihre Anfrage zu und meldet sich', b: '' }
+  };
 
   var GEBIETE = [
-    { w: 'arbeit', t: 'Arbeit', u: 'Kündigung, Abmahnung, Aufhebungsvertrag, Lohn', dez: 'Arbeitsrecht', gegen: 'Arbeitgeber', bsp: 'Muster Logistik GmbH' },
-    { w: 'miete', t: 'Wohnung und Miete', u: 'Kündigung, Mieterhöhung, Nebenkosten, Mängel', dez: 'Mietrecht', gegen: 'Vermieter oder Hausverwaltung', bsp: 'Hausverwaltung Beispiel GmbH' },
-    { w: 'familie', t: 'Familie', u: 'Trennung, Scheidung, Unterhalt, Sorgerecht', dez: 'Familienrecht', gegen: 'andere beteiligte Person', bsp: 'M. Beispiel' },
-    { w: 'erbe', t: 'Erbe', u: 'Erbfall, Pflichtteil, Testament', dez: 'Erbrecht', gegen: 'weitere Beteiligte, zum Beispiel Miterben', bsp: 'Erbengemeinschaft Beispiel' },
-    { w: 'verkehr', t: 'Verkehr', u: 'Unfall, Bußgeldbescheid, Führerschein', dez: 'Verkehrsrecht', gegen: 'Unfallgegner oder dessen Versicherung', bsp: 'Beispiel Versicherung AG' },
-    { w: 'anderes', t: 'Etwas anderes', u: 'Oder noch unklar, wohin es gehört', dez: 'Zuordnung durch das Sekretariat', gegen: 'Gegenseite', bsp: 'Muster GmbH' }
+    { w: 'arbeit', p: 'p2', t: 'Arbeit', u: 'Kündigung, Abmahnung, Aufhebungsvertrag, Lohn', dez: 'Arbeitsrecht', gegen: 'Arbeitgeber', bsp: 'Muster Logistik GmbH' },
+    { w: 'miete', p: 'p1', t: 'Wohnung und Miete', u: 'Kündigung, Mieterhöhung, Nebenkosten, Mängel', dez: 'Mietrecht', gegen: 'Vermieter oder Hausverwaltung', bsp: 'Hausverwaltung Beispiel GmbH' },
+    { w: 'familie', p: 'p3', t: 'Familie', u: 'Trennung, Scheidung, Unterhalt, Sorgerecht', dez: 'Familienrecht', gegen: 'andere beteiligte Person', bsp: 'M. Beispiel' },
+    { w: 'erbe', p: 'p1', t: 'Erbe', u: 'Erbfall, Pflichtteil, Testament', dez: 'Erbrecht', gegen: 'weitere Beteiligte, zum Beispiel Miterben', bsp: 'Erbengemeinschaft Beispiel' },
+    { w: 'verkehr', p: 'p3', t: 'Verkehr', u: 'Unfall, Bußgeldbescheid, Führerschein', dez: 'Verkehrsrecht', gegen: 'Unfallgegner oder dessen Versicherung', bsp: 'Beispiel Versicherung AG' },
+    { w: 'anderes', p: 'sek', t: 'Etwas anderes', u: 'Oder noch unklar, wohin es gehört', dez: 'Zuordnung durch das Sekretariat', gegen: 'Gegenseite', bsp: 'Muster GmbH' }
   ];
   var ANLASS = {
     arbeit: [
@@ -165,14 +178,24 @@
   ];
 
   /* Startweg: data-kz-start am Rahmen oder ?weg=notar in der Adresse (Beispielkanzlei: Knopf „Notartermin vorbereiten“) */
-  var startWeg = demo.getAttribute('data-kz-start') || 'anwalt';
-  try { if (new URLSearchParams(location.search).get('weg') === 'notar') startWeg = 'notar'; } catch (e) {}
+  var startWeg = demo.getAttribute('data-kz-start') || 'anwalt', startA = {}, startI = 0;
+  /* Was der Link schon mitgibt, wird nicht noch einmal gefragt: ?gebiet=…, dazu ?anlass=…, oder ?weg=notar&vorgang=… */
+  try {
+    var q = new URLSearchParams(location.search), qg = q.get('gebiet'), qa = q.get('anlass'), qv = q.get('vorgang');
+    if (q.get('weg') === 'notar') startWeg = 'notar';
+    if (startWeg === 'notar') { if (qv && finde(VORGANG, qv)) { startA.vorgang = qv; startI = 1; } }
+    else if (qg && finde(GEBIETE, qg)) {
+      startA.gebiet = qg; startI = 1;
+      if (qa && ANLASS[qg] && finde(ANLASS[qg], qa)) { startA.anlass = qa; startI = 2; }
+    }
+  } catch (e) {}
   var ZIEL = demo.getAttribute('data-kz-cta') || '';
-  var z = { weg: startWeg, i: 0, a: {}, richtung: 1, fertig: false };
+  var z = { weg: startWeg, i: startI, a: startA, richtung: 1, fertig: false };
   function finde(liste, w) { for (var n = 0; n < liste.length; n++) if (liste[n].w === w) return liste[n]; return null; }
   function gebiet() { return finde(GEBIETE, z.a.gebiet); }
   function anlass() { return z.a.gebiet && ANLASS[z.a.gebiet] ? finde(ANLASS[z.a.gebiet], z.a.anlass) : null; }
   function vorgang() { return finde(VORGANG, z.a.vorgang); }
+  function person() { if (z.weg === 'notar') return PERSON.p1; var g = gebiet(); return g ? PERSON[g.p] : null; }
 
   /* ---------- Schritte: Die Liste hängt von den bisherigen Antworten ab ---------- */
   function schritte() {
@@ -299,7 +322,7 @@
     function zeile(k, wert, zusatz, marke) { r.push({ k: k, v: wert, z: zusatz || '', m: marke || '' }); }
     if (z.weg === 'anwalt') {
       g = gebiet(); an = anlass(); f = frist();
-      if (g) zeile('Dezernat', g.dez, g.w === 'anderes' ? '' : 'automatisch zugeordnet');
+      if (g) zeile('Dezernat', g.dez, g.w === 'anderes' ? '' : 'automatisch zugeordnet · ' + PERSON[g.p].n);
       if (an) zeile('Anlass', an.k || an.t);
       if (a.weiche === 'anwalt') zeile('Hinweis', 'erst anwaltliche Beratung gewünscht', 'Beurkundung später im Notariat');
       if (f && f.spec) {
@@ -370,6 +393,21 @@
       echo.textContent = letzte && !z.fertig ? 'In der E-Mail an die Kanzlei: ' + letzte.k + ' · ' + letzte.v + (letzte.m ? ' (' + letzte.m + ')' : '') : '';
       echo.classList.remove('neu'); void echo.offsetWidth; if (letzte) echo.classList.add('neu');
     }
+  }
+
+  /* ---------- Ansprechperson über dem Ablauf: Foto, Name, Rolle ---------- */
+  var anStand = null;
+  function zeichnePerson() {
+    if (!anEl) return;
+    var p = person(), g = gebiet(), sig = p ? z.weg + '|' + p.n + '|' + (g ? g.w : '') : '';
+    if (sig === anStand) return;
+    anStand = sig;
+    if (!p) { anEl.hidden = true; anEl.innerHTML = ''; return; }
+    var zeile = z.weg === 'notar' ? 'Ihren Termin im Notariat führt' : p === PERSON.sek ? 'Ihre Anfrage geht zuerst an' : 'Ihre Anfrage im ' + g.dez + ' geht an';
+    anEl.innerHTML = (p.b ? '<img src="/kanzlei/demo/img/' + p.b + '.webp" alt="" width="200" height="250">' : '<span class="kz-an-vt" aria-hidden="true">VT</span>')
+      + '<p><small>' + esc(zeile) + '</small><b>' + esc(p.n) + '</b><span>' + esc(p.r) + '</span></p>';
+    anEl.hidden = false;
+    anEl.classList.remove('neu'); void anEl.offsetWidth; anEl.classList.add('neu');
   }
 
   /* ---------- Schritte zeichnen ---------- */
@@ -479,7 +517,7 @@
       zeichneSchritt();
       buehne.classList.remove('raus', 'rein-vor', 'rein-zurueck'); void buehne.offsetWidth;
       if (!still() && !ersterLauf) buehne.classList.add(z.richtung < 0 ? 'rein-zurueck' : 'rein-vor');
-      zeichneEingang();
+      zeichneEingang(); zeichnePerson();
       if (fokus) {
         var kopfEl = $('#kz-frage', buehne); if (kopfEl) kopfEl.focus({ preventScroll: true });
         var r = seite.getBoundingClientRect();
@@ -506,7 +544,7 @@
     if (b.hasAttribute('data-wahl')) {
       setze(schritt.id, b.getAttribute('data-wahl'));
       $$('.kz-opt', buehne).forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-      zeichneEingang(); setTimeout(vor, still() ? 0 : 220); return;
+      zeichneEingang(); zeichnePerson(); setTimeout(vor, still() ? 0 : 220); return;
     }
     if (b.hasAttribute('data-weiche')) {
       if (b.getAttribute('data-weiche') === 'notar') { z = { weg: 'notar', i: 1, a: { vorgang: 'testament' }, richtung: 1, fertig: false }; alteZeilen = {}; zeichne(true); }

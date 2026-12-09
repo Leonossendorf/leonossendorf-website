@@ -105,9 +105,16 @@ html.js:not(.ruhig) .kz-reihen li.ein.da .kz-stueck{transform:none;opacity:1}
 .kz-s-liste span{display:flex;gap:.7rem;align-items:center}
 .kz-s-liste span::before{content:"";width:1.15rem;height:1.15rem;border:1.5px solid var(--ink);border-radius:3px;flex:none}
 .kz-s-liste span.ja::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/85% no-repeat}
-.kz-s-schalter{display:flex;justify-content:space-between;align-items:center;font-weight:600}
-.kz-s-schalter i{width:3rem;height:1.7rem;border-radius:1rem;background:var(--ink);position:relative;flex:none}
-.kz-s-schalter i::after{content:"";position:absolute;right:.2rem;top:.2rem;width:1.3rem;height:1.3rem;border-radius:50%;background:#fff}
+/* Schalter „Große Schrift“: steht auf Aus, lässt sich anklicken und vergrößert dann nur die Zeile daneben */
+.kz-s-schalter{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-weight:600;min-height:3.4rem}
+.kz-s-schalter span{transition:font-size .3s cubic-bezier(.2,.7,.2,1)}
+.kz-s-schalter.an span{font-size:1.5rem}
+.kz-s-schalter button{border:0;background:none;padding:.55rem 0 .55rem .6rem;cursor:pointer;flex:none}
+.kz-s-schalter i{display:block;width:3rem;height:1.7rem;border-radius:1rem;background:#7b838f;position:relative;transition:background .2s}
+.kz-s-schalter i::after{content:"";position:absolute;left:.2rem;top:.2rem;width:1.3rem;height:1.3rem;border-radius:50%;background:#fff;transition:transform .2s}
+.kz-s-schalter button[aria-checked="true"] i{background:var(--ink)}
+.kz-s-schalter button[aria-checked="true"] i::after{transform:translateX(1.3rem)}
+html.ruhig .kz-s-schalter span,html.ruhig .kz-s-schalter i,html.ruhig .kz-s-schalter i::after{transition:none}
 
 /* ---------- Klick-Demo ---------- */
 .kz-probe{background:var(--soft)}

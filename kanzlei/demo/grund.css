@@ -11,7 +11,7 @@
   --k-serif:"Literata",Georgia,"Times New Roman",serif;--k-grotesk:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   font-family:var(--k-grotesk);color:var(--k-text);font-size:1.0625rem;line-height:1.55;letter-spacing:0}
 .kd *,.kd *::before,.kd *::after{box-sizing:border-box}
-.kd button,.kd input{font:inherit;color:inherit}
+.kd button,.kd input,.kd textarea,.kd select{font:inherit;color:inherit}
 .kd :focus-visible{outline:3px solid var(--k-kupfer);outline-offset:3px}
 
 /* Knöpfe der Kanzlei: klar, kantig, groß */
@@ -30,6 +30,16 @@
 .kd .knopf:hover .pfeil{transform:translateX(4px)}
 
 /* ---------- Der Ablauf ---------- */
+/* Ansprechperson über dem Ablauf: erscheint, sobald das Rechtsgebiet feststeht */
+.kd .kz-an{display:flex;align-items:center;gap:1rem;padding:.75rem clamp(1.2rem,3.2vw,2.2rem);background:var(--k-nacht);color:#fff}
+.kd .kz-an[hidden]{display:none}
+.kd .kz-an img{width:3.3rem;height:4.1rem;object-fit:cover;flex:none}
+.kd .kz-an-vt{display:grid;place-items:center;width:3.3rem;height:4.1rem;border:1.5px solid rgba(255,255,255,.7);font:600 1.05rem/1 var(--k-serif);flex:none}
+.kd .kz-an p{margin:0;display:grid;gap:.05rem;min-width:0}
+.kd .kz-an small{color:var(--k-kupfer-hell);font-size:.86rem}
+.kd .kz-an b{font:500 1.25rem/1.2 var(--k-serif)}
+.kd .kz-an span{font-size:.9rem;color:#c6ccd5}
+.kd .kz-an.neu{animation:kz-vor .4s cubic-bezier(.2,.7,.2,1)}
 .kd .kz-wege{display:flex;gap:0;border-bottom:1px solid var(--k-linie);background:var(--k-papier)}
 .kd .kz-wege button{flex:1;border:0;border-bottom:3px solid transparent;background:none;padding:.95rem 1rem .8rem;font:600 1rem/1.2 var(--k-grotesk);color:var(--k-grau);cursor:pointer;text-align:center}
 .kd .kz-wege button[aria-pressed="true"]{color:var(--k-tinte);border-bottom-color:var(--k-kupfer);background:var(--k-weiss)}
@@ -67,8 +77,9 @@
 .kd .kz-feld{display:block;margin:.2rem 0 .6rem}
 .kd .kz-feld>span{display:block;font-weight:600;font-size:.95rem;margin-bottom:.3rem}
 .kd .kz-feld>span small{font-weight:400;color:var(--k-grau)}
-.kd .kz-feld input{width:100%;min-height:3rem;padding:.6rem .8rem;border:1px solid #9aa1ab;border-radius:3px;background:#fff;font-size:1.05rem}
-.kd .kz-feld input:focus{border-color:var(--k-tinte)}
+.kd .kz-feld input,.kd .kz-feld textarea{width:100%;min-height:3rem;padding:.6rem .8rem;border:1px solid #7b838f;border-radius:3px;background:#fff;font-size:1.05rem}
+.kd .kz-feld textarea{display:block;resize:vertical;line-height:1.5}
+.kd .kz-feld input:focus,.kd .kz-feld textarea:focus{border-color:var(--k-tinte)}
 .kd .kz-feld-datum{max-width:16rem}
 .kd .kz-felder{display:grid;grid-template-columns:1fr 1fr;gap:0 .8rem;margin-top:1.3rem}
 .kd .kz-feld-breit{grid-column:1/-1}
@@ -149,7 +160,7 @@
 .kz-post .kz-akte-fuss{margin:0;padding:.8rem 1.1rem;background:#e3f1ea;color:#17593d;font-size:.92rem;font-weight:600}
 
 html.ruhig .kd .kz-balken i,html.ruhig .kd .kz-schritt,html.ruhig .kd .knopf,html.ruhig .kd .kz-opt{transition:none}
-html.ruhig .kd .kz-schritt,html.ruhig .kd .kz-gebucht,html.ruhig .kd .kz-echo.neu,html.ruhig .kz-post .kz-az.neu,html.ruhig .kd .kz-kal-kopf i,html.ruhig .kd [data-frist-kasten].neu .kz-frist{animation:none}
+html.ruhig .kd .kz-an.neu,html.ruhig .kd .kz-schritt,html.ruhig .kd .kz-gebucht,html.ruhig .kd .kz-echo.neu,html.ruhig .kz-post .kz-az.neu,html.ruhig .kd .kz-kal-kopf i,html.ruhig .kd [data-frist-kasten].neu .kz-frist{animation:none}
 @media (prefers-reduced-motion:reduce){.kd .kz-kal-kopf i{animation:none}}
 @media (max-width:560px){
   .kd .kz-felder{grid-template-columns:1fr}
