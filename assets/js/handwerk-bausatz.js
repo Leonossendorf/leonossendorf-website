@@ -71,7 +71,7 @@
         b: { frage: 'Wie breit soll die Gaube werden?', zoll: { name: 'Breite', min: 1.5, max: 6, schritt: 0.05, wert: 3, einheit: 'm', nachkomma: 2 },
           vorschlag: 'Dann passen zwei Fenster nebeneinander hinein.', zahl: 'm breit', zeile: 'Breite' },
         t: { frage: 'Wie steil ist dein Dach heute?', zoll: { name: 'Dachneigung', min: 30, max: 60, schritt: 1, wert: 45, einheit: '°', nachkomma: 0 },
-          hinweis: 'Das steht meist in den Bauplänen. Sonst misst der Betrieb beim Termin vor Ort nach.', zahl: '° Dachneigung', zeile: 'Dachneigung heute' },
+          zahl: '° Dachneigung', zeile: 'Dachneigung heute' },
         h: { frage: 'Wie hoch soll die Front werden?', zoll: { name: 'Höhe', min: 1, max: 2, schritt: 0.05, wert: 1.4, einheit: 'm', nachkomma: 2 },
           vorschlag: 'Hoch genug für ein Fenster, durch das du stehend hinaussiehst.', zahl: 'm Front', zeile: 'Höhe der Front' }
       },
@@ -291,14 +291,14 @@
 
     /* ---------- Fragen ---------- */
     function massFrage(key) {
-      var q = A().fragen[key], f = { id: key, art: 'mass', frage: q.frage, zoll: kopie(q.zoll), gruppe: dz ? 'Maße' : undefined };
+      var q = A().fragen[key], f = { id: key, art: 'mass', frage: q.frage, zoll: kopie(q.zoll) };
       if (q.vorschlag) f.vorschlag = q.vorschlag; else f.hinweis = q.hinweis;
       return f;
     }
     var fragen = [massFrage('b'), massFrage('t'), massFrage('h')];
-    if (!dz) fragen.push({ id: 'dach', art: 'wahl', frage: 'Womit soll das Dach gedeckt werden?', optionen: DACH, vorschlag: 'trapez', begruendung: DACH_GRUND });
+    if (!dz) fragen.push({ id: 'dach', art: 'wahl', frage: 'Womit soll das Dach gedeckt werden?', kurz: 'Dach', optionen: DACH, vorschlag: 'trapez', begruendung: DACH_GRUND });
     if (dz) fragen.unshift({
-      id: 'art', art: 'wahl', frage: 'Was soll es werden?',
+      id: 'art', art: 'wahl', frage: 'Was soll es werden?', kurz: 'Bauart',
       optionen: DZ_ARTEN.map(function (a) { return { wert: a, text: ART[a].text, info: ART[a].info, bild: ART[a].bild }; }),
       vorschlag: 'terrassendach', begruendung: 'Mit drei Maßen fertig geplant, und an der Hauswand sofort ein trockener Platz draußen.'
     });
@@ -407,17 +407,18 @@
       var woerter = namen.length ? '<details class="hw-alle"><summary>Was die Teile sind</summary><dl class="hw-zeilen">' +
         namen.map(function (n) { return '<div><dt>' + HW.esc(n) + '</dt><dd>' + HW.esc(WORT[n]) + '</dd></div>'; }).join('') + '</dl></details>' : '';
       var masz = ['b', 't', 'h'].map(function (key) { return '<div><dt>' + HW.esc(A().fragen[key].zeile) + '</dt><dd>' + wert(key) + '</dd></div>'; }).join('');
-      var hinweise = (m.hinweise || []).map(function (h) { return '<p class="hw-hinweis">' + HW.esc(h) + '</p>'; }).join('');
+      var hinweise = (m.hinweise || []).map(function (h) { return '<p class="hw-hinweis">' + HW.esc(h) + '</p>'; }).join('');   // steht hinter „Mehr dazu“
       var vorn =
         '<div><p class="hw-zettel-marke">Dein Ergebnis</p><h3>' + HW.esc(tt) + '</h3></div>' +
         '<div class="hw-zettel-zeichnung">' + zeichnung() + '</div>' +
         '<dl class="hw-zeilen">' + masz +
         (art === 'carport' ? '<div><dt>Dach</dt><dd>' + HW.esc(dachName(z.dach)) + '</dd></div>' : (A().dach ? '<div><dt>Dach</dt><dd>' + HW.esc(A().dach) + '</dd></div>' : '')) +
         '<div><dt>Holz</dt><dd>' + k.teile + ' Teile, ' + HW.zahlText(k.lfm, 1) + NB + 'm, ' + HW.zahlText(k.m3, 2) + NB + 'm³</dd></div></dl>' +
-        liste + woerter + hinweise +
+        liste + woerter +
         '<p class="hw-preis"><span class="hw-preis-name">Beispielpreis, alles aus einer Hand, netto</span><span class="hw-preis-wert">' + HW.euro(p.rund) + '</span></p>' +
         '<details class="hw-alle hw-st-bausatz-posten" open><summary>Was im Preis steckt</summary>' + postenHTML(p) + '</details>' +
-        '<p class="hw-hinweis">Beispielpreise mit frei gewählten Sätzen. Dein Betrieb hinterlegt die eigenen. Holzstärken sind Beispiele, die Statik rechnet der Betrieb.</p>';
+        '<details class="hw-alle"><summary>Mehr dazu</summary>' + hinweise +
+        '<p class="hw-hinweis">Beispielpreise mit frei gewählten Sätzen. Dein Betrieb hinterlegt die eigenen. Holzstärken sind Beispiele, die Statik rechnet der Betrieb.</p></details>';
       var clip = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5 10a1.8 1.8 0 0 0 2.5 2.5l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.6 4.6 0 0 0 6.5 6.5L14 10"/></svg>';
       var hinten =
         '<dl class="hw-zeilen"><div><dt>Von</dt><dd>' + (dz ? 'Petra Beispiel, 49479 Ibbenbüren' : 'Ben Beispiel, 48477 Hörstel') + '</dd></div><div><dt>Wunsch</dt><dd>' + HW.esc(tt) + '</dd></div>' + masz +

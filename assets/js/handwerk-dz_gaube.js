@@ -1,6 +1,7 @@
-/* handwerk-dz_gaube.js: Gauben-Planer in Schritt 4 der Unterseite Dachdecker und Zimmerer (Helfer C, 09.12.2026).
-   Wird über data-hw-braucht="… dz_gaube" an der Station dz_dachfenster geladen und stellt HW.dzGaube(wurzel) bereit.
-   Die Station öffnet den Planer, wenn bei „Was hast du vor?“ die dritte Option „Dachgaube bauen“ gewählt ist.
+/* handwerk-dz_gaube.js: Teil „Gaube“ des Dach-Planers (Unterseite Dachdecker und Zimmerer). Helfer C 09.12., D3 10.12.2026.
+   Seit D3 ein eigener Reiter (Station 'dz_gaube' im Dach-Planer), kein Planer im Dachfenster-Planer mehr. Leon 10.12.: „Man klickt auf
+   Fenster-Planer, klickt auf Dachgaube, und auf einmal springt die Kamera … weg.“ Beim Öffnen fährt die Kamera ruhig zur Gaube
+   (handwerk-dz_weg.js, Blickrichtung heim unten). Stellt weiter HW.dzGaube(wurzel) bereit.
    Fünf Fragen untereinander, sofort startklar (HW.fuehrung auf dem Gauben-Block, P2 10.12.): Form (Schlepp-, Satteldach-, Flachdachgaube), Breite (Zollstock),
    Lage auf dem Dach, Fenster, Verkleidung. Jede Frage hat genau einen Vorschlag mit positiver Begründung.
    3D (neu 09.12., N1): Haus aus handwerk-dz_haus.js (Schauraum-Niveau, mit Dachfenstern hinten), Gaube mit Wangen, Front, Fenstern mit Flügeln,
@@ -201,24 +202,25 @@
       HW.dzHaus.laden(b, m, { kamera: { richtung: [-0.55, -1, 0.5] } }); farben(b);
     });
     function neu() { m = modell(haus, g); buehne.tu(function (b) { HW.dzHaus.laden(b, m); farben(b); }); }
-    function zahlFrage() { zahl.zeige('ab ' + HW.zahlText(preis(g, m).von, 0), '€ Richtpreis, netto'); }   // große Zahl: immer der Richtpreis (P2, 10.12.)
+    function zahlFrage() { var p = preis(g, m); zahl.zeige(p.von, 'bis ' + HW.zahlText(p.bis, 0) + ' € Richtpreis, netto', 0); }   // große Zahl: immer der Richtpreis (P2, 10.12.)
     function maxBreite() { return Math.max(2, Math.min(4.5, Math.floor((haus.laenge - 2.4) * 10) / 10)); }
 
     var ctl = HW.fuehrung(wurzel, {
+      satz: false,
       fragen: [
-        { id: 'form', art: 'wahl', frage: 'Welche Gaube soll es werden?', optionen: FORMEN, vorschlag: 'schlepp',
+        { id: 'form', art: 'wahl', kurz: 'Form', frage: 'Welche Gaube soll es werden?', optionen: FORMEN, vorschlag: 'schlepp',
           begruendung: 'Bringt mit wenig Aufwand die meiste Stehhöhe und viel Licht unters Dach.' },
-        { id: 'breite', art: 'mass', frage: 'Wie breit soll die Gaube werden?',
+        { id: 'breite', art: 'mass', kurz: 'Breite', frage: 'Wie breit soll die Gaube werden?',
           zoll: { name: 'Breite', min: 1.5, max: maxBreite(), schritt: 0.05, wert: 2.5, einheit: 'm', nachkomma: 2, knopf: 0.1 },
           vorschlag: 'Platz für ein breites Doppelfenster, und das Dach behält seine ruhige Fläche.' },
-        { id: 'lage', art: 'wahl', frage: 'Wo soll sie auf dem Dach sitzen?', optionen: LAGEN, vorschlag: 'mitte',
+        { id: 'lage', art: 'wahl', kurz: 'Lage', frage: 'Wo soll sie auf dem Dach sitzen?', optionen: LAGEN, vorschlag: 'mitte',
           begruendung: 'Mittig wirkt das Haus von der Straße aus ruhig und ausgewogen.' },
-        { id: 'fenster', art: 'wahl', frage: 'Welche Fenster soll die Gaube bekommen?', optionen: FENSTER, vorschlag: 'zwei',
+        { id: 'fenster', art: 'wahl', kurz: 'Fenster', frage: 'Welche Fenster soll die Gaube bekommen?', optionen: FENSTER, vorschlag: 'zwei',
           begruendung: 'Viel Licht, und jeder Flügel lässt sich leicht öffnen und putzen.' },
-        { id: 'verkleidung', art: 'wahl', frage: 'Womit soll die Gaube verkleidet werden?', optionen: VERKLEIDUNG, vorschlag: 'schiefer',
+        { id: 'verkleidung', art: 'wahl', kurz: 'Verkleidung', frage: 'Womit soll die Gaube verkleidet werden?', optionen: VERKLEIDUNG, vorschlag: 'schiefer',
           begruendung: 'Hält Jahrzehnte ohne Anstrich und passt zu fast jedem Ziegel.' }
       ],
-      beiStart: function (a) { for (var x in a) g[x] = a[x]; neu(); zahl.zeige('ab ' + HW.zahlText(preis(g, m).von, 0), '€ Richtpreis, netto'); },
+      beiStart: function (a) { for (var x in a) g[x] = a[x]; neu(); zahlFrage(); },
       beiFrage: function (id) { zahlFrage(id); },
       beiAntwort: function (id, wert, a, info) {
         var anders = g[id] !== wert; g[id] = wert;
@@ -283,4 +285,11 @@
     };
   };
   HW.dzGaube.modell = modell;
+
+  /* Reiter „Gaube“ im Dach-Planer */
+  if (typeof HW.station === 'function') HW.station('dz_gaube', function (el) {
+    var g = HW.dzGaube(el, { station: el });
+    g.start();
+    if (HW.dzTeil) HW.dzTeil('dz_gaube', { buehne: g.buehne, heim: { richtung: [-0.42, -1, 0.42] } });
+  });
 })();

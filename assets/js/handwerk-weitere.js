@@ -64,7 +64,7 @@
     de: {
       gruppe: 'Sprache dieses Abschnitts',
       titel: 'Für größere Betriebe und Industrie.',
-      satz: 'Anfragen landen direkt in dem Programm, mit dem du Kunden und Aufträge verwaltest (CRM oder ERP). Auf Wunsch spricht deine Website mehrere Sprachen. Der Schalter oben übersetzt diesen ganzen Abschnitt.',
+      satz: 'Anfragen landen direkt in dem Programm, mit dem du Kunden und Aufträge verwaltest (CRM oder ERP). Auf Wunsch spricht deine Website mehrere Sprachen.',
       knopf: 'Darüber sprechen',
       eingang: 'So kommt eine Anfrage in deinem Programm an', status: 'Neuer Vorgang angelegt',
       k1: 'Firma', w1: 'Muster Maschinenbau GmbH', k2: 'Ansprechpartnerin', k3: 'Anliegen', w3: '12 Fenster im Bürotrakt tauschen',
@@ -74,7 +74,7 @@
     en: {
       gruppe: 'Language of this section',
       titel: 'For larger companies and industry.',
-      satz: 'Enquiries go straight into the software you use to manage customers and orders (CRM or ERP). If you like, your website can speak several languages. The switch above translates this whole section.',
+      satz: 'Enquiries go straight into the software you use to manage customers and orders (CRM or ERP). If you like, your website can speak several languages.',
       knopf: 'Let’s talk about it',
       eingang: 'How an enquiry arrives in your software', status: 'New case created',
       k1: 'Company', w1: 'Muster Maschinenbau GmbH', k2: 'Contact person', k3: 'Request', w3: 'Replace 12 windows in the office wing',
@@ -84,7 +84,7 @@
     nl: {
       gruppe: 'Taal van dit onderdeel',
       titel: 'Voor grotere bedrijven en de industrie.',
-      satz: 'Aanvragen komen meteen terecht in het programma waarmee je klanten en opdrachten beheert (CRM of ERP). Als je wilt, spreekt je website meerdere talen. De schakelaar hierboven vertaalt dit hele onderdeel.',
+      satz: 'Aanvragen komen meteen terecht in het programma waarmee je klanten en opdrachten beheert (CRM of ERP). Als je wilt, spreekt je website meerdere talen.',
       knopf: 'Laten we erover praten',
       eingang: 'Zo komt een aanvraag binnen in je programma', status: 'Nieuw dossier aangemaakt',
       k1: 'Bedrijf', w1: 'Muster Maschinenbau GmbH', k2: 'Contactpersoon', k3: 'Verzoek', w3: '12 ramen in de kantoorvleugel vervangen',
@@ -126,9 +126,9 @@
         t.tag = +k.getAttribute('data-hw-wt-tag'); if (t.zeit != null && belegt(t.tag, t.zeit)) t.zeit = null;
         Array.prototype.forEach.call(tagBox.children, function (x) { x.setAttribute('aria-pressed', String(x === k)); });
         zeiten(); terminAntwort.removeAttribute('data-hw-wt-stand');
-        terminAntwort.textContent = t.zeit == null ? 'Jetzt eine Uhrzeit.' : 'Bereit zum Buchen.';
+        terminAntwort.textContent = '';
       } else if (z && !z.disabled) {
-        t.zeit = +z.getAttribute('data-hw-wt-zeit'); zeiten(); terminAntwort.removeAttribute('data-hw-wt-stand'); terminAntwort.textContent = 'Bereit zum Buchen.';
+        t.zeit = +z.getAttribute('data-hw-wt-zeit'); zeiten(); terminAntwort.removeAttribute('data-hw-wt-stand'); terminAntwort.textContent = '';
         var neu = zeitBox.querySelector('[data-hw-wt-zeit="' + t.zeit + '"]'); if (neu) neu.focus({ preventScroll: true });
       } else if (e.target.closest('[data-hw-wt-buchen]') && t.tag != null && t.zeit != null) {
         var d = tage[t.tag];

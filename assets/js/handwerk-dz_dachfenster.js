@@ -1,5 +1,7 @@
-/* handwerk-dz_dachfenster.js: Schritt 4 der Unterseite Dachdecker und Zimmerer, „Dachfenster oder Gaube, Frage für Frage.“
-   09.12. (Helfer C): dritte Option „Dachgaube bauen“ öffnet den Gauben-Planer (handwerk-dz_gaube.js) an derselben Stelle.
+/* handwerk-dz_dachfenster.js: Teil „Dachfenster“ des Dach-Planers (Unterseite Dachdecker und Zimmerer).
+   D3 10.12.: Die Gaube ist ein eigener Reiter direkt daneben (handwerk-dz_gaube.js). Leon: „Man klickt auf Fenster-Planer, klickt auf
+   Dachgaube, und auf einmal springt die Kamera … weg.“ Darum öffnet hier nichts mehr einen Planer im Planer und die Seite springt nicht;
+   wo eine Gaube besser passt, führt ein Knopf auf den Reiter „Gaube“ (HW.dzPlaner.zeige).
    Grundlage: ein Dachfenster-Planer aus einem Kundenprojekt (mit Erlaubnis übernommen und umgebaut):
    Typenschild-Erkennung, Einbauhöhen, Vorschlag aus Raumgröße und Dach. Neu: Du-Form, Rahmen der Seite (HW.fuehrung, HW.zahl),
    Werkzeichnung als SVG in der Bühne (ohne three.js; Schnitt mit Schraffuren, Linienstärken wie im Bauplan, Maße blau),
@@ -596,7 +598,7 @@
       if (jetzt === 'dazu') { var n = Object.keys(z.extras).filter(function (x) { return z.extras[x]; }).length; return n ? zahl.zeige(n, n === 1 ? 'Zubehörteil gewählt' : 'Zubehörteile gewählt') : zahl.leer(); }
       if (!jetzt || jetzt === 'zettel') {
         var p = preis();
-        return p ? zahl.zeige('ab ' + HW.zahlText(p.von, 0), '€ Richtpreis, netto') : zahl.leer();
+        return p ? zahl.zeige(p.von, 'bis ' + HW.zahlText(p.bis, 0) + ' € Richtpreis, netto', 0) : zahl.leer();
       }
     }
 
@@ -683,10 +685,10 @@
       var tipp = [];
       if (l.hu > 1.35) tipp.push('Für Ausblick im Sitzen passt hier eine Gaube besser, also ein kleiner Dachaufbau mit senkrechtem Fenster.');
       if (neigung() < 30 || neigung() > 50) tipp.push('Bei dieser Dachneigung misst der Betrieb die Höhen genau nach.');
-      var woher = ['Die Dachneigung kommt aus Schritt 1: ' + HW.zahlText(neigung(), 0) + '°.',
+      var woher = ['Die Dachneigung ist die deines Hauses oben: ' + HW.zahlText(neigung(), 0) + '°.',
         'Höhe im Raum: Als Faustregel endet ein Dachfenster oben bei etwa 2,00 m und beginnt unten bei etwa 90 cm. So steht es in Einbauhilfen der Hersteller.'];
       if (g[1] >= WECHSEL_AB) woher.push('Ab etwa ' + WECHSEL_AB + ' cm Breite muss meist ein Sparren ausgewechselt werden: Ein Dachbalken wird ausgeschnitten und oben und unten mit Querbalken abgefangen (Faustregel). Das ist im Richtpreis schon drin.');
-      return { saetze: w, tipps: tipp, woher: woher };
+      return { saetze: w, tipps: tipp, woher: woher, gaube: l.hu > 1.35 };
     }
     function baueVorschlag(feld, setze) {
       function inhalt() {
@@ -695,6 +697,7 @@
           (z.anzahl > 1 ? z.anzahl + ' Fenster, je ' : '1 Fenster, ') + g[1] + ' × ' + g[2] + NB + 'cm</p>' +
           satz(esc(v.saetze.join(' '))) +
           (v.tipps.length ? '<p class="hw-df-tipp">' + esc(v.tipps.join(' ')) + '</p>' : '') +
+          (v.gaube ? '<p class="hw-df-zur-gaube"><button type="button" class="hw-knopf" data-hw-zur-gaube>Gaube planen <span aria-hidden="true">→</span></button></p>' : '') +
           '<details class="hw-alle hw-df-woher"><summary>Woher kommen die Zahlen?</summary>' + v.woher.map(function (t) { return '<p class="hw-df-tipp">' + esc(t) + '</p>'; }).join('') +
           '<p class="hw-df-tipp">Fensterfläche: Als Richtwert nimmt der Planer ein Achtel der Raumfläche. So nennt es die Bauordnung NRW für Aufenthaltsräume, beim Umbau gibt es dort Ausnahmen (<a href="' + BAUO + '" target="_blank" rel="noopener">§ 46 BauO NRW<span class="hw-nurvorlesen"> (öffnet in neuem Tab)</span></a>). Ob es bei dir genau passt, prüft der Betrieb vor Ort.</p></details>';
       }
@@ -749,7 +752,7 @@
       if (neu) {
         zeilen.push(['Im Raum', 'unten ' + HW.meter(l.hu) + ', oben ' + HW.meter(l.ho)]);
         zeilen.push(['Raum', z.raum + ' m², Wand ' + finde(WAENDE, z.knie).klein]);
-        zeilen.push(['Dach', HW.zahlText(neigung(), 0) + '° aus Schritt 1']);
+        zeilen.push(['Dach', HW.zahlText(neigung(), 0) + '° Neigung']);
       } else {
         if (z.code) zeilen.push(['Typenschild', z.code + (z.zeit ? ', gebaut ' + z.zeit : '')]);
         if (z.ersatz) zeilen.push(['Ersatz', z.ersatz]);
@@ -784,31 +787,31 @@
 
     /* ---------- Führung (P2, 10.12.): alle Fragen untereinander; je nach Vorhaben stehen andere Fragen da ---------- */
     var VORHABEN = [{ wert: 'austausch', text: 'Altes Fenster austauschen', info: 'Mit dem Code vom Typenschild.', bild: ZB.dachschnitt('austausch') },
-      { wert: 'neu', text: 'Neues Fenster einbauen', info: 'Größe und Höhe passend zum Raum.', bild: ZB.dachschnitt('neu') },
-      { wert: 'gaube', text: 'Dachgaube bauen', info: 'Öffnet den Gauben-Planer an dieser Stelle.', bild: ZB.dachschnitt('gaube') }];
+      { wert: 'neu', text: 'Neues Fenster einbauen', info: 'Größe und Höhe passend zum Raum.', bild: ZB.dachschnitt('neu') }];
     function istAus(a) { return a.vorhaben === 'austausch'; }
     function istNeu(a) { return a.vorhaben === 'neu'; }
     var FRAGEN = [
-      { id: 'vorhaben', gruppe: 'Vorhaben', art: 'wahl', frage: 'Was hast du vor?', optionen: VORHABEN, start: 'neu' },
-      { id: 'schild', gruppe: 'Größe', art: 'frei', frage: 'Was steht auf dem Typenschild?', sichtbar: istAus, baue: function (feld, w, setze) { baueSchild(feld, setze); } },
-      { id: 'anzahl', gruppe: 'Größe', art: 'wahl', zwei: true, frage: 'Wie viele Fenster sollen getauscht werden?', sichtbar: istAus, start: 1,
+      { id: 'vorhaben', art: 'wahl', kurz: 'Vorhaben', anzeige: function (w) { return w === 'austausch' ? 'Austausch' : 'Neues Fenster'; }, frage: 'Was hast du vor?', optionen: VORHABEN, start: 'neu' },
+      { id: 'schild', art: 'frei', kurz: 'Typenschild', anzeige: function () { return z.code || 'Größe wählen'; }, frage: 'Was steht auf dem Typenschild?', sichtbar: istAus, baue: function (feld, w, setze) { baueSchild(feld, setze); } },
+      { id: 'anzahl', art: 'wahl', zwei: true, kurz: 'Anzahl', frage: 'Wie viele Fenster sollen getauscht werden?', sichtbar: istAus, start: 1,
         optionen: [1, 2, 3, 4].map(function (n) { return { wert: n, text: n === 1 ? '1 Fenster' : n + ' Fenster' }; }),
         hinweis: 'Alle in derselben Größe. Haben sie verschiedene Größen, schreib es in die Anfrage.' },
-      { id: 'deckung', gruppe: 'Größe', art: 'wahl', frage: 'Womit ist dein Dach gedeckt?', sichtbar: istAus, optionen: DECKUNG, start: 'pfannen',
+      { id: 'deckung', art: 'wahl', kurz: 'Deckung', frage: 'Womit ist dein Dach gedeckt?', sichtbar: istAus, optionen: DECKUNG, start: 'pfannen',
         info: 'Davon hängt ab, mit welchem Blechrahmen das Fenster dicht ans Dach kommt.' },
-      { id: 'raum', gruppe: 'Größe', art: 'mass', frage: 'Wie groß ist der Raum?', sichtbar: istNeu,
+      { id: 'raum', art: 'mass', kurz: 'Raum', frage: 'Wie groß ist der Raum?', sichtbar: istNeu,
         zoll: { name: 'Raumgröße', min: 6, max: 40, schritt: 1, wert: 16, einheit: 'm²', nachkomma: 0, knopf: 1, teilung: 1 },
         hinweis: 'Ein Kinderzimmer hat oft 12 bis 16 m², ein Wohnraum 20 bis 30 m².' },
-      { id: 'wand', gruppe: 'Größe', art: 'wahl', frage: 'Wie hoch ist die gerade Wand unter der Schräge?', sichtbar: istNeu, optionen: WAENDE, start: 0.3,
+      { id: 'wand', art: 'wahl', kurz: 'Wand unter der Schräge', frage: 'Wie hoch ist die gerade Wand unter der Schräge?', sichtbar: istNeu, optionen: WAENDE, start: 0.3,
         info: 'Tiefer als diese Wand kann das Fenster nicht beginnen.' },
-      { id: 'vorschlag', gruppe: 'Größe', art: 'frei', frage: 'Welche Größe, wie viele?', sichtbar: istNeu, baue: function (feld, w, setze) { baueVorschlag(feld, setze); } },
-      { id: 'oeffnen', gruppe: 'Ausstattung', art: 'wahl', frage: 'Wie soll es aufgehen?', sichtbar: function (a) { return a.vorhaben !== 'gaube'; }, optionen: OEFFNEN.slice(1), vorschlag: 'oben', begruendung: '' },
-      { id: 'dazu', gruppe: 'Ausstattung', art: 'mehr', frage: 'Was darf dazu?', sichtbar: function (a) { return a.vorhaben !== 'gaube'; }, optionen: EXTRAS, start: [],
+      { id: 'vorschlag', art: 'frei', kurz: 'Größe', anzeige: function () { var g = gr(z.groesse); return (z.anzahl > 1 ? z.anzahl + ' × ' : '') + g[1] + ' × ' + g[2] + NB + 'cm'; }, frage: 'Welche Größe, wie viele?', sichtbar: istNeu, baue: function (feld, w, setze) { baueVorschlag(feld, setze); } },
+      { id: 'oeffnen', art: 'wahl', kurz: 'Öffnen', frage: 'Wie soll es aufgehen?', sichtbar: function (a) { return a.vorhaben !== 'gaube'; }, optionen: OEFFNEN.slice(1), vorschlag: 'oben', begruendung: '' },
+      { id: 'dazu', art: 'mehr', kurz: 'Zubehör', anzeige: function (w) { return w && w.length ? w.length + ' gewählt' : 'nichts'; }, frage: 'Was darf dazu?', sichtbar: function (a) { return a.vorhaben !== 'gaube'; }, optionen: EXTRAS, start: [],
         info: 'Du kannst mehrere wählen oder keins.' }
     ];
     var FR = {}; FRAGEN.forEach(function (f) { FR[f.id] = f; });
     var fuehrung = null;
     fuehrung = HW.fuehrung(el, {
+      satz: false,
       fragen: FRAGEN,
       beiStart: function (a) {
         z = neuerZustand({ vorhaben: a.vorhaben === 'austausch' ? 'austausch' : 'neu', raum: a.raum, knie: a.wand, deckung: a.deckung, oeffnen: null, anzahl: a.anzahl });
@@ -819,7 +822,6 @@
       beiFrage: function (id) { jetzt = id === 'vorhaben' ? null : id; zeichne(); zahlZeigen(); },
       beiAntwort: function (id, wert, a, info) {
         if (id === 'vorhaben') {
-          if (wert === 'gaube') { oeffneGaube(); return; }
           if (wert !== z.vorhaben) {
             z = neuerZustand({ vorhaben: wert, raum: a.raum, knie: a.wand, deckung: a.deckung, oeffnen: null, anzahl: wert === 'austausch' ? a.anzahl : 1 });
             (a.dazu || []).forEach(function (x) { z.extras[x] = true; });
@@ -847,31 +849,13 @@
       oeffnenAnpassen(); zeichne(); zahlZeigen(); fuehrung.erneuern();
     });
 
-    /* ---------- Dachgaube: dritte Option öffnet den Gauben-Planer an derselben Stelle ---------- */
-    var dfWerk = el.querySelector('[data-hw-df-werk]'), gaubeEl = el.querySelector('[data-hw-gaube]'), gaube = null, dfPult = dfWerk.querySelector('.hw-pult');
-    function spiegeln() {   // Zustand des Gauben-Planers an die Station geben (basis.css steuert damit Bühne und festen Knopf am Handy)
-      if (gaubeEl.hidden) return;
-      ['data-hw-schritt', 'data-hw-frage'].forEach(function (a) { var v = gaubeEl.getAttribute(a); if (v == null) el.removeAttribute(a); else el.setAttribute(a, v); });
-    }
-    if (window.MutationObserver) new MutationObserver(spiegeln).observe(gaubeEl, { attributes: true, attributeFilter: ['data-hw-schritt', 'data-hw-frage'] });
-    function oeffneGaube() {
-      dfWerk.hidden = true; gaubeEl.hidden = false; el.setAttribute('data-hw-df-modus', 'gaube');
-      if (!gaube && HW.dzGaube) gaube = HW.dzGaube(gaubeEl, { station: el });
-      if (!gaube) return;
-      gaube.start();
-      spiegeln();
-      var h = gaubeEl.querySelector('.hw-st-dz_dachfenster-gaube-kopf');
-      (HW.springe ? HW.springe(h) : h.scrollIntoView({ block: 'start' }));
-      var t = gaubeEl.querySelector('.hw-st-dz_dachfenster-gaube-titel');
-      try { t.focus({ preventScroll: true }); } catch (e) {}
-      HW.ereignis('Dachfenster: Gaube geöffnet', '', el);
-    }
-    function schliesseGaube() {
-      gaubeEl.hidden = true; dfWerk.hidden = false; el.removeAttribute('data-hw-df-modus');
-      fuehrung.setzeAntwort('vorhaben', z.vorhaben);
-      (HW.springe ? HW.springe(dfWerk) : dfWerk.scrollIntoView({ block: 'start' }));
-    }
-    gaubeEl.querySelector('[data-hw-gaube-zu]').addEventListener('click', schliesseGaube);
+    /* Wo eine Gaube besser passt: Knopf auf den Reiter „Gaube“ (die Kamera fährt dort hin, die Seite bleibt stehen) */
+    el.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-hw-zur-gaube]')) return;
+      if (HW.dzPlaner) HW.dzPlaner.zeige('dz_gaube');
+      HW.ereignis('Dachfenster: zur Gaube', '', el);
+    });
+    if (HW.dzTeil) HW.dzTeil('dz_dachfenster', { blick: [-1, -0.06, 0.16] });   // Schnitt durchs Dach = Blick auf den Giebel
 
     /* Start: Dachzimmer 16 m² mit meiner Empfehlung, alles in Material */
     jetzt = null; z = neuerZustand(SCHAU); offen = {}; zeichne(); zahlZeigen();

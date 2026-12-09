@@ -5,7 +5,7 @@
      HW.zollstock(el, o, beiAenderung)   Zollstock (dunkles Band, heller Griff), Minus/Plus, Zahlenfeld und echtem input type=range
      HW.wahlen(o), HW.wahlBinden(...)    Auswahl untereinander, „Meine Empfehlung“ als eigene Zeile fest an der Option
      HW.riss                             einheitliche technische Strichzeichnungen für die Auswahl (viewBox 120 x 80)
-     HW.fuehrung(stationEl, plan)        Planer sofort startklar: alle Fragen untereinander, Empfehlung vorausgewählt, Blatt live (P2, 10.12.)
+     HW.fuehrung(stationEl, plan)        Planer sofort startklar und kompakt: eine Zeile je Frage zum Aufklappen, Ergebnis kurz, Blatt als Überlagerung (P3, 10.12.)
      HW.zahl(el)                         große Zahl auf der Maßlinie (zählt in 300 ms hoch)
      HW.buehne(el, optionen, aufbau)     verwaltet eine 3D-Bühne um HW3D (spät anlegen, entfernt abbauen, höchstens 3 gleichzeitig)
      HW.haus                             gemeinsames Haus der Dach-Unterseite (Breite, Länge, Neigung, Überstand, Dachfläche)
@@ -838,41 +838,50 @@
     };
   })(riss);
 
-  /* ================================================================== Führung: der Planer ist sofort startklar (Leon 10.12.)
-     HW.fuehrung(stationEl, plan) füllt das .hw-pult der Station: alle Fragen untereinander (nummeriert, optional in Gruppen), jede
-     Antwort ist mit meiner Empfehlung vorausgefüllt, darunter das helle Blatt mit dem Ergebnis. Jede Änderung ruft beiAntwort und
-     zeichnet das Blatt neu (beim Ziehen höchstens alle 140 ms). Kein „Selbst planen“, kein „Weiter“.
-     „So kommt die Anfrage bei dir an“ wendet das Blatt auf die Rückseite: die fertige Anfrage mit dem Demo-Satz des Rahmens.
+  /* ================================================================== Führung: der Planer ist sofort startklar und kompakt (Leon 10.12., P3 10.12. abends)
+     HW.fuehrung(stationEl, plan) füllt das .hw-pult der Station. Jede Frage ist EINE Zeile mit Frage und gewählter Antwort
+     („Dach · Trapezblech“), optional in Gruppen. Antippen klappt genau diese Frage direkt darunter auf (Optionen mit Zeichnungen,
+     „Meine Empfehlung“ markiert, Maße mit Zollstock); die vorher offene schließt sich. Jede Antwort ist mit meiner Empfehlung
+     vorausgefüllt. Unter den Zeilen das Ergebnis kurz (der Preis aus dem Blatt) mit dem Knopf „So kommt die Anfrage bei dir an“:
+     der öffnet das helle Blatt als Überlagerung (Rückseite: die Anfrage mit Demo-Satz; „Ergebnis im Detail“ wendet auf die Vorderseite).
+     Jede Änderung ruft beiAntwort und zeichnet Zeile, Ergebnis und Blatt neu (beim Ziehen höchstens alle 140 ms).
      plan = {
-       satz: 'eigener Satz über der Liste' (false = keiner),
+       satz: 'eigener Satz über der Liste' (Vorgabe seit 10.12. abends: keiner),
        fragen: [
          { id, art: 'mass', frage, zoll: {…} oder [ {key, …}, {key, …} ], vorschlag: 'Satz' (Begründung zum Startwert) oder hinweis: 'Satz' },
          { id, art: 'wahl', frage, optionen: [ { wert, text, info, grund, bild } ], vorschlag: wert, begruendung: 'Satz' },
          { id, art: 'mehr', frage, optionen: […], vorschlag: [werte], start: [werte] }   Antwort: Array
          { id, art: 'janein', frage, vorschlag: true|false|null, begruendung },
          { id, art: 'frei', frage, start, baue: function (feldEl, wert, setze, alle) {} }   setze(wert, fest) (fest Vorgabe true)
-         jede Frage dazu freiwillig: gruppe: 'Größe' (Zwischentitel, gleiche Gruppen hintereinander), sichtbar: function (alle) -> bool, info: 'Satz unter der Frage'
+         jede Frage dazu freiwillig: gruppe: 'Größe' (Zwischentitel, gleiche Gruppen hintereinander), sichtbar: function (alle) -> bool,
+           info: 'Satz' (oben in der aufgeklappten Frage), kurz: 'Dach' (Name in der Zeile; Vorgabe: Name des Zollstocks, sonst frage),
+           anzeige: function (wert, alle) -> 'Text' (Antwort in der Zeile; Vorgabe: Name der Option, Maß mit Einheit, Ja/Nein; bei frei nötig)
        ],
+       kurz(alle) -> HTML                Ergebnis kurz unter den Zeilen (Vorgabe: .hw-preis aus zettel().vorn, ohne Preis dessen h3)
        beiStart(alle)                    nach dem ersten Aufbau und nach „Alles auf meine Empfehlung“ (alle Antworten = Startwerte)
-       beiFrage(id, alle)                der Besucher arbeitet in dieser Frage (Fokus, Tippen, Ziehen): Modell darf sie hervorheben
+       beiFrage(id, alle)                der Besucher arbeitet in dieser Frage (Aufklappen, Fokus, Tippen, Ziehen): Modell darf sie hervorheben
        beiAntwort(id, wert, alle, {fest}) jede Änderung; fest = false nur während des Ziehens
        zettel(alle) -> { vorn, hinten, eingang }   wird nach JEDER Änderung neu gerufen: bitte ohne Nebenwirkungen und schnell
        beiZettel(seite, alle)            nach jedem Neuzeichnen des Blatts und nach jedem Wenden
      }
      Rückgabe: { antworten(), frage(i oder id), zettel(), wende(seite), neu(), schritt(), zoll(key, id), setzeAntwort(id, wert),
-                 frageNeu(id), alleNeu(), aktiv(), erneuern() }   Ausführlich: neubau/notiz-p2-planer.md */
+                 frageNeu(id), alleNeu(), aktiv(), erneuern(), oeffne(id|null), offen(), blattZu() }
+     Ausführlich: neubau/notiz-p2-planer.md und neubau/notiz-p3-rahmen.md */
   var JA_NEIN = [{ wert: true, text: 'Ja' }, { wert: false, text: 'Nein' }];
   var EINGANG = { bausatz: 'Samstag, 7:40 Uhr', fenster: 'Mittwoch, 22:05 Uhr', verlegen: 'Freitag, 19:30 Uhr', foto: 'Pfingstmontag, 10:12 Uhr',
     dz_dachstuhl: 'Dienstag, 20:48 Uhr', dz_dachrechner: 'Samstag, 16:25 Uhr', dz_dachfenster: 'Donnerstag, 23:10 Uhr', dz_schichten: 'Ostermontag, 9:55 Uhr',
     muster: 'Sonntag, 8:20 Uhr' };
   var DEMO = 'So käme die Anfrage bei dir an. In dieser Vorführung wird nichts verschickt.';
-  var PLANER_SATZ = 'Schon mit meiner Empfehlung ausgefüllt. Ändere, was du magst: Modell und Ergebnis passen sich sofort an.';
+  var PLANER_SATZ = '';   // Leon 10.12. abends: kein Hilfssatz über den Fragen („man sieht es eh“)
+  var PFEIL_AUF = '<svg class="hw-frage-pfeil" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.25 8 10.25l4-4"/></svg>';
+  var KREUZ = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>';
   function cssWert(s) { return String(s).replace(/["\\]/g, '\\$&'); }
   function gleich(a, b) { try { return JSON.stringify(a) === JSON.stringify(b); } catch (e) { return a === b; } }
   function fuehrung(st, plan) {
     var pult = st.querySelector('.hw-pult');
     if (!pult) throw new Error('HW.fuehrung: .hw-pult fehlt');
-    var fragen = plan.fragen || [], antworten = {}, start = {}, steuer = {}, aktivId = null, bauen = false, seite = 'vorn', gebaut = false, zT = 0, zZuletzt = 0, liste, zettelEl;
+    var fragen = plan.fragen || [], antworten = {}, start = {}, steuer = {}, aktivId = null, offenId = null, bauen = false, seite = 'vorn', gebaut = false,
+      zT = 0, zZuletzt = 0, liste, zettelEl, blattEl, ergebnisEl, kurzEl, vorherFokus = null;
     var stEl = st.closest('[data-hw-station]') || st, stName = stEl.getAttribute('data-hw-station') || st.id || 'planer';
     function F(id) { for (var i = 0; i < fragen.length; i++) if (fragen[i].id === id) return fragen[i]; return null; }
     function startwert(f) {
@@ -891,7 +900,36 @@
     function alle() { var a = {}; for (var k in antworten) a[k] = kopie(antworten[k]); return a; }
     function ruf(name) { var fn = plan[name]; if (typeof fn !== 'function') return; try { return fn.apply(null, [].slice.call(arguments, 1)); } catch (e) { if (window.console) console.warn('HW.fuehrung: Fehler in ' + name, e); } }
     function sichtbarIst(f) { if (typeof f.sichtbar !== 'function') return true; try { return f.sichtbar(alle()) !== false; } catch (e) { return true; } }
-    function sec(id) { return liste ? liste.querySelector('.hw-frage[data-hw-frage-id="' + cssWert(id) + '"]') : null; }
+    function sec(id) { return liste && id != null ? liste.querySelector('.hw-frage[data-hw-frage-id="' + cssWert(id) + '"]') : null; }
+
+    /* ---------- Zeile: Name und gewählte Antwort ---------- */
+    function mitBild(f) { return (f.art === 'wahl' || f.art === 'mehr') && (f.optionen || []).some(function (o) { return !!o.bild; }); }
+    function optionText(l, w) { for (var i = 0; i < l.length; i++) if (l[i].wert === w) return l[i].text; return ''; }
+    function zeilenName(f) {
+      if (f.kurz) return f.kurz;
+      if (f.art === 'mass' && f.zoll && !Array.isArray(f.zoll) && f.zoll.name) return f.zoll.name;
+      return f.frage || '';
+    }
+    function zollText(z, ohneEinheit) {
+      return zahlText(z.wert, z.nachkomma != null ? z.nachkomma : dezimalen(z.schritt || 0.01)) + (z.einheit && !ohneEinheit ? (z.einheit === '°' ? '' : NBSP) + z.einheit : '');
+    }
+    function wertText(f) {
+      var w = antworten[f.id];
+      if (typeof f.anzeige === 'function') { try { var t = f.anzeige(kopie(w), alle()); return t == null ? '' : String(t); } catch (e) { return ''; } }
+      if (f.art === 'mass') {
+        if (Array.isArray(f.zoll)) {
+          var e0 = f.zoll[0] && f.zoll[0].einheit, eine = f.zoll.every(function (z) { return z.einheit === e0; });
+          return f.zoll.map(function (z, i) { return zollText(mische(mische({}, z), { wert: w ? w[z.key] : z.wert }), eine && i < f.zoll.length - 1); }).join(' × ');
+        }
+        return zollText(mische(mische({}, f.zoll), { wert: w }));
+      }
+      if (f.art === 'wahl') return optionText(f.optionen || [], w);
+      if (f.art === 'janein') return w === true ? 'Ja' : (w === false ? 'Nein' : '');
+      if (f.art === 'mehr') { var t2 = (w || []).map(function (x) { return optionText(f.optionen || [], x); }).filter(Boolean); return t2.length ? t2.join(', ') : 'nichts'; }
+      return '';
+    }
+    function zeileNeu(f) { var s = sec(f.id), w = s && s.querySelector('[data-hw-frage-wert]'); if (w) { var t = wertText(f); if (w.textContent !== t) w.textContent = t; } }
+    function zeilenNeu() { fragen.forEach(zeileNeu); }
 
     /* ---------- HTML einer Frage ---------- */
     function feldHTML(f, kopfId) {
@@ -901,20 +939,29 @@
       if (f.art === 'janein') return wahlen({ optionen: JA_NEIN, wert: antworten[f.id], vorschlag: f.vorschlag, begruendung: f.begruendung, kopf: kopfId, name: nm, zwei: true });
       return '';
     }
-    function zollText(z) { return zahlText(z.wert, z.nachkomma != null ? z.nachkomma : dezimalen(z.schritt || 0.01)) + (z.einheit ? (z.einheit === '°' ? '' : NBSP) + z.einheit : ''); }
     function vorHTML(f) {
       if (f.art === 'mass' && f.vorschlag && !Array.isArray(f.zoll))
         return '<p class="hw-vorschlag"><b>Meine Empfehlung: ' + esc(zollText(f.zoll)) + '.</b> <span>' + esc(f.vorschlag) + '</span> <button type="button" class="hw-knopf-still" data-hw-vorschlag-weg hidden>Zurück zu meiner Empfehlung</button></p>';
       if (f.art === 'mass' && f.vorschlag) return '<p class="hw-vorschlag"><b>Meine Empfehlung.</b> <span>' + esc(f.vorschlag) + '</span></p>';
+      // Kacheln mit Zeichnung: „Meine Empfehlung“ steht an der Kachel, ihre Begründung einmal darunter (in der Kachel wäre sie zu eng)
+      if (mitBild(f) && f.vorschlag != null && !Array.isArray(f.vorschlag)) {
+        var op = (f.optionen || []).filter(function (o) { return o.wert === f.vorschlag; })[0], g = op && (op.grund || f.begruendung);
+        if (g) return '<p class="hw-vorschlag hw-vorschlag-wahl"><span>' + esc(g) + '</span></p>';
+      }
       if (f.hinweis) return '<p class="hw-vorschlag hw-vorschlag-hinweis"><span>' + esc(f.hinweis) + '</span></p>';
       return '';
     }
     function frageHTML(f) {
-      var kopfId = neueId('frage');
-      return '<section class="hw-frage" data-hw-frage-id="' + esc(f.id) + '" data-hw-art="' + esc(f.art || 'frei') + '" aria-labelledby="' + kopfId + '"' + (sichtbarIst(f) ? '' : ' hidden') + '>' +
-        '<div class="hw-frage-kopf"><span class="hw-frage-nr" aria-hidden="true"></span><h3 id="' + kopfId + '" tabindex="-1">' + esc(f.frage) + '</h3></div>' +
+      var kopfId = neueId('frage'), offen = f.id === offenId;
+      return '<section class="hw-frage' + (offen ? ' hw-frage-offen' : '') + (f.id === aktivId ? ' hw-frage-aktiv' : '') + '" data-hw-frage-id="' + esc(f.id) + '" data-hw-art="' + esc(f.art || 'frei') + '"' +
+        (mitBild(f) ? ' data-hw-kacheln' : '') + ' aria-labelledby="' + kopfId + '"' + (sichtbarIst(f) ? '' : ' hidden') + '>' +
+        '<h3 class="hw-frage-kopf"><button type="button" class="hw-frage-zeile" id="' + kopfId + '" data-hw-frage-auf aria-expanded="' + offen + '" aria-controls="' + kopfId + '-auf">' +
+        '<span class="hw-frage-nr" aria-hidden="true"></span><span class="hw-frage-name">' + esc(zeilenName(f)) + '</span>' +
+        '<span class="hw-frage-wert" data-hw-frage-wert>' + esc(wertText(f)) + '</span>' + PFEIL_AUF + '</button></h3>' +
+        '<div class="hw-frage-auf" id="' + kopfId + '-auf">' +
+        (f.frage && f.frage !== zeilenName(f) ? '<p class="hw-nurvorlesen">' + esc(f.frage) + '</p>' : '') +
         (f.info ? '<p class="hw-frage-info">' + esc(f.info) + '</p>' : '') +
-        '<div class="hw-frage-feld">' + feldHTML(f, kopfId) + '</div>' + vorHTML(f) + '</section>';
+        '<div class="hw-frage-feld">' + feldHTML(f, kopfId) + '</div>' + vorHTML(f) + '</div></section>';
     }
     function frageBinden(f) {
       var s = sec(f.id); if (!s) return;
@@ -952,10 +999,11 @@
       bauen = true; try { fragen.forEach(frageBinden); } finally { bauen = false; }
       ordnen();
     }
-    /* sichtbare Fragen nummerieren, leere Gruppen ausblenden */
+    /* sichtbare Fragen nummerieren, leere Gruppen ausblenden; eine offene Frage, die verschwindet, schließt */
     function ordnen() {
       if (!liste) return;
       fragen.forEach(function (f) { var s = sec(f.id); if (s) s.hidden = !sichtbarIst(f); });
+      var o = sec(offenId); if (o && o.hidden) oeffne(null, { still: true });
       var n = 0, kopf = null, inGruppe = 0;
       Array.prototype.forEach.call(liste.children, function (c) {
         if (c.classList.contains('hw-gruppe')) { if (kopf) kopf.hidden = !inGruppe; kopf = c; inGruppe = 0; return; }
@@ -972,17 +1020,47 @@
       if (id) st.setAttribute('data-hw-frage', id); else st.removeAttribute('data-hw-frage');
       ruf('beiFrage', id, alle());
     }
+    /* Aufklappen: genau eine Frage ist offen. Die angetippte Zeile bleibt an ihrem Platz, auch wenn darüber eine Frage zugeht;
+       die offene Frage wird ganz ins Bild geholt (am Handy unter der klebenden Bühne). o.auf: nur öffnen (nicht umschalten), o.still: nicht scrollen */
+    function oeffne(id, o) {
+      o = o || {};
+      if (!liste) return;
+      var neuId = id == null ? null : (o.auf || id !== offenId ? id : null);
+      if (neuId === offenId) return;
+      var anker = sec(id != null ? id : offenId), vor = anker ? anker.getBoundingClientRect().top : 0;
+      offenId = neuId;
+      Array.prototype.forEach.call(liste.querySelectorAll('.hw-frage'), function (s) {
+        var an = s.getAttribute('data-hw-frage-id') === neuId;
+        s.classList.toggle('hw-frage-offen', an);
+        var k = s.querySelector('[data-hw-frage-auf]'); if (k) k.setAttribute('aria-expanded', String(an));
+      });
+      if (neuId) st.setAttribute('data-hw-offen', neuId); else st.removeAttribute('data-hw-offen');
+      if (o.still || !anker) return;
+      var nach = anker.getBoundingClientRect().top;
+      if (Math.abs(nach - vor) > 1) window.scrollTo({ top: window.scrollY + nach - vor, behavior: 'instant' });
+      if (!neuId) return;
+      var r = anker.getBoundingClientRect(), oben = obenFrei() + 8, unten = window.innerHeight - 12, d = 0;
+      if (r.top < oben) d = r.top - oben;
+      else if (r.bottom > unten) d = Math.min(r.bottom - unten, r.top - oben);
+      if (Math.abs(d) > 2) window.scrollTo({ top: window.scrollY + d, behavior: ruhig() ? 'auto' : 'smooth' });
+    }
     function antworte(f, wert, fest) {
       antworten[f.id] = kopie(wert);
       if (bauen) return;   // setze() aus baue() während des Aufbaus: nur merken, nichts auslösen
       aktiv(f.id);
       ruf('beiAntwort', f.id, kopie(wert), alle(), { fest: !!fest });
-      vorschlagZeigen(f); ordnen();
+      vorschlagZeigen(f); ordnen(); zeilenNeu();
       zettelBald(fest);
     }
 
-    /* ---------- Das Blatt: vorn das Ergebnis, hinten die Anfrage (wird nach jeder Änderung neu gezeichnet) ---------- */
+    /* ---------- Ergebnis kurz und das Blatt (Überlagerung: hinten die Anfrage, vorn das Ergebnis im Detail) ---------- */
     function offeneDetails(box) { return Array.prototype.map.call(box.querySelectorAll('details'), function (d) { return d.open; }); }
+    function kurzHTML() {
+      if (typeof plan.kurz === 'function') return ruf('kurz', alle()) || '';
+      var box = zettelEl.querySelector('.hw-zettel-vorn > .hw-zettel-inhalt'); if (!box) return '';
+      var p = box.querySelector('.hw-preis'), h = p ? null : box.querySelector('h3');   // die Zeilen zeigen die Wahl schon: kurz heißt hier der Preis
+      return p ? p.outerHTML : (h ? '<p class="hw-planer-titel">' + h.innerHTML + '</p>' : '');
+    }
     function zettelZeigen() {
       if (zT) { clearTimeout(zT); zT = 0; }
       zZuletzt = Date.now();
@@ -997,7 +1075,9 @@
       });
       var e = zettelEl.querySelector('.hw-anfrage-eingang');
       if (e) e.textContent = 'Eingang: ' + (z.eingang || EINGANG[stName] || 'Sonntag, 21:14 Uhr');
-      var nk = zettelEl.querySelector('[data-hw-neu]');
+      var k = kurzHTML();
+      if (kurzEl.innerHTML !== k) kurzEl.innerHTML = k;
+      var nk = pult.querySelector('[data-hw-neu]');
       if (nk) nk.hidden = gleich(antworten, start);
       ruf('beiZettel', seite, alle());
     }
@@ -1011,7 +1091,7 @@
     /* ---------- Sichtbar machen (am Handy klebt das Modell oben: so weit scrollen, dass nichts darunter verschwindet) ---------- */
     function obenFrei() {
       if (!handy()) return 0;
-      var b = st.querySelector('.hw-buehne');
+      var b = st.querySelector('.hw-buehne') || stEl.querySelector('.hw-buehne');
       if (!b || getComputedStyle(b).position !== 'sticky') return 0;
       return b.getBoundingClientRect().height;
     }
@@ -1021,17 +1101,35 @@
       if (!immer && r.top >= oben && r.top < window.innerHeight * 0.7) return;
       window.scrollTo({ top: window.scrollY + r.top - oben, behavior: ruhig() ? 'auto' : 'smooth' });
     }
-    function fokus(el) { if (!el) return; if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1'); try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+    function fokus(el) { if (!el) return; if (!el.hasAttribute('tabindex') && !/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) el.setAttribute('tabindex', '-1'); try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+    function blattAuf() {
+      if (blattEl.open) return;
+      vorherFokus = document.activeElement;
+      zettelZeigen();
+      if (typeof blattEl.showModal === 'function') { try { blattEl.showModal(); } catch (e) { blattEl.setAttribute('open', ''); } }
+      else blattEl.setAttribute('open', '');
+      blattEl.scrollTop = 0;
+      st.setAttribute('data-hw-blatt-offen', '');
+    }
+    function blattZu() {
+      if (!blattEl || !blattEl.open) return;
+      if (typeof blattEl.close === 'function') blattEl.close(); else { blattEl.removeAttribute('open'); nachZu(); }
+    }
+    function nachZu() {
+      st.removeAttribute('data-hw-blatt-offen');
+      var k = vorherFokus && pult.contains(vorherFokus) && !blattEl.contains(vorherFokus) ? vorherFokus : ergebnisEl.querySelector('[data-hw-wende]');
+      vorherFokus = null;
+      if (k && k.offsetWidth) fokus(k);
+    }
     function wende(s) {
       sicher();
       seite = s === 'hinten' ? 'hinten' : 'vorn';
       var vorn = zettelEl.querySelector('.hw-zettel-vorn'), hinten = zettelEl.querySelector('.hw-zettel-hinten'), zu = seite === 'hinten' ? hinten : vorn, weg = seite === 'hinten' ? vorn : hinten;
-      zettelEl.setAttribute('data-hw-seite', seite);
+      zettelEl.setAttribute('data-hw-seite', seite);   // vor dem Öffnen gesetzt: das Blatt erscheint gleich auf der richtigen Seite, ohne Drehung
       zu.removeAttribute('inert'); weg.setAttribute('inert', '');
+      if (seite === 'hinten') blattAuf();
       ruf('beiZettel', seite, alle());
-      fokus(zu.querySelector('h3') || zu);
-      var r = zettelEl.getBoundingClientRect();
-      if (r.top < obenFrei()) zeige(zettelEl, true);
+      if (blattEl.open) { blattEl.scrollTop = 0; fokus(zu.querySelector('h3') || zu); }
     }
     function neu() {
       sicher();
@@ -1039,7 +1137,7 @@
       baueListe();
       startMerken();
       ruf('beiStart', alle());
-      if (seite !== 'vorn') wende('vorn');
+      if (blattEl.open && seite !== 'hinten') wende('hinten');
       zettelZeigen();
     }
 
@@ -1052,33 +1150,44 @@
       pult.classList.add('hw-pult-planer');
       pult.innerHTML = (satz ? '<p class="hw-planer-satz">' + esc(satz) + '</p>' : '') +
         '<div class="hw-fragen"></div>' +
+        '<div class="hw-planer-ergebnis" data-hw-ergebnis><div class="hw-planer-kurz" aria-live="polite"></div>' +
+        '<div class="hw-planer-knoepfe"><button type="button" class="hw-knopf-haupt hw-zettel-wende" data-hw-wende aria-haspopup="dialog">So kommt die Anfrage bei dir an</button>' +
+        '<button type="button" class="hw-knopf-still" data-hw-neu hidden>Alles zurück auf meine Empfehlung</button></div></div>' +
+        '<dialog class="hw-blatt" aria-label="Die Anfrage, wie sie bei dir ankommt">' +
+        '<div class="hw-blatt-leiste"><button type="button" class="hw-blatt-zu" data-hw-blatt-zu aria-label="Schließen">' + KREUZ + '</button></div>' +
         '<div class="hw-zettel" data-hw-seite="vorn"><div class="hw-zettel-blatt">' +
-        '<section class="hw-zettel-seite hw-zettel-vorn" aria-label="Dein Ergebnis"><div class="hw-zettel-inhalt"></div>' +
+        '<section class="hw-zettel-seite hw-zettel-vorn" aria-label="Ergebnis im Detail"><div class="hw-zettel-inhalt"></div>' +
         '<div class="hw-zettel-knoepfe"><button type="button" class="hw-knopf-haupt hw-zettel-wende" data-hw-wende>So kommt die Anfrage bei dir an</button>' +
-        '<button type="button" class="hw-knopf-still" data-hw-neu hidden>Alles zurück auf meine Empfehlung</button></div></section>' +
+        '<button type="button" class="hw-knopf-still" data-hw-blatt-zu>Zurück zum Planer</button></div></section>' +
         '<section class="hw-zettel-seite hw-zettel-hinten" aria-label="Die Anfrage, wie sie bei dir ankommt" inert>' +
         '<p class="hw-demo">' + esc(DEMO) + '</p>' +
         '<div class="hw-anfrage-kopf"><h3 class="hw-anfrage-titel" tabindex="-1">Neue Anfrage über deine Website</h3><p class="hw-anfrage-eingang"></p></div>' +
         '<div class="hw-zettel-inhalt"></div>' +
-        '<div class="hw-zettel-knoepfe"><button type="button" class="hw-knopf" data-hw-vorn>Zurück zum Ergebnis</button></div></section></div></div>';
-      liste = pult.querySelector('.hw-fragen'); zettelEl = pult.querySelector('.hw-zettel');
+        '<div class="hw-zettel-knoepfe"><button type="button" class="hw-knopf" data-hw-vorn>Ergebnis im Detail</button>' +
+        '<button type="button" class="hw-knopf-still" data-hw-blatt-zu>Zurück zum Planer</button></div></section></div></div></dialog>';
+      liste = pult.querySelector('.hw-fragen'); zettelEl = pult.querySelector('.hw-zettel'); blattEl = pult.querySelector('dialog.hw-blatt');
+      ergebnisEl = pult.querySelector('.hw-planer-ergebnis'); kurzEl = pult.querySelector('.hw-planer-kurz');
+      blattEl.addEventListener('close', nachZu);
+      blattEl.addEventListener('click', function (e) { if (e.target === blattEl) blattZu(); });   // Tipp neben das Blatt schließt
       zurueckSetzen();
       baueListe(); startMerken();
       st.setAttribute('data-hw-schritt', 'planen'); stEl.setAttribute('data-hw-schritt', 'planen');
       ruf('beiStart', alle());
       zettelZeigen();
-      // Am Handy: sobald das Blatt in der oberen Hälfte steht, klebt das Modell nicht mehr (es läge sonst über dem Blatt)
+      // Am Handy: sobald das Ergebnis in der oberen Hälfte steht, klebt das Modell nicht mehr (es läge sonst darüber)
       if (window.IntersectionObserver) new IntersectionObserver(function (e) {
-        var x = e[e.length - 1], ziele = stEl !== st && zettelEl.offsetWidth ? [st, stEl] : [st];   // Teil-Pult (Dach-Check, Gaube): auch an der Station
+        var x = e[e.length - 1], ziele = stEl !== st && ergebnisEl.offsetWidth ? [st, stEl] : [st];   // Teil-Pult (Dach-Check, Gaube): auch an der Station
         if (x.isIntersecting) ziele.forEach(function (t) { t.setAttribute('data-hw-blatt-sicht', ''); });
         else if (x.boundingClientRect.top > 0) ziele.forEach(function (t) { t.removeAttribute('data-hw-blatt-sicht'); });
-      }, { rootMargin: '0px 0px -45% 0px' }).observe(zettelEl);
+      }, { rootMargin: '0px 0px -45% 0px' }).observe(ergebnisEl);
     }
 
     pult.addEventListener('click', function (e) {
       var k = e.target.closest('button'); if (!k || !pult.contains(k)) return;
-      if (k.hasAttribute('data-hw-wende')) { wende('hinten'); HW.ereignis && HW.ereignis('Planer: Anfrage angesehen', stName, st); }
+      if (k.hasAttribute('data-hw-frage-auf')) { var q = k.closest('.hw-frage'); if (q) oeffne(q.getAttribute('data-hw-frage-id')); }
+      else if (k.hasAttribute('data-hw-wende')) { wende('hinten'); HW.ereignis && HW.ereignis('Planer: Anfrage angesehen', stName, st); }
       else if (k.hasAttribute('data-hw-vorn')) wende('vorn');
+      else if (k.hasAttribute('data-hw-blatt-zu')) blattZu();
       else if (k.hasAttribute('data-hw-neu')) neu();
       else if (k.hasAttribute('data-hw-vorschlag-weg')) {
         var s = k.closest('.hw-frage'), f = s && F(s.getAttribute('data-hw-frage-id'));
@@ -1120,26 +1229,25 @@
         Array.prototype.forEach.call(s.querySelectorAll('.hw-wahl input'), function (x) { var op = l[+x.value]; x.checked = !!op && (x.type === 'checkbox' ? istIn(op.wert, w || []) : op.wert === w); });
         wahlAn(s);
       } else if (f.art === 'frei') frageNeu(id);
-      vorschlagZeigen(f); ordnen(); if (!still) zettelBald(true);
+      vorschlagZeigen(f); ordnen(); zeilenNeu(); if (!still) zettelBald(true);
     }
     function setzeAntworten(o) { sicher(); for (var k in o) if (F(k)) setzeAntwort(k, o[k], true); zettelBald(true); }
     function frageNeu(id) {
       sicher();
       var f = F(id), s = sec(id); if (!f || !s) return;
-      var war = s.classList.contains('hw-frage-aktiv');
       var d = document.createElement('div'); d.innerHTML = frageHTML(f);
       var n = d.firstChild; s.parentNode.replaceChild(n, s);
-      if (war) n.classList.add('hw-frage-aktiv');
-      bauen = true; try { frageBinden(f); } finally { bauen = false; } ordnen();
+      bauen = true; try { frageBinden(f); } finally { bauen = false; } ordnen(); zeileNeu(f);
     }
     return {
       antworten: alle,
       frage: function (k) {
         sicher();
         var f = typeof k === 'number' ? fragen.filter(sichtbarIst)[Math.max(0, k)] : F(k); if (!f) return;
-        var s = sec(f.id); aktiv(f.id); zeige(s, true); fokus(s.querySelector('h3'));
+        oeffne(f.id, { auf: true, still: true });
+        var s = sec(f.id); aktiv(f.id); zeige(s, true); fokus(s.querySelector('[data-hw-frage-auf]'));
       },
-      zettel: function () { sicher(); zettelZeigen(); zeige(zettelEl, true); fokus(zettelEl.querySelector('.hw-zettel-' + seite + ' h3')); },
+      zettel: function () { sicher(); zettelZeigen(); zeige(ergebnisEl, true); fokus(ergebnisEl.querySelector('[data-hw-wende]')); },
       wende: wende, neu: neu,
       schritt: function () { return 'planen'; },
       zoll: function (key, id) {
@@ -1151,7 +1259,10 @@
       setzeAntwort: setzeAntwort, setzeAntworten: setzeAntworten, frageNeu: frageNeu,
       alleNeu: function () { sicher(); var a = aktivId; baueListe(); if (a) { aktivId = null; aktiv(a); } },
       aktiv: function () { return aktivId; },
-      erneuern: function () { sicher(); zettelZeigen(); }
+      erneuern: function () { sicher(); zettelZeigen(); },
+      oeffne: function (id) { sicher(); oeffne(id, { auf: true }); if (id) aktiv(id); },
+      offen: function () { return offenId; },
+      blattZu: function () { blattZu(); }
     };
   }
 

@@ -1,6 +1,9 @@
-/* handwerk-dz_dachrechner.js: Station 3 der Unterseite Dachdecker und Zimmerer, „Der Richtpreis steht, bevor du rechnest.“
+/* handwerk-dz_dachrechner.js: Teil „Deckung und Preis“ des Dach-Planers (Unterseite Dachdecker und Zimmerer).
+   Seit D3 (10.12.): Die Hausmaße stehen EINMAL oben im Dach-Planer (Haus-Leiste, handwerk-dz_weg.js); hier nur Deckung und Dämmung.
+   Ändert sich das Haus, zeigt die große Zahl kurz die Dachfläche und die Maßlinien, dann wieder den Richtpreis.
+   Quellen, Rechenweg und Gesetz stehen auf dem Blatt nur hinter „Mehr dazu“ (Leon 10.12.: „Sowas … bläht das unnötig auf“).
    Ablauf (P2, 10.12.): sofort startklar (Haus aus HW.haus, mit Tonziegeln gedeckt und gedämmt, Richtpreis als große Zahl).
-   Untereinander: Hausmaße (gelten für alle Dach-Schritte), Deckung (Reihen laufen beim Umschalten von der Traufe zum First neu hoch,
+   Untereinander: Deckung (Reihen laufen beim Umschalten von der Traufe zum First neu hoch,
    Hinweis, ob die Deckung zur Neigung passt, mit Quelle; Zahl: erst Dachfläche, dann Stückzahl bzw. Menge) -> Frage 2 Dämmung ->
    Zettel mit Zeichnung, Materialliste, Richtpreis als Spanne (eigene runde Beispielpreise je m²) und Wende zur Anfrage.
    Bei „Weiß ich nicht“ zur Dämmung zwei Zeilen „ohne Dämmung“ und „mit Dämmung“ statt einer sehr weiten Spanne (08.12.).
@@ -82,7 +85,8 @@
       // Stufe: gut, knapp, zusatz (nur mit Zusatzmaßnahme), nein
       return n < d.min ? 'nein' : n < d.rdn ? 'zusatz' : (n < d.rdn + 3 && d.rdn > 5) ? 'knapp' : 'gut';
     }
-    function quelle(d) { return ' Quelle: <a href="' + d.quelle + '" target="_blank" rel="noopener">' + HW.esc(d.quelleName) + '</a>.'; }
+    function quelle(d) { return ''; }   // Quellen stehen auf dem Blatt hinter „Mehr dazu“
+    function quelleLink(d) { return '<a href="' + d.quelle + '" target="_blank" rel="noopener">' + HW.esc(d.quelleName) + '</a>'; }
     function passtSatz(d) {
       var n = haus.neigung, g = HW.zahlText(n, 0) + '°', st = passt(d, n);
       // Erster Satz kurz (am Handy bei „passt“ nur dieser), der Rest in .hw-st-dz_dachrechner-lang
@@ -111,8 +115,8 @@
       var P = m.punkte;
       b.masse([{ von: P.traufeL, bis: P.traufeR, versatz: [0, -700, -200] }, { von: P.traufeL, bis: P.firstL, versatz: [-700, 0, 0] }]);
     }
-    var buehne = HW.buehne(el.querySelector('[data-hw-buehne]'), { label: 'Haus mit Satteldach als 3D-Modell' }, function (b) {
-      m = modell(); HW.dzHaus.laden(b, m, { kamera: 'iso' }); anwenden(b, 0);
+    var buehne = HW.buehne(el.querySelector('[data-hw-buehne]'), { label: 'Haus mit Satteldach als 3D-Modell', ansicht: 'schraeg' }, function (b) {
+      m = modell(); HW.dzHaus.laden(b, m, { kamera: 'schraeg' }); anwenden(b, 0);
     });
     function neuLaden() { m = modell(); buehne.tu(function (b) { HW.dzHaus.laden(b, m); anwenden(b, 0); }); }
     function stoppReihen() { timer.forEach(clearTimeout); timer = []; }
@@ -146,28 +150,23 @@
       var sec = pult.querySelector('.hw-frage[data-hw-frage-id="deckung"]'); if (!sec) return;
       var p = sec.querySelector('.hw-st-dz_dachrechner-passt');
       if (!p) { p = document.createElement('p'); p.className = 'hw-st-dz_dachrechner-passt'; p.setAttribute('aria-live', 'polite'); sec.appendChild(p); }
-      var x = passtSatz(deckung(z.deckung)); p.innerHTML = x.html; p.setAttribute('data-hw-dr-stufe', x.st);
+      var x = passtSatz(deckung(z.deckung)); p.innerHTML = x.st === 'gut' ? '' : x.html; p.hidden = x.st === 'gut'; p.setAttribute('data-hw-dr-stufe', x.st);
     }
     function hausWert() { return { breite: haus.breite, laenge: haus.laenge, neigung: haus.neigung }; }
 
     /* ---------- Führung: Haus (aus Schritt 1, gilt für alle Dach-Schritte), Deckung, Dämmung ---------- */
     var eigen = false;   // true, solange der Zollstock dieser Station das Haus ändert (dann nicht zurückschreiben)
     fue = HW.fuehrung(el, {
+      satz: false,
       fragen: [
-        { id: 'haus', gruppe: 'Dein Haus', art: 'mass', frage: 'Wie groß ist das Haus?',
-          zoll: [{ key: 'breite', name: 'Hausbreite', label: 'Breite', min: 6, max: 12, schritt: 0.01, wert: haus.breite, einheit: 'm', nachkomma: 2, knopf: 0.1 },
-                 { key: 'laenge', name: 'Hauslänge', label: 'Länge', min: 6, max: 14, schritt: 0.01, wert: haus.laenge, einheit: 'm', nachkomma: 2, knopf: 0.1 },
-                 { key: 'neigung', name: 'Dachneigung', label: 'Dachneigung', min: 25, max: 50, schritt: 1, wert: haus.neigung, einheit: '°', nachkomma: 0, knopf: 1, teilung: 1 }],
-          hinweis: 'Kommt aus Schritt 1 und gilt für alle Dach-Schritte auf dieser Seite.' },
-        { id: 'deckung', gruppe: 'Dein Dach', art: 'wahl', frage: 'Womit soll gedeckt werden?', optionen: DECKUNG, vorschlag: 'ton',
+        { id: 'deckung', art: 'wahl', kurz: 'Deckung', frage: 'Womit soll gedeckt werden?', optionen: DECKUNG, vorschlag: 'ton',
           begruendung: 'Passt zu deiner Dachneigung und hält viele Jahrzehnte.' },
-        { id: 'daemmung', gruppe: 'Dein Dach', art: 'wahl', frage: 'Soll das Dach dabei gedämmt werden?', optionen: DAEMMUNG, vorschlag: 'ja',
-          begruendung: 'Wird die Deckung erneuert, verlangt das Gesetz meist auch eine Dämmung. Das Gerüst steht dann sowieso.' }
+        { id: 'daemmung', art: 'wahl', kurz: 'Dämmung', frage: 'Soll das Dach dabei gedämmt werden?', optionen: DAEMMUNG, vorschlag: 'ja',
+          begruendung: 'Das Gerüst steht dann sowieso, und das Haus bleibt warm.' }
       ],
       beiStart: function (a) {
         stoppReihen();
         z.deckung = a.deckung; z.daemmung = a.daemmung; offen = {}; jetzt = null;
-        if (fue) fue.setzeAntwort('haus', hausWert(), true);
         neuLaden(); passtZeigen(); zahlZeigen();
       },
       beiFrage: function (id) {
@@ -176,7 +175,6 @@
         zahlZeigen();
       },
       beiAntwort: function (id, wert, a, info) {
-        if (id === 'haus') { eigen = true; try { haus.setze(wert); } finally { eigen = false; } return; }
         if (id === 'deckung') {
           var neu = wert !== z.deckung;
           z.deckung = wert;
@@ -193,11 +191,13 @@
     });
 
     /* Das Haus ändert sich (hier oder in einer anderen Station): Modell, Zahlen, Hinweis und Blatt ziehen mit */
+    var hausUhr = 0;
     haus.beiAenderung(function () {
-      stoppReihen(); neuLaden(); zahlZeigen(); passtZeigen();
-      if (!eigen) fue.setzeAntwort('haus', hausWert());
-      else fue.erneuern();
+      stoppReihen(); jetzt = 'haus'; neuLaden(); zahlZeigen(); passtZeigen(); fue.erneuern();
+      clearTimeout(hausUhr);
+      hausUhr = setTimeout(function () { if (jetzt !== 'haus') return; jetzt = null; buehne.tu(function (b) { masse(b); }); zahlZeigen(); }, 2200);
     });
+    if (HW.dzTeil) HW.dzTeil('dz_dachrechner', { buehne: buehne, heim: { richtung: [0.62, -1, 0.475] } });
 
     zahlZeigen();
 
@@ -273,14 +273,18 @@
         '<dl class="hw-zeilen"><div><dt>Haus</dt><dd>' + HW.esc(haus.text()) + '</dd></div>' +
         '<div><dt>Dachfläche, beide Seiten</dt><dd>' + HW.zahlText(r.A, 0) + ' m²</dd></div>' +
         '<div><dt>Deckung</dt><dd>' + HW.esc(d.text) + '</dd></div><div><dt>Dämmung</dt><dd>' + dText + '</dd></div></dl>' +
-        '<p class="hw-hinweis">So rechnet die Seite: 2 Dachseiten × ' + HW.meter(r.s) + ' vom Dachrand bis zum First × ' + HW.meter(r.traufe) +
-        ' Länge, mit 30 cm Überstand. Dazu 5 % Verschnitt.</p>' +
         (ps.st !== 'gut' ? '<p class="hw-st-dz_dachrechner-passt" data-hw-dr-stufe="' + ps.st + '">' + ps.html + '</p>' : '') +
         liste + posten +
         preisBlock(r) +
-        '<p class="hw-hinweis">Beispielpreise. Dein Betrieb hinterlegt die eigenen. Gauben und Kehlen (die Rinnen, wo zwei Dachflächen innen zusammenstoßen) sind nicht eingerechnet.</p>' +
-        (dm === 'nein' ? '<p class="hw-st-dz_dachrechner-passt" data-hw-dr-stufe="knapp"><b>Achtung:</b> Wird die Deckung samt Lattung erneuert, verlangt das Gebäudemodernisierungsgesetz (früher GEG, Anlage 7 Nr. 5b) meist auch eine Dämmung. Ausnahme zum Beispiel: Der Dachboden ist unbeheizt und die Decke darunter ist gedämmt. Dein Betrieb prüft das. Quelle: <a href="' + Q.gesetz + '" target="_blank" rel="noopener">gesetze-im-internet.de</a>.</p>' : '<p class="hw-hinweis">Wird die Deckung samt Lattung erneuert, darf das Dach nach dem Gebäudemodernisierungsgesetz (früher GEG, Anlage 7 Nr. 5b) meist höchstens 0,24 W/(m²·K) Wärme durchlassen. Dieser U-Wert sagt, wie viel Wärme durchs Dach geht: kleiner ist besser. Ausnahmen prüft dein Betrieb. Quelle: <a href="' + Q.gesetz + '" target="_blank" rel="noopener">gesetze-im-internet.de</a>.</p>') +
-        '<p class="hw-hinweis">Bedarf je m²: Richtwerte von <a href="' + Q.bedarf + '" target="_blank" rel="noopener">deutschland-rechner.de</a>. Lattung, Konterlatten, Ortgang, Bahn und Zinkbahnen: Faustregeln.</p>';
+        '<p class="hw-hinweis">Beispielpreise. Dein Betrieb hinterlegt die eigenen.</p>' +
+        '<details class="hw-alle hw-dz-mehr"><summary>Mehr dazu</summary>' +
+        '<p>So rechnet die Seite: 2 Dachseiten × ' + HW.meter(r.s) + ' vom Dachrand bis zum First × ' + HW.meter(r.traufe) +
+        ' Länge, mit 30 cm Überstand. Dazu 5 % Verschnitt. Gauben und Kehlen sind nicht eingerechnet.</p>' +
+        '<p>Wird die Deckung samt Lattung erneuert, verlangt das Gebäudemodernisierungsgesetz (früher GEG, Anlage 7) meist auch eine Dämmung. ' +
+        'Ausnahmen prüft dein Betrieb (<a href="' + Q.gesetz + '" target="_blank" rel="noopener">gesetze-im-internet.de</a>).</p>' +
+        '<p>Mindestneigung der Deckung: ' + quelleLink(d) + '. Bedarf je m²: <a href="' + Q.bedarf + '" target="_blank" rel="noopener">deutschland-rechner.de</a>. ' +
+        'Lattung, Konterlatten, Ortgang, Bahn und Zinkbahnen: Faustregeln.</p>' +
+        '</details>';
       var hinten =
         '<dl class="hw-zeilen"><div><dt>Von</dt><dd>Lars Beispiel, 48431 Rheine</dd></div>' +
         '<div><dt>Wunsch</dt><dd>' + HW.esc(titel) + (dm === 'ja' ? ', mit Dämmung' : dm === 'offen' ? ', Dämmung offen' : '') + '</dd></div>' +

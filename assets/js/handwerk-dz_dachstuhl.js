@@ -1,18 +1,19 @@
-/* handwerk-dz_dachstuhl.js: Schritt 1 der Unterseite Dachdecker und Zimmerer, EIN Dachstuhl-Planer für Maße und Planungsdatei
-   (Helfer C 09.12., zusammengelegt von Helfer D2 am 10.12.2026; früher zwei Stationen „Planungsdatei“ und „Dachstuhl“).
-   Leon 10.12., Punkt 19: „Wieso überhaupt gibt es den gleichen Konfi 2 mal?“ Jetzt:
-   - Frage 01 „Womit planst du?“: Maße eingeben (vorausgewählt) oder Planungsdatei hochladen.
-   - Planungsdatei: beim ersten Wählen ist die Beispieldatei sofort geladen (nichts muss erst angeklickt werden); eigene Datei per Knopf
-     oder Ablegen auf der Station. HWLeser liest im Browser, nichts wird gesendet. Die Hölzer erscheinen als Linie und werden in
-     Baureihenfolge zu Holz. Aus der Datei geschätzte Hausmaße füllen DIESELBEN Felder Breite, Länge, Neigung.
-   - Ein Maß ändern: der Dachstuhl wird nach diesen Maßen gerechnet (HWHolz.dachstuhl). „Wieder die Datei zeigen“ holt die Hölzer zurück.
+/* handwerk-dz_dachstuhl.js: Teil „Dachstuhl“ des Dach-Planers (Unterseite Dachdecker und Zimmerer).
+   Helfer C 09.12., D2 10.12. (Maße und Planungsdatei in einem Planer), D3 10.12.2026 (ein Dach-Planer mit Reitern).
+   Leon 10.12. abends: „Man soll darin entweder Daten eingeben oder Datei hochladen oder Datei hochladen und dann trotzdem noch Daten
+   anpassen können.“ Seit D3 stehen Maße und Planungsdatei EINMAL oben im Dach-Planer (Haus-Leiste, handwerk-dz_weg.js) und gelten für
+   alle Teile. Dieser Teil zeigt den Dachstuhl dazu:
+   - Nach Maßen: Pfettendach (meine Empfehlung) oder Kehlbalkendach aus HWHolz.dachstuhl, mit Holzliste und Preis.
+   - Planungsdatei (Knopf oder Ablegen in der Haus-Leiste, „Beispieldatei laden“): HWLeser liest im Browser, nichts wird gesendet. Die Hölzer
+     erscheinen als Linie und werden in Baureihenfolge zu Holz. Aus der Datei geschätzte Hausmaße stehen danach in den Feldern der
+     Haus-Leiste und bleiben änderbar. Ein Maß ändern: der Dachstuhl wird nach diesen Maßen gerechnet, „Wieder die Datei zeigen“ holt
+     die Hölzer zurück. Die Karte der Datei steht in der Haus-Leiste ([data-hw-dz-karte]).
    - EINE Preisrechnung preis(kennzahlen) für Datei und Maße. Die Beispieldatei ist genau der Dachstuhl, den der Planer für 8,00 × 10,00 m
-     und 38° rechnet: gleiche Maße, gleicher Preis. Hat eine Datei mehr oder weniger Hölzer oder Bearbeitungen als der einfache
-     Dachstuhl mit ihren Maßen, sagt das Blatt, dass sie darum mehr oder weniger kostet.
-   Fragen und Blatt baut HW.fuehrung (Format P2, 10.12.). Die drei Maße teilt die Station über HW.haus mit Dachrechner, Dachfenster
-   und Dachaufbau (in beide Richtungen). Der Anker #hw-dz_upload (Werkbank) schaltet auf „Planungsdatei“.
-   Öffentlich: HW.dachstuhlPlaner = { datei(text, name) -> Promise, masse({breite, laenge, neigung}), modus(wert), el }.
-   Braucht: data-hw-braucht="holz leser dz_weg". */
+     und 38° rechnet (Pfettendach): gleiche Maße, gleicher Preis.
+   Fragen und Blatt baut HW.fuehrung (Rahmen P2/P3). Meldet sich beim Dach-Planer mit HW.dzTeil('dz_dachstuhl', { buehne, heim, api }).
+   Öffentlich: HW.dachstuhlPlaner = { datei(text, name), dateiObjekt(file), beispiel(), masse({breite, laenge, neigung}), modus(wert),
+   zustand(), preis, hausAusModell, el }.
+   Braucht: data-hw-braucht="holz leser". */
 (function () {
   'use strict';
 
@@ -63,7 +64,8 @@
   var BAUART = {
     einfach: 'Eine Firstpfette oben in der Mitte trägt die Sparren.',
     zweifach: 'Zwei Mittelpfetten tragen die Sparren, weil sie sonst zu weit frei liegen würden.',
-    dreifach: 'Firstpfette und zwei Mittelpfetten tragen die Sparren, weil das Haus so breit ist.'
+    dreifach: 'Firstpfette und zwei Mittelpfetten tragen die Sparren, weil das Haus so breit ist.',
+    kehl: 'Ein Kehlbalkendach: Je zwei Sparren stützen sich oben gegenseitig, ein waagerechter Kehlbalken hält sie zusammen. Der Dachraum bleibt frei von Pfosten.'
   };
   /* Fachwörter der Stückliste in Alltagssprache (Klappe „Was die Teile sind“) */
   var WORT = {
@@ -119,33 +121,34 @@
   }
 
   /* Der Dachstuhl nach Maßen: Pfettendach aus HWHolz, darunter ein grauer Hauskörper (ein Geschoss) */
-  function standardModell(h) {
+  function standardModell(h, typ) {
     var B = Math.round(h.breite * 1000), L = Math.round(h.laenge * 1000);
-    var m = HWHolz.dachstuhl({ typ: 'pfetten', breite: B, laenge: L, neigung: h.neigung, ueberstand: Math.round((HW.haus.ueberstand || 0.3) * 1000) });
+    var m = HWHolz.dachstuhl({ typ: typ === 'kehl' ? 'kehl' : 'pfetten', breite: B, laenge: L, neigung: h.neigung, ueberstand: Math.round((HW.haus.ueberstand || 0.3) * 1000) });
     m.kontext = (m.kontext || []).filter(function (t) { return t.gruppe !== 'Umgebung'; });
     m.kontext.push({ name: 'Haus', gruppe: 'Umgebung', tri: HWHolz.kiste(-B / 2, 0, -HAUS_HOEHE, B / 2, L, 0), m: HWHolz.EINS,
       stoff: 'hauskoerper', farbe: HAUS_FARBE, aussen: true, bestand: true });
     return m;
   }
 
+
   HW.station('dz_dachstuhl', function (el, HW) {
     var haus = HW.haus, esc = HW.esc, zahlText = HW.zahlText;
-    var werk = el.querySelector('.hw-st-werk'), ansichtEl = el.querySelector('[data-hw-ansicht]');
+    var ansichtEl = el.querySelector('[data-hw-ansicht]');
     var zahl = HW.zahl(el.querySelector('[data-hw-zahl]'));
+    var planer = el.closest('.hw-dz-planer') || document.body;
+    var karteEl = planer.querySelector('[data-hw-dz-karte]');
 
     /* ---------- Zustand ---------- */
     var z = {
-      weg: 'masse',                 // Antwort auf „Womit planst du?“
+      bauart: 'pfetten',            // Antwort auf „Welche Bauart?“
       h: { breite: haus.breite, laenge: haus.laenge, neigung: haus.neigung },
       datei: null,                  // gelesene Datei: { r, haus, name, format, beispiel, k, std }
       zeigtDatei: false,            // Modell = Hölzer der Datei (sonst: Dachstuhl nach Maßen)
       liest: false, meldung: '', meldungGrund: '',
       modell: null, k: null, zeile: null, bearb: false, zerlegt: false, jetzt: null
     };
-    var START = { breite: z.h.breite, laenge: z.h.laenge, neigung: EMPFEHLUNG_NEIGUNG };
-    var lauf = 0, bauTimer = [], ladeTimer = 0, hausTimer = 0, eigen = false, ctl = null, massT = 0, ersterStart = true, wartet = {};
-    z.h.neigung = haus.neigung;
-    z.modell = standardModell(z.h); z.k = HWHolz.kennzahlen(z.modell.teile);
+    var lauf = 0, bauTimer = [], ladeTimer = 0, eigen = false, ctl = null, massT = 0;
+    z.modell = standardModell(z.h, z.bauart); z.k = HWHolz.kennzahlen(z.modell.teile);
 
     /* ---------- Bühne ---------- */
     var buehne = HW.buehne(el.querySelector('[data-hw-buehne]'), {
@@ -163,7 +166,7 @@
       b.teile.forEach(function (t) { if (t.haupt) max = Math.max(max, (t.spec.bearb || []).length); });
       b.teile.forEach(function (t) { if (t.haupt) b.setze(t.id, { farbe: mische(HELL, DUNKEL, (t.spec.bearb || []).length / max) }); });
     }
-    /* Höchstens eine Maßlinie: die des Maßes, an dem gerade gearbeitet wird (nur beim Dachstuhl nach Maßen) */
+    /* Höchstens eine Maßlinie: die des Maßes, das gerade in der Haus-Leiste geändert wurde (nur beim Dachstuhl nach Maßen) */
     function masse(b) {
       var m = z.modell, x = z.h.breite * 500, y = z.h.laenge * 1000, j = z.zeigtDatei ? null : z.jetzt;
       if (j === 'breite') b.masse([{ von: [-x, 0, 0], bis: [x, 0, 0], versatz: [0, -1100, 0], text: HW.meter(z.h.breite) }]);
@@ -186,44 +189,40 @@
       })(s);
       bauTimer.push(setTimeout(function () { buehne.tu(function (bb) { bb.plan(null, false, { dauer: 0 }); }); }, 1500));
     }
-    /* Modell neu auf die Bühne legen. art: 'datei' (mit Aufbau), 'still' (beim Ziehen, ohne Kamerafahrt) */
+    /* Modell neu auf die Bühne legen. art: 'datei' (mit Aufbau und ruhiger Fahrt zur ganzen Ansicht), sonst Blick bleibt */
     function zeigeModell(art) {
       stoppeBau();
       if (art === 'datei') {
         buehne.wecke().then(function () {
-          buehne.tu(function (b) { b.laden(z.modell, { kamera: 'iso', fahrt: false }); b.plan(null, true, { dauer: 0 }); faerben(b); masse(b); if (z.zerlegt) b.explosion(1, { dauer: 0 }); baueAuf(b); });
+          buehne.tu(function (b) { b.laden(z.modell, { kamera: 'iso' }); b.plan(null, true, { dauer: 0 }); faerben(b); masse(b); if (z.zerlegt) b.explosion(1, { dauer: 0 }); baueAuf(b); });
         });
       } else buehne.tu(function (b) { b.laden(z.modell); faerben(b); masse(b); if (z.zeile != null) b.markiere(z.zeile); if (z.zerlegt) b.explosion(1, { dauer: 0 }); });
-      zahl.zeige(z.k.teile, z.k.teile === 1 ? 'Holz' : 'Hölzer');
+      zahlZeigen();
     }
     function nachMassen(sofort) {
-      // Beim Ziehen höchstens etwa alle 90 ms ein neuer Dachstuhl (der Generator braucht ein paar Millisekunden)
       if (ladeTimer) { clearTimeout(ladeTimer); ladeTimer = 0; }
-      function los() { ladeTimer = 0; z.modell = standardModell(z.h); z.k = HWHolz.kennzahlen(z.modell.teile); zeigeModell('still'); }
+      function los() { ladeTimer = 0; z.modell = standardModell(z.h, z.bauart); z.k = HWHolz.kennzahlen(z.modell.teile); zeigeModell('still'); if (ctl) ctl.erneuern(); }
       if (sofort) los(); else ladeTimer = setTimeout(los, 90);
     }
-    zahl.zeige(z.k.teile, 'Hölzer');
+    /* Große Zahl: der Richtpreis (wie in den anderen Teilen) */
+    function zahlZeigen() { var p = preis(z.k); zahl.zeige(p.von, 'bis ' + zahlText(p.bis, 0) + ' € Richtpreis, netto', 0); }
 
-    /* Maße an die anderen Dach-Stationen weitergeben (beim Ziehen gebündelt) */
-    function hausMelden(sofort) {
-      if (hausTimer) { clearTimeout(hausTimer); hausTimer = 0; }
-      function los() { hausTimer = 0; eigen = true; try { haus.setze({ breite: z.h.breite, laenge: z.h.laenge, neigung: z.h.neigung }); } finally { eigen = false; } }
-      if (sofort) los(); else hausTimer = setTimeout(los, 250);
-    }
+    /* Maße aus der Datei an das Haus des Planers geben (Haus-Leiste und alle Teile ziehen nach) */
+    function hausMelden() { eigen = true; try { haus.setze({ breite: z.h.breite, laenge: z.h.laenge, neigung: z.h.neigung }); } finally { eigen = false; } }
 
     /* ---------- Planungsdatei lesen ---------- */
-    function kartenNeu() { if (ctl) ctl.frageNeu('datei'); }
+    function karteNeu() {
+      if (karteEl) karteEl.innerHTML = karteHTML();
+      if (planer.toggleAttribute) planer.toggleAttribute('data-hw-dz-mitdatei', !!z.datei || z.liest || !!z.meldung);
+    }
     function zeigeDateiModell() {
       var d = z.datei; if (!d) return;
       z.zeigtDatei = true; z.zeile = null;
+      if (z.bauart !== 'pfetten') { z.bauart = 'pfetten'; if (ctl) ctl.setzeAntwort('bauart', 'pfetten', true); }
       z.modell = d.r.modell; z.k = d.k;
-      if (d.haus) {
-        z.h = { breite: d.haus.breite, laenge: d.haus.laenge, neigung: d.haus.neigung };
-        if (ctl) { ctl.setzeAntwort('breite', z.h.breite); ctl.setzeAntwort('laenge', z.h.laenge); ctl.setzeAntwort('neigung', z.h.neigung); }
-        hausMelden(true);
-      }
+      if (d.haus) { z.h = { breite: d.haus.breite, laenge: d.haus.laenge, neigung: d.haus.neigung }; hausMelden(); }
       zeigeModell('datei');
-      kartenNeu();
+      karteNeu();
       if (ctl) ctl.erneuern();
     }
     function verarbeite(r, name, beispiel) {
@@ -234,14 +233,14 @@
         else if (r && r.hinweise && r.hinweise[0]) grund = r.hinweise[0];
         if (r && window.HWLeser) HWLeser.freigeben(r);
         z.meldung = UNLESBAR; z.meldungGrund = grund;
-        kartenNeu();
+        karteNeu();
         HW.ereignis('Planungsdatei: nicht lesbar', r ? r.code : '', el);
         return r;
       }
       if (z.datei && z.datei.r !== r && window.HWLeser) HWLeser.freigeben(z.datei.r);
       var h = hausAusModell(r.modell), k = HWHolz.kennzahlen(r.modell.teile);
-      // Vergleich: der einfache Dachstuhl, den der Planer für dieselben Maße rechnet
-      var std = h ? HWHolz.kennzahlen(standardModell(h).teile) : null;
+      // Vergleich: der einfache Dachstuhl (Pfettendach), den der Planer für dieselben Maße rechnet
+      var std = h ? HWHolz.kennzahlen(standardModell(h, 'pfetten').teile) : null;
       z.datei = { r: r, haus: h, k: k, std: std, name: name || (r.datei && r.datei.name) || 'planungsdatei.btlx', format: r.format || '', beispiel: !!beispiel };
       z.meldung = ''; z.meldungGrund = '';
       zeigeDateiModell();
@@ -250,98 +249,76 @@
     }
     function liesText(text, name, beispiel) {
       var nr = ++lauf;
-      z.liest = true; z.meldung = ''; kartenNeu();
+      z.liest = true; z.meldung = ''; karteNeu();
       return HW.lade(HW.pakete.leser).then(function () {
         if (nr !== lauf) return null;
         var r; try { r = HWLeser.leseText(text, name); } catch (e) { r = null; }
         return verarbeite(r, name, beispiel);
-      }, function () { if (nr === lauf) { z.liest = false; z.meldung = 'Die Vorschau für Planungsdateien lässt sich gerade nicht laden.'; z.meldungGrund = 'Lade die Seite bitte neu.'; kartenNeu(); } });
+      }, function () { if (nr === lauf) { z.liest = false; z.meldung = 'Die Vorschau für Planungsdateien lässt sich gerade nicht laden.'; z.meldungGrund = 'Lade die Seite bitte neu.'; karteNeu(); } });
     }
     function liesDatei(datei) {
-      if (!datei) return;
+      if (!datei) return Promise.resolve(null);
       var nr = ++lauf;
-      z.liest = true; z.meldung = ''; kartenNeu();
-      HW.lade(HW.pakete.leser).then(function () { return HWLeser.lese(datei); }).then(function (r) { if (nr === lauf) verarbeite(r, datei.name, false); },
-        function () { if (nr === lauf) { z.liest = false; z.meldung = UNLESBAR; z.meldungGrund = ''; kartenNeu(); } });
+      z.liest = true; z.meldung = ''; karteNeu();
+      return HW.lade(HW.pakete.leser).then(function () { return HWLeser.lese(datei); }).then(function (r) { if (nr === lauf) return verarbeite(r, datei.name, false); },
+        function () { if (nr === lauf) { z.liest = false; z.meldung = UNLESBAR; z.meldungGrund = ''; karteNeu(); } });
     }
     function beispielAdresse() {
       var a = el.getAttribute('data-hw-beispiel');
       if (a) return a;
-      // Die Beispieldatei liegt neben der Seite (handwerk_bauen.py kopiert sie in den Ordner der Unterseite)
       return location.pathname.replace(/[^/]*$/, '') + BEISPIEL_NAME;
     }
     function liesBeispiel() {
       var nr = ++lauf;
-      z.liest = true; z.meldung = ''; kartenNeu();
-      fetch(beispielAdresse(), { credentials: 'same-origin' }).then(function (a) {
+      z.liest = true; z.meldung = ''; karteNeu();
+      return fetch(beispielAdresse(), { credentials: 'same-origin' }).then(function (a) {
         if (!a.ok) throw new Error('Status ' + a.status);
         return a.text();
       }).then(function (text) {
-        if (nr !== lauf) return;
+        if (nr !== lauf) return null;
         return liesText(text, BEISPIEL_NAME, true);
       }, function () {
         if (nr !== lauf) return;
-        z.liest = false; z.meldung = 'Die Beispieldatei lässt sich gerade nicht laden.'; z.meldungGrund = 'Lade die Seite bitte neu.'; kartenNeu();
+        z.liest = false; z.meldung = 'Die Beispieldatei lässt sich gerade nicht laden.'; z.meldungGrund = 'Lade die Seite bitte neu.'; karteNeu();
       });
     }
+    function dateiWeg() {
+      lauf++;
+      if (z.datei && window.HWLeser) HWLeser.freigeben(z.datei.r);
+      z.datei = null; z.liest = false; z.meldung = '';
+      if (z.zeigtDatei) { z.zeigtDatei = false; z.zeile = null; nachMassen(true); }
+      karteNeu(); if (ctl) ctl.erneuern();
+    }
 
-    /* ---------- Frage „Deine Planungsdatei“ (art: 'frei'): Karte der Datei, Knopf zum Hochladen, Formate ---------- */
+    /* Karte der Datei in der Haus-Leiste: Name, was gelesen wurde, ein Satz zum Stand, kleine Knöpfe */
     function karteHTML() {
       var d = z.datei, s = '';
-      if (z.liest) s += '<p class="hw-st-dz_dachstuhl-karte-leer" role="status">Die Datei wird gelesen.</p>';
-      else if (d) {
-        var k = d.k;
-        s += '<p class="hw-st-dz_dachstuhl-karte-name">' + KLAMMER + '<span>' + esc(d.name) + '</span></p>' +
-          '<p class="hw-st-dz_dachstuhl-karte-info">' + (d.beispiel ? 'Beispieldatei · ' : '') + esc(d.format) + ' · ' + k.teile + (k.teile === 1 ? ' Holz' : ' Hölzer') + ' gelesen</p>';
-        if (!z.zeigtDatei) s += '<p class="hw-st-dz_dachstuhl-karte-stand">Du hast ein Maß geändert. Der Dachstuhl folgt jetzt deinen Maßen. ' +
-          '<button type="button" class="hw-knopf-still" data-hw-zur-datei>Wieder die Datei zeigen</button></p>';
-        else if (d.haus) s += '<p class="hw-st-dz_dachstuhl-karte-stand">Die Maße unten stammen aus der Datei' + (d.haus.angepasst ? ' (an den Planer angepasst)' : '') + '. Ändere, was du willst.</p>';
-        else s += '<p class="hw-st-dz_dachstuhl-karte-stand">Hausmaße lassen sich aus dieser Datei nicht lesen. Holzliste und Preis kommen aus der Datei.</p>';
-      }
-      if (z.meldung) s += '<div class="hw-st-dz_dachstuhl-meldung" role="alert"><p><b>' + esc(z.meldung) + '</b></p>' + (z.meldungGrund ? '<p>' + esc(z.meldungGrund) + '</p>' : '') + '</div>';
+      if (z.liest) return '<p class="hw-dz-karte-satz" role="status">Die Datei wird gelesen.</p>';
+      if (z.meldung) return '<p class="hw-dz-karte-meldung" role="alert"><b>' + esc(z.meldung) + '</b> ' + (z.meldungGrund ? esc(z.meldungGrund) : '') + '</p>';
+      if (!d) return '';
+      var k = d.k;
+      s += '<p class="hw-dz-karte-name">' + KLAMMER + '<span>' + esc(d.name) + '</span><span class="hw-dz-karte-info">' + (d.beispiel ? 'Beispieldatei, ' : '') +
+        esc(d.format) + ', ' + k.teile + (k.teile === 1 ? ' Holz' : ' Hölzer') + '</span></p>';
+      if (!z.zeigtDatei) s += '<p class="hw-dz-karte-satz">Du hast etwas geändert, der Dachstuhl folgt jetzt deinen Angaben.</p>' +
+        '<button type="button" class="hw-knopf-still" data-hw-zur-datei>Wieder die Datei zeigen</button>';
+      else if (d.haus) s += '<p class="hw-dz-karte-satz">Die Maße oben stammen aus der Datei' + (d.haus.angepasst ? ' (an den Planer angepasst)' : '') + '. Ändere, was du willst.</p>';
+      else s += '<p class="hw-dz-karte-satz">Hausmaße stehen nicht in der Datei. Holzliste und Preis kommen aus der Datei.</p>';
+      s += '<button type="button" class="hw-knopf-still" data-hw-datei-weg>Datei entfernen</button>';
       return s;
     }
-    function baueDatei(ort) {
-      var eigeneDa = z.datei && !z.datei.beispiel;
-      ort.innerHTML =
-        '<div class="hw-st-dz_dachstuhl-karte" data-hw-karte aria-live="polite">' + karteHTML() + '</div>' +
-        '<div class="hw-st-dz_dachstuhl-hoch">' +
-        '<label class="hw-knopf hw-st-dz_dachstuhl-wahlknopf"><input type="file" class="hw-st-dz_dachstuhl-input" data-hw-datei accept="' +
-        esc(window.HWLeser ? HWLeser.ACCEPT : '.btlx,.bvx,.bvx2,.xml,.sem,.zip') + '" aria-describedby="hw-dz-formate">' +
-        (eigeneDa ? 'Andere Planungsdatei hochladen' : 'Eigene Planungsdatei hochladen') + '</label>' +
-        '<span class="hw-st-dz_dachstuhl-ziehen">oder hierher ziehen</span>' +
-        (eigeneDa ? '<button type="button" class="hw-knopf-still" data-hw-beispiel>Beispieldatei laden</button>' : '') + '</div>' +
-        '<p class="hw-klein hw-st-dz_dachstuhl-formate" id="hw-dz-formate">Liest BTLx, Hundegger BVX und SEMA-Projekte. Weitere Abbund-Formate werden bei deinem Betrieb eingerichtet. ' +
-        'Die Datei bleibt auf deinem Gerät, hochgeladen wird nichts.</p>' +
-        '<p class="hw-st-dz_dachstuhl-herunter"><a href="' + esc(beispielAdresse()) + '" download="' + BEISPIEL_NAME + '">Beispieldatei herunterladen</a></p>';
-      var input = ort.querySelector('[data-hw-datei]');
-      input.addEventListener('change', function () { var d = input.files && input.files[0]; liesDatei(d); input.value = ''; });
-    }
-
-    /* ---------- Weg wählen ---------- */
-    function setzeWeg(w, vonAussen) {
-      if (w !== 'datei') w = 'masse';
-      var war = z.weg; z.weg = w;
-      if (vonAussen && ctl && ctl.antworten().weg !== w) ctl.setzeAntwort('weg', w);
-      if (w === 'datei') {
-        if (!z.datei && !z.liest) liesBeispiel();
-        else if (z.datei && !z.zeigtDatei && war !== 'datei') zeigeDateiModell();
-      } else if (z.zeigtDatei) {
-        // Zurück zu „Maße eingeben“: dieselben Maße, Dachstuhl nach Maßen (bei der Beispieldatei: dieselben Hölzer, derselbe Preis)
-        z.zeigtDatei = false; z.zeile = null; nachMassen(true);
-        if (ctl) ctl.erneuern();
-      }
-      el.setAttribute('data-hw-weg', w);
-    }
+    if (karteEl) karteEl.addEventListener('click', function (e) {
+      if (e.target.closest('[data-hw-zur-datei]')) zeigeDateiModell();
+      else if (e.target.closest('[data-hw-datei-weg]')) dateiWeg();
+    });
 
     /* ---------- Blatt ---------- */
     function hausText(h) { return zahlText(h.breite, 2) + NBSP + '×' + NBSP + zahlText(h.laenge, 2) + NBSP + 'm, ' + zahlText(h.neigung, 0) + '°'; }
     function quer(r) { return Math.round(Math.min(r.B, r.H)) + NBSP + '×' + NBSP + Math.round(Math.max(r.B, r.H)); }
     function zeichnung() {
-      // Giebelansicht: grauer Hauskörper, Sparren mit Überstand, Pfetten im Schnitt, Pfosten, Zangen; Maße Breite, Firsthöhe, Neigung
+      // Giebelansicht: grauer Hauskörper, Sparren mit Überstand, Pfetten im Schnitt, Pfosten, Zangen bzw. Kehlbalken; Maße Breite, Firsthöhe, Neigung
       var B = z.h.breite, ue = HW.haus.ueberstand || 0.3, a = z.h.neigung * Math.PI / 180, tan = Math.tan(a);
-      var mm = z.zeigtDatei ? standardModell(z.h) : z.modell, stuhl = (mm.masse && mm.masse.stuhl) || 'einfach';
-      var H = mm.masse.hoehe / 1000, hh = HAUS_HOEHE / 1000 * 0.55;
+      var mm = z.zeigtDatei ? standardModell(z.h, 'pfetten') : z.modell, stuhl = (mm.masse && mm.masse.stuhl) || (z.bauart === 'kehl' ? 'kehl' : 'einfach');
+      var H = (mm.masse && mm.masse.hoehe ? mm.masse.hoehe : B / 2 * tan * 1000) / 1000, hh = HAUS_HOEHE / 1000 * 0.55;
       var s = 250 / (B + 2 * ue), ox = 14 + (B / 2 + ue) * s, oy = 12 + (H + 0.1) * s;
       function X(x) { return (ox + x * s).toFixed(1); }
       function Y(y) { return (oy - y * s).toFixed(1); }
@@ -355,6 +332,7 @@
       if (stuhl === 'zweifach' || stuhl === 'dreifach') pf.push(-B / 4, B / 4);
       pf.forEach(function (x) { var zo = zs(x) - 0.12; g += '<path class="pfosten" d="M' + X(x) + ' ' + Y(0.14) + 'V' + (+Y(zo) + 6).toFixed(1) + '"/>' + pfette(x, zo); });
       if (stuhl === 'zweifach' || stuhl === 'dreifach') { var zz = zs(B / 4) - 0.5, xz = B / 2 - (zz - fp) / tan + 0.1; g += '<path class="zange" d="M' + X(-xz) + ' ' + Y(zz) + 'H' + X(xz) + '"/>'; }
+      if (stuhl === 'kehl') { var zk = fp + (H - fp) * 0.55, xk = B / 2 - (zk - fp) / tan; g += '<path class="zange" d="M' + X(-xk) + ' ' + Y(zk) + 'H' + X(xk) + '"/>'; }
       function mass(x1, y1, x2, y2) { return '<path class="mass" d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + 'M' + (x1 - 3.5) + ' ' + (y1 + 3.5) + 'l7 -7M' + (x2 - 3.5) + ' ' + (y2 + 3.5) + 'l7 -7"/>'; }
       var by = +Y(-hh) + 14;
       g += mass(+X(-B / 2), by, +X(B / 2), by) + '<text x="' + X(0) + '" y="' + (by + 14) + '" text-anchor="middle">' + HW.meter(B) + '</text>';
@@ -369,18 +347,18 @@
     }
     function titel() {
       if (z.zeigtDatei && !(z.datei && z.datei.haus)) return (z.datei.r.modell.name && z.datei.r.modell.name !== z.datei.name) ? z.datei.r.modell.name : 'Deine Planungsdatei';
-      return 'Dachstuhl ' + hausText(z.h);
+      return (z.zeigtDatei ? 'Dachstuhl ' : (z.bauart === 'kehl' ? 'Kehlbalkendach ' : 'Pfettendach ')) + hausText(z.h);
     }
     function vergleichSatz() {
       var d = z.datei; if (!z.zeigtDatei || !d || !d.std) return '';
       var a = d.k, b = d.std;
       var gleich = a.teile === b.teile && (a.bearbSumme || 0) === (b.bearbSumme || 0) && Math.abs(a.m3 - b.m3) < 0.005 && Math.abs(a.lfm - b.lfm) < 0.05;
-      if (gleich) return 'Gleiche Maße, gleicher Preis: Wer oben ' + hausText(d.haus) + ' einträgt, bekommt genau diese Hölzer und diesen Preis.';
+      if (gleich) return 'Gleiche Maße, gleicher Preis: Wer ' + hausText(d.haus) + ' einträgt, bekommt genau diese Hölzer und diesen Preis.';
       var pa = preis(a).summe, pb = preis(b).summe;
       return 'Deine Datei hat ' + a.teile + ' Hölzer und ' + (a.bearbSumme || 0) + ' Bearbeitungen, ein einfacher Dachstuhl mit diesen Maßen ' +
         b.teile + ' Hölzer und ' + (b.bearbSumme || 0) + ' Bearbeitungen. Darum kostet sie ' + (pa >= pb ? 'mehr' : 'weniger') + ' als mit Maßen geplant.';
     }
-    function zeileHTML(r, i, wort) {
+    function zeileHTML(r, i) {
       var an = z.zeile === i;
       return '<tr data-hw-zeile="' + i + '" tabindex="0" role="button" aria-pressed="' + an + '"' + (an ? ' class="hw-st-dz_dachstuhl-an"' : '') + '>' +
         '<td class="hw-zahlspalte">' + r.anzahl + '</td><td>' + esc(r.name) + '</td><td>' + quer(r) + '</td><td class="hw-zahlspalte">' + HW.meter(r.L / 1000) + '</td></tr>';
@@ -393,8 +371,6 @@
       var liste = '<div class="hw-zettel-quer"><table class="hw-liste"><caption class="hw-nurvorlesen">Stückliste</caption>' + kopf + '<tbody>' + rows.slice(0, 6).join('') + '</tbody></table></div>' +
         (rows.length > 6 ? '<details class="hw-alle"' + (offen ? ' open' : '') + '><summary>Alle ' + zeilen.length + ' Bauteile zeigen</summary><div class="hw-zettel-quer"><table class="hw-liste"><tbody>' + rows.slice(6).join('') + '</tbody></table></div></details>' : '');
       var namen = []; zeilen.forEach(function (r) { if (WORT[r.name] && namen.indexOf(r.name) < 0) namen.push(r.name); });
-      var woerter = namen.length ? '<details class="hw-alle"><summary>Was die Teile sind</summary><dl class="hw-zeilen hw-woerter">' +
-        namen.map(function (n) { return '<div><dt>' + esc(n) + '</dt><dd>' + esc(WORT[n]) + '</dd></div>'; }).join('') + '</dl></details>' : '';
       var d = z.datei, ausDatei = z.zeigtDatei && d, mitHaus = !ausDatei || d.haus;
       var quelle = ausDatei ? 'Aus ' + (d.beispiel ? 'der Beispieldatei ' : 'deiner Datei ') + d.name + (d.format ? ', ' + d.format : '') : 'Nach deinen Maßen geplant';
       var hinweise = ausDatei ? [d.r.modell.formText].concat(d.r.hinweise || []).filter(function (x, i, a) { return x && a.indexOf(x) === i; })
@@ -402,26 +378,28 @@
       if (ausDatei && d.r.experimentell) hinweise.push('Dieses Format liest die Vorschau nur nach Näherung. Bitte die Liste prüfen.');
       var stuhl = (!ausDatei && m.masse && m.masse.stuhl) || '';
       var vergleich = vergleichSatz();
+      // „Mehr dazu“: Bauart in Alltagssprache, Wörter der Liste, Hinweise des Generators bzw. der Datei
+      var mehr = (stuhl && BAUART[stuhl] ? '<p>' + (stuhl === 'kehl' ? '' : 'Ein Pfettendach: Die Sparren, also die schrägen Hölzer unter der Dachhaut, liegen auf waagerechten Balken, den Pfetten. ') + esc(BAUART[stuhl]) + '</p>' : '') +
+        (namen.length ? '<dl class="hw-zeilen hw-woerter">' + namen.map(function (n) { return '<div><dt>' + esc(n) + '</dt><dd>' + esc(WORT[n]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+        (hinweise.length ? '<p class="hw-hinweis">' + hinweise.map(esc).join(' ') + '</p>' : '') +
+        '<p class="hw-hinweis">Holzstärken sind Beispiele, die Statik rechnet der Betrieb.</p>';
       return '<div><p class="hw-zettel-marke">Dein Dachstuhl</p><h3>' + esc(titel()) + '</h3>' +
         '<p class="hw-st-dz_dachstuhl-quelle">' + esc(quelle) + '</p></div>' +
         (mitHaus ? '<div class="hw-zettel-zeichnung">' + zeichnung() + '</div>' : '') +
-        (stuhl ? '<p class="hw-klein">Ein Pfettendach: Die Sparren, also die schrägen Hölzer unter der Dachhaut, liegen auf waagerechten Balken, den Pfetten. ' + esc(BAUART[stuhl] || '') + '</p>' : '') +
         '<dl class="hw-zeilen">' +
-        (mitHaus ? '<div><dt>Haus</dt><dd>' + zahlText(z.h.breite, 2) + NBSP + '×' + NBSP + HW.meter(z.h.laenge) + ', ' + zahlText(z.h.neigung, 0) + '°</dd></div>' : '') +
         '<div><dt>Holz</dt><dd>' + k.teile + ' Hölzer, ' + zahlText(k.lfm, 0) + NBSP + 'm, ' + zahlText(k.m3, 2) + NBSP + 'm³</dd></div>' +
         '<div><dt>Bearbeitungen</dt><dd>' + (k.bearbSumme || 0) + '</dd></div>' +
         (!ausDatei && m.masse && m.masse.sparren ? '<div><dt>Sparren</dt><dd>' + m.masse.sparren.b + NBSP + '×' + NBSP + m.masse.sparren.h + NBSP + 'mm</dd></div>' : '') +
         '</dl>' +
-        '<p class="hw-st-dz_dachstuhl-h4">Stückliste</p>' +
-        '<p class="hw-hinweis">Tipp auf eine Zeile, dann leuchtet das Holz im Modell.</p>' + liste + woerter +
-        (hinweise.length ? '<p class="hw-hinweis">' + hinweise.map(esc).join(' ') + '</p>' : '') +
+        '<p class="hw-st-dz_dachstuhl-h4">Stückliste</p>' + liste +
         '<p class="hw-st-dz_dachstuhl-h4">Richtpreis</p>' +
         '<dl class="hw-zeilen hw-st-dz_dachstuhl-posten">' + p.posten.map(function (x) {
           return '<div><dt><b>' + esc(x.name) + '</b><span>' + esc(x.was) + '</span></dt><dd>' + HW.euro(Math.round(x.betrag / 10) * 10) + '</dd></div>';
         }).join('') + '</dl>' +
         '<p class="hw-preis"><span class="hw-preis-name">Richtpreis für Holz, Abbund und Aufrichten, netto</span><span class="hw-preis-wert">' + HW.euroSpanne(p.von, p.bis) + '</span></p>' +
         (vergleich ? '<p class="hw-st-dz_dachstuhl-vergleich">' + esc(vergleich) + '</p>' : '') +
-        '<p class="hw-hinweis">Beispielpreise, frei gewählt. Dein Betrieb hinterlegt die eigenen. Holzstärken sind Beispiele, die Statik rechnet der Betrieb.</p>' +
+        '<p class="hw-hinweis">Beispielpreise, frei gewählt. Dein Betrieb hinterlegt die eigenen.</p>' +
+        '<details class="hw-alle hw-dz-mehr"><summary>Mehr dazu</summary>' + mehr + '</details>' +
         (!ausDatei ? '<p class="hw-st-dz_dachstuhl-laden"><button type="button" class="hw-knopf-still" data-hw-dz-btlx>Als Planungsdatei herunterladen (BTLx)</button>' +
           '<span class="hw-klein" data-hw-dz-meldung role="status"></span></p>' : '');
     }
@@ -430,83 +408,68 @@
       var anh = ausDatei ? [d.name, 'stueckliste.csv', 'modell-vorschau.png'] : [DATEI, 'stueckliste.csv'];
       return '<dl class="hw-zeilen">' +
         (ausDatei ? '<div><dt>Von</dt><dd>Zimmerei Beispiel, Jan Muster</dd></div><div><dt>Wunsch</dt><dd>Lohnabbund nach unserer Datei</dd></div>'
-          : '<div><dt>Von</dt><dd>Mara Beispiel, Neubau in 48431 Rheine</dd></div><div><dt>Wunsch</dt><dd>' + esc(titel()) + ', Pfettendach</dd></div>') +
+          : '<div><dt>Von</dt><dd>Mara Beispiel, Neubau in 48431 Rheine</dd></div><div><dt>Wunsch</dt><dd>' + esc(titel()) + '</dd></div>') +
         '<div><dt>Holz</dt><dd>' + k.teile + ' Hölzer, ' + zahlText(k.m3, 2) + NBSP + 'm³, ' + (k.bearbSumme || 0) + ' Bearbeitungen</dd></div>' +
         '<div><dt>Richtpreis</dt><dd>' + HW.euroSpanne(p.von, p.bis) + '</dd></div>' +
         (ausDatei ? '<div><dt>Wunschtermin</dt><dd>in drei Wochen</dd></div>' : '<div><dt>Rückruf</dt><dd>werktags ab 17 Uhr</dd></div>') + '</dl>' +
         '<ul class="hw-anhaenge">' + anh.map(function (a) { return '<li>' + KLAMMER + esc(a) + '</li>'; }).join('') + '</ul>';
     }
 
-    /* ---------- Die Führung: Fragen untereinander, Blatt darunter ---------- */
+    /* ---------- Die Führung: eine Frage (Bauart), darunter das Blatt. Die Maße stehen oben in der Haus-Leiste. ---------- */
+    /* Zeichnungen der zwei Bauarten (Giebelschnitt, HW.riss 120 × 80): Wände, Decke, Sparren mit Überstand; was trägt, in Mennige.
+       Pfettendach: Fußpfetten, Firstpfette auf dem Pfosten mit zwei Kopfbändern. Kehlbalkendach: Fußpfetten, Kehlbalken auf etwa halber Höhe. */
+    function bild(art) {
+      var R = HW.riss; if (!R) return undefined;
+      var P = R.p, xl = 22, xr = 98, xm = 60, yd = 60, yf = 18, k = (yd - yf) / (xm - xl), d = 4.2, s = '';
+      function y(x) { return yd - (x < xm ? x - xl : xr - x) * k; }
+      s += R.r(xl - 4, yd, 7, 14, 'f') + R.r(xr - 3, yd, 7, 14, 'f') + P([[xl - 4, yd], [xr + 4, yd]], false, 'd');
+      [[xl - 9, xm], [xm, xr + 9]].forEach(function (q) { s += P([[q[0], y(q[0])], [q[1], y(q[1])], [q[1], y(q[1]) - d], [q[0], y(q[0]) - d]], true, 'f'); });
+      s += R.r(xl - 2.5, yd - 5, 5, 5, 'm') + R.r(xr - 2.5, yd - 5, 5, 5, 'm');
+      if (art === 'kehl') {
+        var yk = yd - (yd - yf) * 0.55, xa = xl + (yd - yk) / k - 1, xb = xr - (yd - yk) / k + 1;
+        s += P([[xa, yk], [xb, yk], [xb, yk + 3.2], [xa, yk + 3.2]], true, 'm');
+      } else {
+        var ya = y(xm);
+        s += R.r(xm - 2.6, ya, 5.2, 5.2, 'm') + R.r(xm - 1.4, ya + 5.2, 2.8, yd - ya - 5.2, 'm');
+        s += P([[xm - 1.4, ya + 15], [xm - 9, ya + 5.2]], false, 'm') + P([[xm + 1.4, ya + 15], [xm + 9, ya + 5.2]], false, 'm');
+      }
+      return R.svg(s, art === 'kehl' ? 'Kehlbalkendach im Schnitt' : 'Pfettendach im Schnitt');
+    }
     ctl = HW.fuehrung(el, {
       satz: false,
       fragen: [
-        { id: 'weg', art: 'wahl', frage: 'Womit planst du?', zwei: !(window.matchMedia && matchMedia('(max-width: 520px)').matches), start: 'masse',
-          optionen: [{ wert: 'masse', text: 'Maße eingeben', info: 'Breite, Länge und Dachneigung' },
-                     { wert: 'datei', text: 'Planungsdatei hochladen', info: 'Für Betriebe, die bei dir zuschneiden lassen' }] },
-        { id: 'datei', art: 'frei', frage: 'Deine Planungsdatei', sichtbar: function (a) { return a.weg === 'datei'; },
-          baue: function (ort) { baueDatei(ort); } },
-        { id: 'breite', art: 'mass', frage: 'Wie breit ist das Haus?',
-          zoll: { name: 'Breite', min: BEREICH.breite[0], max: BEREICH.breite[1], schritt: 0.01, wert: START.breite, einheit: 'm', nachkomma: 2, knopf: 0.1 },
-          hinweis: 'Gemessen außen, von Wand zu Wand an der Giebelseite.' },
-        { id: 'laenge', art: 'mass', frage: 'Wie lang ist das Haus?',
-          zoll: { name: 'Länge', min: BEREICH.laenge[0], max: BEREICH.laenge[1], schritt: 0.01, wert: START.laenge, einheit: 'm', nachkomma: 2, knopf: 0.1 },
-          hinweis: 'Gemessen außen, an der Seite, an der später die Regenrinne hängt.' },
-        { id: 'neigung', art: 'mass', frage: 'Wie steil soll das Dach sein?',
-          zoll: { name: 'Dachneigung', min: BEREICH.neigung[0], max: BEREICH.neigung[1], schritt: 1, wert: START.neigung, einheit: '°', nachkomma: 0, knopf: 1, teilung: 1 },
-          vorschlag: 'Steil genug für Ziegel und für ein Zimmer unterm Dach.' }
+        { id: 'bauart', art: 'wahl', kurz: 'Bauart', frage: 'Welche Bauart soll der Dachstuhl haben?', vorschlag: 'pfetten',
+          begruendung: 'Trägt auch breite Häuser und lässt sich gut ausbauen.',
+          optionen: [{ wert: 'pfetten', text: 'Pfettendach', info: 'Balken längs tragen die Sparren.', bild: bild('pfetten') },
+                     { wert: 'kehl', text: 'Kehlbalkendach', info: 'Ohne Pfosten im Dachraum.', bild: bild('kehl') }] }
       ],
       beiStart: function (a) {
-        z.weg = a.weg; z.zeigtDatei = false; z.zeile = null;
-        el.setAttribute('data-hw-weg', z.weg);
-        if (ersterStart) {
-          // Erster Aufbau: die Felder zeigen das Haus, wie es gerade ist (es kann schon in einer anderen Station geändert sein)
-          ersterStart = false;
-          ['breite', 'laenge', 'neigung'].forEach(function (id) { if (a[id] !== z.h[id]) ctl ? ctl.setzeAntwort(id, z.h[id]) : (wartet[id] = z.h[id]); });
-          nachMassen(true);
-          return;
-        }
-        // „Alles zurück auf meine Empfehlung“: Maße-Weg, Startmaße, Dachstuhl nach Maßen
-        z.h = { breite: a.breite, laenge: a.laenge, neigung: a.neigung };
-        nachMassen(true); hausMelden(true);
+        if (a.bauart && a.bauart !== z.bauart) { z.bauart = a.bauart; if (!z.zeigtDatei) nachMassen(true); }
       },
-      beiFrage: function (id) {
-        z.jetzt = id;
-        if (massT) clearTimeout(massT);
-        buehne.tu(masse);
-      },
-      beiAntwort: function (id, wert, a, info) {
-        if (id === 'weg') { setzeWeg(wert); return; }
-        if (id === 'datei') return;
-        if (!(id in z.h) || z.h[id] === wert) return;
-        z.h[id] = wert; z.jetzt = id;
-        var warDatei = z.zeigtDatei;
-        z.zeigtDatei = false; if (warDatei) z.zeile = null;
-        nachMassen(info.fest);
-        hausMelden(info.fest);
-        if (warDatei) kartenNeu();
-        // Die Maßlinie verschwindet kurz nach dem Loslassen
-        if (massT) clearTimeout(massT);
-        if (info.fest) massT = setTimeout(function () { z.jetzt = null; buehne.tu(masse); }, 2200);
+      beiAntwort: function (id, wert) {
+        if (id !== 'bauart' || wert === z.bauart) return;
+        z.bauart = wert; z.zeile = null;
+        var warDatei = z.zeigtDatei; z.zeigtDatei = false;
+        nachMassen(true);
+        if (warDatei) karteNeu();
+        HW.ereignis('Dachstuhl: Bauart', wert, el);
       },
       zettel: function () {
         return { vorn: vornHTML(), hinten: hintenHTML(), eingang: z.zeigtDatei ? 'Freitag, 6:45 Uhr' : 'Dienstag, 20:48 Uhr' };
       }
     });
 
-    // Der erste Aufbau läuft in einer Mikroaufgabe; ctl ist dann gesetzt. Sonst hier nachholen.
-    Object.keys(wartet).forEach(function (id) { ctl.setzeAntwort(id, wartet[id]); });
-
-    /* Haus wurde in einer anderen Station geändert: Felder und Dachstuhl nachziehen */
-    haus.beiAenderung(function (h) {
+    /* Haus geändert (Haus-Leiste oder eine gelesene Datei): Dachstuhl nachziehen, kurz die Maßlinie des geänderten Maßes zeigen */
+    haus.beiAenderung(function (h, neu) {
       if (eigen) return;
       if (h.breite === z.h.breite && h.laenge === z.h.laenge && h.neigung === z.h.neigung) return;
       z.h = { breite: h.breite, laenge: h.laenge, neigung: h.neigung };
-      ['breite', 'laenge', 'neigung'].forEach(function (id) { if (ctl.antworten()[id] !== z.h[id]) ctl.setzeAntwort(id, z.h[id]); });
       var warDatei = z.zeigtDatei;
-      z.zeigtDatei = false; if (warDatei) { z.zeile = null; kartenNeu(); }
+      z.zeigtDatei = false; if (warDatei) { z.zeile = null; karteNeu(); }
+      z.jetzt = neu && neu.breite ? 'breite' : neu && neu.laenge ? 'laenge' : neu && neu.neigung ? 'neigung' : null;
       nachMassen(true);
-      ctl.erneuern();
+      if (massT) clearTimeout(massT);
+      massT = setTimeout(function () { z.jetzt = null; buehne.tu(masse); }, 2200);
     });
 
     /* ---------- Bedienung ---------- */
@@ -538,50 +501,29 @@
       } else if (k.hasAttribute('data-hw-zerlegen')) {
         z.zerlegt = !z.zerlegt; k.setAttribute('aria-pressed', String(z.zerlegt)); k.textContent = z.zerlegt ? 'Zusammensetzen' : 'Zerlegen';
         buehne.tu(function (b) { b.explosion(z.zerlegt ? 1 : 0); });
-      } else if (k.hasAttribute('data-hw-zur-datei')) zeigeDateiModell();
-      else if (k.hasAttribute('data-hw-beispiel')) liesBeispiel();
-      else if (k.hasAttribute('data-hw-dz-btlx')) herunterladen();
+      } else if (k.hasAttribute('data-hw-dz-btlx')) herunterladen();
     });
     el.addEventListener('keydown', function (e) {
       var tr = e.target.closest && e.target.closest('tr[data-hw-zeile]');
       if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tr.click(); }
     });
 
-    /* Ziehen und Ablegen: auf die ganze Station (sonst würde der Browser die Datei öffnen). Schaltet auf „Planungsdatei“. */
-    var ziel = 0;
-    function istDatei(e) { var t = e.dataTransfer && e.dataTransfer.types; return t && Array.prototype.indexOf.call(t, 'Files') >= 0; }
-    el.addEventListener('dragenter', function (e) { if (!istDatei(e)) return; e.preventDefault(); ziel++; el.setAttribute('data-hw-ziehen', ''); });
-    el.addEventListener('dragover', function (e) { if (!istDatei(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
-    el.addEventListener('dragleave', function (e) { if (!istDatei(e)) return; ziel = Math.max(0, ziel - 1); if (!ziel) el.removeAttribute('data-hw-ziehen'); });
-    el.addEventListener('drop', function (e) {
-      if (!istDatei(e)) return;
-      e.preventDefault(); ziel = 0; el.removeAttribute('data-hw-ziehen');
-      var d = e.dataTransfer.files && e.dataTransfer.files[0];
-      if (!d) return;
-      lauf++;                               // ein laufendes Laden der Beispieldatei zählt nicht mehr
-      z.weg = 'datei'; ctl.setzeAntwort('weg', 'datei'); el.setAttribute('data-hw-weg', 'datei');
-      liesDatei(d);
-    });
-
-    /* Verweise auf #hw-dz_upload (Einstieg, Vorteile, Referenz) öffnen den Planer auf „Planungsdatei“ */
-    function zurDatei() { setzeWeg('datei', true); }
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href$="#hw-dz_upload"]');
-      if (a) setTimeout(zurDatei, 0);
-    });
-    window.addEventListener('hashchange', function () { if (location.hash === '#hw-dz_upload') zurDatei(); });
-    if (location.hash === '#hw-dz_upload') Promise.resolve().then(zurDatei);
-
-    el.setAttribute('data-hw-weg', 'masse');
     if (ansichtEl) ansichtEl.hidden = false;
+    zahlZeigen();
     HW.dachstuhlPlaner = {
-      datei: function (text, name) { lauf++; z.weg = 'datei'; ctl.setzeAntwort('weg', 'datei'); el.setAttribute('data-hw-weg', 'datei'); return liesText(String(text || ''), name || DATEI, false); },
-      masse: function (o) { ['breite', 'laenge', 'neigung'].forEach(function (id) { if (o && o[id] != null) { z.h[id] = +o[id]; ctl.setzeAntwort(id, +o[id]); } }); z.zeigtDatei = false; nachMassen(true); hausMelden(true); ctl.erneuern(); },
-      modus: function (w) { setzeWeg(w, true); },
+      datei: function (text, name) { return liesText(String(text || ''), name || DATEI, false); },
+      dateiObjekt: function (f) { return liesDatei(f); },
+      beispiel: function () { return liesBeispiel(); },
+      masse: function (o) { var n = {}; ['breite', 'laenge', 'neigung'].forEach(function (id) { if (o && o[id] != null) n[id] = +o[id]; }); haus.setze(n); },
+      modus: function (w) {
+        if (w === 'datei') { if (!z.datei) return liesBeispiel(); zeigeDateiModell(); }
+        else if (z.zeigtDatei) { z.zeigtDatei = false; z.zeile = null; nachMassen(true); karteNeu(); }
+      },
       preis: preis, hausAusModell: hausAusModell,
-      zustand: function () { var p = preis(z.k); return { weg: z.weg, zeigtDatei: z.zeigtDatei, haus: { breite: z.h.breite, laenge: z.h.laenge, neigung: z.h.neigung }, teile: z.k.teile, bearb: z.k.bearbSumme, von: p.von, bis: p.bis, summe: p.summe, datei: z.datei ? z.datei.name : null }; },
+      zustand: function () { var p = preis(z.k); return { weg: z.zeigtDatei ? 'datei' : 'masse', bauart: z.bauart, zeigtDatei: z.zeigtDatei, haus: { breite: z.h.breite, laenge: z.h.laenge, neigung: z.h.neigung }, teile: z.k.teile, bearb: z.k.bearbSumme, von: p.von, bis: p.bis, summe: p.summe, datei: z.datei ? z.datei.name : null }; },
       el: el
     };
+    if (HW.dzTeil) HW.dzTeil('dz_dachstuhl', { buehne: buehne, heim: { richtung: [-0.62, -1, 0.475] }, api: HW.dachstuhlPlaner });
     return HW.lade(HW.pakete.leser);
   });
 })();

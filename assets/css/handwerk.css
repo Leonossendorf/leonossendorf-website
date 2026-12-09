@@ -222,7 +222,7 @@ html.kontrast .hw .hw-buehne::before{display:none}
   /* Kleine mitlaufende Bühne: Zahl kompakt links, Bedienknöpfe rechts, kein Satz „Ziehen dreht …“ (nichts liegt übereinander) */
   .hw .hw-station[data-hw-schritt="planen"] .hw-buehne-tipp{display:none}
   .hw .hw-station[data-hw-schritt="planen"] .hw-pult :is(.hw-wahl,.hw-zoll,.hw-frage h3,.hw-zettel){scroll-margin-top:calc(clamp(13rem,34dvh,19rem) + 1rem)}
-  .hw .hw-station[data-hw-schritt="planen"] .hw-zahl{bottom:.35rem;max-width:calc(100% - 9.5rem - var(--hw-innen));padding:.25rem .6rem .15rem 0}
+  .hw .hw-station[data-hw-schritt="planen"] .hw-zahl{bottom:.35rem;max-width:calc(100% - 11.25rem - var(--hw-innen));padding:.25rem .6rem .15rem 0}
   .hw .hw-station[data-hw-schritt="planen"] .hw-zahl-wert{font-size:clamp(1.9rem,9vw,2.4rem)}
   .hw .hw-station[data-hw-schritt="planen"] .hw-zahl-zeile{white-space:normal;align-items:flex-end}
   .hw .hw-station[data-hw-schritt="planen"] .hw-zahl-einheit{font-size:.75rem;line-height:1.2;max-width:6.5rem}
@@ -256,28 +256,87 @@ html.kontrast .hw .hw-buehne::before{display:none}
 .hw .hw-fortschritt-feld[data-hw-stand="jetzt"]{box-shadow:0 0 0 0 transparent}
 html.kontrast .hw .hw-fortschritt-feld{background:#555}
 html.kontrast .hw .hw-fortschritt-feld:is([data-hw-stand="fertig"],[data-hw-stand="jetzt"]){background:var(--hw-mennige)}
-.hw .hw-pult-planer{min-height:0;display:block;justify-content:flex-start;padding-block:0 var(--hw-a2)}
+.hw .hw-pult-planer{min-height:0;display:block;justify-content:flex-start;padding-block:0}
 .hw .hw-planer-satz{margin:0 0 var(--hw-a2);max-width:34rem;font-size:var(--hw-klein);line-height:1.5;color:var(--hw-f-text2)}
-.hw .hw-fragen{display:block;margin-bottom:clamp(2.5rem,5vw,3.5rem)}
-.hw .hw-gruppe{display:flex;align-items:center;gap:.9rem;margin:clamp(2rem,4vw,2.75rem) 0 0;padding-bottom:.25rem;font:600 1.0625rem/1.2 var(--hw-kopf);font-stretch:112%;letter-spacing:-.005em;color:var(--hw-f-text)}
+/* P3, 10.12. abends (Leon: „aufgeräumter“, nicht alles aufgeklappt): jede Frage EINE Zeile „Name · Antwort“ mit rundem Pfeil.
+   Antippen klappt genau diese Frage darunter auf, die vorher offene schließt (HW.fuehrung hält die Zeile dabei an ihrem Platz). */
+.hw .hw-fragen{display:block;margin:0 0 var(--hw-a3);border-bottom:1px solid var(--hw-f-linie)}
+.hw .hw-gruppe{display:block;margin:1.1rem 0 .35rem;padding:0;font:600 .8125rem/1.2 var(--hw-kopf);letter-spacing:.06em;color:var(--hw-f-text2)}
 .hw .hw-gruppe:first-child{margin-top:0}
-.hw .hw-gruppe::after{content:"";flex:1;height:1px;background:var(--hw-f-linie)}
-.hw .hw-frage{display:flex;flex-direction:column;gap:1rem;padding:1.5rem 0 1.75rem;border-top:1px solid var(--hw-f-linie);scroll-margin-top:1.5rem}
-.hw .hw-gruppe+.hw-frage{border-top:0;padding-top:1rem}
-.hw .hw-fragen>.hw-frage:first-child{border-top:0;padding-top:.25rem}
-.hw .hw-frage-kopf{display:flex;align-items:baseline;gap:.85rem}
-.hw .hw-frage-nr{flex:none;min-width:1.6rem;font:500 .9375rem/1 var(--hw-kopf);font-stretch:var(--hw-schmal);font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--hw-f-text2);transition:color var(--hw-schnell)}
-.hw .hw-frage-aktiv .hw-frage-nr{color:var(--hw-f-signal-text)}
-.hw .hw-frage h3{margin:0;outline:none;font-size:clamp(1.1875rem,1.7vw,1.4375rem);line-height:1.2;text-wrap:balance}
-.hw .hw-frage h3:focus-visible{outline:2px solid var(--hw-f-fokus);outline-offset:4px}
-.hw .hw-frage-info{margin:-.4rem 0 0;color:var(--hw-f-text2);font-size:var(--hw-klein);line-height:1.5;max-width:34rem}
+.hw .hw-frage{display:block;padding:0;border-top:1px solid var(--hw-f-linie);scroll-margin-top:1.5rem;transition:background-color var(--hw-schnell)}
+.hw .hw-frage-kopf{margin:0;font:inherit;letter-spacing:normal}
+.hw .hw-frage-zeile{display:flex;align-items:center;gap:.5rem 1rem;width:100%;min-height:3.125rem;margin:0;padding:.55rem .75rem;border:0;border-radius:0;background:none;color:var(--hw-f-text);font:500 1.0625rem/1.25 var(--hw-kopf);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color var(--hw-schnell)}
+.hw .hw-frage-nr{display:none}
+.hw .hw-frage-name{flex:1 1 auto;min-width:0;color:var(--hw-f-text2)}
+.hw .hw-frage-wert{flex:0 1 auto;max-width:64%;font-weight:600;color:var(--hw-f-text);text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.hw .hw-frage-wert:empty{display:none}
+.hw .hw-frage-pfeil{flex:none;box-sizing:border-box;width:32px;height:32px;padding:7px;border:1px solid var(--hw-f-feld);border-radius:50%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--hw-f-text);transition:transform var(--hw-schnell),border-color var(--hw-schnell),background-color var(--hw-schnell)}
+.hw .hw-frage-zeile:hover{background:var(--hw-kalk-a08)}
+.hw .hw-frage-zeile:hover .hw-frage-pfeil{border-color:var(--hw-f-text)}
+.hw .hw-frage-zeile:focus-visible{outline:2px solid var(--hw-f-fokus);outline-offset:-2px}
+.hw .hw-frage-offen{background:rgba(241,237,228,.04)}
+.hw .hw-frage-offen .hw-frage-name{color:var(--hw-f-text)}
+.hw .hw-frage-offen .hw-frage-pfeil{transform:rotate(180deg);border-color:var(--hw-f-signal);background:var(--hw-f-signal);color:var(--hw-mennige-text,#170d08)}
+.hw .hw-frage-auf{display:flex;flex-direction:column;gap:.9rem;padding:.3rem .75rem 1.15rem}
+.hw .hw-frage:not(.hw-frage-offen)>.hw-frage-auf{display:none}
+html:not(.ruhig) .hw .hw-frage-offen>.hw-frage-auf{animation:hw-frage-auf .26s var(--hw-kurve)}
+@keyframes hw-frage-auf{from{opacity:0;transform:translateY(-6px)}}
+html.ruhig .hw :is(.hw-frage,.hw-frage-zeile,.hw-frage-pfeil){transition:none}
+.hw .hw-frage-info{margin:0;color:var(--hw-f-text2);font-size:var(--hw-klein);line-height:1.5;max-width:34rem}
 .hw .hw-frage-feld{min-width:0}
 /* Alte Knopfreihe (nur noch in eigenen Pulten, z. B. Maße ändern) */
 .hw .hw-frage-knoepfe{display:flex;align-items:center;gap:.75rem 1.5rem;flex-wrap:wrap;margin-top:var(--hw-a1)}
+/* Maß: der Name steht schon in der Zeile, im Feld bleibt die Zahl */
+.hw .hw-frage[data-hw-art="mass"] .hw-frage-feld>.hw-zoll:only-child .hw-zoll-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hw .hw-frage-auf .hw-zoll{max-width:none}
+/* Auswahl mit Zeichnung: Kacheln nebeneinander (Zeichnung oben, Name darunter); „Meine Empfehlung“ an der Kachel, die Begründung einmal darunter */
+.hw .hw-frage-auf .hw-wahlen-bild{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.hw .hw-frage-auf .hw-wahlen-bild:has(>.hw-wahl:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.hw .hw-frage-auf .hw-wahlen-bild:has(>.hw-wahl:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+.hw .hw-frage-auf .hw-wahlen-bild .hw-wahl{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.55rem;min-height:0;padding:.4rem .4rem .7rem}
+.hw .hw-frage-auf .hw-wahlen-bild .hw-wahl-bild{width:100%}
+.hw .hw-frage-auf .hw-wahlen-bild .hw-wahl-text{padding-inline:.2rem;gap:.15rem}
+.hw .hw-frage-auf .hw-wahlen-bild .hw-wahl-name{font-size:.9375rem;line-height:1.22;hyphens:auto;-webkit-hyphens:auto}
+.hw .hw-frage-auf .hw-wahlen-bild .hw-wahl-empf{gap:.35rem;margin:0;font-size:.75rem}
+.hw .hw-frage-auf .hw-wahlen-bild .hw-wahl-empf::before{width:10px}
+.hw .hw-frage-auf .hw-wahlen-bild :is(.hw-wahl-info,.hw-wahl-grund){display:none}
+.hw .hw-frage-auf .hw-wahlen:not(.hw-wahlen-bild) .hw-wahl{min-height:56px;padding-block:.65rem}
+@media (min-width:861px){
+  /* zwei oder vier Kacheln: je zwei nebeneinander, Zeichnung links, Name rechts (vier schmale Kacheln wären zu eng für die Namen) */
+  .hw .hw-frage-auf .hw-wahlen-bild:is(:has(>.hw-wahl:nth-child(2):last-child),:has(>.hw-wahl:nth-child(4):last-child)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hw .hw-frage-auf .hw-wahlen-bild:is(:has(>.hw-wahl:nth-child(2):last-child),:has(>.hw-wahl:nth-child(4):last-child)) .hw-wahl{flex-direction:row;align-items:center;gap:.7rem;padding:.4rem .6rem .4rem .4rem}
+  .hw .hw-frage-auf .hw-wahlen-bild:is(:has(>.hw-wahl:nth-child(2):last-child),:has(>.hw-wahl:nth-child(4):last-child)) .hw-wahl-bild{width:40%}
+  .hw .hw-frage-auf .hw-wahlen-bild:is(:has(>.hw-wahl:nth-child(2):last-child),:has(>.hw-wahl:nth-child(4):last-child)) .hw-wahl-text{padding:0}
+  .hw .hw-frage-auf .hw-wahlen-bild:is(:has(>.hw-wahl:nth-child(2):last-child),:has(>.hw-wahl:nth-child(4):last-child)) .hw-wahl-empf{white-space:nowrap;font-size:.6875rem}
+  .hw .hw-frage-auf .hw-wahlen-bild:is(:has(>.hw-wahl:nth-child(2):last-child),:has(>.hw-wahl:nth-child(4):last-child)) .hw-wahl-empf::before{display:none}
+}
+.hw .hw-vorschlag-wahl{color:var(--hw-f-text2)}
 @media (max-width:860px){
-  .hw .hw-frage{gap:.85rem;padding:1.25rem 0 1.5rem;scroll-margin-top:calc(clamp(13rem,34dvh,19rem) + 1rem)}
+  .hw .hw-frage{scroll-margin-top:calc(clamp(13rem,34dvh,19rem) + 1rem)}
+  .hw .hw-frage-zeile{min-height:3.375rem;padding-inline:.4rem;font-size:1rem}
+  .hw .hw-frage-auf{padding-inline:.4rem}
+  .hw .hw-frage-auf .hw-wahlen-bild:has(>.hw-wahl:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hw .hw-frage-auf .hw-wahlen-bild .hw-wahl-bild{width:100%}
+  .hw .hw-frage-auf .hw-wahlen-bild .hw-wahl-name{font-size:.875rem}
+  .hw .hw-frage-auf .hw-wahlen-bild .hw-wahl{padding:.35rem .35rem .6rem}
+  .hw .hw-frage-auf .hw-wahlen-bild .hw-wahl-text{padding-inline:.1rem}
+  .hw .hw-frage-auf .hw-wahlen-bild .hw-wahl-empf{font-size:.65rem;letter-spacing:0;white-space:nowrap}
+  .hw .hw-frage-auf .hw-wahlen-bild .hw-wahl-empf::before{display:none}
   .hw .hw-fortschritt{margin-bottom:var(--hw-a2)}
 }
+/* Ergebnis kurz unter den Zeilen: Titel, Preis, Knopf zum Blatt */
+.hw .hw-planer-ergebnis{display:grid;gap:var(--hw-a2)}
+.hw .hw-planer-kurz{display:grid;gap:.3rem}
+.hw .hw-planer-kurz:empty{display:none}
+.hw .hw-planer-titel{margin:0;font:500 var(--hw-klein)/1.3 var(--hw-kopf);color:var(--hw-f-text2)}
+.hw .hw-planer-kurz .hw-preis{grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.25rem 1rem;padding-top:0;border-top:0}
+.hw .hw-planer-kurz .hw-preis-name{color:var(--hw-f-text2)}
+.hw .hw-planer-kurz .hw-preis-wert{text-align:right;white-space:nowrap;font-size:1.75rem}
+.hw .hw-planer-knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem}
+@media (max-width:860px){.hw .hw-planer-knoepfe .hw-zettel-wende{width:100%}}
+/* Computer: Bühne der Planer etwas niedriger, damit Kopf und Planer zusammen ins Bild passen; weniger Luft bis zum Betriebssatz */
+@media (min-width:861px){.hw .hw-station[data-hw-schritt="planen"] .hw-st-werk>.hw-buehne{height:min(62vh,40rem,calc(100vh - 3rem))}}
+.hw .hw-station[data-hw-schritt="planen"] .hw-st-betrieb{margin-top:clamp(2rem,4vw,3.25rem)}
 
 /* „Meine Empfehlung“ bei Maßen: einmal, direkt unter dem Zollstock, mit Mennige-Kante; die Marke auf dem Band zeigt die Stelle.
    Bei Auswahl-Fragen steht die Empfehlung IN der Option (.hw-wahl-empf, .hw-wahl-grund), nicht hier. */
@@ -412,6 +471,23 @@ html.kontrast .hw .hw-zettel-seite{box-shadow:none;outline:2px solid #fff}
 /* Demo-Satz des Rahmens, einmal oben auf der Anfrage */
 .hw .hw-demo{margin:0;padding:.55rem .8rem;border-left:3px solid var(--hw-f-signal);background:rgba(26,27,29,.06);font:500 var(--hw-klein)/1.45 var(--hw-kopf);color:var(--hw-papier-text)}
 .hw .hw-pult-planer .hw-zettel{max-width:none}
+/* P3, 10.12. abends: das Blatt der Planer liegt in einer Überlagerung (dialog.hw-blatt): öffnet auf der Anfrage, „Ergebnis im Detail“ wendet.
+   Oben rechts ein runder Knopf zum Schließen (läuft beim Scrollen mit), dazu „Zurück zum Planer“, Esc und Tipp neben das Blatt. */
+.hw dialog.hw-blatt{box-sizing:border-box;width:min(40rem,calc(100vw - 2rem));max-width:none;max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);margin:auto;padding:0 0 1rem;border:0;background:none;color:var(--hw-f-text);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.hw dialog.hw-blatt::backdrop{background:rgba(8,9,10,.9);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+html:not(.ruhig) .hw dialog.hw-blatt[open]{animation:hw-blatt-auf .34s var(--hw-kurve)}
+@keyframes hw-blatt-auf{from{opacity:0;transform:translateY(22px)}}
+.hw dialog.hw-blatt .hw-zettel{max-width:none;margin:0}
+.hw .hw-blatt-leiste{position:sticky;top:0;z-index:4;display:flex;justify-content:flex-end;height:3.5rem;margin-bottom:-.5rem;pointer-events:none}
+.hw .hw-blatt-zu{pointer-events:auto;display:grid;place-items:center;width:48px;height:48px;margin:.25rem 0 0;padding:0;border:1px solid var(--hw-f-feld);border-radius:50%;background:rgba(14,15,17,.88);color:var(--hw-kalk);cursor:pointer;transition:background-color var(--hw-schnell),border-color var(--hw-schnell)}
+.hw .hw-blatt-zu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.hw .hw-blatt-zu:hover{border-color:var(--hw-kalk);background:#000}
+.hw .hw-blatt-zu:focus-visible{outline:2px solid var(--hw-f-fokus);outline-offset:2px}
+@media (max-width:860px){
+  .hw dialog.hw-blatt{width:calc(100vw - 1rem);max-height:calc(100dvh - 1rem);padding-bottom:.5rem}
+  .hw dialog.hw-blatt .hw-zettel{margin-inline:0}
+  .hw dialog.hw-blatt .hw-zettel-seite{--hw-zettel-pad:1.1rem}
+}
 .hw .hw-zettel-wende{min-height:58px}
 @media (max-width:860px){.hw .hw-zettel-knoepfe .hw-knopf-still{width:100%;justify-content:flex-start}}
 .hw .hw-zettel-zeichnung{display:block;width:100%;max-height:15rem;color:var(--hw-f-plan)}
@@ -987,9 +1063,9 @@ html.grosstext[data-stil="handwerk"] .hw #hw-gewerke .hw-gw-wort{font-size:clamp
 html.kontrast #hw-gewerke .hw-gw-wort,html.kontrast #hw-gewerke .hw-gw[data-hw-gw-gewaehlt] .hw-gw-wort[aria-pressed="false"]{color:var(--hw-f-text)}
 html.kontrast #hw-gewerke .hw-gw-wort::after{height:4px}
 /* ---------- nutzen.css ---------- */
-/* Station „nutzen“ (#hw-nutzen): EIN Vergleich. Helfer S, Neubau Schauraum 09.12.2026, neu 10.12. (S2).
-   Links „Heute“: klein, leise, ein dunkles Kärtchen mit dem Anruf. Rechts „Über deine Website“: groß im Licht das helle Blatt.
-   Darunter links einmal der Nutzen, positiv, und der Knopf zur Anfrage. Je Gewerk ein Fall (.hw-nz-fall), sichtbar ist immer einer.
+/* Station „nutzen“ (#hw-nutzen). Helfer S 09.12.2026, S2 10.12., neu S3 10.12. abends (Leon: „am Telefon kann man doch auch nachfragen“).
+   1 Am Telefon (Gesprächsverlauf) | 2 Auf deiner Website (Handy mit Antworten und grober Schätzung) → 3 Bei dir kommt an (helles Blatt),
+   darunter drei Vorteile mit großen Zahlen aus dem Beispiel und der Knopf. Je Gewerk ein Fall (.hw-nz-fall), sichtbar ist immer einer.
    Das Blatt (.hw-nz-blatt und seine Teile) und die Auswahl „Beispiel für“ (.hw-nz-auswahl) benutzt auch die Station „planerbau“. */
 #hw-nutzen [hidden]{display:none}
 #hw-nutzen .hw-nz{display:grid;gap:clamp(1.75rem,3vw,2.5rem)}
@@ -1006,34 +1082,69 @@ html.kontrast #hw-gewerke .hw-gw-wort::after{height:4px}
 .hw .hw-nz-auswahl svg{position:absolute;right:.35rem;top:50%;width:14px;height:9px;margin-top:-4px;fill:none;stroke:var(--hw-f-text);stroke-width:1.6;pointer-events:none}
 #hw-nutzen .hw-st-kopf .hw-st-nutzen{color:var(--hw-f-text2)}
 
-/* ---------- Ein Fall: „Heute“ | Pfeil | „Über deine Website“; darunter links der Nutzen */
-#hw-nutzen .hw-nz-fall{display:grid;grid-template-columns:minmax(0,4.2fr) clamp(2.5rem,5vw,5rem) minmax(0,6.3fr);grid-template-rows:auto 1fr;
-  grid-template-areas:"heute pfeil web" "gewinn . web";gap:0;align-items:start}
-#hw-nutzen .hw-nz-heute{grid-area:heute;min-width:0}
-#hw-nutzen .hw-nz-web{grid-area:web;min-width:0;display:grid;gap:.85rem}
-#hw-nutzen .hw-nz-gewinn{grid-area:gewinn;align-self:end;min-width:0}
+/* ---------- Ein Fall (S3, 10.12. abends): 1 Am Telefon | 2 Auf deiner Website (Handy) → 3 Bei dir kommt an; darunter drei Vorteile */
+#hw-nutzen .hw-nz-fall{display:grid;gap:clamp(3rem,6vw,5.5rem)}
+#hw-nutzen .hw-nz-drei{display:grid;grid-template-columns:minmax(0,1fr) 1px 19.5rem clamp(2.5rem,4vw,4rem) minmax(0,1.42fr);
+  grid-template-areas:"tel trenner web pfeil an";column-gap:clamp(1.5rem,2.6vw,2.5rem);align-items:start}
+#hw-nutzen .hw-nz-tel{grid-area:tel;min-width:0}
+#hw-nutzen .hw-nz-trenner{grid-area:trenner;align-self:stretch;background:var(--hw-f-linie)}
+#hw-nutzen .hw-nz-web{grid-area:web;min-width:0}
+#hw-nutzen .hw-nz-an{grid-area:an;min-width:0;display:grid;gap:.85rem}
+#hw-nutzen .hw-nz-an .hw-nz-spalte{margin-bottom:.25rem}
+@media (min-width:1241px){#hw-nutzen :is(.hw-nz-tel,.hw-nz-web){position:sticky;top:6rem}}
 
-/* Spaltenköpfe: gleich groß, gleiche Höhe, damit der Vergleich sofort klar ist */
-.hw .hw-nz-spalte{display:flex;align-items:center;gap:.8rem;min-height:2rem;margin:0 0 1.1rem;font:600 clamp(1.1875rem,1.6vw,1.375rem)/1.2 var(--hw-kopf);font-stretch:112%;letter-spacing:-.006em;color:var(--hw-f-text2)}
-#hw-nutzen .hw-nz-web .hw-nz-spalte{margin-bottom:.25rem}
+/* Spaltenköpfe: gleich groß, mit Ziffer, damit die Reihenfolge sofort klar ist */
+.hw .hw-nz-spalte{display:flex;align-items:center;gap:.7rem;min-height:2rem;margin:0 0 1.1rem;font:600 clamp(1.1875rem,1.6vw,1.375rem)/1.2 var(--hw-kopf);font-stretch:112%;letter-spacing:-.006em;color:var(--hw-f-text2)}
 .hw .hw-nz-spalte-web{color:var(--hw-f-text)}
-.hw .hw-nz-spalte-web::before{content:"";flex:none;width:clamp(1.5rem,3vw,2.5rem);height:2px;background:var(--hw-f-signal)}
+#hw-nutzen .hw-nz-spalte-zahl{display:inline-grid;place-items:center;flex:none;width:1.9rem;height:1.9rem;border:1px solid currentColor;border-radius:50%;font:500 .9375rem/1 var(--hw-kopf);font-stretch:var(--hw-schmal);letter-spacing:0}
+#hw-nutzen .hw-nz-spalte-web .hw-nz-spalte-zahl{border-color:var(--hw-f-signal);color:var(--hw-f-signal-text)}
+#hw-planerbau .hw-nz-spalte-web::before{content:"";flex:none;width:clamp(1.5rem,3vw,2.5rem);height:2px;background:var(--hw-f-signal)}
 
-/* „Heute“: ein kleines dunkles Kärtchen, leise. Ein Anruf, wenige Worte. */
-#hw-nutzen .hw-nz-anruf-karte{display:grid;gap:.9rem;padding:clamp(1.1rem,2vw,1.5rem);background:var(--hw-f-flaeche);box-shadow:inset 0 0 0 1px var(--hw-f-linie);border-radius:var(--hw-rund)}
-#hw-nutzen .hw-nz-anruf-kopf{display:flex;align-items:center;gap:.55rem;margin:0;font:500 .9375rem/1.2 var(--hw-kopf);color:var(--hw-f-text2)}
-#hw-nutzen .hw-nz-anruf-kopf svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
-#hw-nutzen .hw-nz-anruf{margin:0;font:560 clamp(1.25rem,1.9vw,1.625rem)/1.22 var(--hw-kopf);font-stretch:108%;letter-spacing:-.01em;color:var(--hw-kalk-a72);text-wrap:balance}
-#hw-nutzen .hw-nz-anruf-fuss{margin:0;padding-top:.8rem;border-top:1px solid var(--hw-f-linie);font-size:.96875rem;line-height:1.45;color:var(--hw-f-text2)}
+/* 1 · Am Telefon: ruhiges Kärtchen, Sprechblasen links (Kunde) und rechts (du) */
+#hw-nutzen .hw-nz-tel-karte{padding:clamp(1rem,1.8vw,1.35rem);background:var(--hw-f-flaeche);box-shadow:inset 0 0 0 1px var(--hw-f-linie);border-radius:var(--hw-rund)}
+#hw-nutzen .hw-nz-tel-wer{display:flex;justify-content:space-between;margin:0 0 .7rem;font:500 .8125rem/1 var(--hw-kopf);font-stretch:var(--hw-schmal);letter-spacing:.05em;color:var(--hw-f-text2)}
+#hw-nutzen .hw-nz-sbs{display:flex;flex-direction:column;gap:.5rem;margin:0;padding:0;list-style:none}
+#hw-nutzen .hw-nz-sb{max-width:86%;padding:.55rem .8rem .6rem;font-size:1rem;line-height:1.35;border-radius:12px}
+#hw-nutzen .hw-nz-sb-kunde{align-self:flex-start;background:var(--hw-anthrazit-2);color:var(--hw-f-text);border-bottom-left-radius:3px}
+#hw-nutzen .hw-nz-sb-du{align-self:flex-end;box-shadow:inset 0 0 0 1px var(--hw-f-feld);color:var(--hw-kalk-a72);border-bottom-right-radius:3px}
+#hw-nutzen .hw-nz-sb + .hw-nz-sb-kunde.hw-nz-sb + .hw-nz-sb-kunde{margin-top:-.2rem}
+#hw-nutzen .hw-nz-tel-dauer{margin:.35rem 0 0;padding:.75rem 0 .1rem;border-top:1px solid var(--hw-f-linie);font:600 .9375rem/1.35 var(--hw-kopf);color:var(--hw-f-text)}
+#hw-nutzen .hw-nz-tel-spaeter{align-self:center;margin:.35rem 0 .1rem;font:500 .8125rem/1 var(--hw-kopf);font-stretch:var(--hw-schmal);letter-spacing:.06em;color:var(--hw-f-text2)}
+#hw-nutzen .hw-nz-tel-spaeter::before,#hw-nutzen .hw-nz-tel-spaeter::after{content:"";display:inline-block;width:2.2rem;height:1px;margin:0 .6rem;vertical-align:middle;background:var(--hw-f-linie)}
+#hw-nutzen .hw-nz-sb-nein{font-weight:600;font-size:1.0625rem;box-shadow:inset 3px 0 0 var(--hw-f-signal)}
 
-/* Pfeil von „Heute“ zu „Über deine Website“: feine Linie mit Spitze, auf Höhe des Kärtchens */
-#hw-nutzen .hw-nz-pfeil{grid-area:pfeil;position:relative;align-self:start;height:2px;margin:calc(3.1rem + 4.5rem) .6rem 0;background:var(--hw-f-feld)}
+/* 2 · Auf deiner Website: ein Handy (nur Bild, keine Bedienung) */
+#hw-nutzen .hw-nz-handy{width:100%;max-width:19.5rem;padding:10px;border:1px solid rgba(241,237,228,.22);border-radius:34px;background:#0c0d0e;box-shadow:0 50px 90px -40px rgba(0,0,0,.9)}
+#hw-nutzen .hw-nz-handy-leiste{display:flex;justify-content:space-between;align-items:center;padding:10px 20px 8px;border-radius:25px 25px 0 0;background:var(--hw-anthrazit);font:600 .8125rem/1 var(--hw-kopf);color:var(--hw-f-text)}
+#hw-nutzen .hw-nz-handy-leiste span{flex:1}
+#hw-nutzen .hw-nz-handy-leiste span:last-child{text-align:right}
+#hw-nutzen .hw-nz-handy-kerbe{flex:none!important;width:64px;height:16px;border-radius:9px;background:#0c0d0e}
+#hw-nutzen .hw-nz-handy-schirm{display:grid;gap:1rem;padding:1rem .95rem 1.15rem;border-radius:0 0 25px 25px;background:var(--hw-anthrazit)}
+#hw-nutzen .hw-nz-handy-titel{margin:0;font:500 .8125rem/1.2 var(--hw-kopf);font-stretch:var(--hw-schmal);letter-spacing:.05em;color:var(--hw-f-text2)}
+#hw-nutzen .hw-nz-hf{display:grid;gap:.5rem}
+#hw-nutzen .hw-nz-hf p{margin:0;font:600 1.0625rem/1.2 var(--hw-kopf);font-stretch:108%;color:var(--hw-f-text)}
+#hw-nutzen .hw-nz-hws{display:flex;flex-wrap:wrap;gap:.35rem}
+#hw-nutzen .hw-nz-hw{display:flex;flex:1 1 auto;align-items:center;gap:.45rem;min-height:38px;padding:.35rem .65rem;border:1px solid rgba(241,237,228,.2);border-radius:2px;font-size:.9375rem;line-height:1.2;color:var(--hw-kalk-a72)}
+#hw-nutzen .hw-nz-hw-an{border-color:var(--hw-f-signal);box-shadow:inset 0 0 0 1px var(--hw-f-signal);color:var(--hw-f-text);font-weight:600}
+#hw-nutzen .hw-nz-hw svg{flex:none;width:13px;height:13px;fill:none;stroke:var(--hw-f-signal-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#hw-nutzen .hw-nz-handy-preis{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;padding:.8rem .85rem;background:var(--hw-kalk);color:var(--hw-papier-text);border-radius:2px}
+#hw-nutzen .hw-nz-handy-preis span{font-size:.875rem;line-height:1.2;color:var(--hw-papier-grau)}
+#hw-nutzen .hw-nz-handy-preis b{font:600 clamp(1.375rem,1.9vw,1.625rem)/1 var(--hw-kopf);white-space:nowrap}
+#hw-nutzen .hw-nz-handy-knopf{display:flex;align-items:center;justify-content:center;min-height:46px;background:var(--hw-mennige);color:var(--hw-mennige-text);border-radius:2px;font:600 1rem/1 var(--hw-kopf)}
+
+/* Pfeil von der Website zum Blatt: feine Linie mit Spitze, auf Höhe des Handys */
+#hw-nutzen .hw-nz-pfeil{grid-area:pfeil;position:relative;align-self:start;height:2px;margin-top:14rem;background:var(--hw-f-feld)}
 #hw-nutzen .hw-nz-pfeil::after{content:"";position:absolute;right:-1px;top:-4px;width:9px;height:9px;border:solid var(--hw-f-feld);border-width:2px 2px 0 0;transform:rotate(45deg)}
-
-/* Der Nutzen, einmal, positiv */
-#hw-nutzen .hw-nz-gewinn{margin:0;padding-top:1.5rem;max-width:27rem;font-size:clamp(1.0625rem,1.45vw,1.25rem);line-height:1.45;color:var(--hw-kalk-a72)}
-#hw-nutzen .hw-nz-gewinn b{display:block;margin-bottom:.35rem;font:600 clamp(1.375rem,2.1vw,1.875rem)/1.15 var(--hw-kopf);font-stretch:112%;letter-spacing:-.012em;color:var(--hw-f-text);text-wrap:balance}
 #hw-nutzen .hw-nz-hinweis{max-width:38rem}
+
+/* Drei Vorteile: große Zahl aus dem Beispiel, kleine Zeile, ein Satz. Feine Linien, keine Karten. */
+#hw-nutzen .hw-nz-vorteile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid var(--hw-f-feld)}
+#hw-nutzen .hw-nz-vorteile li{display:grid;align-content:start;gap:.35rem;min-width:0;margin:0;padding:clamp(1.25rem,2.4vw,2rem) clamp(1rem,2.4vw,2rem) 0}
+#hw-nutzen .hw-nz-vorteile li:first-child{padding-left:0}
+#hw-nutzen .hw-nz-vorteile li+li{border-left:1px solid var(--hw-f-linie)}
+#hw-nutzen .hw-nz-v-zahl{margin:0;font:500 clamp(2.5rem,4.6vw,4rem)/1 var(--hw-kopf);font-stretch:var(--hw-schmal);letter-spacing:-.01em;color:var(--hw-f-text);white-space:nowrap}
+#hw-nutzen .hw-nz-v-klein{margin:0 0 .6rem;font-size:.9375rem;line-height:1.35;color:var(--hw-f-text2)}
+#hw-nutzen .hw-nz-v-satz{margin:0;font:600 clamp(1.1875rem,1.6vw,1.375rem)/1.25 var(--hw-kopf);font-stretch:108%;letter-spacing:-.006em;color:var(--hw-f-text);text-wrap:balance}
 #hw-nutzen .hw-nz-schluss{display:flex}
 
 /* ---------- Das Blatt: helles Papier im dunklen Raum (auch in „planerbau“) */
@@ -1071,25 +1182,40 @@ html.kontrast #hw-gewerke .hw-gw-wort::after{height:4px}
 html.kontrast .hw .hw-nz-blatt{box-shadow:none;outline:2px solid #fff}
 html.kontrast .hw .hw-nz-fuss small{color:#fff}
 
-/* ---------- Wechsel des Gewerks: das alte Blatt geht, ein neues wird aufgelegt, die Zeilen kommen der Reihe nach */
-#hw-nutzen .hw-nz-fall.hw-nz-geht .hw-nz-blatt{opacity:0;transform:translateY(-10px) rotate(-.5deg);transition:opacity 150ms ease-in,transform 150ms ease-in}
-#hw-nutzen .hw-nz-fall.hw-nz-geht :is(.hw-nz-anruf-karte,.hw-nz-gewinn,.hw-nz-hinweis){opacity:0;transition:opacity 150ms ease-in}
+/* ---------- Wechsel des Gewerks: das alte geht, das neue kommt; die Zeilen und Sprechblasen der Reihe nach */
+#hw-nutzen .hw-nz-fall.hw-nz-geht :is(.hw-nz-blatt,.hw-nz-handy,.hw-nz-tel-karte,.hw-nz-vorteile){opacity:0;transform:translateY(-8px);transition:opacity 150ms ease-in,transform 150ms ease-in}
 html:not(.ruhig) #hw-nutzen .hw-nz-fall.hw-nz-neu .hw-nz-blatt{animation:hw-nz-auflegen 560ms var(--hw-kurve) both}
 html:not(.ruhig) #hw-nutzen .hw-nz-fall.hw-nz-neu .hw-nz-z{animation:hw-nz-zeile 420ms var(--hw-kurve) both;animation-delay:calc(160ms + var(--hw-nz-i,0) * 45ms)}
 html:not(.ruhig) #hw-nutzen .hw-nz-fall.hw-nz-neu .hw-nz-fuss{animation:hw-nz-zeile 420ms var(--hw-kurve) 560ms both}
-html:not(.ruhig) #hw-nutzen .hw-nz-fall.hw-nz-neu :is(.hw-nz-anruf-karte,.hw-nz-gewinn){animation:hw-nz-zeile 420ms var(--hw-kurve) both}
-html:not(.ruhig) #hw-nutzen .hw-nz-fall.hw-nz-neu .hw-nz-gewinn{animation-delay:200ms}
+html:not(.ruhig) #hw-nutzen .hw-nz-fall.hw-nz-neu :is(.hw-nz-tel-karte,.hw-nz-handy,.hw-nz-vorteile){animation:hw-nz-zeile 420ms var(--hw-kurve) both}
+html:not(.ruhig) #hw-nutzen .hw-nz-fall.hw-nz-neu .hw-nz-handy{animation-delay:90ms}
+html:not(.ruhig) #hw-nutzen .hw-nz-fall.hw-nz-neu .hw-nz-vorteile{animation-delay:240ms}
 @keyframes hw-nz-auflegen{from{opacity:0;transform:translateY(22px) rotate(.7deg)}to{opacity:1;transform:none}}
 @keyframes hw-nz-zeile{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-/* ---------- Handy: untereinander. Heute (klein), Pfeil nach unten, Blatt, Nutzen, Knopf */
+/* ---------- Mittlere Breite: Telefon und Handy nebeneinander, das Blatt darunter */
+@media (max-width:1240px) and (min-width:861px){
+  #hw-nutzen .hw-nz-drei{grid-template-columns:minmax(0,1fr) 1px 19.5rem;grid-template-areas:"tel trenner web" "an an an";row-gap:3rem}
+  #hw-nutzen .hw-nz-pfeil{display:none}
+  #hw-nutzen .hw-nz-an{max-width:46rem}
+}
+
+/* ---------- Handy: untereinander. Telefon, Website, Pfeil nach unten, Blatt, Vorteile, Knopf */
 @media (max-width:860px){
-  #hw-nutzen .hw-nz-fall{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"heute" "pfeil" "web" "gewinn"}
-  #hw-nutzen .hw-nz-pfeil{justify-self:center;width:2px;height:2.25rem;margin:.9rem 0 .7rem}
+  #hw-nutzen .hw-nz-drei{grid-template-columns:minmax(0,1fr);grid-template-areas:"tel" "web" "pfeil" "an";row-gap:0}
+  #hw-nutzen .hw-nz-trenner{display:none}
+  #hw-nutzen .hw-nz-web{margin-top:2.75rem}
+  #hw-nutzen .hw-nz-handy{margin-inline:auto}
+  #hw-nutzen .hw-nz-pfeil{justify-self:center;width:2px;height:2.25rem;margin:1.25rem 0 1rem}
   #hw-nutzen .hw-nz-pfeil::after{right:auto;left:-4.5px;top:auto;bottom:0;transform:rotate(135deg)}
-  #hw-nutzen .hw-nz-web{margin-inline:calc(-.5 * var(--rand))}
-  #hw-nutzen .hw-nz-hinweis,#hw-nutzen .hw-nz-web .hw-nz-spalte{margin-inline:calc(.5 * var(--rand))}
-  #hw-nutzen .hw-nz-gewinn{padding-top:1.75rem;max-width:none}
+  #hw-nutzen .hw-nz-an{margin-inline:calc(-.5 * var(--rand))}
+  #hw-nutzen .hw-nz-hinweis,#hw-nutzen .hw-nz-an .hw-nz-spalte{margin-inline:calc(.5 * var(--rand))}
+  #hw-nutzen .hw-nz-vorteile{grid-template-columns:minmax(0,1fr)}
+  #hw-nutzen .hw-nz-vorteile li{padding:1.25rem 0;grid-template-columns:auto minmax(0,1fr);column-gap:1rem;align-items:baseline}
+  #hw-nutzen .hw-nz-vorteile li+li{border-left:0;border-top:1px solid var(--hw-f-linie)}
+  #hw-nutzen .hw-nz-v-zahl{grid-row:1 / span 2;font-size:clamp(1.75rem,8vw,2.25rem)}
+  #hw-nutzen .hw-nz-v-klein{margin:0}
+  #hw-nutzen .hw-nz-v-satz{grid-column:2;font-size:1.125rem}
   .hw .hw-nz-z{grid-template-columns:5.4rem minmax(0,1fr);gap:.7rem}
   .hw .hw-nz-z dd{font-size:1rem}
   .hw .hw-nz-foto{width:6.75rem}
@@ -1097,14 +1223,18 @@ html:not(.ruhig) #hw-nutzen .hw-nz-fall.hw-nz-neu .hw-nz-gewinn{animation-delay:
 }
 
 /* ---------- Große Schrift: eine Spalte, Angabe über dem Wert; Zahlen in Skizze und Fuß wachsen nicht */
-html.grosstext[data-stil="handwerk"] .hw #hw-nutzen .hw-nz-fall{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"heute" "web" "gewinn"}
-html.grosstext[data-stil="handwerk"] .hw #hw-nutzen .hw-nz-pfeil{display:none}
-html.grosstext[data-stil="handwerk"] .hw #hw-nutzen .hw-nz-web{margin-top:2rem}
+html.grosstext[data-stil="handwerk"] .hw #hw-nutzen .hw-nz-drei{grid-template-columns:minmax(0,1fr);grid-template-areas:"tel" "web" "an";row-gap:3rem}
+html.grosstext[data-stil="handwerk"] .hw #hw-nutzen :is(.hw-nz-pfeil,.hw-nz-trenner){display:none}
+html.grosstext[data-stil="handwerk"] .hw #hw-nutzen .hw-nz-vorteile{grid-template-columns:minmax(0,1fr)}
+html.grosstext[data-stil="handwerk"] .hw #hw-nutzen .hw-nz-vorteile li{padding:1.25rem 0}
+html.grosstext[data-stil="handwerk"] .hw #hw-nutzen .hw-nz-vorteile li+li{border-left:0;border-top:1px solid var(--hw-f-linie)}
+html.grosstext[data-stil="handwerk"] .hw #hw-nutzen .hw-nz-v-zahl{font-size:clamp(2rem,4vw,3rem)}
 html.grosstext[data-stil="handwerk"] .hw .hw-nz-z{grid-template-columns:minmax(0,1fr);gap:.1rem}
 html.grosstext[data-stil="handwerk"] .hw .hw-nz-blatt-kopf{flex-direction:column}
 html.grosstext[data-stil="handwerk"] .hw .hw-nz-zeit{text-align:left}
 html.grosstext[data-stil="handwerk"] .hw .hw-nz-fuss{flex-wrap:wrap}
 html.grosstext[data-stil="handwerk"] .hw .hw-nz-fuss-preis strong{font-size:clamp(2rem,3.2vw,2.5rem)}
+html.kontrast #hw-nutzen :is(.hw-nz-sb-du,.hw-nz-hw){box-shadow:inset 0 0 0 1px #fff}
 /* ---------- planerbau.css ---------- */
 /* Station „planerbau“ (#hw-planerbau): so baue ich dir den Planer. Helfer S, Neubau Schauraum 09.12.2026, aufgeräumt 10.12. (S2).
    Zwei Spalten: links „Deine Website fragt“ (Planer-Kasten .hw-kasten aus basis.css, alle Fragen untereinander),
@@ -1130,6 +1260,18 @@ html.grosstext[data-stil="handwerk"] .hw .hw-nz-fuss-preis strong{font-size:clam
 #hw-planerbau .hw-pb-mass:hover{border-color:var(--hw-kalk-a45)}
 #hw-planerbau .hw-pb-mass:focus{outline:none;border-color:var(--hw-f-signal);box-shadow:inset 0 0 0 1px var(--hw-f-signal)}
 #hw-planerbau .hw-pb-planer .hw-wahl{min-height:54px;padding-block:.8rem}
+#hw-planerbau .hw-pb-planer-kopf span{margin-left:.5rem;padding-left:.6rem;border-left:1px solid var(--hw-f-linie);color:var(--hw-f-signal-text)}
+/* „Etwas anderes …“: gestrichelte Kante, Feld zum Eintippen erscheint, sobald gewählt (Leon 10.12. abends: Beispiel-Antworten sind nicht alles) */
+#hw-planerbau .hw-pb-anders{border-style:dashed}
+#hw-planerbau .hw-pb-anders.hw-wahl-an{border-style:solid}
+#hw-planerbau .hw-pb-anders .hw-wahl-name{color:var(--hw-kalk-a72)}
+#hw-planerbau .hw-pb-anders.hw-wahl-an .hw-wahl-name{color:var(--hw-f-text)}
+#hw-planerbau .hw-wahl .hw-pb-anders-feld{display:none;position:relative;inset:auto;z-index:2;width:100%;height:auto;min-height:44px;margin:.45rem 0 0;padding:.45rem .75rem;opacity:1;
+  border:1px solid var(--hw-f-feld);border-radius:var(--hw-rund);background:rgba(241,237,228,.05);color:var(--hw-f-text);font:500 1rem/1.3 var(--hw-kopf);cursor:text}
+#hw-planerbau .hw-wahl.hw-wahl-an .hw-pb-anders-feld{display:block}
+#hw-planerbau .hw-pb-anders-feld::placeholder{color:var(--hw-f-text2);opacity:1}
+#hw-planerbau .hw-pb-anders-feld:focus{outline:none;border-color:var(--hw-f-signal);box-shadow:inset 0 0 0 1px var(--hw-f-signal)}
+#hw-planerbau .hw-pb-bsp{margin:0;padding-left:.9rem;border-left:2px solid var(--hw-f-signal);font-size:.9375rem;line-height:1.4;color:var(--hw-kalk-a72)}
 
 /* rechts: das Blatt füllt sich */
 #hw-planerbau .hw-pb-blatt .hw-nz-z{grid-template-columns:7rem minmax(0,1fr);margin-inline:calc(-1 * var(--hw-nz-pad));padding-inline:var(--hw-nz-pad);transition:background-color 700ms ease-out}
@@ -1358,6 +1500,7 @@ html.grosstext[data-stil="handwerk"] .hw #hw-verlegen .hw-st-verlegen-schild{fon
 #hw-foto .hw-fo-auf{display:grid;gap:.35rem}
 #hw-foto .hw .hw-fo-h3,#hw-foto .hw-fo-h3{margin:0;font:600 clamp(1.25rem,1.8vw,1.5rem)/1.15 var(--hw-kopf);font-stretch:112%;color:var(--hw-f-text)}
 #hw-foto .hw-fo-auftrag{margin:0;max-width:36rem;font-size:1.0625rem;line-height:1.45;color:var(--hw-f-text)}
+#hw-foto .hw-fo-auftrag:empty{display:none}
 #hw-foto .hw-fo-rahmen{position:relative;width:min(100%,calc(min(34rem,60vh) * var(--hw-fo-ar,1.5)));aspect-ratio:var(--hw-fo-ar,1.5);background:#0c0d0e;cursor:crosshair;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 #hw-foto .hw-fo-rahmen:focus-visible{outline:2px solid var(--hw-b-mennige);outline-offset:4px}
 #hw-foto .hw-fo-img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
@@ -1657,7 +1800,7 @@ html:not(.ruhig) #hw-schophuis .shp-knopf{transition:transform .25s cubic-bezier
 #hw-schophuis .shp-fakten>div{display:grid;gap:.4rem;align-content:start}
 #hw-schophuis .shp-fakten dt{font:700 1rem/1.2 var(--shp-text);color:var(--shp-hellgruen)}
 #hw-schophuis .shp-fakten dd{margin:0;max-width:30rem;font:400 1.125rem/1.5 var(--shp-text);color:#e8eee0}
-#hw-schophuis .shp-preis{display:block;margin:.1rem 0 .35rem;font:600 clamp(3.5rem,6.5vw,5.5rem)/.9 var(--shp-titel);letter-spacing:0;color:#fff}
+#hw-schophuis .shp-preis{display:block;margin:.1rem 0 .35rem;font:600 clamp(2.75rem,4.4vw,4.25rem)/.9 var(--shp-titel);letter-spacing:0;color:#fff;white-space:nowrap}
 @media (min-width:961px){
   #hw-schophuis .shp-band-innen{grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(2.5rem,5vw,5rem)}
   #hw-schophuis .shp-fakten{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(2rem,4vw,4rem);align-items:end}
@@ -1757,9 +1900,8 @@ html.grosstext[data-stil="handwerk"] .hw #hw-dz-weg .hw-st-dz-weg-knopf{font-siz
 #hw-ablauf_preis .hw-ap-ende{display:flex;flex-direction:column;gap:.85rem;min-width:0;padding-bottom:2rem}
 #hw-ablauf_preis .hw-ap-ende-a{grid-area:a}
 #hw-ablauf_preis .hw-ap-ende-b{grid-area:b;align-items:flex-end;text-align:right}
-#hw-ablauf_preis .hw-ap-art{margin:0;font:500 var(--hw-mass)/1.2 var(--hw-kopf);font-stretch:var(--hw-schmal);letter-spacing:.06em;color:var(--hw-f-signal-text)}
-#hw-ablauf_preis .hw-ap-preis{margin:0;font:500 clamp(3.25rem,8vw,6.75rem)/.9 var(--hw-kopf);font-stretch:var(--hw-schmal);font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--hw-f-text);white-space:nowrap}
-#hw-ablauf_preis .hw-ap-preis small{font:400 var(--hw-text)/1 var(--hw-kopf);font-stretch:100%;letter-spacing:0;color:var(--hw-f-text2);vertical-align:.15em}
+#hw-ablauf_preis .hw-ap-art{margin:0;font:600 clamp(1.125rem,1.5vw,1.3125rem)/1.2 var(--hw-kopf);font-stretch:112%;letter-spacing:-.006em;color:var(--hw-f-text)}
+#hw-ablauf_preis .hw-ap-preis{margin:0;font:500 clamp(3rem,7vw,6.25rem)/.9 var(--hw-kopf);font-stretch:var(--hw-schmal);font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--hw-f-text);white-space:nowrap}
 #hw-ablauf_preis .hw-ap-was{margin:0;max-width:27rem;font-size:var(--hw-text);line-height:1.55;color:var(--hw-kalk-a72)}
 #hw-ablauf_preis .hw-ap-link{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;color:var(--hw-f-text);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--hw-f-feld)}
 #hw-ablauf_preis .hw-ap-link:hover{text-decoration-color:var(--hw-f-signal);text-decoration-thickness:2px}
@@ -1805,7 +1947,7 @@ html.grosstext[data-stil="handwerk"] .hw #hw-dz-weg .hw-st-dz-weg-knopf{font-siz
   #hw-ablauf_preis .hw-ap-skala{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "linie" "b"}
   #hw-ablauf_preis .hw-ap-ende{padding:0}
   #hw-ablauf_preis .hw-ap-ende-b{align-items:flex-start;text-align:left}
-  #hw-ablauf_preis .hw-ap-preis{font-size:clamp(3rem,15vw,4.25rem)}
+  #hw-ablauf_preis .hw-ap-preis{font-size:clamp(2.75rem,14vw,4rem)}
   /* Maßlinie senkrecht links, Text daneben */
   #hw-ablauf_preis .hw-ap-linie{height:auto;min-height:6.5rem;margin:1.5rem 0;justify-content:flex-start;padding-left:1.75rem;
     background:linear-gradient(currentColor,currentColor) left top/24px 1px no-repeat,linear-gradient(currentColor,currentColor) left bottom/24px 1px no-repeat,linear-gradient(currentColor,currentColor) 11.5px center/1px 100% no-repeat}
@@ -1822,7 +1964,6 @@ html.grosstext[data-stil="handwerk"] .hw #hw-dz-weg .hw-st-dz-weg-knopf{font-siz
 }
 /* Große Schrift: Preise und Maße wachsen nicht mit, Spalten werden eine */
 html.grosstext[data-stil="handwerk"] .hw #hw-ablauf_preis .hw-ap-preis{font-size:clamp(3rem,7vw,6rem)}
-html.grosstext[data-stil="handwerk"] .hw #hw-ablauf_preis .hw-ap-preis small{font-size:1.1rem}
 html.grosstext[data-stil="handwerk"] .hw #hw-ablauf_preis :is(.hw-ap-art,.hw-ap-linie-text,.hw-ap-nr){font-size:1rem}
 @media (min-width:861px){html.grosstext[data-stil="handwerk"] .hw #hw-ablauf_preis .hw-ap-schritte{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 /* ---------- abschluss.css ---------- */
@@ -1987,29 +2128,8 @@ html.kontrast #hw-dz_vorteile .hw-st-dz_vorteile-stelle.hw-v-an{background:none;
 }
 
 /* ---------- Frage „Deine Planungsdatei“ ---------- */
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-karte{display:grid;gap:.35rem;padding:1rem 1.1rem;border:1px solid var(--hw-f-linie);border-left:3px solid var(--hw-f-signal);min-width:0}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-karte:empty{display:none}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-karte p{margin:0}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-karte-name{display:flex;align-items:center;gap:.5rem;font:600 1.0625rem/1.25 var(--hw-kopf);color:var(--hw-f-text);overflow-wrap:anywhere}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-karte-name svg{flex:none;width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-karte-info{font:500 var(--hw-klein)/1.35 var(--hw-kopf);font-stretch:var(--hw-schmal,80%);font-variant-numeric:tabular-nums;color:var(--hw-f-text2)}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-karte-stand{font-size:var(--hw-klein);line-height:1.5;color:var(--hw-f-text);padding-top:.35rem}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-karte-stand .hw-knopf-still{min-height:44px;padding:0;font-size:var(--hw-klein);vertical-align:baseline}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-karte-leer{font-size:var(--hw-klein);color:var(--hw-f-text2)}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-meldung{padding-top:.5rem}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-meldung p+p{margin-top:.25rem;color:var(--hw-f-text2);font-size:var(--hw-klein)}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-hoch{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;margin-top:1rem}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-wahlknopf{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:56px;cursor:pointer}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-wahlknopf:has(input:focus-visible){outline:2px solid var(--hw-f-fokus);outline-offset:3px}
 #hw-dz_dachstuhl .hw-st-dz_dachstuhl-input{position:absolute;width:1px;height:1px;margin:0;opacity:0;overflow:hidden;clip-path:inset(50%)}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-ziehen{font-size:var(--hw-klein);color:var(--hw-f-text2)}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-hoch .hw-knopf-still{min-height:44px}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-formate{margin:.75rem 0 0;line-height:1.5;color:var(--hw-f-text2);max-width:34rem}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-herunter{margin:0;font-size:var(--hw-klein)}
-#hw-dz_dachstuhl .hw-st-dz_dachstuhl-herunter a{display:inline-flex;align-items:center;min-height:44px;color:var(--hw-f-text);text-underline-offset:.25em}
-@media (hover:none) and (pointer:coarse){#hw-dz_dachstuhl .hw-st-dz_dachstuhl-ziehen{display:none}}
 /* Datei über der Station: feiner Mennige-Rahmen um die Werkbank */
-#hw-dz_dachstuhl[data-hw-ziehen] .hw-st-werk{outline:2px dashed var(--hw-f-signal);outline-offset:.75rem}
 
 /* ---------- Blatt ---------- */
 #hw-dz_dachstuhl .hw-st-dz_dachstuhl-quelle{margin:.35rem 0 0;font-size:var(--hw-klein);line-height:1.4;color:var(--hw-f-text2);overflow-wrap:anywhere}
@@ -2042,7 +2162,6 @@ html.kontrast #hw-dz_vorteile .hw-st-dz_vorteile-stelle.hw-v-an{background:none;
 #hw-dz_dachstuhl .hw-zoll .hw-zahlenfeld{width:7.6ch}
 html.grosstext[data-stil="handwerk"] .hw #hw-dz_dachstuhl .hw-zoll .hw-zahlenfeld{width:8ch}
 html.kontrast #hw-dz_dachstuhl .hw-zettel .hw-liste tr.hw-st-dz_dachstuhl-an td{background:#fff;color:#000;box-shadow:inset 0 0 0 3px #000}
-html.kontrast #hw-dz_dachstuhl .hw-st-dz_dachstuhl-karte{border-color:currentColor}
 /* ---------- dz_dachrechner.css ---------- */
 /* Station dz_dachrechner (Dachrechner mit Richtpreis). Nur Eigenes: Hauszeile, Hinweis zur Neigung, Wahl des Maßes, Zeichnung auf dem Zettel.
    Knöpfe, Zollstock, Auswahl, Zettel, Zahl kommen aus basis.css. Farben nur über --hw-f-…. */
@@ -2113,6 +2232,7 @@ html.grosstext[data-stil="handwerk"] .hw #hw-dz_dachrechner .hw-st-dz_dachrechne
 /* Große Schrift bei 360 px: „rund 1.790 Stück“ darf umbrechen, sonst ragt die Mengenspalte über den Zettel */
 @media (max-width:420px){html.grosstext[data-stil="handwerk"] .hw #hw-dz_dachrechner .hw-zettel .hw-liste td.hw-zahlspalte{white-space:normal}}
 #hw-dz_dachrechner .hw-pult-gross{margin:.5rem 0 1.5rem;max-width:24ch}
+#hw-dz_dachrechner .hw-st-dz_dachrechner-passt[hidden]{display:none}
 /* ---------- dz_dachfenster.css ---------- */
 /* Station dz_dachfenster: Dachfenster-Planer. Alles Gemeinsame (Knöpfe, Auswahl, Fortschritt, Zettel) kommt aus basis.css.
    Eigenes nur unter #hw-dz_dachfenster: die Werkzeichnung in der Bühne (Schnitt bzw. Blick von innen), Typenschild-Feld, Größen-Kacheln, Vorschlag. */
@@ -2242,37 +2362,31 @@ html.kontrast #hw-dz_dachfenster .hw-df-person{fill:#000;fill-opacity:1}
   html.grosstext[data-stil="handwerk"] .hw #hw-dz_dachfenster .hw-df-wahlen.hw-wahlen-zwei .hw-wahl-vorschlag{font-size:.6875rem}}
 html.grosstext[data-stil="handwerk"] .hw #hw-dz_dachfenster .hw-df-kacheln button{font-size:.875rem}
 
-/* ---------- Gauben-Planer (Helfer C, 09.12.2026): öffnet sich an der Stelle des Dachfenster-Planers ---------- */
+/* ---------- Reiter „Gaube“ (Helfer C 09.12., seit D3 10.12. eigener Teil #hw-dz_gaube im Dach-Planer): Zeichnung und Posten auf dem Blatt ---------- */
+#hw-dz_gaube .hw-st-dz_gaube-plan{display:block;width:100%;max-height:13rem}
+#hw-dz_gaube .hw-st-dz_gaube-plan .dach{stroke:var(--hw-f-text2);stroke-width:1.5;fill:none}
+#hw-dz_gaube .hw-st-dz_gaube-plan .gaube{stroke:var(--hw-f-text);stroke-width:2;fill:none;stroke-linejoin:round}
+#hw-dz_gaube .hw-st-dz_gaube-plan .fenster{stroke:var(--hw-f-text);stroke-width:1.2;fill:rgba(26,27,29,.08)}
+#hw-dz_gaube .hw-st-dz_gaube-plan .mass{stroke:var(--hw-f-text2);stroke-width:1;fill:none}
+#hw-dz_gaube .hw-st-dz_gaube-plan text{fill:var(--hw-f-text);font:500 11px/1 var(--hw-kopf);font-stretch:80%;font-variant-numeric:tabular-nums}
+#hw-dz_gaube .hw-st-dz_gaube-posten dt{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+#hw-dz_gaube .hw-st-dz_gaube-posten dt b{color:var(--hw-f-text);font-weight:600}
+#hw-dz_gaube .hw-st-dz_gaube-posten dt span{font-size:var(--hw-mass,.8125rem);line-height:1.35}
+#hw-dz_gaube .hw-st-dz_gaube-posten dd{white-space:nowrap;font-variant-numeric:tabular-nums}
 #hw-dz_dachfenster [hidden]{display:none!important}
-#hw-dz_dachfenster .hw-st-dz_dachfenster-gaube-kopf{display:grid;gap:.4rem;margin-bottom:var(--hw-a3)}
-#hw-dz_dachfenster .hw-st-dz_dachfenster-gaube-kopf .hw-klein{margin:0;max-width:40rem}
-#hw-dz_dachfenster .hw-st-dz_dachfenster-gaube-titel{margin:0;font:600 clamp(1.5rem,2.6vw,2rem)/1.1 var(--hw-kopf);font-stretch:var(--hw-weit,120%)}
-#hw-dz_dachfenster .hw-st-dz_dachfenster-gaube-titel:focus{outline:none}
-#hw-dz_dachfenster .hw-st-dz_dachfenster-zurueck{justify-self:start;display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:0 1.1rem;margin-bottom:.6rem;
-  border:1px solid var(--hw-f-feld);background:none;color:var(--hw-f-text);font:600 .9375rem/1 var(--sans);cursor:pointer}
-#hw-dz_dachfenster .hw-st-dz_dachfenster-zurueck:hover{border-color:var(--hw-f-text)}
-#hw-dz_dachfenster .hw-st-dz_dachfenster-zurueck:focus-visible{outline:2px solid var(--hw-f-fokus);outline-offset:3px}
-#hw-dz_dachfenster .hw-st-dz_gaube-plan{display:block;width:100%;max-height:13rem}
-#hw-dz_dachfenster .hw-st-dz_gaube-plan .dach{stroke:var(--hw-f-text2);stroke-width:1.5;fill:none}
-#hw-dz_dachfenster .hw-st-dz_gaube-plan .gaube{stroke:var(--hw-f-text);stroke-width:2;fill:none;stroke-linejoin:round}
-#hw-dz_dachfenster .hw-st-dz_gaube-plan .fenster{stroke:var(--hw-f-text);stroke-width:1.2;fill:rgba(26,27,29,.08)}
-#hw-dz_dachfenster .hw-st-dz_gaube-plan .mass{stroke:var(--hw-f-text2);stroke-width:1;fill:none}
-#hw-dz_dachfenster .hw-st-dz_gaube-plan text{fill:var(--hw-f-text);font:500 11px/1 var(--hw-kopf);font-stretch:80%;font-variant-numeric:tabular-nums}
-#hw-dz_dachfenster .hw-st-dz_gaube-posten dt{display:flex;flex-direction:column;gap:.1rem;min-width:0}
-#hw-dz_dachfenster .hw-st-dz_gaube-posten dt b{color:var(--hw-f-text);font-weight:600}
-#hw-dz_dachfenster .hw-st-dz_gaube-posten dt span{font-size:var(--hw-mass,.8125rem);line-height:1.35}
-#hw-dz_dachfenster .hw-st-dz_gaube-posten dd{white-space:nowrap;font-variant-numeric:tabular-nums}
 /* ---------- dz_schichten.css ---------- */
 /* Station dz_schichten (Dachaufbau und Dach-Check). Knöpfe, Zollstock, Fragen, Zettel kommen aus basis.css.
    Eigenes nur unter #hw-dz_schichten: die zwei Teile im Pult, die Liste der Schichten, die Erklärung, die Skizze auf dem Zettel. */
 #hw-dz_schichten .hw-st-dz_schichten-teil h3{margin:0 0 var(--hw-a2);outline:none}
 #hw-dz_schichten .hw-st-dz_schichten-teil h3:focus-visible{outline:3px solid var(--hw-f-fokus);outline-offset:4px}
 #hw-dz_schichten .hw-st-dz_schichten-zoll{margin:0 0 var(--hw-a3)}
-#hw-dz_schichten .hw-st-dz_schichten-check{margin-top:var(--hw-a4);padding-top:var(--hw-a3);border-top:var(--hw-haar) solid var(--hw-f-linie)}
+#hw-dz_schichten .hw-st-dz_schichten-check{margin-top:var(--hw-a2);padding-top:0}
+#hw-dz_schichten .hw-st-dz_schichten-check[open]{padding-bottom:var(--hw-a2)}
+#hw-dz_schichten .hw-st-werk>.hw-pult{min-height:0;padding-top:0}
 #hw-dz_schichten .hw-st-dz_schichten-intro{margin:0 0 var(--hw-a3);max-width:30rem;color:var(--hw-f-text2);line-height:1.5}
 
 /* Erklärung der gewählten Schicht: feste Mindesthöhe, damit die Liste darunter nicht springt */
-#hw-dz_schichten .hw-st-dz_schichten-erkl{min-height:7.2rem;margin:0 0 var(--hw-a2);max-width:32rem}
+#hw-dz_schichten .hw-st-dz_schichten-erkl{min-height:5.4rem;margin:0 0 var(--hw-a2);max-width:32rem}
 #hw-dz_schichten .hw-st-dz_schichten-erkl p{margin:0;line-height:1.5;color:var(--hw-f-text2)}
 #hw-dz_schichten .hw-st-dz_schichten-erkl .hw-st-dz_schichten-ename{margin:0 0 .3rem;font-weight:700;font-size:1.125rem;color:var(--hw-f-text)}
 #hw-dz_schichten .hw-st-dz_schichten-ename .hw-ziffern{font:700 1.25rem/1 var(--hw-kopf);font-stretch:68%;font-variant-numeric:tabular-nums;margin-right:.25rem}
@@ -2310,7 +2424,6 @@ html.grosstext[data-stil="handwerk"] .hw #hw-dz_dachfenster .hw-df-kacheln butto
 /* Am Handy: Liste etwas dichter, Erklärung niedriger */
 @media (max-width:860px){
   #hw-dz_schichten .hw-st-dz_schichten-erkl{min-height:8.5rem}
-  #hw-dz_schichten .hw-st-dz_schichten-check{margin-top:var(--hw-a3)}
 }
 /* Große Schrift: Zeilen dürfen umbrechen, die Dicke rutscht unter den Namen */
 html.grosstext[data-stil="handwerk"] .hw #hw-dz_schichten .hw-st-dz_schichten-lage{grid-template-columns:2rem minmax(0,1fr)}
@@ -2319,53 +2432,134 @@ html.grosstext[data-stil="handwerk"] .hw #hw-dz_schichten .hw-st-dz_schichten-er
 /* ---------- dz_abschluss.css ---------- */
 /* Abschluss der Unterseite: alle Regeln gemeinsam mit abschluss.css (.hw-st-abschluss). Hier nichts Eigenes. */
 /* ---------- dz_upload.css ---------- */
-/* dz_upload: die frühere Station „Planungsdatei“ ist seit 10.12.2026 Teil des Dachstuhl-Planers (Leon, Punkt 19; Helfer D2).
-   Gestaltung jetzt in css/dz_dachstuhl.css. Achtung: id="hw-dz_upload" sitzt jetzt an der Werkbank des Dachstuhl-Planers,
-   darum hier bewusst keine Regeln mehr. */
+/* dz_upload: die frühere Station „Planungsdatei“ ist seit 10.12.2026 Teil des Dach-Planers (Haus-Leiste, css/dz_weg.css).
+   id="hw-dz_upload" ist ein Anker an der Haus-Leiste, darum hier bewusst keine Regeln. */
 /* ---------- dz_weg.css ---------- */
-/* dz_weg.css: gemeinsame Bausteine der vier Dach-Schritte (Helfer C 09.12., Helfer D2 10.12.2026). HTML aus st_dz_upload.py (weg, kopf_dz, fuss_dz).
-   Leiste „Schritt n von 4“ über jeder Dach-Station (der EINE Weg zu jedem Schritt, Leon 10.12. Punkt 18) und der Fuß mit dem Knopf zur Anfrage.
-   Farben nur über die Bedeutungs-Farben und Mennige (einzige Signalfarbe: der aktuelle Schritt). */
-.hw .hw-dz-weg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.75rem clamp(1rem,2.5vw,2rem);
-  margin-bottom:clamp(1.75rem,3.5vw,2.75rem);padding:.25rem 0;border-top:1px solid var(--hw-f-linie);border-bottom:1px solid var(--hw-f-linie)}
-.hw .hw-dz-weg-titel{margin:0;font:500 .9375rem/1 var(--hw-kopf);font-stretch:80%;font-variant-numeric:tabular-nums;color:var(--hw-f-signal);white-space:nowrap}
-.hw .hw-dz-weg ol{display:flex;margin:0;padding:0;list-style:none;min-width:0}
-.hw .hw-dz-weg li{flex:1 1 0;min-width:0}
-.hw .hw-dz-weg-schritt{position:relative;display:flex;align-items:center;gap:.55rem;min-height:48px;padding:0 .75rem;color:var(--hw-f-text2);text-decoration:none;
-  font:500 .9375rem/1.15 var(--sans);transition:color var(--hw-schnell)}
-.hw .hw-dz-weg-schritt::after{content:"";position:absolute;left:.75rem;right:.75rem;bottom:-.25rem;height:2px;background:transparent}
-.hw .hw-dz-weg-schritt:hover{color:var(--hw-f-text)}
-.hw .hw-dz-weg-schritt:focus-visible{outline:2px solid var(--hw-f-fokus);outline-offset:-2px}
-.hw .hw-dz-weg-nr{flex:none;font:500 1rem/1 var(--hw-kopf);font-stretch:80%;font-variant-numeric:tabular-nums}
-.hw .hw-dz-weg-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hw .hw-dz-weg-schritt[aria-current]{color:var(--hw-f-text);font-weight:600}
-.hw .hw-dz-weg-schritt[aria-current] .hw-dz-weg-nr{color:var(--hw-f-signal)}
-.hw .hw-dz-weg-schritt[aria-current]::after{background:var(--hw-f-signal)}
-.hw .hw-dz-weg-haus{margin:0;display:flex;align-items:baseline;gap:.5rem;font:400 .875rem/1.2 var(--sans);color:var(--hw-f-text2);white-space:nowrap}
-.hw .hw-dz-weg-haus b{font:500 1rem/1 var(--hw-kopf);font-stretch:80%;font-variant-numeric:tabular-nums;color:var(--hw-f-text)}
+/* dz_weg.css: Rahmen des EINEN Dach-Planers (Unterseite Dachdecker und Zimmerer). Helfer C 09.12., D2 und D3 10.12.2026.
+   HTML aus st_dz_upload.py (haus_leiste, reiter, teil, fuss_dz) und st_dz_dachstuhl.py, Verhalten in js/handwerk-dz_weg.js.
+   Aufbau: Haus-Leiste (einmal das Haus) · Reiter (kleben beim Scrollen oben) · Teile (nur der gewählte ist offen) · ein Knopf zur Anfrage.
+   Farben nur über die Bedeutungs-Farben; Mennige als einzige Signalfarbe (gewählter Reiter, Ablegen einer Datei). */
 
-/* Fuß: der Knopf zur Anfrage, rechts (Klassen .hw-dz-weiter* bleiben für ältere Stände stehen) */
-.hw .hw-dz-fuss{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:1.25rem 2rem;margin-top:clamp(2.5rem,5vw,4rem);
-  padding-top:clamp(1.25rem,2.5vw,1.75rem);border-top:1px solid var(--hw-f-linie)}
-.hw .hw-dz-weiter{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:1rem;align-items:center;min-height:58px;padding:.5rem 0;
-  color:var(--hw-f-text);text-decoration:none}
-.hw a.hw-dz-weiter:hover .hw-dz-weiter-name{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
-.hw a.hw-dz-weiter:focus-visible{outline:2px solid var(--hw-f-fokus);outline-offset:4px}
-.hw .hw-dz-weiter-nr{grid-column:1;font:500 .9375rem/1 var(--hw-kopf);font-stretch:80%;color:var(--hw-f-signal)}
-.hw .hw-dz-weiter-name{grid-column:1;font:600 clamp(1.125rem,2vw,1.375rem)/1.2 var(--hw-kopf);font-stretch:110%}
-.hw .hw-dz-weiter-pfeil{grid-column:2;grid-row:1 / span 2;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--hw-f-linie);font:400 1.25rem/1 var(--sans)}
-.hw .hw-dz-weiter-ende{margin:0}
+/* ---------- Abstände: der Planer ist EIN Stück, kein Stapel von Stationen ---------- */
+.hw .hw-st-dz_planer .hw-st-kopf{margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.hw .hw-dz-planer{position:relative}
+.hw .hw-dz-anker{display:block;height:0;scroll-margin-top:1rem}
+
+/* ---------- Haus-Leiste ---------- */
+.hw .hw-dz-haus{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.75rem clamp(1rem,2vw,1.75rem);padding:1rem 0 1.1rem;border-top:1px solid var(--hw-f-linie)}
+.hw .hw-dz-haus-kopf{display:flex;align-items:center;gap:1rem;align-self:center;min-height:48px}
+.hw .hw-dz-haus-titel{margin:0;font:600 1.0625rem/1.2 var(--hw-kopf);font-stretch:112%;color:var(--hw-f-text)}
+.hw .hw-dz-haus-text{display:none;margin-left:.5rem;font:500 1.0625rem/1 var(--hw-kopf);font-stretch:var(--hw-schmal);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.hw .hw-dz-haus-auf{display:none}
+.hw .hw-dz-haus-felder{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.75rem clamp(.75rem,1.6vw,1.25rem);flex:1 1 auto;min-width:0}
+.hw .hw-dz-mass{display:flex;flex-direction:column;gap:.3rem}
+.hw .hw-dz-mass-name{font:500 var(--hw-mass)/1.2 var(--hw-kopf);color:var(--hw-f-text2)}
+.hw .hw-dz-mass-feld{display:flex;align-items:stretch;height:48px;box-shadow:inset 0 0 0 1px var(--hw-f-feld);border-radius:var(--hw-rund);background:rgba(14,15,17,.6)}
+.hw .hw-dz-mass-feld:focus-within{box-shadow:inset 0 0 0 1px var(--hw-f-text)}
+.hw .hw-dz-mass-knopf{flex:none;width:44px;border:0;background:none;color:var(--hw-f-text);font:400 1.375rem/1 var(--hw-kopf);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color var(--hw-schnell)}
+.hw .hw-dz-mass-knopf:hover{color:var(--hw-f-signal-text)}
+.hw .hw-dz-mass-knopf:disabled{color:var(--hw-f-feld);cursor:default}
+.hw .hw-dz-mass-knopf:focus-visible{outline:2px solid var(--hw-f-fokus);outline-offset:-2px}
+.hw .hw-dz-mass-wert{width:5.4ch;min-width:0;border:0;padding:0;background:none;color:var(--hw-f-text);text-align:right;
+  font:500 1.25rem/1 var(--hw-kopf);font-stretch:var(--hw-schmal);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.hw [data-hw-dz-mass="neigung"] .hw-dz-mass-wert{width:2.4ch}
+.hw .hw-dz-mass-wert:focus{outline:none}
+.hw .hw-dz-mass-einheit{align-self:center;padding:0 .15rem 0 .3rem;font:500 1rem/1 var(--hw-kopf);font-stretch:var(--hw-schmal);color:var(--hw-f-text2)}
+.hw .hw-dz-oder{align-self:center;padding:0 .25rem;margin-top:1.4rem;font:400 var(--hw-mass)/1 var(--hw-kopf);color:var(--hw-f-text2)}
+.hw .hw-dz-datei{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.25rem}
+.hw .hw-dz-hoch{position:relative;min-height:48px;padding:.45rem 1.1rem;cursor:pointer}
+.hw .hw-dz-hoch-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.hw .hw-dz-hoch:focus-within{outline:2px solid var(--hw-f-fokus);outline-offset:3px}
+.hw .hw-dz-hoch-text{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;text-align:left}
+.hw .hw-dz-hoch-formate{font:400 .75rem/1.1 var(--hw-kopf);color:var(--hw-f-text2)}
+.hw .hw-dz-beispiel{min-height:48px}
+/* Karte der gelesenen Datei (füllt handwerk-dz_dachstuhl.js) */
+.hw .hw-dz-karte{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.25rem;font:400 var(--hw-klein)/1.4 var(--hw-kopf);color:var(--hw-f-text2)}
+.hw .hw-dz-karte:empty{display:none}
+.hw .hw-dz-karte p{margin:0}
+.hw .hw-dz-karte-name{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .5rem;color:var(--hw-f-text);font-weight:600}
+.hw .hw-dz-karte-name svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;flex:none}
+.hw .hw-dz-karte-info{font-weight:400;color:var(--hw-f-text2)}
+.hw .hw-dz-karte-meldung{color:var(--hw-f-text)}
+.hw .hw-dz-karte .hw-knopf-still{min-height:44px;font-size:var(--hw-klein)}
+.hw .hw-st-dz_planer[data-hw-ziehen] .hw-dz-planer{outline:2px dashed var(--hw-f-signal);outline-offset:8px}
+
+/* ---------- Reiter: kleben oben, solange der Planer im Bild ist ---------- */
+.hw .hw-dz-reiter{position:sticky;top:0;z-index:7;display:flex;margin:0;background:var(--hw-f-grund);border-top:1px solid var(--hw-f-linie);border-bottom:1px solid var(--hw-f-linie);
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hw .hw-dz-reiter::-webkit-scrollbar{display:none}
+.hw .hw-dz-reiter-knopf{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:56px;padding:0 1rem;
+  color:var(--hw-f-text2);text-decoration:none;white-space:nowrap;font:500 1.0625rem/1.15 var(--hw-kopf);transition:color var(--hw-schnell);-webkit-tap-highlight-color:transparent}
+.hw .hw-dz-reiter-knopf::after{content:"";position:absolute;left:1rem;right:1rem;bottom:-1px;height:3px;background:transparent;transition:background-color var(--hw-schnell)}
+.hw .hw-dz-reiter-knopf:hover{color:var(--hw-f-text)}
+.hw .hw-dz-reiter-knopf:focus-visible{outline:2px solid var(--hw-f-fokus);outline-offset:-3px}
+.hw .hw-dz-reiter-nr{font:500 .9375rem/1 var(--hw-kopf);font-stretch:var(--hw-schmal);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.hw .hw-dz-reiter-kurz{display:none}
+.hw .hw-dz-reiter-knopf[aria-selected="true"]{color:var(--hw-f-text);font-weight:600}
+.hw .hw-dz-reiter-knopf[aria-selected="true"] .hw-dz-reiter-nr{color:var(--hw-f-signal-text)}
+.hw .hw-dz-reiter-knopf[aria-selected="true"]::after{background:var(--hw-f-signal)}
+
+/* ---------- Teile: nur der gewählte ist offen. Verborgene bleiben 0 px hoch oben im Bereich (Sprünge auf ihren Anker landen richtig). ---------- */
+.hw .hw-dz-teile{position:relative;padding-top:clamp(1.25rem,2.5vw,2rem)}
+.hw .hw-dz-teile>.hw-dz-teil.hw-station{padding:0;background:none;scroll-margin-top:var(--hw-dz-oben,10rem)}
+.hw .hw-dz-teile>.hw-dz-teil[data-hw-dz-aus]{position:absolute;top:0;left:0;right:0;height:0;overflow:hidden;visibility:hidden}
+.hw .hw-dz-teile>.hw-dz-teil[data-hw-dz-aus]>*{display:none}
+html:not(.js) .hw .hw-dz-teile>.hw-dz-teil[data-hw-dz-aus]{position:static;height:auto;overflow:visible;visibility:visible;margin-top:3rem}
+html:not(.js) .hw .hw-dz-teile>.hw-dz-teil[data-hw-dz-aus]>*{display:revert}
+/* Beim Wechsel: Bild kurz aus, bis die Kamera des neuen Teils an der Stelle des alten steht, dann weich ein (Fahrt 0,8 s) */
+.hw .hw-dz-teil .hw-buehne>:is(canvas,.hw-standbild,.hw-df-bild){transition:opacity .35s ease}
+.hw .hw-dz-teil[data-hw-dz-kommt] .hw-buehne>:is(canvas,.hw-standbild,.hw-df-bild){opacity:0;transition:none}
+.hw .hw-dz-teil:not([data-hw-dz-aus]){animation:hw-dz-teil-ein .3s ease both}
+@keyframes hw-dz-teil-ein{from{opacity:.001}to{opacity:1}}
+html.ruhig .hw .hw-dz-teil{animation:none}
+@media (prefers-reduced-motion:reduce){.hw .hw-dz-teil{animation:none}.hw .hw-dz-teil .hw-buehne>*{transition:none}}
+/* Die Bühne klebt unter den Reitern */
+.hw .hw-dz-teil .hw-buehne{top:calc(var(--hw-dz-reiter-h,57px) + 1rem);height:min(62vh,40rem,calc(100vh - var(--hw-dz-reiter-h,57px) - 2.5rem))}
+
+/* Aufklapper im Pult (Dach-Check im Teil „Aufbau“): eine Zeile, Antippen öffnet */
+.hw .hw-dz-klapp{margin-top:var(--hw-a3);border-top:1px solid var(--hw-f-linie);border-bottom:1px solid var(--hw-f-linie)}
+.hw .hw-dz-klapp>summary{position:relative;display:flex;flex-direction:column;justify-content:center;gap:.2rem;min-height:64px;padding:.6rem 3rem .6rem 0;cursor:pointer;list-style:none}
+.hw .hw-dz-klapp>summary::-webkit-details-marker{display:none}
+.hw .hw-dz-klapp>summary::after{content:"+";position:absolute;right:.25rem;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;
+  font:400 1.5rem/1 var(--hw-kopf);color:var(--hw-f-text);box-shadow:inset 0 0 0 1px var(--hw-f-feld);border-radius:var(--hw-rund)}
+.hw .hw-dz-klapp[open]>summary::after{content:"−"}
+.hw .hw-dz-klapp>summary:hover::after{box-shadow:inset 0 0 0 1px var(--hw-f-text)}
+.hw .hw-dz-klapp>summary:focus-visible{outline:2px solid var(--hw-f-fokus);outline-offset:2px}
+.hw .hw-dz-klapp-titel{font:600 1.125rem/1.2 var(--hw-kopf);font-stretch:112%;color:var(--hw-f-text)}
+.hw .hw-dz-klapp-info{font:400 var(--hw-mass)/1.3 var(--hw-kopf);color:var(--hw-f-text2)}
+.hw .hw-dz-klapp>.hw-pult{min-height:0;padding-top:0}
+
+/* ---------- Fuß: der Knopf zur Anfrage ---------- */
+.hw .hw-dz-fuss{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:1.25rem 2rem;margin-top:clamp(1.25rem,2.5vw,2rem);
+  padding-top:clamp(1rem,2vw,1.25rem);border-top:1px solid var(--hw-f-linie)}
+
+/* ---------- Handy ---------- */
 @media (max-width:860px){
-  .hw .hw-dz-weg{grid-template-columns:auto minmax(0,1fr);padding:0}
-  .hw .hw-dz-weg-haus{grid-column:1 / -1;padding-bottom:.6rem}
-  .hw .hw-dz-weg-titel{padding-top:.1rem}
-  .hw .hw-dz-weg ol{justify-content:flex-end}
-  .hw .hw-dz-weg li{flex:0 0 auto}
-  .hw .hw-dz-weg-schritt{min-width:44px;justify-content:center;padding:0 .4rem}
-  .hw .hw-dz-weg-schritt::after{left:.4rem;right:.4rem}
-  .hw .hw-dz-weg-schritt:not([aria-current]) .hw-dz-weg-name{display:none}
+  .hw .hw-dz-haus{display:block;padding:.35rem 0 .5rem}
+  .hw .hw-dz-haus-kopf{justify-content:space-between;min-height:52px}
+  .hw .hw-dz-haus-titel{display:flex;flex-direction:column;gap:.2rem;font-size:.9375rem;font-weight:500;color:var(--hw-f-text2)}
+  .hw .hw-dz-haus-text{display:block;margin:0;font-size:1.25rem;color:var(--hw-f-text)}
+  .hw .hw-dz-haus-auf{display:inline-flex;flex:none;width:auto;max-width:9rem;min-height:48px;padding:.4rem 1.25rem;font-size:1rem}
+  .hw .hw-dz-haus-felder{display:none;padding:.5rem 0 .25rem}
+  .hw .hw-dz-haus[data-hw-dz-offen] .hw-dz-haus-felder{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem}
+  .hw .hw-dz-mass{flex-direction:row;align-items:center;justify-content:space-between;gap:1rem}
+  .hw .hw-dz-mass-name{font-size:1rem;color:var(--hw-f-text)}
+  .hw .hw-dz-oder{margin:.25rem 0 0}
+  .hw .hw-dz-datei{flex-direction:column;align-items:stretch}
+  .hw .hw-dz-hoch{justify-content:flex-start}
+  .hw .hw-dz-karte{padding-top:.4rem}
+  .hw .hw-dz-reiter{margin-inline:calc(-1 * var(--rand));padding-inline:calc(var(--rand) - .5rem)}
+  .hw .hw-dz-reiter-knopf{flex:1 0 auto;min-height:50px;padding:0 .45rem;font-size:.9375rem}
+  .hw .hw-dz-reiter-knopf::after{left:.45rem;right:.45rem}
+  .hw .hw-dz-reiter-nr,.hw .hw-dz-reiter-lang{display:none}
+  .hw .hw-dz-reiter-kurz{display:inline}
+  .hw .hw-dz-teile{padding-top:0}
+  .hw .hw-dz-teil .hw-buehne{top:var(--hw-dz-reiter-h,51px);height:clamp(14rem,40vh,22rem);height:clamp(14rem,40dvh,22rem)}
+  .hw .hw-dz-teil.hw-station[data-hw-schritt="planen"] .hw-buehne{height:clamp(13rem,34vh,19rem);height:clamp(13rem,34dvh,19rem)}
+  .hw .hw-dz-teil .hw-pult{min-height:0}
+  .hw .hw-dz-teil.hw-station[data-hw-schritt="planen"] .hw-zahl{max-width:calc(100% - 11.25rem - var(--hw-innen))}
+  .hw .hw-dz-teil.hw-station[data-hw-schritt="planen"] .hw-pult :is(.hw-wahl,.hw-zoll,.hw-frage h3,.hw-zettel){scroll-margin-top:calc(clamp(13rem,34dvh,19rem) + var(--hw-dz-reiter-h,51px) + 1rem)}
   .hw .hw-dz-fuss{flex-direction:column;align-items:stretch}
 }
-@media (max-width:420px){.hw .hw-dz-weg-titel{display:none}.hw .hw-dz-weg{grid-template-columns:minmax(0,1fr)}.hw .hw-dz-weg ol{justify-content:space-between}}
-html.grosstext[data-stil="handwerk"] .hw .hw-dz-weg-schritt:not([aria-current]) .hw-dz-weg-name{display:none}
-html.grosstext[data-stil="handwerk"] .hw .hw-dz-weg :is(.hw-dz-weg-nr,.hw-dz-weg-name,.hw-dz-weg-titel,.hw-dz-weg-haus b){font-size:1.0625rem}
+html.grosstext[data-stil="handwerk"] .hw .hw-dz-reiter-knopf{font-size:1.1875rem}
+html.kontrast .hw .hw-dz-mass-feld{box-shadow:inset 0 0 0 2px var(--hw-f-text)}

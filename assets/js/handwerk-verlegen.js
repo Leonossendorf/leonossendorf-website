@@ -101,7 +101,7 @@
     cv.setAttribute('role', 'img');
     bue.insertBefore(cv, bue.querySelector('.hw-zahl'));
     var bild = bue.querySelector('.hw-standbild'); if (bild) bild.style.display = 'none';
-    var tipp = bue.querySelector('.hw-buehne-tipp'); if (tipp) tipp.textContent = 'Tipp auf eine Platte: Maß des Zuschnitts.';
+    var tipp = bue.querySelector('.hw-buehne-tipp'); if (tipp) tipp.remove();   // P3, 10.12. abends: kein Bedien-Satz; ein Randstück zeigt sein Maß einmal von selbst (unten)
     var ctx = cv.getContext('2d');
 
     function format() { return FORMATE[z.material][z.format]; }
@@ -286,27 +286,38 @@
       zeichne(null);
     });
 
-    /* ---------- Zahl der aktuellen Frage */
+    /* Einmal von selbst: sobald der Plan gut im Bild ist, zeigt ein Randstück oben rechts kurz sein Zuschnittmaß (so sieht man ohne Text, dass Platten antippbar sind) */
+    var vorgefuehrt = false;
+    if (window.IntersectionObserver) new IntersectionObserver(function (e, beob) {
+      if (vorgefuehrt || !e[e.length - 1].isIntersecting) return;
+      vorgefuehrt = true; beob.disconnect();
+      setTimeout(function () {
+        if (gewaehlt || !platten.length) return;
+        var rand = platten.filter(function (p) { return !p.ganz && p.cw > 40 && p.ch > 40; }), best = null, wert = -Infinity;
+        rand.forEach(function (p) { var w = (p.cx + p.cw) - p.cy; if (w > wert) { wert = w; best = p; } });   // möglichst oben rechts
+        if (!best) return;
+        gewaehlt = best; zeichne(null);
+        setTimeout(function () { if (gewaehlt === best) { gewaehlt = null; zeichne(null); } }, 4200);
+      }, 900);
+    }, { threshold: 0.6 }).observe(bue);
+
+    /* ---------- Große Zahl: der Beispielpreis; nur bei der Fläche kurz die Quadratmeter */
     function zeigeZahl(id) {
-      var n = zaehle(platten), f = format(), proM2 = 1e6 / ((f.w + belag().fuge) * (f.h + belag().fuge));
-      if (id === 'material' || id === 'flaeche') zahl.zeige(z.b * z.l, 'm² Fläche', 2);
-      else if (id === 'format') zahl.zeige(proM2, stueckName(2) + ' je m²', 1);
-      else if (id === 'muster') zahl.zeige(n.rand, 'Randstücke', 0);
-      else zahl.zeige(n.bestellen, stueckName(2) + ' bestellen', 0);
+      if (id === 'flaeche') zahl.zeige(z.b * z.l, 'm² Fläche', 2);
+      else zahl.zeige(preis().rund, '€ Beispielpreis, netto');
     }
 
     neuRechnen(); zeigeZahl(null); zeichne(null);
 
     /* ---------- Führung */
     var fragen = [
-      { id: 'material', art: 'wahl', frage: 'Was wird verlegt?', start: 'fliesen',
+      { id: 'material', art: 'wahl', frage: 'Was wird verlegt?', kurz: 'Belag', start: 'fliesen',
         optionen: [{ wert: 'fliesen', text: 'Fliesen innen', info: 'Bad, Küche, Flur.', bild: Z.belag('fliesen') }, { wert: 'pflaster', text: 'Pflaster außen', info: 'Einfahrt, Terrasse, Weg.', bild: Z.belag('pflaster') }] },
-      { id: 'flaeche', art: 'mass', frage: 'Wie groß ist die Fläche?',
+      { id: 'flaeche', art: 'mass', frage: 'Wie groß ist die Fläche?', kurz: 'Fläche',
         zoll: [{ key: 'b', name: 'Breite', min: 1, max: 10, schritt: 0.01, wert: 4, einheit: 'm', nachkomma: 2 },
-               { key: 'l', name: 'Länge', min: 1, max: 10, schritt: 0.01, wert: 3, einheit: 'm', nachkomma: 2 }],
-        hinweis: 'Grob gemessen reicht. Der Betrieb misst vor Ort genau nach.' },
-      { id: 'format', art: 'wahl', frage: 'Welches Format?', vorschlag: 'a', begruendung: FORMAT_GRUND.fliesen, optionen: formatOptionen('fliesen') },
-      { id: 'muster', art: 'wahl', frage: 'Welches Muster?', optionen: MUSTER, vorschlag: 'drittel', begruendung: musterVorschlag('fliesen', FORMATE.fliesen.a).satz }
+               { key: 'l', name: 'Länge', min: 1, max: 10, schritt: 0.01, wert: 3, einheit: 'm', nachkomma: 2 }] },
+      { id: 'format', art: 'wahl', frage: 'Welches Format?', kurz: 'Format', vorschlag: 'a', begruendung: FORMAT_GRUND.fliesen, optionen: formatOptionen('fliesen') },
+      { id: 'muster', art: 'wahl', frage: 'Welches Muster?', kurz: 'Muster', optionen: MUSTER, vorschlag: 'drittel', begruendung: musterVorschlag('fliesen', FORMATE.fliesen.a).satz }
     ];
     var F = {}; fragen.forEach(function (f) { F[f.id] = f; });
     /* Vorschlag und Optionen des Musters folgen Belag und Format (der Rahmen liest sie erst beim Zeigen der Frage) */
@@ -408,14 +419,15 @@
         '<div><dt>Muster</dt><dd>' + HW.esc(musterName(z.muster)) + ', von der Mitte aus gelegt</dd></div></dl>' +
         '<table class="hw-liste"><thead><tr><th class="hw-zahlspalte">Stück</th><th>Was</th></tr></thead><tbody>' +
         '<tr><td class="hw-zahlspalte">' + n.ganz + '</td><td>ganze ' + nm + '</td></tr>' +
-        '<tr><td class="hw-zahlspalte">' + n.rand + '</td><td>Randstücke, schraffiert (jedes zählt voll)</td></tr>' +
-        '<tr><td class="hw-zahlspalte">' + n.reserve + '</td><td>dazu 5 % Reserve (üblicher Zuschlag für Bruch und spätere Reparaturen)</td></tr>' +
+        '<tr><td class="hw-zahlspalte">' + n.rand + '</td><td>Randstücke, schraffiert</td></tr>' +
+        '<tr><td class="hw-zahlspalte">' + n.reserve + '</td><td>5 % Reserve</td></tr>' +
         '<tr class="hw-st-verlegen-summe"><td class="hw-zahlspalte">' + n.bestellen + '</td><td>' + nm + ' bestellen</td></tr></tbody></table>' +
-        (z.material === 'pflaster' ? '<p class="hw-hinweis">Pflaster bestellt man nach Fläche: etwa ' + HW.zahlText(Math.ceil(flaeche * 1.05 * 10) / 10, 1) + NB + 'm² mit 5 % Zuschlag. Verlegt wird meist von der Randeinfassung aus, am Gegenrand kommen Passsteine.</p>' : '') +
-        fischSatz +
         '<p class="hw-preis"><span class="hw-preis-name">Beispielpreis mit Material, netto</span><span class="hw-preis-wert">' + HW.euro(p.rund) + '</span></p>' +
         '<details class="hw-alle hw-st-verlegen-posten" open><summary>Was im Preis steckt</summary>' + postenHTML(p) + '</details>' +
-        '<p class="hw-hinweis">Beispielpreise mit frei gewählten Sätzen. Dein Betrieb hinterlegt die eigenen. Den Untergrund prüft der Betrieb vor Ort.</p>';
+        '<details class="hw-alle"><summary>Mehr dazu</summary>' +
+        (z.material === 'pflaster' ? '<p class="hw-hinweis">Pflaster bestellt man nach Fläche: etwa ' + HW.zahlText(Math.ceil(flaeche * 1.05 * 10) / 10, 1) + NB + 'm² mit 5 % Zuschlag. Verlegt wird meist von der Randeinfassung aus, am Gegenrand kommen Passsteine.</p>' : '') +
+        fischSatz +
+        '<p class="hw-hinweis">Jedes Randstück zählt als ganze Platte, dazu 5 % Reserve für Bruch und spätere Reparaturen. Beispielpreise mit frei gewählten Sätzen. Dein Betrieb hinterlegt die eigenen. Den Untergrund prüft der Betrieb vor Ort.</p></details>';
       var hinten =
         '<dl class="hw-zeilen"><div><dt>Von</dt><dd>Paul Beispiel, 48432 Rheine</dd></div>' +
         '<div><dt>Wunsch</dt><dd>' + HW.esc(b.name) + ', ' + HW.zahlText(flaeche, 2) + NB + 'm²</dd></div>' +

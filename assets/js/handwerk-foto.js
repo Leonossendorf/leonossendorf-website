@@ -10,9 +10,9 @@
   var DACH = { src: BILD + 'foto-dach.webp', w: 1500, h: 1000, von: 'Juan Pablo',
     alt: 'Übungsfoto: Ziegeldach, ein einzelner Ziegel ist gebrochen und liegt verschoben auf den anderen' };
   var TEXT = {
-    dach: { auftrag: 'Tipp auf den kaputten Ziegel. Den Ring kannst du danach verschieben.', titel: 'Dachziegel gebrochen',
+    dach: { auftrag: '', titel: 'Dachziegel gebrochen',
       gewerk: 'Dachdecker', nachricht: '„Ein Ziegel ist gebrochen und verrutscht. Regnet es da rein?“', eile: 'Diese Woche', melden: 'per WhatsApp', offen: false },
-    eigen: { auftrag: 'Tipp auf die Stelle, um die es geht. Den Ring kannst du danach verschieben.', titel: 'Schaden mit Foto',
+    eigen: { auftrag: '', titel: 'Schaden mit Foto',
       gewerk: 'Dein Gewerk', nachricht: 'Hier steht, was dein Kunde dazu schreibt.', eile: 'Sofort, diese Woche oder hat Zeit',
       melden: 'Anruf, WhatsApp oder E-Mail', offen: true }
   };
@@ -122,7 +122,7 @@
       if (img.getAttribute('src') !== a.src) { img.src = a.src; bimg.src = a.src; }
       img.width = a.w; img.height = a.h; bimg.width = a.w; bimg.height = a.h;
       img.alt = a.alt; bimg.alt = a.alt + '. Ein Ring markiert die Stelle.';
-      quelle.textContent = z.eigen ? 'Dein Foto. Es bleibt auf deinem Gerät.' : 'Foto: ' + DACH.von + ', Unsplash';
+      quelle.textContent = z.eigen ? 'Dein Foto' : 'Foto: ' + DACH.von + ', Unsplash';
       bquelle.textContent = z.eigen ? '' : 'Foto: ' + DACH.von + ', Unsplash';
       auftrag.textContent = text().auftrag;
       zurueck.hidden = !z.eigen;

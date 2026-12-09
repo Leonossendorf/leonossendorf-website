@@ -1,5 +1,6 @@
-/* handwerk-nutzen.js: Station „nutzen“ (Helfer S, Neubau Schauraum 09.12.2026; neu 10.12., S2). Ohne three.js.
-   Je Gewerk steht ein fertiger „Fall“ im HTML (aus st_nutzen.py): links „Heute“ (der Anruf), rechts das helle Blatt mit der fertigen Anfrage.
+/* handwerk-nutzen.js: Station „nutzen“ (Helfer S, Neubau Schauraum 09.12.2026; S2 10.12.; S3 10.12. abends). Ohne three.js.
+   Je Gewerk steht ein fertiger „Fall“ im HTML (aus st_nutzen.py): Telefonat, dieselbe Anfrage auf der Website (Handy, grobe Schätzung),
+   das helle Blatt und drei Vorteile.
    Gewechselt wird über die Wand in „gewerke“ (Ereignis) oder die kleine Auswahl „Beispiel für [Gewerk]“ hier.
    Dieses Skript zeigt den Fall des gewählten Gewerks. Das alte Blatt geht, das neue wird aufgelegt (bei „Bewegung aus“ ohne Bewegung).
    Gewähltes Gewerk (bauplan.md Abschnitt 4): html[data-hw-gewerk] und Ereignis 'hw-gewerk' { id, quelle }. Eigene Quelle: 'nutzen'. */

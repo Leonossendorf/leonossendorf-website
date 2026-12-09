@@ -1,4 +1,5 @@
-/* handwerk-dz_schichten.js: Schritt 5 der Unterseite Dachdecker und Zimmerer (08.12.2026).
+/* handwerk-dz_schichten.js: Teil „Aufbau“ des Dach-Planers (Unterseite Dachdecker und Zimmerer, 08.12.2026; D3 10.12.: Reiter im
+   Dach-Planer, der Dach-Check steht zugeklappt unter der Schichtenliste, Kamerafahrt beim Öffnen über handwerk-dz_weg.js).
    Teil 1: Hausecke mit gedämmtem Steildach in 3D. Der Schaustand steht halb aufgeschnitten (Stufe 4 von 7): Links liegen alle sieben
    Schichten als Treppe frei, rechts ist das Dach noch gedeckt, darunter Wand mit Fenster, Traufe, Rinne und Fallrohr.
    Der Zollstock „Aufschneiden“ (1 bis 7) schließt das Dach Stufe für Stufe (1 = zu) oder schneidet es weiter auf (7 = ganz offen).
@@ -179,11 +180,11 @@
 
   /* ---------- Dach-Check (Du-Form). teil = was im Modell rot umrandet wird. ---------- */
   var FRAGEN = [
-    { id: 'alter', frage: 'Ist dein Dach älter als 25 Jahre?', hinweis: 'Mit den Jahren werden Bahnen, Fugen und Anschlüsse spröde.', kurz: 'Älter als 25 Jahre', teil: null },
-    { id: 'ziegel', frage: 'Siehst du Moos, verrutschte oder kaputte Ziegel?', hinweis: 'Moos hält Feuchte fest, und durch jede Lücke kommt Regen.', kurz: 'Moos oder kaputte Ziegel', teil: 'Ziegel', ort: 'ziegel' },
+    { id: 'alter', frage: 'Ist dein Dach älter als 25 Jahre?', hinweis: 'Mit den Jahren werden Bahnen, Fugen und Anschlüsse spröde.', kurz: 'Älter als 25 Jahre', zeile: 'Älter als 25 Jahre', teil: null },
+    { id: 'ziegel', frage: 'Siehst du Moos, verrutschte oder kaputte Ziegel?', hinweis: 'Moos hält Feuchte fest, und durch jede Lücke kommt Regen.', kurz: 'Moos oder kaputte Ziegel', zeile: 'Moos, kaputte Ziegel', teil: 'Ziegel', ort: 'ziegel' },
     { id: 'rinne', frage: 'Läuft die Rinne bei Regen über?', hinweis: 'Meist ist sie dann verstopft, und das Wasser läuft an der Wand herunter.', kurz: 'Rinne läuft über', teil: 'Rinne', ort: 'rinne' },
-    { id: 'kontrolle', frage: 'Liegt die letzte Kontrolle länger als zwei Jahre zurück?', hinweis: 'Kleine Schäden sieht man von unten kaum.', kurz: 'Kontrolle zuletzt vor über zwei Jahren', teil: null },
-    { id: 'flecken', frage: 'Gibt es Flecken an Decke oder Wand unterm Dach?', hinweis: 'Flecken zeigen oft, dass schon Wasser eindringt.', kurz: 'Flecken unterm Dach', teil: 'Innen', ort: 'decke', eilig: true },
+    { id: 'kontrolle', frage: 'Liegt die letzte Kontrolle länger als zwei Jahre zurück?', hinweis: 'Kleine Schäden sieht man von unten kaum.', kurz: 'Kontrolle zuletzt vor über zwei Jahren', zeile: 'Kontrolle lange her', teil: null },
+    { id: 'flecken', frage: 'Gibt es Flecken an Decke oder Wand unterm Dach?', hinweis: 'Flecken zeigen oft, dass schon Wasser eindringt.', kurz: 'Flecken unterm Dach', zeile: 'Flecken innen', teil: 'Innen', ort: 'decke', eilig: true },
     { id: 'sturm', frage: 'Hat ein Sturm sichtbar etwas beschädigt?', hinweis: 'Lose Teile können beim nächsten Wind herunterfallen.', kurz: 'Sturmschaden', teil: 'Ziegel', ort: 'ziegel', eilig: true }
   ];
   var ERGEBNIS = [
@@ -226,6 +227,7 @@
     var buehne = HW.buehne(el.querySelector('[data-hw-buehne]'),
       { label: 'Ecke eines Hauses mit gedämmtem Steildach, zur Hälfte aufgeschnitten', grundriss: false, rand: 1.0, onWahl: getippt },
       function (b) { if (tween) tween.stopp(); b.laden(mod(), { kamera: 'iso' }); marken(b); });
+    if (HW.dzTeil) HW.dzTeil('dz_schichten', { buehne: buehne, heim: { richtung: [-0.62, -1, 0.475] } });
 
     /* Aufschneiden oder schließen: Für den Übergang wird das Modell an den Schnittstellen beider Stufen geteilt; Teile, die
        verschwinden, blenden aus, neue blenden ein (260 ms). Danach kommt das Modell nur mit den Schnitten der neuen Stufe,
@@ -307,8 +309,9 @@
     /* ---------- Teil 2: Dach-Check ---------- */
     function frageVon(id) { for (var i = 0; i < FRAGEN.length; i++) if (FRAGEN[i].id === id) return FRAGEN[i]; return null; }
     fuehrung = HW.fuehrung(check, {
-      satz: 'Schon mit „Nein“ ausgefüllt. Tipp an, was auf dein Dach zutrifft: Das Ergebnis darunter ändert sich sofort.',
-      fragen: FRAGEN.map(function (f) { return { id: f.id, art: 'janein', frage: f.frage, hinweis: f.hinweis, start: false }; }),
+      satz: false,
+      fragen: FRAGEN.map(function (f) { return { id: f.id, art: 'janein', kurz: f.zeile || f.kurz, frage: f.frage, hinweis: f.hinweis, start: false }; }),
+      kurz: function (a) { var erg = ERGEBNIS[auswerten(a).stufe]; return '<p class="hw-planer-titel">' + HW.esc(erg.wort) + '</p><p class="hw-st-dz_schichten-ergtext">' + HW.esc(erg.text) + '</p>'; },
       beiStart: function () {},
       beiFrage: function (id, a) {
         var f = frageVon(id);
@@ -381,8 +384,6 @@
         '<p class="hw-st-dz_schichten-ergtext">' + HW.esc(erg.text) + '</p>' +
         '<div class="hw-zettel-zeichnung">' + skizze(e) + '</div>' +
         '<dl class="hw-zeilen">' + zeilen + '</dl>' +
-        (erg.knopf ? '<div class="hw-st-dz_schichten-tat" data-hw-dz_schichten-tat><button type="button" class="hw-knopf-haupt" data-hw-wende>' + HW.esc(erg.knopf) + '</button>' +
-          '<p class="hw-hinweis">So sieht dein Kunde den Knopf. Tipp ihn an, dann siehst du, was bei dir ankommt.</p></div>' : '') +
         '<p class="hw-hinweis">25 Jahre und zwei Jahre sind Faustregeln. Fragen und Grenzen legt dein Betrieb fest.</p>';
       var hinten =
         '<dl class="hw-zeilen"><div><dt>Von</dt><dd>Jana Beispiel, 48485 Neuenkirchen</dd></div>' +
