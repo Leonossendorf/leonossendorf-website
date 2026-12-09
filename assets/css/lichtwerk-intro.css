@@ -1,0 +1,110 @@
+/* Lichtwerk-Intro (Lumen, 09.12.2026 abends). Leon: „Ich wähle Lichtwerk by Leon Oßendorf. Wo kann das gut an den Anfang? Oder noch vor den Anfang bei der
+   Verlinkung? Oder so ein cool inszeniertes ganz kurzes Intro wie ein Deckblatt? Entwerfe 5 Konzepte dafür.“
+   Nur /lichtwerk/s/, Auswahl über ?intro=1 bis 5 (Skript: /assets/js/lichtwerk-intro.js, Markup: tools/seiten_lichtwerk_o.py, intro_s()).
+   1 Signatur (kein Vorspann, Wortmarke im Auftakt) · 2 Deckblatt (Wort zerfällt in Funken) · 3 Prisma-Signet · 4 Lichtspalt (Ladelinie öffnet sich) · 5 Einladung (?fuer=Name)
+   Wortmarke überall gleich: „Lichtwerk“ in Instrument Serif, darunter „by“ kursiv und „Leon Oßendorf“ in Inter. */
+.lwi{display:none}
+html[data-lwi="2"] .lwi-2,html[data-lwi="3"] .lwi-3,html[data-lwi="4"] .lwi-4,html[data-lwi="5"] .lwi-5{display:flex}
+html.lwi-an,html.lwi-an body{overflow:hidden}
+.lwi{position:fixed;inset:0;z-index:80;flex-direction:column;align-items:center;justify-content:center;padding:0 1.4rem;background:#020203;color:#f3f5f8;text-align:center;transition:opacity .9s cubic-bezier(.4,0,.2,1)}
+.lwi.lwi-weg{opacity:0;pointer-events:none}
+.lwi p{margin:0}
+
+/* Wortmarke */
+.lwi-marke{display:flex;flex-direction:column;align-items:center}
+.lwi-wort{display:block;font:400 clamp(4.2rem,12vw,10rem)/.9 var(--serif);letter-spacing:-.012em;color:#f3f5f8}
+.lwi-by{display:block;margin-top:clamp(.7rem,1.8vh,1.2rem);font:500 clamp(.98rem,1.25vw,1.18rem)/1 var(--sans);letter-spacing:.05em;color:#c9d0e0}
+.lwi-by i{font:italic 400 1.4em/1 var(--serif);letter-spacing:0;margin-right:.2em;color:#fff}
+.lwi-linie{display:block;width:min(22rem,62vw);height:1px;margin:clamp(1.6rem,4vh,2.6rem) 0;background:linear-gradient(90deg,transparent,#fff 28%,#fff 72%,transparent);box-shadow:0 0 1rem rgba(255,255,255,.45);transform:scaleX(0)}
+.lwi-spektrum{background:linear-gradient(90deg,transparent 0,#fff 18%,#fff 40%,#ff3b2e 50%,#ffb020 58%,#3dff7a 68%,#22c8ff 80%,#7a4bff 92%,transparent 100%)}
+.lwi-wahl{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem 1.3rem;opacity:0;visibility:hidden;transform:translateY(.6rem);transition:opacity .7s .15s,transform .7s .15s,visibility .7s .15s}
+.lwi-laedt{position:absolute;left:0;right:0;bottom:12vh;font:600 .72rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#7d8599;transition:opacity .5s}
+.lwi-laedt:after{content:"";display:block;width:4rem;height:1px;margin:.9rem auto 0;background:linear-gradient(90deg,transparent,#fff,transparent);animation:lwi-suche 1.6s ease-in-out infinite}
+.lwi.lwi-da .lwi-wahl{opacity:1;visibility:visible;transform:none}
+.lwi.lwi-da .lwi-laedt{opacity:0}
+@keyframes lwi-suche{0%,100%{transform:translateX(-1.6rem);opacity:.2}50%{transform:translateX(1.6rem);opacity:1}}
+@keyframes lwi-auf{from{opacity:0;transform:translateY(14px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes lwi-linie{to{transform:scaleX(1)}}
+
+/* 1 Signatur: kein Vorspann. Die Oberzeile des Auftakts wird zur Wortmarke, ein Lichtschimmer läuft einmal hindurch */
+html[data-lwi="1"] .lw-auftakt .lw-ober{display:flex;flex-direction:column;align-items:center;text-transform:none;letter-spacing:0;margin-bottom:clamp(1.4rem,3.4vh,2.2rem);color:#f3f5f8}
+html[data-lwi="1"] .lw-auftakt .lwi-wort{position:relative;font-size:clamp(2.6rem,4.6vw,3.9rem);color:#f3f5f8}
+html[data-lwi="1"] .lw-auftakt .lwi-wort:after{content:"Lichtwerk";position:absolute;inset:0;background:linear-gradient(100deg,transparent 0,transparent 40%,#fff 45%,#ffc9a8 47.5%,#b8ffd8 50%,#a8d8ff 52.5%,#fff 55%,transparent 60%,transparent 100%) 100% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none}
+html[data-lwi="1"].lw-bereit .lw-auftakt .lwi-wort:after{animation:lwi-glanz 2.6s .5s cubic-bezier(.45,0,.2,1) both}
+html[data-lwi="1"] .lw-auftakt .lwi-by{font-size:clamp(.86rem,1vw,1rem);margin-top:.55rem}
+html[data-lwi="1"] .lw-auftakt h1{font-size:clamp(2.6rem,6vw,5.6rem)}
+@keyframes lwi-glanz{from{background-position:100% 0}to{background-position:0 0}}
+
+/* 2 Deckblatt */
+.lwi-funken{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lwi-2 .lwi-marke{animation:lwi-auf 1.5s .15s cubic-bezier(.2,.7,.2,1) both}
+.lwi-2 .lwi-linie,.lwi-5 .lwi-linie{animation:lwi-linie 1.4s .5s cubic-bezier(.2,.7,.2,1) forwards}
+.lwi-2.lwi-zerfall .lwi-wort{visibility:hidden}
+.lwi-2.lwi-zerfall .lwi-by,.lwi-2.lwi-zerfall .lwi-wahl,.lwi-2.lwi-zerfall .lwi-linie{opacity:0;transition:opacity .45s;visibility:visible}
+
+/* 3 Prisma-Signet: Strahl von links, Glasprisma, der Farbfächer erhellt das Wort */
+.lwi-3{cursor:pointer}
+.lwi-buehne{position:relative;display:flex;align-items:center;gap:clamp(1.1rem,2.6vw,2.4rem)}
+.lwi-3 .lwi-marke{position:relative;z-index:2;align-items:flex-start;text-align:left}
+.lwi-prisma{position:relative;z-index:2;flex:none;width:clamp(3.3rem,6.6vw,6rem);height:auto;overflow:visible;opacity:0}
+.lwi-prisma path{transition:filter .6s}
+.lwi-prisma .lwi-innen{stroke-dasharray:60;stroke-dashoffset:60}
+.lwi-strahl,.lwi-faecher{position:absolute;display:block;pointer-events:none}
+.lwi-strahl{z-index:1;height:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 30%);box-shadow:0 0 .8rem 1px rgba(255,255,255,.55);transform-origin:0 50%;transform:scaleX(0)}
+.lwi-faecher{z-index:1;background:linear-gradient(180deg,transparent 6%,#ff5040 20%,#ffb84a 34%,#6af59a 50%,#4cc8ff 66%,#9466ff 80%,transparent 94%);opacity:0;transform-origin:0 50%;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 30%,transparent 100%),conic-gradient(from calc(90deg - var(--a,20deg)) at 0 50%,transparent 0deg,#000 calc(var(--a,20deg)*.45),#000 calc(var(--a,20deg)*1.55),transparent calc(var(--a,20deg)*2),transparent 360deg);
+  mask-image:linear-gradient(90deg,#000 0,#000 30%,transparent 100%),conic-gradient(from calc(90deg - var(--a,20deg)) at 0 50%,transparent 0deg,#000 calc(var(--a,20deg)*.45),#000 calc(var(--a,20deg)*1.55),transparent calc(var(--a,20deg)*2),transparent 360deg);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.lwi-3 .lwi-wort{position:relative;font-size:clamp(3.3rem,11vw,10rem)}
+.lwi-dunkel{color:#1d2029}
+.lwi-hell{position:absolute;left:0;top:0;color:#fff;text-shadow:-.008em 0 0 rgba(255,80,70,.4),.008em 0 0 rgba(70,170,255,.4),0 0 .5em rgba(255,255,255,.3);clip-path:inset(-70% 100% -70% -12%)}
+.lwi-3 .lwi-by{opacity:0}
+.lwi-3.lwi-spielt .lwi-prisma{animation:lwi-ein .7s ease forwards}
+.lwi-3.lwi-spielt .lwi-strahl{animation:lwi-linie .75s .35s cubic-bezier(.5,0,.3,1) forwards}
+.lwi-3.lwi-spielt .lwi-innen{animation:lwi-innen .25s 1.08s linear forwards}
+.lwi-3.lwi-spielt .lwi-prisma path:first-of-type{animation:lwi-blitz 1.2s 1.05s ease-out both}
+.lwi-3.lwi-spielt .lwi-faecher{animation:lwi-faecher 1s 1.25s cubic-bezier(.2,.7,.2,1) forwards}
+.lwi-3.lwi-spielt .lwi-hell{animation:lwi-hell 1s 1.4s cubic-bezier(.4,0,.2,1) forwards}
+.lwi-3.lwi-spielt .lwi-by{animation:lwi-auf .9s 2.2s ease forwards}
+@keyframes lwi-ein{to{opacity:1}}
+@keyframes lwi-innen{to{stroke-dashoffset:0}}
+@keyframes lwi-blitz{0%{filter:none}18%{filter:drop-shadow(0 0 .7rem #fff) drop-shadow(0 0 1.6rem rgba(255,255,255,.6))}100%{filter:drop-shadow(0 0 .3rem rgba(255,255,255,.4))}}
+@keyframes lwi-faecher{from{opacity:0;transform:scaleX(.04)}to{opacity:.36;transform:none}}
+@keyframes lwi-hell{to{clip-path:inset(-70% -25% -70% -12%)}}
+.lwi-3.lwi-halt .lwi-prisma,.lwi-3.lwi-halt .lwi-by{opacity:1;animation:none}
+.lwi-3.lwi-halt .lwi-strahl{transform:none;animation:none}.lwi-3.lwi-halt .lwi-innen{stroke-dashoffset:0;animation:none}
+.lwi-3.lwi-halt .lwi-faecher{opacity:.36;animation:none}.lwi-3.lwi-halt .lwi-hell{clip-path:inset(-70% -25% -70% -12%);animation:none}
+
+/* 4 Lichtspalt: eine Linie lädt das Lichtwerk, dann öffnet sich das Bild von dieser Linie aus */
+.lwi-4{background:none}
+.lwi-oben,.lwi-unten{position:absolute;left:0;right:0;height:50.5%;display:flex;justify-content:center;background:#020203;transition:transform 1.25s cubic-bezier(.75,0,.2,1)}
+.lwi-oben{top:0;align-items:flex-end;padding-bottom:1.15rem}.lwi-unten{bottom:0;align-items:flex-start;padding-top:1.3rem}
+.lwi-spalt{position:absolute;left:50%;top:50%;width:calc(var(--fort,0) * 100%);height:2px;margin-top:-1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#fff 12%,#fff 88%,transparent);box-shadow:0 0 1rem 1px rgba(255,255,255,.6);transition:height .5s,box-shadow .5s,opacity .9s .5s}
+.lwi-z1{font:400 clamp(2.6rem,5vw,4rem)/1 var(--serif);animation:lwi-auf 1.2s .1s cubic-bezier(.2,.7,.2,1) both}
+.lwi-z2{font:500 clamp(.92rem,1.1vw,1.05rem)/1 var(--sans);letter-spacing:.05em;color:#c9d0e0;animation:lwi-auf 1.2s .35s cubic-bezier(.2,.7,.2,1) both}
+.lwi-z2 i{font:italic 400 1.4em/1 var(--serif);letter-spacing:0;margin-right:.2em;color:#fff}
+.lwi-4.lwi-offen .lwi-oben{transform:translateY(-101%)}
+.lwi-4.lwi-offen .lwi-unten{transform:translateY(101%)}
+.lwi-4.lwi-offen .lwi-spalt{height:4px;box-shadow:0 0 3rem 6px rgba(255,255,255,.85);opacity:0}
+.lwi-4.lwi-weg{opacity:1}
+
+/* 5 Einladung */
+.lwi-e1{font:600 .78rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#aeb6cc;animation:lwi-auf 1.2s .1s cubic-bezier(.2,.7,.2,1) both}
+.lwi-e2{max-width:14ch;margin-top:1.1rem!important;font:400 clamp(3.4rem,9.5vw,8rem)/.95 var(--serif);letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere;animation:lwi-auf 1.4s .3s cubic-bezier(.2,.7,.2,1) both}
+.lwi-e2.lwi-lang{font-size:clamp(2.5rem,6.4vw,5.6rem)}
+.lwi-e3{font:italic 400 clamp(1.5rem,2.4vw,2rem)/1.2 var(--serif);color:#dfe4ef;animation:lwi-auf 1.2s .7s cubic-bezier(.2,.7,.2,1) both}
+.lwi-e3 b{font-style:normal;font-weight:400;color:#fff}
+.lwi-e4{margin:.55rem 0 clamp(2rem,5vh,3rem)!important;font:500 clamp(.92rem,1.1vw,1.05rem)/1 var(--sans);letter-spacing:.05em;color:#c9d0e0;animation:lwi-auf 1.2s .85s cubic-bezier(.2,.7,.2,1) both}
+.lwi-e4 i{font:italic 400 1.4em/1 var(--serif);letter-spacing:0;margin-right:.2em;color:#fff}
+.lwi-5.lwi-tritt .lwi-linie{transform:scaleX(5);opacity:0;transition:transform 1.1s cubic-bezier(.6,0,.2,1),opacity .9s .3s}
+.lwi-karte{display:flex;flex-direction:column;align-items:center;transition:opacity .7s,transform .9s cubic-bezier(.4,0,.2,1)}
+.lwi-5.lwi-tritt .lwi-karte{opacity:0;transform:translateY(-1.2rem)}
+
+@media (max-width:700px){
+  .lwi-laedt{bottom:9vh}
+  .lwi-wahl .lw-los{font-size:1rem}
+  .lwi-strahl{height:1.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lwi *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}
+}
