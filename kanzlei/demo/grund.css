@@ -31,14 +31,15 @@
 
 /* ---------- Der Ablauf ---------- */
 /* Ansprechperson über dem Ablauf: erscheint, sobald das Rechtsgebiet feststeht */
-.kd .kz-an{display:flex;align-items:center;gap:1rem;padding:.75rem clamp(1.2rem,3.2vw,2.2rem);background:var(--k-nacht);color:#fff}
+/* Ansprechperson über dem Ablauf: Das Foto reicht bis an den Rand und ist groß genug, um die Person zu erkennen (Leon, 09.12.2026) */
+.kd .kz-an{display:flex;align-items:center;gap:clamp(1rem,2.6vw,1.6rem);padding:0 clamp(1.2rem,3.2vw,2.2rem) 0 0;background:var(--k-nacht);color:#fff}
 .kd .kz-an[hidden]{display:none}
-.kd .kz-an img{width:3.3rem;height:4.1rem;object-fit:cover;flex:none}
+.kd .kz-an img{width:clamp(5.4rem,13vw,7.4rem);height:auto;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 14%;flex:none;align-self:stretch}
 .kd .kz-an-vt{display:grid;place-items:center;width:3.3rem;height:4.1rem;border:1.5px solid rgba(255,255,255,.7);font:600 1.05rem/1 var(--k-serif);flex:none}
-.kd .kz-an p{margin:0;display:grid;gap:.05rem;min-width:0}
-.kd .kz-an small{color:var(--k-kupfer-hell);font-size:.86rem}
-.kd .kz-an b{font:500 1.25rem/1.2 var(--k-serif)}
-.kd .kz-an span{font-size:.9rem;color:#c6ccd5}
+.kd .kz-an p{margin:0;display:grid;gap:.15rem;min-width:0;padding:.8rem 0}
+.kd .kz-an small{color:var(--k-kupfer-hell);font-size:.92rem}
+.kd .kz-an b{font:500 clamp(1.4rem,3vw,1.85rem)/1.15 var(--k-serif)}
+.kd .kz-an span{font-size:.98rem;color:#c6ccd5}
 .kd .kz-an.neu{animation:kz-vor .4s cubic-bezier(.2,.7,.2,1)}
 .kd .kz-wege{display:flex;gap:0;border-bottom:1px solid var(--k-linie);background:var(--k-papier)}
 .kd .kz-wege button{flex:1;border:0;border-bottom:3px solid transparent;background:none;padding:.95rem 1rem .8rem;font:600 1rem/1.2 var(--k-grotesk);color:var(--k-grau);cursor:pointer;text-align:center}

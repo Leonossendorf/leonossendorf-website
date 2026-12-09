@@ -102,13 +102,6 @@ html.ruhig .auf{transition:none}
 .d-schritte li::before{content:counter(s);font:500 2.6rem/1 var(--k-serif);color:var(--k-kupfer)}
 .d-schritte b{display:block;font:500 1.4rem/1.25 var(--k-serif);color:var(--k-tinte);margin:.7rem 0 .4rem}
 .d-schritte span{color:var(--k-grau)}
-.d-team{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,3vw,2.6rem);margin-top:3rem}
-.d-team figure{overflow:hidden;background:#111}
-.d-team img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.d-team a:hover img{transform:scale(1.035)}
-.d-team a{text-decoration:none;display:block}
-.d-team b{display:block;font:500 1.45rem/1.2 var(--k-serif);color:var(--k-tinte);margin-top:1rem}
-.d-team span{display:block;color:var(--k-grau);margin-top:.2rem}
 .d-ort{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,5.5rem);align-items:center}
 .d-ort figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .d-daten{margin-top:1.8rem;border-top:1px solid var(--k-tinte)}
@@ -181,8 +174,6 @@ html.kontrast .d-held picture::after{background:linear-gradient(180deg,rgba(8,11
   .d-zwei,.d-bildtext,.d-ort,.d-block,.d-person{grid-template-columns:1fr}
   .d-zwei>div:first-child{position:static}
   .d-schritte{grid-template-columns:1fr;gap:1.6rem}
-  .d-team{grid-template-columns:1fr;gap:2rem}
-  .d-team img{aspect-ratio:1/1;object-position:50% 20%}
   .d-fuss-raster{grid-template-columns:1fr}
   .d-daten div{grid-template-columns:1fr;gap:.1rem}
   .demo-leiste .breit,.demo-leiste .lang{display:none}
@@ -191,14 +182,13 @@ html.kontrast .d-held picture::after{background:linear-gradient(180deg,rgba(8,11
 @media (prefers-reduced-motion:reduce){.auf{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 /* ---------- Seit 09.12.2026: Ansprechperson, Kontaktformular, Formulare ---------- */
 /* Streifen „geht an …“ mit kleinem Porträt */
-.d-wer{display:flex;align-items:center;gap:.9rem;margin-top:1.2rem;padding:.7rem .9rem;background:#fff;border-left:3px solid var(--k-kupfer);max-width:30rem}
+.d-wer{display:flex;align-items:center;gap:clamp(.9rem,2.4vw,1.4rem);margin-top:1.2rem;padding:0 1.1rem 0 0;background:#fff;border-left:3px solid var(--k-kupfer);max-width:34rem}
 .d-wer[hidden]{display:none}
-.d-wer img{width:3.2rem;height:4rem;object-fit:cover;flex:none}
-.d-wer-vt{display:grid;place-items:center;width:3.2rem;height:4rem;border:1.5px solid var(--k-tinte);font:600 1rem/1 var(--k-serif);color:var(--k-tinte);flex:none}
-.d-wer>span{display:grid;gap:.05rem;min-width:0}
-.d-wer small{color:var(--k-grau);font-size:.88rem}
-.d-wer b{font:500 1.2rem/1.2 var(--k-serif);color:var(--k-tinte)}
-.d-wer span span{font-size:.92rem;color:var(--k-grau)}
+.d-wer img{width:clamp(5rem,12vw,6.6rem);height:auto;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 14%;flex:none;align-self:stretch}
+.d-wer>span{display:grid;gap:.15rem;min-width:0;padding:.7rem 0}
+.d-wer small{color:var(--k-grau);font-size:.92rem}
+.d-wer b{font:500 clamp(1.3rem,2.8vw,1.65rem)/1.15 var(--k-serif);color:var(--k-tinte)}
+.d-wer span span{font-size:.98rem;color:var(--k-grau)}
 .d-wer-wechsel .d-wer{background:var(--k-papier);margin-top:1rem}
 .d-wer-wechsel .d-wer:not([hidden]){animation:kd-wer .4s cubic-bezier(.2,.7,.2,1)}
 @keyframes kd-wer{from{opacity:0;transform:translateY(8px)}}
@@ -251,10 +241,12 @@ html.kontrast .d-held picture::after{background:linear-gradient(180deg,rgba(8,11
 .d-kwer [data-wer][hidden]{display:none}
 .d-kwer [data-wer]:not([hidden]){animation:kd-wer .5s cubic-bezier(.2,.7,.2,1)}
 .d-kwer figure img{width:100%;aspect-ratio:5/3.7;object-fit:cover;object-position:50% 16%}
-.d-kwer-drei{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.d-kwer-drei{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
 .d-kwer-drei img{width:100%;aspect-ratio:4/5;object-fit:cover;opacity:.55}
-.d-kwer [data-wer="sek"] .d-kwer-drei img{opacity:.85}
 .d-kwer-text{padding:1.3rem 1.5rem 1.6rem}
+/* Startseite: vor der Wahl nur der Satz, mit einem Kupferstrich als Auftakt */
+.d-kwer-still .d-kwer-text{padding:2.2rem 1.8rem 2.4rem;border-top:3px solid var(--k-kupfer)}
+.d-kstart{margin-top:clamp(2rem,4vw,3rem)}
 .d-kwer small{display:block;color:var(--k-kupfer-hell);font-size:.95rem}
 .d-kwer b{display:block;font:500 clamp(1.6rem,2.6vw,2rem)/1.15 var(--k-serif);margin-top:.2rem}
 .d-kwer .d-rolle{color:#c6ccd5;margin-top:.35rem}

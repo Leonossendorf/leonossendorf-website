@@ -46,6 +46,11 @@
    "seite": "https://unsplash.com/photos/a-man-with-a-beard-and-glasses-wearing-a-dark-blazer-over-a-grey-shirt-jBbLUkDX09Y",
    "id": "jBbLUkDX09Y"
   },
+  "sek": {
+   "fotograf": "Patrick Baltatzis",
+   "seite": "https://unsplash.com/photos/a-woman-poses-for-a-portrait-in-black-and-white-bRsUMBmVBKE",
+   "id": "bRsUMBmVBKE"
+  },
   "person1-k": {
    "fotograf": "LinkedIn Sales Solutions",
    "seite": "https://unsplash.com/photos/man-standing-beside-wall-pAtA8xe_iVM",
@@ -60,6 +65,11 @@
    "fotograf": "Ernest Flowers",
    "seite": "https://unsplash.com/photos/a-man-with-a-beard-and-glasses-wearing-a-dark-blazer-over-a-grey-shirt-jBbLUkDX09Y",
    "id": "jBbLUkDX09Y"
+  },
+  "sek-k": {
+   "fotograf": "Patrick Baltatzis",
+   "seite": "https://unsplash.com/photos/a-woman-poses-for-a-portrait-in-black-and-white-bRsUMBmVBKE",
+   "id": "bRsUMBmVBKE"
   },
   "studier": {
    "fotograf": "Sylvester Sabo",

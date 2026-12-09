@@ -121,7 +121,7 @@
     p1: { n: 'Dr. Henrik Varnholt', r: 'Rechtsanwalt und Notar', b: 'person1-k' },
     p2: { n: 'Carla Thalberg', r: 'Fachanwältin für Arbeitsrecht', b: 'person2-k' },
     p3: { n: 'Jonas Evers', r: 'Rechtsanwalt für Familien- und Verkehrsrecht', b: 'person3-k' },
-    sek: { n: 'Sekretariat', r: 'Ordnet Ihre Anfrage zu und meldet sich', b: '' }
+    sek: { n: 'Ines Brandt', r: 'Sekretariat. Ordnet Ihre Anfrage zu und meldet sich.', b: 'sek-k' }
   };
 
   var GEBIETE = [
@@ -404,7 +404,7 @@
     anStand = sig;
     if (!p) { anEl.hidden = true; anEl.innerHTML = ''; return; }
     var zeile = z.weg === 'notar' ? 'Ihren Termin im Notariat führt' : p === PERSON.sek ? 'Ihre Anfrage geht zuerst an' : 'Ihre Anfrage im ' + g.dez + ' geht an';
-    anEl.innerHTML = (p.b ? '<img src="/kanzlei/demo/img/' + p.b + '.webp" alt="" width="200" height="250">' : '<span class="kz-an-vt" aria-hidden="true">VT</span>')
+    anEl.innerHTML = (p.b ? '<img src="/kanzlei/demo/img/' + p.b + '.webp" alt="" width="320" height="400">' : '<span class="kz-an-vt" aria-hidden="true">VT</span>')
       + '<p><small>' + esc(zeile) + '</small><b>' + esc(p.n) + '</b><span>' + esc(p.r) + '</span></p>';
     anEl.hidden = false;
     anEl.classList.remove('neu'); void anEl.offsetWidth; anEl.classList.add('neu');
