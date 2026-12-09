@@ -1,15 +1,17 @@
-/* Lichtwerk-Intro (Lumen, 09.12.2026 abends): fünf Konzepte für den Anfang von /lichtwerk/s/, Auswahl über ?intro=1 bis 5.
-   Leon: „Ich wähle Lichtwerk by Leon Oßendorf. Wo kann das gut an den Anfang? Oder noch vor den Anfang bei der Verlinkung? Oder so ein cool inszeniertes
-   ganz kurzes Intro wie ein Deckblatt? Entwerfe 5 Konzepte dafür.“
-   1 Signatur · 2 Deckblatt · 3 Prisma-Signet · 4 Lichtspalt · 5 Einladung (?fuer=Name des Betriebs). Das frühe Skript in der Seite setzt data-lwi und lwi-an.
-   Ton: Die Knöpfe im Deckblatt und in der Einladung klicken die echten Startknöpfe des Lichtwerks (data-lw-los / data-lw-leise), noch im Klick des Besuchers.
-   Nichts spielt von selbst: 3 und 4 sind stumm, danach kommt der normale Auftakt mit „Mit Musik starten“. */
+/* Lichtwerk-Intro (Lumen, 09.12.2026): Anfang von /lichtwerk/s/, Auswahl über ?intro=…
+   Runde 1 (abends, fünf Intros), Leons Urteil: 1 „schlicht und simpel, aber an sich gut“; 2 Deckblatt und 4 Lichtspalt waren „2 Deckblätter nacheinander“,
+   bei 4 störte „der Strich durch ‚nur einmal gibt‘“; 3 Prisma „könnte cool mein CI werden“, war aber „zu scharfkantig“ und sah „zu billig aus“;
+   5 Einladung hat „extrem viel Potential“ (später ausbauen). 2, 3 und 4 sind entfernt.
+   Runde 2 (nachts): „Entwerfe ein neues Konzept mit dem Prisma. Diesmal richtig hochwertig und cool, als wäre Prisma so richtig mein CI. Mach 2 Vorschläge.“
+     1 Signatur · 5 Einladung (?fuer=Name des Betriebs) · 6 Prisma als Zeichen neben dem Namen · 7 Prisma als Bühne (groß, das Licht folgt der Maus)
+   6 und 7 zeichnet /assets/js/lichtwerk-prisma.js (echtes Glas, echte Lichtbrechung). Beide sind kein eigenes Deckblatt: Sie liegen im Auftakt selbst.
+   Ton: Die Knöpfe der Einladung klicken die echten Startknöpfe des Lichtwerks (data-lw-los / data-lw-leise), noch im Klick des Besuchers. Nichts spielt von selbst. */
 (function () {
   'use strict';
   var html = document.documentElement, q = new URLSearchParams(location.search);
   var n = html.getAttribute('data-lwi') || '', box = n ? document.querySelector('.lwi-' + n) : null;
   var ruhig = false; try { ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-  var halt = q.get('halt') === '1';
+  var MARKE = '<span class="lwi-wort">Lichtwerk</span><span class="lwi-by"><i>by</i> Leon Oßendorf</span>';
 
   /* 5: Name des Betriebs aus dem Link (?fuer=…): in der Einladung, im Titel des Tabs und vorausgefüllt im Formular am Schluss */
   var fuer = (q.get('fuer') || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 48);
@@ -19,14 +21,6 @@
   }
   if (!n) return;
 
-  /* 1: Signatur. Die Oberzeile „Lichtwerk“ des Auftakts wird zur Wortmarke */
-  if (n === '1') {
-    var ober = document.querySelector('.lw-auftakt .lw-ober');
-    if (ober) ober.innerHTML = '<span class="lwi-wort">Lichtwerk</span><span class="lwi-by"><i>by</i> Leon Oßendorf</span>';
-    return;
-  }
-  if (!box) { html.classList.remove('lwi-an'); return; }
-
   /* bereit: Die 3D-Bühne hat ihr erstes Bild gezeigt (oder startet gar nicht). Spätestens nach 12 s geht es trotzdem weiter. */
   function bereit(f) {
     var fertig = false;
@@ -35,15 +29,24 @@
     setTimeout(function () { if (!fertig) { fertig = true; mo.disconnect(); f(); } }, 12000);
     pruef();
   }
+  var ober = document.querySelector('.lw-auftakt .lw-ober');
+  function signatur() { html.setAttribute('data-lwi', '1'); html.classList.add('lwp-los'); if (ober) ober.innerHTML = MARKE; }
+
+  /* 1: Signatur. Die Oberzeile „Lichtwerk“ des Auftakts wird zur Wortmarke */
+  if (n === '1') { signatur(); return; }
+
+  /* 6 und 7: das Prisma */
+  if (n === '6' || n === '7') { prisma(); return; }
+
+  if (!box) { html.classList.remove('lwi-an'); return; }
   var vorbei = false;
   function ende(sofort) {
     if (vorbei) return; vorbei = true;
     html.classList.remove('lwi-an'); try { window.scrollTo(0, 0); } catch (e) {}
-    if (n !== '4') box.classList.add('lwi-weg');
+    box.classList.add('lwi-weg');
     setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, sofort ? 950 : 1400);
   }
-
-  /* Knöpfe „Mit Musik eintreten“ / „Ohne Ton“ (2 und 5) */
+  /* Knöpfe „Mit Musik eintreten“ / „Ohne Ton“ */
   function knoepfe(eintreten) {
     var a = box.querySelector('[data-lwi-los]'), b = box.querySelector('[data-lwi-leise]'), gewaehlt = false;
     function wahl(mit) {
@@ -57,107 +60,68 @@
     if (b) b.addEventListener('click', wahl(false));
     bereit(function () { box.classList.add('lwi-da'); if (a) { try { a.focus({ preventScroll: true }); } catch (e) {} } });
   }
-
-  /* 2: Deckblatt. Beim Eintreten zerfällt das Wort in Funken, die sich zu einem einzigen Funken zusammenziehen */
-  function zerfall(fertig) {
-    var cv = box.querySelector('.lwi-funken'), wort = box.querySelector('.lwi-wort');
-    if (ruhig || !cv || !cv.getContext) { fertig(); return; }
-    var W = innerWidth, H = innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    var c = cv.getContext('2d'); c.scale(dpr, dpr);
-    var r = wort.getBoundingClientRect(), cs = getComputedStyle(wort), rand = 30;
-    var off = document.createElement('canvas'), ow = Math.ceil(r.width) + 2 * rand, oh = Math.ceil(r.height) + 2 * rand;
-    off.width = ow; off.height = oh;
-    var o = off.getContext('2d');
-    o.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; o.textAlign = 'center'; o.textBaseline = 'alphabetic'; o.fillStyle = '#fff';
-    var m = o.measureText('Lichtwerk'), hoch = (m.actualBoundingBoxAscent || 0) + (m.actualBoundingBoxDescent || 0);
-    o.fillText('Lichtwerk', ow / 2, oh / 2 + (m.actualBoundingBoxAscent || 0) - hoch / 2);
-    var d = o.getImageData(0, 0, ow, oh).data, step = W < 700 ? 3 : 4, teile = [];
-    for (var y = 0; y < oh; y += step) for (var x = 0; x < ow; x += step) if (d[(y * ow + x) * 4 + 3] > 120) teile.push(x, y);
-    while (teile.length / 2 > 7000) { var t2 = []; for (var i = 0; i < teile.length; i += 4) t2.push(teile[i], teile[i + 1]); teile = t2; }
-    var cx = W / 2, cy = H / 2, liste = [], L = r.left - rand + (r.width + 2 * rand - ow) / 2, T = r.top + r.height / 2 - oh / 2;
-    for (var j = 0; j < teile.length; j += 2) {
-      var px = L + teile[j], py = T + teile[j + 1], w = Math.random() * Math.PI * 2;
-      liste.push({ x: px, y: py, a: w, s: 10 + Math.random() * 30, v: (px - r.left) / r.width * .38 + Math.random() * .08, d: Math.random() < .5 ? -1 : 1, g: 1.1 + Math.random() * 1.1 });
-    }
-    box.classList.add('lwi-zerfall');
-    var DAUER = 1.75, t0 = performance.now();
-    function bild(jetzt) {
-      var t = (jetzt - t0) / 1000; c.clearRect(0, 0, W, H); c.globalCompositeOperation = 'lighter';
-      c.fillStyle = 'rgba(255,255,255,.85)';
-      for (var k = 0; k < liste.length; k++) {
-        var p = liste[k], u = Math.max(0, Math.min(1, (t - p.v) / (DAUER - .62)));
-        var dr = 1 - Math.pow(1 - Math.min(1, u * 2.2), 3), zug = u * u * u;
-        var bx = p.x + Math.cos(p.a) * p.s * dr - cx, by = p.y + Math.sin(p.a) * p.s * dr - cy;
-        var th = zug * 1.9 * p.d, cs_ = Math.cos(th), sn = Math.sin(th), f = 1 - zug;
-        var x_ = cx + (bx * cs_ - by * sn) * f, y_ = cy + (bx * sn + by * cs_) * f, g = p.g * (1 - zug * .5);
-        c.fillRect(x_ - g / 2, y_ - g / 2, g, g);
-      }
-      var gl = Math.max(0, Math.min(1, (t - (DAUER - .45)) / .3)), weg = Math.max(0, Math.min(1, (t - DAUER) / .5));
-      if (gl > 0) {
-        var rad = 14 + 90 * gl, gr = c.createRadialGradient(cx, cy, 0, cx, cy, rad);
-        gr.addColorStop(0, 'rgba(255,255,255,' + (.95 * (1 - weg)) + ')'); gr.addColorStop(.25, 'rgba(255,255,255,' + (.35 * (1 - weg)) + ')'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-        c.fillStyle = gr; c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI * 2); c.fill();
-      }
-      if (t < DAUER + .1) requestAnimationFrame(bild); else fertig();
-    }
-    requestAnimationFrame(bild);
-  }
-
-  /* 3: Prisma-Signet. Strahl, Prisma und Fächer werden an der echten Lage von Prisma und Wort ausgerichtet */
-  function prisma() {
-    var bu = box.querySelector('.lwi-buehne'), pr = box.querySelector('.lwi-prisma'), ma = box.querySelector('.lwi-marke'), st = box.querySelector('.lwi-strahl'), fa = box.querySelector('.lwi-faecher');
-    function mass() {
-      var B = bu.getBoundingClientRect(), P = pr.getBoundingClientRect(), M = ma.getBoundingClientRect();
-      var yi = P.top + P.height * .6 - B.top, xi = P.left + P.width * .21 - B.left, xo = P.left + P.width * .79 - B.left, yo = P.top + P.height * .64 - B.top;
-      st.style.left = (-B.left) + 'px'; st.style.width = (xi + B.left) + 'px'; st.style.top = (yi - 1) + 'px';
-      var fw = Math.max(M.right - B.left + 120, innerWidth - B.left) - xo, fh = Math.max(M.height * 1.6, P.height * 2.2) * fw / (M.right - B.left + 40 - xo);
-      fa.style.left = xo + 'px'; fa.style.width = fw + 'px'; fa.style.top = (yo - fh / 2) + 'px'; fa.style.height = fh + 'px';
-      fa.style.setProperty('--a', (Math.atan(fh / 2 / fw) * 180 / Math.PI).toFixed(2) + 'deg');
-    }
-    var los = function () {
-      mass(); window.addEventListener('resize', mass);
-      if (halt) { box.classList.add('lwi-halt'); return; }
-      box.classList.add('lwi-spielt');
-      setTimeout(function () { bereit(function () { ende(); }); }, ruhig ? 600 : 3900);
-    };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(los); else los();
-    /* Wer klickt, scrollt oder eine Taste drückt, überspringt das Signet */
-    function weiter() { if (!halt) bereit(function () { ende(true); }); }
-    box.addEventListener('click', weiter);
-    window.addEventListener('wheel', weiter, { passive: true, once: true });
-    window.addEventListener('touchstart', weiter, { passive: true, once: true });
-    window.addEventListener('keydown', weiter, { once: true });
-  }
-
-  /* 4: Lichtspalt. Die Linie wächst, solange das Lichtwerk lädt (mindestens 1,6 s), dann öffnet sich das Bild von der Linie aus */
-  function spalt() {
-    var fort = 0, da = false, t0 = performance.now(), letzt = t0, offen = false;
-    bereit(function () { da = true; });
-    function bild(jetzt) {
-      var dt = Math.min(.05, (jetzt - letzt) / 1000); letzt = jetzt;
-      var ziel = da ? 1 : .82, zeit = (jetzt - t0) / 1000;
-      fort += (ziel - fort) * (1 - Math.exp(-dt * (da ? 3.2 : 1.1)));
-      if (!da) fort = Math.min(fort, .82 * Math.min(1, zeit / 1.4));
-      box.style.setProperty('--fort', fort.toFixed(4));
-      if (da && fort > .985 && zeit > 1.6 && !offen) {
-        offen = true; box.style.setProperty('--fort', '1');
-        if (halt) return;
-        setTimeout(function () { box.classList.add('lwi-offen'); setTimeout(function () { ende(); }, 1300); }, 180);
-        return;
-      }
-      requestAnimationFrame(bild);
-    }
-    if (ruhig) { bereit(function () { ende(true); }); return; }
-    requestAnimationFrame(bild);
-  }
-
-  if (n === '2') knoepfe(function () { zerfall(function () { ende(); }); });
-  else if (n === '3') prisma();
-  else if (n === '4') spalt();
-  else if (n === '5') {
+  if (n === '5') {
     var name = box.querySelector('[data-lwi-name]');
     if (name && fuer) { name.textContent = fuer; if (fuer.length > 16) name.classList.add('lwi-lang'); }
     knoepfe(function () { box.classList.add('lwi-tritt'); setTimeout(function () { ende(); }, ruhig ? 0 : 650); });
+  }
+
+  /* 6 Zeichen: kleines Glasprisma links neben dem Namen. Das Licht fällt von oben ein, die Farben laufen nach links unten aus (weg von Name und Überschrift).
+     7 Bühne: großes Glasprisma rechts, Text links. Der Lichtstrahl läuft durch den Mauszeiger; ohne Maus wiegt er sich ganz langsam.
+     Ablauf in beiden: Sobald das Lichtwerk bereit ist, fällt der Strahl ein, das Glas leuchtet auf, die Farben fächern sich auf; danach erscheinen Name,
+     Überschrift und Knöpfe. Ein einziger Titel, kein zweites Deckblatt. Beim ersten Scrollen verblasst alles zusammen mit dem Auftakt. */
+  function prisma() {
+    var sec = document.querySelector('.lw-auftakt'), bild = q.get('bild') === '1';
+    if (!sec || !ober || !window.LWPrisma) { signatur(); return; }
+    var cv = document.createElement('canvas'); cv.className = 'lwp'; cv.setAttribute('aria-hidden', 'true');
+    var pr = window.LWPrisma(cv); if (!pr) { signatur(); return; }
+    var anker = document.createElement('span'); anker.className = 'lwp-anker'; anker.setAttribute('aria-hidden', 'true');
+    ober.innerHTML = '<span class="lwp-name">' + MARKE + '</span>';
+    if (n === '6') ober.insertBefore(anker, ober.firstChild); else sec.appendChild(anker);
+    sec.insertBefore(cv, sec.firstChild);
+    if (bild) html.setAttribute('data-lwi-bild', '1');
+    var gross = n === '7', SENK = Math.PI / 2, schmal = false, maus = false;
+    /* 7 am Rechner: Das Glas steht so, dass alle Farben hinauskommen, solange das Licht zwischen 39 Grad von links oben und 5 Grad von rechts oben einfällt
+       (weiter links bliebe Blau im Glas hängen, weiter rechts verfehlt der Strahl die Fläche). Je flacher von links, desto breiter der Fächer. */
+    var LINKS = SENK - .68, RECHTS = SENK + .08, RUHE = SENK - .44, w = RUHE, ziel = RUHE;
+
+    function mass() {
+      var C = cv.getBoundingClientRect(), A = anker.getBoundingClientRect(); if (!C.width || !A.width) return;
+      var warSchmal = schmal; schmal = C.width < 761;
+      if (gross && schmal !== warSchmal) { w = ziel = schmal ? SENK : RUHE; }
+      var R = A.width * (gross ? .5 : .56), cx = A.left + A.width / 2 - C.left, cy = A.top + A.height / 2 - C.top;
+      if (gross) pr.setze({ cx: cx, cy: cy, R: R, richtung: schmal ? SENK : SENK - .47, spiegel: !schmal, licht: w, ziel: .5, ein: 2600, weich: 0,
+        lang: Math.max(260, R * 3.6), breite: Math.max(2.2, R * .026), streu: .012, tiefe: [R * .2, -R * .14] });
+      /* 6: ein geschlossenes Zeichen. Kurzer Strahl von rechts oben, kurzer Fächer nach links unten: bleibt über der Überschrift und neben dem Namen */
+      else pr.setze({ cx: cx, cy: cy, R: R, richtung: SENK + .36, spiegel: false, ziel: .5, ein: R * (bild ? 3.4 : 4.6), weich: R * 2.6,
+        lang: R * (bild ? 2.1 : 1.8), breite: Math.max(1.3, R * .042), streu: .014, tiefe: [R * .17, -R * .12] });
+    }
+    /* 7: Das Licht neigt sich zum Mauszeiger. Zeiger weit links (dort stehen Text und Knöpfe): Licht flach von links, breiter Fächer; Zeiger rechts: steil von oben. */
+    function zeiger(e) {
+      var g = pr.lage(), C = cv.getBoundingClientRect(); if (!g || schmal || e.pointerType === 'touch') return;
+      var dx = g.Z[0] - (e.clientX - C.left), dy = Math.max(g.Z[1] - (e.clientY - C.top), C.height * .3);
+      var t = Math.max(0, Math.min(1, (Math.atan2(dx, dy) + .5) / 1.7));
+      maus = true; ziel = RECHTS - t * (RECHTS - LINKS);
+    }
+    var t0 = 0, aktiv = true;
+    function lauf(t) {
+      if (!t0) t0 = t;
+      if ((!maus || schmal) && !ruhig) ziel = (schmal ? SENK : RUHE) + (schmal ? .05 : .08) * Math.sin((t - t0) / 2600);   /* ohne Maus: ganz langsames Wiegen, damit das Bild auch im Stillstand lebt */
+      var d = ziel - w; if (Math.abs(d) > .0003) { w += d * .075; pr.dreh(w); }
+      if (aktiv) requestAnimationFrame(lauf);
+    }
+    function sicht() { var f = parseFloat(sec.style.getPropertyValue('--lw-fort')) || 0, a = f < .995; if (a !== aktiv) { aktiv = a; pr.an(a); if (a && gross) requestAnimationFrame(lauf); } }
+
+    function los() {
+      mass(); window.addEventListener('resize', mass);
+      if (bild) { pr.start(true); html.classList.add('lwp-los'); return; }
+      pr.start(ruhig);
+      bereit(function () {
+        mass(); pr.zuenden(); html.classList.add('lwp-los');
+        if (gross) { window.addEventListener('pointermove', zeiger, { passive: true }); requestAnimationFrame(lauf); }
+        window.addEventListener('scroll', sicht, { passive: true });
+      });
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(los); else los();
   }
 })();
