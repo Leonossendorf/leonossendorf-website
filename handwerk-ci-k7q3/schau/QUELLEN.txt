@@ -1,0 +1,15 @@
+CI-Vorschlag „Schauraum“ (Runde 2, 09.12.2026)
+
+Schrift
+- Archivo (variabel, Breite 62 bis 125 %, Stärke 100 bis 900), SIL Open Font License 1.1.
+  Datei: schrift/archivo.woff2, Lizenz: schrift/OFL-Archivo.txt
+  Quelle: https://github.com/Omnibus-Type/Archivo (auch https://fonts.google.com/specimen/Archivo)
+  Die Datei lag schon auf dem Rechner (Projekt Menzel), es wurde nichts neu heruntergeladen.
+
+3D
+- three.js r128 (MIT-Lizenz), eingebunden aus /assets/js/handwerk-three.min.js.
+- Das Hausmodell, alle Oberflächen (Putz, Holz, Ziegel, Pflaster, Klinker, Fliesen) und das Umgebungslicht
+  sind selbst gebaut und werden im Browser erzeugt (Canvas-Texturen). Keine fremden Texturen, keine Fotos, keine KI-Bilder.
+
+Bilder
+- Die zwei kleinen „Fotos“ in der Beispiel-Anfrage sind Standbilder aus dem eigenen Modell.

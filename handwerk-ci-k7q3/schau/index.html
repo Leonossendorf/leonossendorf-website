@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#101113">
+<title>CI-Vorschlag Schauraum · Websites für Handwerksbetriebe · Leon Oßendorf</title>
+<link rel="preload" href="schrift/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<header class="kopf">
+  <a class="marke" href="https://leonossendorf.de/">Leon Oßendorf</a>
+  <button class="menue" type="button" aria-label="Menü öffnen"><span></span><span></span></button>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="buehne" id="buehne"></div>
+  <svg class="linien" id="linien" aria-hidden="true"></svg>
+  <div class="marken" id="marken"></div>
+  <div class="sucher" id="sucher" aria-hidden="true"><i></i><i></i><i></i><i></i><span id="sucher-text">Foto 1 von 3</span></div>
+
+  <div class="hero-raster">
+    <div class="hero-text">
+      <h1>Anfragen, <span>die fertig</span> <span>ankommen.</span></h1>
+      <div class="wechsel">
+        <p class="satz" id="satz">Ich baue Websites für Handwerksbetriebe. Deine Kunden planen dort selbst, und du bekommst die fertige Anfrage: mit Maßen, Fotos und Wunschtermin.</p>
+        <div class="thema" id="thema" aria-live="polite" hidden>
+          <p class="thema-kopf"><span class="zahl" id="thema-zahl">01</span><span id="thema-wer">Dachdecker</span></p>
+          <h2 id="thema-titel">Dach</h2>
+          <p class="thema-kunde" id="thema-kunde"></p>
+          <p class="thema-du" id="thema-du"></p>
+        </div>
+      </div>
+      <div class="knoepfe">
+        <a class="knopf haupt" href="#erstentwurf">Kostenlosen Erstentwurf anfragen</a>
+        <button class="knopf zweit" type="button" id="probier">Am Haus ausprobieren</button>
+      </div>
+    </div>
+    <div class="raum" id="raum" aria-hidden="true"></div>
+    <div class="bedien" role="group" aria-label="Ansicht des Modells">
+      <button type="button" id="z-heim" class="b-text">Ganzes Haus</button>
+      <button type="button" id="z-minus" aria-label="Herauszoomen">−</button>
+      <button type="button" id="z-plus" aria-label="Hineinzoomen">+</button>
+    </div>
+    <p class="hinweis" id="hinweis"><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M1 8h32M1 8l5-4.5M1 8l5 4.5M33 8l-5-4.5M33 8l-5 4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nur-pc">Ziehen dreht. Mausrad zoomt. Rechte Maustaste verschiebt.</span><span class="nur-handy">Wischen dreht. Zwei Finger zoomen.</span></p>
+    <nav class="leiste" id="leiste" aria-label="Themen am Haus"></nav>
+  </div>
+</section>
+
+<section class="anfrage" id="anfrage">
+  <div class="innen">
+    <div class="anfrage-kopf">
+      <h2>So kommt die Anfrage bei dir an.</h2>
+      <p>Dein Kunde klickt sich abends durch ein paar Fragen. Du musst nichts mehr nachfragen: Maße, Wünsche und Fotos stehen schon drin. Du rufst nur noch die an, die wirklich bauen wollen.</p>
+    </div>
+    <div class="zwei">
+      <div class="planer">
+        <p class="planer-kopf"><span>Carport-Planer</span><span class="zahl">Frage 3 von 5</span></p>
+        <div class="balken" role="img" aria-label="Frage 3 von 5"><i class="an"></i><i class="an"></i><i class="an"></i><i></i><i></i></div>
+        <h3>Welches Dach soll dein Carport bekommen?</h3>
+        <div class="wahl" role="radiogroup" aria-label="Dach des Carports" id="wahl">
+          <button type="button" role="radio" aria-checked="true" data-w="blech">
+            <span class="punkt" aria-hidden="true"></span>
+            <span class="w-text"><b>Trapezblech</b><em>Mein Vorschlag</em><small>Hält Jahrzehnte, ist leicht und am schnellsten gebaut.</small></span>
+          </button>
+          <button type="button" role="radio" aria-checked="false" data-w="gruen">
+            <span class="punkt" aria-hidden="true"></span>
+            <span class="w-text"><b>Gründach</b><small>Sieht schön aus und hält Regenwasser zurück. Braucht stärkere Balken.</small></span>
+          </button>
+          <button type="button" role="radio" aria-checked="false" data-w="glas">
+            <span class="punkt" aria-hidden="true"></span>
+            <span class="w-text"><b>Glasdach</b><small>Viel Licht unter dem Carport. Muss öfter gereinigt werden.</small></span>
+          </button>
+        </div>
+        <div class="planer-fuss"><button type="button" class="knopf haupt klein" id="weiter">Weiter</button><span class="zahl">noch 2 Fragen</span></div>
+      </div>
+
+      <div class="pfeil" aria-hidden="true"><svg viewBox="0 0 80 16"><path d="M0 8h78M78 8l-7-5M78 8l-7 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kommt bei dir an</span></div>
+
+      <article class="blatt" aria-label="Die fertige Anfrage, wie sie beim Betrieb ankommt">
+        <header><div><p class="blatt-art">Neue Anfrage</p><h3>Carport, 3,00 × 6,00 m</h3></div><p class="zahl blatt-zeit">Di., 08.12.2026<br>21:14 Uhr</p></header>
+        <dl>
+          <div><dt>Kunde</dt><dd>Familie Beispiel, Gronau</dd></div>
+          <div><dt>Maße</dt><dd class="zahl">Breite 3,00 m · Länge 6,00 m · Höhe 2,30 m</dd></div>
+          <div class="neu" id="a-dach"><dt>Dach</dt><dd>Trapezblech, anthrazit</dd></div>
+          <div><dt>Wünsche</dt><dd>Anbau an die Hauswand. Eine Seite soll geschlossen sein.</dd></div>
+          <div class="neu" id="a-liste"><dt>Stückliste</dt><dd class="zahl">6 Pfosten 12/12 · 2 Pfetten 12/20 · 10 Sparren 8/14 · 21,6 m² Trapezblech</dd></div>
+          <div><dt>Fotos</dt><dd class="fotos"><img id="foto1" alt="Blick auf die Einfahrt mit dem Platz für den Carport" width="168" height="112"><img id="foto2" alt="Hauswand, an die der Carport gebaut werden soll" width="168" height="112"><span>2 Fotos vom Kunden. Hier als Beispiel Bilder aus dem Modell.</span></dd></div>
+          <div><dt>Aufmaß</dt><dd>Wunschtermin: Do., 17.12., vormittags</dd></div>
+        </dl>
+        <footer class="neu" id="a-preis"><span>Richtpreis<small>Beispielwert, vom Betrieb einstellbar</small></span><strong class="zahl">6.900 €</strong></footer>
+      </article>
+    </div>
+    <form class="schluss" id="erstentwurf" novalidate>
+      <div class="schluss-text"><h3>Kostenlosen Erstentwurf anfragen</h3><p>Schreib mir kurz, wer du bist. Ich zeige dir, wie die Startseite für deinen Betrieb aussehen kann.</p></div>
+      <label class="feld"><span>Dein Betrieb</span><input type="text" name="betrieb" placeholder="z. B. Zimmerei Muster" autocomplete="off"></label>
+      <label class="feld"><span>E-Mail oder Telefon</span><input type="text" name="kontakt" placeholder="damit ich mich melden kann" autocomplete="off"></label>
+      <button class="knopf haupt" type="submit">Erstentwurf anfragen</button>
+      <p class="schluss-hin" id="schluss-hin" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="citafel" id="tafel">
+  <div class="innen">
+    <p class="ci-hin">Nur für Leon: die Tafel zum Vorschlag</p>
+    <h2>Schauraum</h2>
+    <p class="ci-idee">Das Haus steht wie ein Ausstellungsstück im dunklen Raum, und das Licht zeigt immer genau das Gewerk, um das es gerade geht. Die Seite selbst hält sich zurück: Graphit, warmes Weiß, eine einzige Signalfarbe und eine breite, ruhige Schrift.</p>
+    <div class="ci-raster">
+      <div class="ci-farben">
+        <h3>Farben</h3>
+        <ul>
+          <li style="--f:#101113"><i></i><b>Graphit</b><span class="zahl">#101113</span><small>Raum</small></li>
+          <li style="--f:#1b1d20"><i></i><b>Anthrazit</b><span class="zahl">#1B1D20</span><small>Flächen</small></li>
+          <li style="--f:#34373c"><i></i><b>Schiefer</b><span class="zahl">#34373C</span><small>Linien</small></li>
+          <li style="--f:#a5a199"><i></i><b>Stein</b><span class="zahl">#A5A199</span><small>Nebentext</small></li>
+          <li style="--f:#f1ede4"><i></i><b>Kalkweiß</b><span class="zahl">#F1EDE4</span><small>Schrift, Blatt</small></li>
+          <li style="--f:#e9562d"><i></i><b>Mennige</b><span class="zahl">#E9562D</span><small>einzige Signalfarbe</small></li>
+        </ul>
+        <p class="ci-klein">Dazu nur die Materialtöne des Modells: Putz <span class="zahl">#DFDACF</span>, Fichte <span class="zahl">#C6AB89</span>, Ziegel <span class="zahl">#55585D</span>, Zink <span class="zahl">#AEB4B8</span>.</p>
+      </div>
+      <div class="ci-schrift">
+        <h3>Schrift</h3>
+        <p class="probe-weit">Archivo, breit</p>
+        <p class="ci-klein">Überschriften: Archivo, breiter Schnitt (120 %), halbfett.</p>
+        <p class="probe-text">Archivo, normal. Für alle Texte, gut lesbar auch in klein.</p>
+        <p class="probe-zahl zahl">3,00 × 6,00 m · 21,6 m² · 01 / 09</p>
+        <p class="ci-klein">Maße und kleine Angaben: Archivo, schmaler Schnitt (80 %), Ziffern gleich breit. Eine Familie, drei Breiten, freie Lizenz (OFL).</p>
+      </div>
+      <div class="ci-knoepfe">
+        <h3>Knöpfe und Feld</h3>
+        <p><a class="knopf haupt" href="#erstentwurf">Kostenlosen Erstentwurf anfragen</a></p>
+        <p><a class="knopf zweit" href="#hero">Am Haus ausprobieren</a></p>
+        <label class="feld"><span>Dein Betrieb</span><input type="text" placeholder="z. B. Zimmerei Muster" autocomplete="off"></label>
+      </div>
+      <div class="ci-zeichen">
+        <h3>Wiederkehrende Zeichen</h3>
+        <ul>
+          <li><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M6 32 L44 10 H70" fill="none" stroke="currentColor" stroke-width="1"/><rect x="3.5" y="29.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><text x="76" y="14" class="z-t">Dach</text></svg><span>Bezugslinie: kurze feine Linie vom Bauteil zum Wort</span></li>
+          <li><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M8 20h104M8 14v12M112 14v12" fill="none" stroke="currentColor" stroke-width="1"/><text x="60" y="13" text-anchor="middle" class="z-t">3,00 m</text></svg><span>Maßlinie mit zwei Strichen</span></li>
+          <li><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M30 14V6h10M90 14V6H80M30 26v8h10M90 26v8H80" fill="none" stroke="#e9562d" stroke-width="1.6"/></svg><span>Vier Ecken in Mennige: Ausschnitt, Foto, Blick</span></li>
+          <li><svg viewBox="0 0 120 40" aria-hidden="true"><text x="8" y="27" class="z-z">03</text><path d="M40 20h72" stroke="currentColor" stroke-width="1"/><path d="M40 20h28" stroke="#e9562d" stroke-width="2"/></svg><span>Ziffern und eine Linie, die mitläuft</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="/assets/js/handwerk-three.min.js"></script>
+<script src="modell.js"></script>
+<script src="schau.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>

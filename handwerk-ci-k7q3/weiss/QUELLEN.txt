@@ -1,0 +1,20 @@
+CI-Vorschlag „Weißmodell“ (Dädalus / weiss, 09.12.2026)
+
+Fotos: genau eines, von Unsplash (über den Unsplash-Konnektor geladen):
+- bild\einfahrt.jpg: „Two houses flank a drive with a parked black car“, James Read,
+  https://unsplash.com/photos/two-houses-flank-a-drive-with-a-parked-black-car-ZpZ6w7BxGBk
+  (Fotograf: https://unsplash.com/@jimread). Zugeschnitten und verkleinert auf 640 × 426.
+  Verwendet als Beispiel „Foto vom Kunden“ im Anfrage-Zettel.
+KI-Bilder: keine. Das Hausmodell ist selbst gebaut (three.js), alle Oberflächen sind im Browser gezeichnet.
+
+Schriften (beide SIL Open Font License 1.1, Lizenztexte liegen im Ordner schrift\):
+- Schibsted Grotesk (variabel 400 bis 900), The Schibsted-Grotesk Project Authors,
+  https://github.com/schibsted/schibsted-grotesk und https://fonts.google.com/specimen/Schibsted+Grotesk
+  Datei: schrift\schibsted-grotesk.woff2 (aus https://github.com/google/fonts, ofl/schibstedgrotesk, auf lateinische Zeichen gekürzt)
+- IBM Plex Mono Regular und Medium, IBM Corp.,
+  https://github.com/IBM/plex und https://fonts.google.com/specimen/IBM+Plex+Mono
+  Dateien: schrift\plex-mono-400.woff2, schrift\plex-mono-500.woff2 (aus https://github.com/google/fonts, ofl/ibmplexmono, gekürzt)
+
+Programmteile:
+- three.js r128 (MIT), eingebunden über /assets/js/handwerk-three.min.js
+- haus.js (Modell, Licht, Kamera, Themen), seite.js, stil.css: selbst geschrieben

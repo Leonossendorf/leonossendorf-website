@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CI-Vorschlag Weißmodell · Websites für Handwerksbetriebe · Leon Oßendorf</title>
+<link rel="preload" href="schrift/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<header class="kopf">
+  <a class="marke" href="https://leonossendorf.de/">Leon Oßendorf</a>
+  <button class="menue" id="menue" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menue-liste"><span></span><span></span></button>
+  <nav class="menue-liste" id="menue-liste" hidden>
+    <a href="#hero">Das Haus</a>
+    <a href="#anfrage">So kommt die Anfrage an</a>
+    <a href="#tafel">Tafel für Leon</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="hero-text">
+    <h1>Fertige<br>Anfragen statt<br>Leergespräche.</h1>
+    <p class="satz">Ich baue Websites für Handwerksbetriebe. Dein Kunde plant dort selbst, und du bekommst die fertige Anfrage mit Maßen, Wünschen und Foto.</p>
+    <div class="knoepfe">
+      <a class="knopf haupt" href="#anfrage">Kostenlosen Erstentwurf anfragen</a>
+      <button class="knopf zweit" id="probier" type="button">Am Haus ausprobieren</button>
+    </div>
+  </div>
+
+  <div class="buehne" id="buehne">
+    <canvas id="bild" aria-label="Hausmodell in 3D. Du kannst es drehen, heranholen und verschieben."></canvas>
+    <div class="schleier" aria-hidden="true"></div>
+    <svg class="linien" id="linien" aria-hidden="true"></svg>
+    <div class="worte" id="worte"></div>
+    <div class="sucher" id="sucher" aria-hidden="true"><i></i><i></i><i></i><i></i><span>Foto</span></div>
+    <p class="hinweis" id="hinweis"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M1 10h32M1 10l6-5M1 10l6 5M33 10l-6-5M33 10l-6 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="nur-pc">Ziehen dreht. Mausrad holt heran. Rechte Maustaste verschiebt.</span><span class="nur-handy">Wischen dreht. Zwei Finger holen heran.</span></p>
+    <div class="lupe" role="group" aria-label="Ansicht">
+      <button type="button" id="raus" aria-label="Weiter weg">−</button>
+      <button type="button" id="rein" aria-label="Näher heran">+</button>
+      <button type="button" id="ganz" class="ganz">Ganzes Haus</button>
+    </div>
+    <aside class="blatt" id="blatt" aria-live="polite" hidden>
+      <div class="blatt-kopf"><span class="nr" id="blatt-nr">04</span><h2 id="blatt-titel">Carport und Terrasse</h2><p class="blatt-wer" id="blatt-wer">Zimmerer, Holzbau</p></div>
+      <dl>
+        <div><dt>Auf deiner Website</dt><dd id="blatt-kunde"></dd></div>
+        <div><dt>Bei dir im Postfach</dt><dd id="blatt-betrieb"></dd></div>
+      </dl>
+      <button type="button" class="blatt-zu" id="blatt-zu" aria-label="Zurück zum ganzen Haus"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </aside>
+  </div>
+
+  <nav class="leiste" id="leiste" aria-label="Themen am Haus"></nav>
+</section>
+
+<section class="anfrage" id="anfrage">
+  <div class="innen">
+    <div class="abschnitt-kopf">
+      <span class="nr">02</span>
+      <h2>So kommt die Anfrage bei dir an.</h2>
+      <p>Links klickt dein Kunde. Rechts siehst du, was danach in deinem Postfach liegt. Probier es aus.</p>
+    </div>
+
+    <div class="paar">
+      <div class="planer">
+        <div class="bogen-kopf"><strong>Carport-Planer</strong><span class="mono">Frage 3 von 5</span></div>
+        <div class="fortschritt" aria-hidden="true"><i class="voll"></i><i class="voll"></i><i class="voll"></i><i></i><i></i></div>
+        <h3 id="frage">Welches Dach soll dein Carport bekommen?</h3>
+        <div class="wahl" role="radiogroup" aria-labelledby="frage">
+          <button type="button" role="radio" aria-checked="true" class="opt" data-wahl="trapez">
+            <span class="kreis" aria-hidden="true"></span>
+            <span class="opt-text"><b>Trapezblech</b><em class="vorschlag">Mein Vorschlag</em><span>Hält Jahrzehnte, ist an einem Tag montiert und braucht keine Pflege.</span></span>
+            <svg class="muster" viewBox="0 0 64 40" aria-hidden="true"><rect x=".5" y=".5" width="63" height="39" fill="none" stroke="currentColor"/><path d="M8 0v40M16 0v40M24 0v40M32 0v40M40 0v40M48 0v40M56 0v40" stroke="currentColor" stroke-width=".8"/></svg>
+          </button>
+          <button type="button" role="radio" aria-checked="false" class="opt" data-wahl="folie">
+            <span class="kreis" aria-hidden="true"></span>
+            <span class="opt-text"><b>Flachdach mit Folie</b><span>Wirkt ruhig und schlicht. Die Folie sollte alle paar Jahre geprüft werden.</span></span>
+            <svg class="muster" viewBox="0 0 64 40" aria-hidden="true"><rect x=".5" y=".5" width="63" height="39" fill="none" stroke="currentColor"/><rect x="5" y="5" width="54" height="30" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
+          </button>
+          <button type="button" role="radio" aria-checked="false" class="opt" data-wahl="gruen">
+            <span class="kreis" aria-hidden="true"></span>
+            <span class="opt-text"><b>Gründach</b><span>Hält Regenwasser zurück und sieht von oben schön aus. Braucht stärkere Balken.</span></span>
+            <svg class="muster" viewBox="0 0 64 40" aria-hidden="true"><rect x=".5" y=".5" width="63" height="39" fill="none" stroke="currentColor"/><g fill="currentColor"><circle cx="10" cy="10" r="1.2"/><circle cx="22" cy="14" r="1.2"/><circle cx="34" cy="9" r="1.2"/><circle cx="46" cy="13" r="1.2"/><circle cx="56" cy="8" r="1.2"/><circle cx="14" cy="24" r="1.2"/><circle cx="27" cy="27" r="1.2"/><circle cx="40" cy="23" r="1.2"/><circle cx="52" cy="27" r="1.2"/><circle cx="9" cy="33" r="1.2"/><circle cx="33" cy="34" r="1.2"/><circle cx="47" cy="34" r="1.2"/></g></svg>
+          </button>
+        </div>
+        <div class="bogen-fuss"><button type="button" class="knopf zweit schmal">Zurück</button><button type="button" class="knopf haupt schmal">Weiter</button></div>
+        <p class="bogen-hinweis mono" id="bogen-hinweis" aria-live="polite" hidden>Im echten Planer kommt jetzt die nächste Frage. Dieses Beispiel zeigt nur diese eine.</p>
+      </div>
+
+      <div class="pfeil" aria-hidden="true"><svg viewBox="0 0 120 24"><path d="M0 12h112M112 12l-9-7M112 12l-9 7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="3" cy="12" r="3" fill="currentColor"/></svg></div>
+
+      <article class="zettel" aria-live="polite">
+        <header class="zettel-kopf">
+          <div><span class="mono">Neue Anfrage über deine Website</span><h3>Carport, 3,00 × 5,50 m</h3></div>
+          <span class="mono rechts">heute, 19:42 Uhr</span>
+        </header>
+        <div class="zettel-rumpf">
+          <dl class="angaben">
+            <div><dt>Maße</dt><dd>3,00 m breit, 5,50 m lang, Durchfahrt 2,30 m</dd></div>
+            <div><dt>Dach</dt><dd id="z-dach" class="wechsel">Trapezblech, anthrazit</dd></div>
+            <div><dt>Wünsche</dt><dd>Geräteraum hinten, Wallbox vorbereiten</dd></div>
+            <div><dt>Stückliste</dt><dd id="z-liste" class="wechsel">6 Pfosten, 2 Pfetten, 9 Sparren, 22 m² Trapezblech</dd></div>
+            <div><dt>Aufmaß</dt><dd>Wunschtermin Donnerstag ab 16 Uhr</dd></div>
+          </dl>
+          <div class="zettel-seite">
+            <figure class="skizze">
+              <svg viewBox="0 0 220 250" role="img" aria-label="Draufsicht auf den geplanten Carport mit Maßen">
+                <defs>
+                  <pattern id="m-trapez" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0v7" stroke="#17181a" stroke-width=".7"/></pattern>
+                  <pattern id="m-folie" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#f1efea"/></pattern>
+                  <pattern id="m-gruen" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#17181a"/><circle cx="8.5" cy="8.5" r="1" fill="#17181a"/></pattern>
+                </defs>
+                <rect id="skizze-dach" x="50" y="20" width="120" height="186" fill="url(#m-trapez)" stroke="#17181a" stroke-width="1.4"/>
+                <g fill="#17181a"><rect x="54" y="24" width="7" height="7"/><rect x="159" y="24" width="7" height="7"/><rect x="54" y="109" width="7" height="7"/><rect x="159" y="109" width="7" height="7"/><rect x="54" y="195" width="7" height="7"/><rect x="159" y="195" width="7" height="7"/></g>
+                <g stroke="#17181a" stroke-width="1" fill="none"><path d="M50 228h120M50 220v14M170 220v14M46 232l8-8M166 232l8-8"/><path d="M28 20v186M20 20h14M20 206h14M24 24l8-8M24 210l8-8"/></g>
+                <text x="110" y="246" text-anchor="middle" class="skizze-zahl">3,00</text>
+                <text x="16" y="113" text-anchor="middle" class="skizze-zahl" transform="rotate(-90 16 113)">5,50</text>
+              </svg>
+            </figure>
+            <figure class="foto"><img src="bild/einfahrt.jpg" alt="Foto der Einfahrt, vom Kunden hochgeladen" width="320" height="213" loading="lazy"><figcaption class="mono">Foto vom Kunden: Einfahrt</figcaption></figure>
+          </div>
+        </div>
+        <footer class="zettel-fuss">
+          <div><span class="mono">Richtpreis <em class="beispiel">Beispiel</em></span><strong id="z-preis" class="wechsel">ca. 6.900 €</strong></div>
+          <p>Der Kunde hat diesen Richtpreis schon gesehen. Wer jetzt anfragt, meint es ernst.</p>
+        </footer>
+      </article>
+    </div>
+
+    <p class="schluss">Du fragst nichts mehr am Telefon ab. Du rufst an, machst den Termin fürs Aufmaß fest und kommst mit dem passenden Angebot.</p>
+  </div>
+</section>
+
+<section class="tafel" id="tafel">
+  <div class="innen">
+    <div class="abschnitt-kopf">
+      <span class="nr">03</span>
+      <h2>Tafel: Weißmodell</h2>
+      <p>Das Haus steht da wie ein Modell aus dem Architekturwettbewerb: alles weiß, nur Licht und Schatten. Farbe bekommt allein das Bauteil, um das es gerade geht, so wie ein Handwerker auf seine Arbeit zeigt.</p>
+    </div>
+
+    <div class="tafel-raster">
+      <div class="t-block t-farben">
+        <h3>Farben der Seite</h3>
+        <ul class="farben">
+          <li><i style="background:#ffffff"></i><b>Weiß</b><span class="mono">#FFFFFF</span></li>
+          <li><i style="background:#f4f2ee"></i><b>Papier</b><span class="mono">#F4F2EE</span></li>
+          <li><i style="background:#e4e0d8"></i><b>Karton</b><span class="mono">#E4E0D8</span></li>
+          <li><i style="background:#17181a"></i><b>Tinte</b><span class="mono">#17181A</span></li>
+          <li><i style="background:#5c5d5f"></i><b>Graphit</b><span class="mono">#5C5D5F</span></li>
+          <li class="akzent"><i style="background:#c93a12"></i><b>Mennige</b><span class="mono">#C93A12</span></li>
+        </ul>
+        <p class="klein">Mennige ist die rote Rostschutzfarbe vom Bau. Sie ist die einzige kräftige Farbe: Hauptknopf und gewähltes Thema, sonst nirgends.</p>
+        <h3>Farben am Bauteil</h3>
+        <ul class="farben stoffe">
+          <li><i style="background:#a9593f"></i><b>Tonziegel</b><span class="mono">#A9593F</span></li>
+          <li><i style="background:#c9a26d"></i><b>Fichte</b><span class="mono">#C9A26D</span></li>
+          <li><i style="background:#b0845a"></i><b>Lärche</b><span class="mono">#B0845A</span></li>
+          <li><i style="background:#d9c7a6"></i><b>Putz</b><span class="mono">#D9C7A6</span></li>
+          <li><i style="background:#c5d2cc"></i><b>Fliese</b><span class="mono">#C5D2CC</span></li>
+          <li><i style="background:#9fbcc4"></i><b>Glas</b><span class="mono">#9FBCC4</span></li>
+          <li><i style="background:#3a3e41"></i><b>Anthrazit</b><span class="mono">#3A3E41</span></li>
+          <li><i style="background:#1c2c46"></i><b>Solar</b><span class="mono">#1C2C46</span></li>
+        </ul>
+      </div>
+
+      <div class="t-block t-schrift">
+        <h3>Schriften</h3>
+        <p class="probe-gross">Dachstuhl</p>
+        <p class="probe-name">Schibsted Grotesk, fett. Für Überschriften: groß, eng, flach.</p>
+        <p class="probe-text">Dein Kunde stellt Breite, Länge und Dach selbst ein. Du bekommst die Anfrage mit Maßen und Stückliste.</p>
+        <p class="probe-name">Schibsted Grotesk, normal. Für alles, was man liest.</p>
+        <p class="probe-mono">3,00 × 5,50 m &nbsp; 04 &nbsp; M 1:100</p>
+        <p class="probe-name">IBM Plex Mono. Nur für Maße, Nummern und kleine Angaben.</p>
+      </div>
+
+      <div class="t-block t-knoepfe">
+        <h3>Knöpfe und Feld</h3>
+        <div class="reihe"><a class="knopf haupt" href="#hero">Kostenlosen Erstentwurf anfragen</a><button class="knopf zweit" type="button">Am Haus ausprobieren</button></div>
+        <div class="reihe"><span class="lupe starr"><button type="button" aria-label="Beispiel: weiter weg">−</button><button type="button" aria-label="Beispiel: näher heran">+</button><button type="button" class="ganz">Ganzes Haus</button></span></div>
+        <label class="feld"><span>Wie heißt dein Betrieb?</span><input type="text" placeholder="Zimmerei Beispiel" autocomplete="off"><small class="mono">Pflicht ist nur das Nötigste.</small></label>
+      </div>
+
+      <div class="t-block t-zeichen">
+        <h3>Wiederkehrende Zeichen</h3>
+        <ul class="zeichen">
+          <li><svg viewBox="0 0 150 56" aria-hidden="true"><circle cx="8" cy="46" r="3" fill="#17181a"/><path d="M8 46L52 16h90" fill="none" stroke="#17181a" stroke-width="1.2"/><text x="56" y="11" class="z-wort">Dachstuhl</text></svg><b>Hinweislinie</b><span>Punkt am Bauteil, dünne Linie, ruhiges Wort.</span></li>
+          <li><svg viewBox="0 0 150 56" aria-hidden="true"><path d="M10 34h130M10 22v22M140 22v22M5 39l10-10M135 39l10-10" fill="none" stroke="#17181a" stroke-width="1.2"/><text x="75" y="27" text-anchor="middle" class="z-zahl">10,00</text></svg><b>Maßkette</b><span>Trennt Abschnitte und trägt jede Zahl.</span></li>
+          <li><svg viewBox="0 0 150 56" aria-hidden="true"><text x="6" y="38" class="z-nr">04</text><path d="M48 44h96" stroke="#c93a12" stroke-width="3"/><text x="48" y="34" class="z-wort">Carport</text></svg><b>Nummer und Strich</b><span>Jedes Thema hat eine Nummer. Der rote Strich zeigt, was gewählt ist.</span></li>
+          <li><svg viewBox="0 0 150 56" aria-hidden="true"><rect x="10" y="10" width="36" height="36" fill="#f7f6f3" stroke="#c9c4ba"/><rect x="58" y="10" width="36" height="36" fill="#c9a26d"/><path d="M48 28h8" stroke="#17181a" stroke-width="1.2"/><rect x="106" y="10" width="36" height="36" fill="#f7f6f3" stroke="#c9c4ba"/></svg><b>Weiß wird Material</b><span>Nur das gewählte Bauteil bekommt seine echte Farbe.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="/assets/js/handwerk-three.min.js"></script>
+<script src="haus.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>
