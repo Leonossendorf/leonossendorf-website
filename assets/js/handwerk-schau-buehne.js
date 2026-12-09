@@ -11,8 +11,8 @@
    Bedienung (Leons Kritik vom 09.12.: niemand darf eingesperrt sein):
    - Ein Thema sperrt nichts: Drehen, Zoomen, Verschieben gehen immer. Heraus: neben das Haus klicken, weit herauszoomen, api.heim().
    - Bauteile sind anklickbar (modell.zone), mit Zeigelicht und Hand-Zeiger beim Überfahren. Klick = unter 6 px Weg, sonst Ziehen.
-   - Mausrad: zoomt nur, wenn die Seite ganz oben steht UND der Zeiger über dem Modell ist. Ist die Seite auch nur etwas gescrollt,
-     gehört das Rad der Seite. Ganz herausgezoomt scrollt Rad nach unten die Seite. Eine laufende Scroll-Bewegung zoomt nie.
+   - Mausrad (P5, 10.12. spät, Leon R9, wie bei allen Modellen): Zeiger über dem Modell = das Modell zoomt, überall sonst rollt die Seite.
+     Eine laufende Scroll-Bewegung der Seite rollt weiter, auch wenn das Modell dabei unter den Zeiger gleitet.
    - Finger: einer waagerecht dreht, senkrecht scrollt immer die Seite; zwei zoomen und verschieben; Tippen wählt.
    - Gezeichnet wird nur bei Bewegung und nur, solange die Bühne im Bild ist. */
 (function () {
@@ -223,16 +223,13 @@
       soll.t.addScaledVector(rv, -dx * m).addScaledVector(uv3, dy * m);
     }
     /* Mausrad. Regel: Die Seite wird nie festgehalten. */
-    var radSeite = -1e9, grenzZeit = -1e9;
-    function seiteOben() { return (window.pageYOffset || document.documentElement.scrollTop || 0) <= 1; }
+    var radSeite = -1e9;
+    window.addEventListener('wheel', function (e) { if (!e.defaultPrevented) radSeite = performance.now(); }, { passive: true });
     canvas.addEventListener('wheel', function (e) {
-      var jetzt = performance.now(), rein = e.deltaY < 0;
       if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      if (ganzRaus() && !rein && seiteOben() && jetzt - grenzZeit < 380) { e.preventDefault(); return; }   // gerade erst an der Grenze angekommen: kurzer Halt, dann scrollt die Seite
-      if (!seiteOben() || jetzt - radSeite < 280 || (ganzRaus() && !rein) || !treffer(e.clientX, e.clientY)) { radSeite = jetzt; return; }   // gehört der Seite
+      if (performance.now() - radSeite < 300 || !treffer(e.clientX, e.clientY)) return;   // gehört der Seite
       e.preventDefault(); teller = false; var dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
       zoomAuf(e.clientX, e.clientY, Math.exp(klemm(dy, -240, 240) * 0.0024)); anfassen(); if (opt.beiZoom) opt.beiZoom();
-      if (ganzRaus() && !rein) grenzZeit = jetzt;
     }, { passive: false });
     canvas.addEventListener('dblclick', function (e) { var h = treffer(e.clientX, e.clientY); if (!h) return; var d1 = Math.max(dMin, soll.d * 0.5); fliege({ t: h.punkt.toArray(), az: soll.az / GRAD, el: soll.el / GRAD, d: d1 }, 0.7); anfassen(); if (opt.beiZoom) opt.beiZoom(); });
     canvas.addEventListener('keydown', function (e) {

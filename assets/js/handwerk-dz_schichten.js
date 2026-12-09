@@ -1,14 +1,12 @@
-/* handwerk-dz_schichten.js: Teil „Aufbau“ des Dach-Planers (Unterseite Dachdecker und Zimmerer, 08.12.2026; D3 10.12.: Reiter im
-   Dach-Planer, der Dach-Check steht zugeklappt unter der Schichtenliste, Kamerafahrt beim Öffnen über handwerk-dz_weg.js).
-   Teil 1: Hausecke mit gedämmtem Steildach in 3D. Der Schaustand steht halb aufgeschnitten (Stufe 4 von 7): Links liegen alle sieben
+/* handwerk-dz_schichten.js: Erklär-Station „Dachaufbau“ (Unterseite Dachdecker und Zimmerer). Stationsbau 08.12., D5 10.12.2026 spät.
+   Leon 10.12. spät (R15): „Aufbau gehört nicht in den Planer (allgemeine Infos).“ Darum eine kleine eigene Station ohne Fragen und ohne Blatt
+   (der frühere Dach-Check ist weggefallen).
+   Hausecke mit gedämmtem Steildach in 3D. Der Schaustand steht halb aufgeschnitten (Stufe 4 von 7): Links liegen alle sieben
    Schichten als Treppe frei, rechts ist das Dach noch gedeckt, darunter Wand mit Fenster, Traufe, Rinne und Fallrohr.
    Der Zollstock „Aufschneiden“ (1 bis 7) schließt das Dach Stufe für Stufe (1 = zu) oder schneidet es weiter auf (7 = ganz offen).
    Tipp auf eine Schicht (im Modell oder in der Liste): rote Kante an dieser Schicht, ein Satz Erklärung, ihre Dicke als große Zahl.
-   Teil 2: Dach-Check, sechs Ja/Nein-Fragen über HW.fuehrung. Jede Frage zeigt mit roter Kante, wo man hinschaut. Drei Ergebnisse,
-   Zettel mit Schnitt-Skizze und Wende zur Anfrage, wie sie im Betrieb ankommt.
    Fachlich: Reihenfolge außen nach innen nach BauNetz Wissen „Steildach mit Zwischensparrendämmung“. Dicken und Abstände sind
-   Beispielwerte (Lattung 30 × 50 mm, Sparren 100/200 mm im Abstand 62,5 cm, Gipsplatte 12,5 mm, Lattweite 33 cm).
-   Die Schwellen im Dach-Check (25 Jahre, zwei Jahre) sind Faustregeln ohne Quelle und auf dem Zettel so benannt.
+   Beispielwerte (Lattung 30 × 50 mm, Sparren 100/200 mm im Abstand 62,5 cm, Gipsplatte 12,5 mm, Lattweite 33 cm).
    Braucht: data-hw-braucht="3d" (HW.buehne lädt three.js und HW3D selbst); rahmen lädt der Kern. */
 (function () {
   'use strict';
@@ -178,33 +176,13 @@
   }
   HW.schichtenModell = modell;   // für das Standbild-Werkzeug: HW.schichtenModell({ stufe: 4 })
 
-  /* ---------- Dach-Check (Du-Form). teil = was im Modell rot umrandet wird. ---------- */
-  var FRAGEN = [
-    { id: 'alter', frage: 'Ist dein Dach älter als 25 Jahre?', hinweis: 'Mit den Jahren werden Bahnen, Fugen und Anschlüsse spröde.', kurz: 'Älter als 25 Jahre', zeile: 'Älter als 25 Jahre', teil: null },
-    { id: 'ziegel', frage: 'Siehst du Moos, verrutschte oder kaputte Ziegel?', hinweis: 'Moos hält Feuchte fest, und durch jede Lücke kommt Regen.', kurz: 'Moos oder kaputte Ziegel', zeile: 'Moos, kaputte Ziegel', teil: 'Ziegel', ort: 'ziegel' },
-    { id: 'rinne', frage: 'Läuft die Rinne bei Regen über?', hinweis: 'Meist ist sie dann verstopft, und das Wasser läuft an der Wand herunter.', kurz: 'Rinne läuft über', teil: 'Rinne', ort: 'rinne' },
-    { id: 'kontrolle', frage: 'Liegt die letzte Kontrolle länger als zwei Jahre zurück?', hinweis: 'Kleine Schäden sieht man von unten kaum.', kurz: 'Kontrolle zuletzt vor über zwei Jahren', zeile: 'Kontrolle lange her', teil: null },
-    { id: 'flecken', frage: 'Gibt es Flecken an Decke oder Wand unterm Dach?', hinweis: 'Flecken zeigen oft, dass schon Wasser eindringt.', kurz: 'Flecken unterm Dach', zeile: 'Flecken innen', teil: 'Innen', ort: 'decke', eilig: true },
-    { id: 'sturm', frage: 'Hat ein Sturm sichtbar etwas beschädigt?', hinweis: 'Lose Teile können beim nächsten Wind herunterfallen.', kurz: 'Sturmschaden', teil: 'Ziegel', ort: 'ziegel', eilig: true }
-  ];
-  var ERGEBNIS = [
-    { wort: 'Alles in Ordnung.', text: 'Im Moment deutet nichts auf einen Schaden hin. Eine Durchsicht ab und zu hält dein Dach lange dicht.', anliegen: 'Wartung', eile: 'hat Zeit' },
-    { wort: 'Lass das bitte ansehen.', text: 'Das sind typische Zeichen, dass dein Dach Pflege braucht. Eine Kontrolle jetzt kostet weniger als ein Schaden später.', knopf: 'Kontrolle anfragen', anliegen: 'Kontrolle', eile: 'in den nächsten Wochen' },
-    { wort: 'Melde dich gleich.', text: 'Wo Wasser eindringt oder Teile lose sind, wird der Schaden mit jedem Regen größer. Steig bitte nicht selbst aufs Dach.', knopf: 'Schaden melden', anliegen: 'Schaden', eile: 'eilig' }
-  ];
-  function auswerten(a) {
-    var ja = [], eilig = false;
-    FRAGEN.forEach(function (f) { if (a[f.id] === true) { ja.push(f); if (f.eilig) eilig = true; } });
-    return { ja: ja, stufe: eilig ? 2 : (ja.length ? 1 : 0) };
-  }
-
   if (typeof HW.station !== 'function') return;
   HW.station('dz_schichten', function (el, HW) {
-    var pult = el.querySelector('.hw-pult'), check = el.querySelector('[data-hw-dz_schichten-check]');
+    var pult = el.querySelector('[data-hw-pult]');
     var zahl = HW.zahl(el.querySelector('[data-hw-zahl]'));
-    var haus = HW.haus || { neigung: 38, ueberstand: 0.3 };
+    var haus = { neigung: 38, ueberstand: 0.3 };   // Beispielhaus (kein gemeinsames Haus mehr, D5)
     var z = { stufe: START, wahl: -1, modus: 'aufbau', marken: [] };
-    var zoll = null, fuehrung = null, tween = null;
+    var zoll = null, tween = null;
 
     function mod(stufe, teilen) {
       return modell({ neigung: haus.neigung, ueberstand: Math.round(haus.ueberstand * 1000), stufe: stufe || z.stufe, teilen: teilen });
@@ -227,7 +205,6 @@
     var buehne = HW.buehne(el.querySelector('[data-hw-buehne]'),
       { label: 'Ecke eines Hauses mit gedämmtem Steildach, zur Hälfte aufgeschnitten', grundriss: false, rand: 1.0, onWahl: getippt },
       function (b) { if (tween) tween.stopp(); b.laden(mod(), { kamera: 'iso' }); marken(b); });
-    if (HW.dzTeil) HW.dzTeil('dz_schichten', { buehne: buehne, heim: { richtung: [-0.62, -1, 0.475] } });
 
     /* Aufschneiden oder schließen: Für den Übergang wird das Modell an den Schnittstellen beider Stufen geteilt; Teile, die
        verschwinden, blenden aus, neue blenden ein (260 ms). Danach kommt das Modell nur mit den Schnitten der neuen Stufe,
@@ -261,9 +238,7 @@
 
     /* Teil 1: Erklärung, Liste, große Zahl */
     function ueberblick() {
-      if (z.stufe <= 1) return '<p class="hw-st-dz_schichten-ename">Das Dach ist zu.</p><p>Zieh am Zollstock, dann geht es Schicht für Schicht auf.</p>';
-      if (z.stufe < START) return '<p class="hw-st-dz_schichten-ename">Sieben Schichten.</p><p>Zieh weiter, dann siehst du alle. Oder tipp auf eine Schicht.</p>';
-      return '<p class="hw-st-dz_schichten-ename">Sieben Schichten, von außen nach innen.</p><p>Tipp auf eine Schicht, dann steht hier, wofür sie da ist.</p>';
+      return '';   // Leon 10.12. spät (R4/Regel 6): keine Sätze, die nur sagen, was man ohnehin sieht
     }
     function zeigeWahl() {
       var erkl = pult.querySelector('[data-hw-dz_schichten-erkl]');
@@ -304,101 +279,6 @@
     pult.addEventListener('click', function (e) {
       var k = e.target.closest('[data-hw-dz_schichten-lage]');
       if (k && pult.contains(k)) waehle(+k.getAttribute('data-hw-dz_schichten-lage'), 'liste');
-    });
-
-    /* ---------- Teil 2: Dach-Check ---------- */
-    function frageVon(id) { for (var i = 0; i < FRAGEN.length; i++) if (FRAGEN[i].id === id) return FRAGEN[i]; return null; }
-    fuehrung = HW.fuehrung(check, {
-      satz: false,
-      fragen: FRAGEN.map(function (f) { return { id: f.id, art: 'janein', kurz: f.zeile || f.kurz, frage: f.frage, hinweis: f.hinweis, start: false }; }),
-      kurz: function (a) { var erg = ERGEBNIS[auswerten(a).stufe]; return '<p class="hw-planer-titel">' + HW.esc(erg.wort) + '</p><p class="hw-st-dz_schichten-ergtext">' + HW.esc(erg.text) + '</p>'; },
-      beiStart: function () {},
-      beiFrage: function (id, a) {
-        var f = frageVon(id);
-        z.modus = 'check'; z.marken = f && f.teil ? [f.teil] : [];
-        if (tween) tween.ende();
-        buehne.tu(marken);
-      },
-      beiAntwort: function (id, wert, a, info) {
-        if (info.fest) HW.ereignis('Dach-Check: ' + id, wert ? 'Ja' : 'Nein', el);
-      },
-      zettel: function (a) { return zettel(a, auswerten(a)); },
-      beiZettel: function (seite) {
-        if (seite !== 'vorn') return;
-        var reihe = check.querySelector('.hw-zettel-vorn > .hw-zettel-knoepfe'), std = reihe && reihe.querySelector('[data-hw-wende]');
-        if (std) std.hidden = !!check.querySelector('.hw-zettel-vorn [data-hw-dz_schichten-tat]');
-      }
-    });
-
-    /* Zettel: Ergebnis, Skizze mit Markierungen, Antworten, Knopf des Kunden; hinten die Anfrage, wie sie ankommt */
-    function skizze(e) {
-      // Schnitt durch die Traufe wie auf einer Werkzeichnung: Kniestock, Sparren mit Dämmung (Wellenlinie), Bahn, Latten, Ziegel, Rinne
-      var neig = Math.max(20, Math.min(55, Math.round(haus.neigung || 38))), a = neig * Math.PI / 180, si = Math.sin(a), co = Math.cos(a), tn = si / co;
-      var E = [80, 150], BODEN = 198, L = Math.min(250, 108 / si, 236 / co), d = [co, -si], nv = [-si, -co];
-      function pt(f, o) { return [E[0] + f * L * d[0] + o * nv[0], E[1] + f * L * d[1] + o * nv[1]]; }
-      function xy(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
-      function yU(x) { return (E[1] - (x - E[0]) * tn).toFixed(1); }
-      function band(f0, f1, o0, o1, kl) { return '<path class="' + kl + '" d="M' + xy(pt(f0, o0)) + 'L' + xy(pt(f1, o0)) + 'L' + xy(pt(f1, o1)) + 'L' + xy(pt(f0, o1)) + 'Z"/>'; }
-      function strich(f0, f1, o, kl) { return '<path class="' + kl + '" d="M' + xy(pt(f0, o)) + 'L' + xy(pt(f1, o)) + '"/>'; }
-      var g = '', f, k, wx0 = E[0] + 24, wx1 = wx0 + 16, fw = (wx1 + 2 - E[0]) / (L * co);
-      g += '<path class="linie" d="M12 ' + BODEN + 'H' + wx0 + 'M' + wx1 + ' ' + BODEN + 'H330"/>';
-      g += '<path class="wand" d="M' + wx0 + ' ' + BODEN + 'V' + yU(wx0) + 'L' + wx1 + ' ' + yU(wx1) + 'V' + BODEN + 'Z"/>';
-      g += strich(fw, 1, 0.8, 'fein');                                              // Gipsplatte
-      g += strich(0, 1, 2.5, 'linie') + strich(0, 1, 19, 'linie');                  // Sparren
-      var welle = 'M' + xy(pt(fw, 4.5));
-      for (f = fw, k = 0; f < 1 - 5 / L; f += 5 / L, k++) welle += 'L' + xy(pt(f + 5 / L, k % 2 ? 4.5 : 17));
-      g += '<path class="daemm" d="' + welle + '"/>';                               // Dämmung (Wellenlinie wie auf Plänen)
-      g += strich(0, 1, 20.2, 'bahn');                                              // Unterdeckbahn
-      g += band(0, 1, 20.9, 23.4, 'latte');                                         // Konterlatte (längs)
-      for (f = 0.035; f < 0.985; f += 15 / L) g += band(f, f + 4.5 / L, 23.4, 26.6, 'latte');   // Traglatten im Schnitt
-      var zg = '';
-      for (f = -0.03; f < 0.97; f += 15 / L) zg += 'M' + xy(pt(f, 31)) + 'L' + xy(pt(f + 19 / L, 26.9));
-      g += '<path class="ziegel" d="' + zg + '"/>';                                 // Ziegel, jeder liegt auf dem nächsten
-      g += '<path class="linie" d="M' + xy(pt(0, 2.5)) + 'L' + xy(pt(0, 19)) + 'M' + xy(pt(1, 0.8)) + 'L' + xy(pt(1, 31)) + '"/>';
-      var fu = pt(-0.03, 31), G = [fu[0] - 2, fu[1] + 14];
-      g += '<path class="linie" d="M' + (G[0] - 8).toFixed(1) + ' ' + (G[1] - 1).toFixed(1) + 'a8 8 0 0 0 16 0"/>';   // Rinne
-      // Dachneigung als blaue Maßangabe innen unter dem Dach
-      var A = pt(0.8, 0), r = 30;
-      g += '<path class="mass" d="M' + xy(A) + 'h' + (r + 14) + 'M' + (A[0] + r).toFixed(1) + ' ' + A[1].toFixed(1) + 'A' + r + ' ' + r + ' 0 0 0 ' + (A[0] + r * co).toFixed(1) + ' ' + (A[1] - r * si).toFixed(1) + '"/>';
-      g += '<text class="mass-text" x="' + (A[0] + (r + 6) * Math.cos(a / 2) + 2).toFixed(1) + '" y="' + (A[1] + 14).toFixed(1) + '">' + neig + '°</text>';
-      // Markierungen der Fragen mit „Ja“
-      var orte = {
-        ziegel: { p: pt(0.6, 29), t: pt(0.6, 52), anker: 'middle', text: 'Ziegel' },
-        rinne: { p: G, t: [G[0] - 15, G[1] + 4], anker: 'end', text: 'Rinne' },
-        decke: { p: pt(0.38, -10), t: pt(0.38, -33), anker: 'middle', text: 'Decke' }
-      }, da = {}, namen = [];
-      e.ja.forEach(function (q) { if (q.ort && !da[q.ort]) { da[q.ort] = 1; namen.push(orte[q.ort].text); } });
-      Object.keys(da).forEach(function (q) {
-        var o = orte[q];
-        g += '<circle class="marke" cx="' + o.p[0].toFixed(1) + '" cy="' + o.p[1].toFixed(1) + '" r="12"/>';
-        g += '<text class="marke-text" text-anchor="' + o.anker + '" x="' + o.t[0].toFixed(1) + '" y="' + (o.t[1] + 4).toFixed(1) + '">' + o.text + '</text>';
-      });
-      return '<svg class="hw-st-dz_schichten-skizze" viewBox="0 0 340 210" role="img" aria-label="Schnitt durch die Traufe mit Dachneigung ' + neig + ' Grad' +
-        (namen.length ? '. Markiert: ' + namen.join(', ') : ', nichts markiert') + '.">' + g + '</svg>';
-    }
-    function zettel(a, e) {
-      var erg = ERGEBNIS[e.stufe];
-      var zeilen = FRAGEN.map(function (f) { return '<div><dt>' + HW.esc(f.kurz) + '</dt><dd>' + (a[f.id] ? 'Ja' : 'Nein') + '</dd></div>'; }).join('');
-      var vorn =
-        '<div><p class="hw-zettel-marke">Dein Ergebnis</p><h3>' + HW.esc(erg.wort) + '</h3></div>' +
-        '<p class="hw-st-dz_schichten-ergtext">' + HW.esc(erg.text) + '</p>' +
-        '<div class="hw-zettel-zeichnung">' + skizze(e) + '</div>' +
-        '<dl class="hw-zeilen">' + zeilen + '</dl>' +
-        '<p class="hw-hinweis">25 Jahre und zwei Jahre sind Faustregeln. Fragen und Grenzen legt dein Betrieb fest.</p>';
-      var hinten =
-        '<dl class="hw-zeilen"><div><dt>Von</dt><dd>Jana Beispiel, 48485 Neuenkirchen</dd></div>' +
-        '<div><dt>Anliegen</dt><dd>' + HW.esc(erg.anliegen) + '</dd></div>' +
-        '<div><dt>Dach-Check</dt><dd>' + e.ja.length + ' von 6 Fragen mit Ja</dd></div>' +
-        '<div><dt>Auffällig</dt><dd>' + (e.ja.length ? HW.esc(e.ja.map(function (f) { return f.kurz; }).join(', ')) : 'nichts') + '</dd></div>' +
-        '<div><dt>Wie eilig</dt><dd>' + HW.esc(erg.eile) + '</dd></div>' +
-        '<div><dt>Rückruf</dt><dd>werktags ab 17 Uhr</dd></div></dl>';
-      return { vorn: vorn, hinten: hinten };
-    }
-
-    /* Das gemeinsame Haus der Seite: neue Dachneigung, neues Modell */
-    if (HW.haus && HW.haus.beiAenderung) HW.haus.beiAenderung(function (h, geaendert) {
-      if (!geaendert.neigung && !geaendert.ueberstand) return;
-      buehne.tu(function (b) { if (tween) tween.stopp(); b.laden(mod()); marken(b); });   // neue Größe: Abstand passt sich an
     });
 
     teil1();

@@ -1,13 +1,10 @@
-/* handwerk-dz_gaube.js: Teil „Gaube“ des Dach-Planers (Unterseite Dachdecker und Zimmerer). Helfer C 09.12., D3 10.12.2026.
-   Seit D3 ein eigener Reiter (Station 'dz_gaube' im Dach-Planer), kein Planer im Dachfenster-Planer mehr. Leon 10.12.: „Man klickt auf
-   Fenster-Planer, klickt auf Dachgaube, und auf einmal springt die Kamera … weg.“ Beim Öffnen fährt die Kamera ruhig zur Gaube
-   (handwerk-dz_weg.js, Blickrichtung heim unten). Stellt weiter HW.dzGaube(wurzel) bereit.
-   Fünf Fragen untereinander, sofort startklar (HW.fuehrung auf dem Gauben-Block, P2 10.12.): Form (Schlepp-, Satteldach-, Flachdachgaube), Breite (Zollstock),
-   Lage auf dem Dach, Fenster, Verkleidung. Jede Frage hat genau einen Vorschlag mit positiver Begründung.
-   3D (neu 09.12., N1): Haus aus handwerk-dz_haus.js (Schauraum-Niveau, mit Dachfenstern hinten), Gaube mit Wangen, Front, Fenstern mit Flügeln,
-   eigener Deckung, Stirnbrett, Rinne und Anschlussblechen,
-   drehbar und zoombar über HW.buehne. Jede Änderung baut das Modell neu.
-   Zettel: Ansicht der Gaube mit Maßen, Angaben, Beispielpreise aufgeschlüsselt, Hinweis zu Baugenehmigung und Statik; Rückseite = Anfrage.
+/* handwerk-dz_gaube.js: Station „Gauben-Planer“ (Unterseite Dachdecker und Zimmerer). Helfer C 09.12., D3 10.12., D5 10.12.2026 spät.
+   Seit D5 wieder eine eigene Station mit eigenem Haus (HW.dzHaus.hausNeu, 9,00 × 11,00 m), keine gemeinsame Haus-Leiste, keine Reiter.
+   Leon 10.12. spät: „hier kann der Kunde einfach schieben“ (R15) · „Text muss zur gewählten Option passen“ (R8) · „Kamera ruhig, keine Sprünge“.
+   Fragen untereinander (HW.fuehrung): Form (Schlepp-, Satteldach-, Flachdachgaube), Breite (Schieber), Lage, Fenster, Verkleidung, Dachneigung (Schieber).
+   Jede Option trägt ihren eigenen Satz. Beim Schieben wird die Gaube neu gebaut (höchstens alle 90 ms), die Kamera bleibt stehen.
+   3D (N1, 09.12.): Haus aus handwerk-dz_haus.js, Gaube mit Wangen, Front, Fenstern mit Flügeln, eigener Deckung, Stirnbrett, Rinne und Anschlussblechen.
+   Zettel: Ansicht der Gaube mit Maßen, die Angaben in der Reihenfolge der Fragen, Beispielpreise aufgeschlüsselt, Hinweis zu Baugenehmigung und Statik.
    Faustwerte ohne Quelle (eigene Annahmen): Gaubenfront 0,90 m hinter der Außenwand, Brüstung 45 cm über dem Dach, Dach der Schleppgaube 15°,
    Flachdach 3°, Satteldachgaube mit der Neigung des Hausdachs. Preise: frei gewählte Beispielwerte, netto (PREIS unten). */
 (function () {
@@ -17,25 +14,25 @@
 
   var ZB = HW.riss.bild;
   var FORMEN = [
-    { wert: 'schlepp', text: 'Schleppgaube', info: 'Ein Dach mit wenig Neigung, viel Stehhöhe.', bild: ZB.gaube('schlepp') },
-    { wert: 'sattel', text: 'Satteldachgaube', info: 'Kleines Spitzdach, wirkt wie ein Haus im Dach.', bild: ZB.gaube('sattel') },
-    { wert: 'flach', text: 'Flachdachgaube', info: 'Gerade Linie, modern und geräumig.', bild: ZB.gaube('flach') }
+    { wert: 'schlepp', text: 'Schleppgaube', info: 'Ein Dach mit wenig Neigung, viel Stehhöhe.', grund: 'Bringt mit wenig Aufwand die meiste Stehhöhe und viel Licht unters Dach.', bild: ZB.gaube('schlepp') },
+    { wert: 'sattel', text: 'Satteldachgaube', info: 'Kleines Spitzdach, wirkt wie ein Haus im Dach.', grund: 'Passt sich dem Hausdach an und wirkt klassisch.', bild: ZB.gaube('sattel') },
+    { wert: 'flach', text: 'Flachdachgaube', info: 'Gerade Linie, modern und geräumig.', grund: 'Viel Raum innen und eine klare, moderne Linie.', bild: ZB.gaube('flach') }
   ];
   var LAGEN = [
-    { wert: 'links', text: 'Links', bild: ZB.gaubeLage('links') },
-    { wert: 'mitte', text: 'Mitte', bild: ZB.gaubeLage('mitte') },
-    { wert: 'rechts', text: 'Rechts', bild: ZB.gaubeLage('rechts') }
+    { wert: 'links', text: 'Links', info: 'Näher am linken Giebel.', grund: 'Licht genau dort, wo der Raum es braucht.', bild: ZB.gaubeLage('links') },
+    { wert: 'mitte', text: 'Mitte', info: 'Genau in der Mitte der Dachfläche.', grund: 'Mittig wirkt das Haus von der Straße aus ruhig und ausgewogen.', bild: ZB.gaubeLage('mitte') },
+    { wert: 'rechts', text: 'Rechts', info: 'Näher am rechten Giebel.', grund: 'Licht genau dort, wo der Raum es braucht.', bild: ZB.gaubeLage('rechts') }
   ];
   var FENSTER = [
-    { wert: 'eins', text: 'Ein großes Fenster', info: 'Kippflügel, viel Glas am Stück.', bild: ZB.gaubeFenster('eins') },
-    { wert: 'zwei', text: 'Zwei Flügel', info: 'Beide drehen nach innen auf.', bild: ZB.gaubeFenster('zwei') },
-    { wert: 'band', text: 'Fensterband über die ganze Breite', info: 'Licht von Wange zu Wange.', bild: ZB.gaubeFenster('band') }
+    { wert: 'eins', text: 'Ein großes Fenster', info: 'Kippflügel, viel Glas am Stück.', grund: 'Freier Blick ohne Pfosten in der Mitte.', bild: ZB.gaubeFenster('eins') },
+    { wert: 'zwei', text: 'Zwei Flügel', info: 'Beide drehen nach innen auf.', grund: 'Viel Licht, und jeder Flügel lässt sich leicht öffnen und putzen.', bild: ZB.gaubeFenster('zwei') },
+    { wert: 'band', text: 'Fensterband über die ganze Breite', info: 'Licht von Wange zu Wange.', grund: 'Das meiste Licht, der Raum wirkt größer.', bild: ZB.gaubeFenster('band') }
   ];
   var VERKLEIDUNG = [
-    { wert: 'schiefer', text: 'Schiefer', stoff: 'schiefer', farbe: '#3d4247', bild: ZB.verkleidung('schiefer') },
-    { wert: 'zink', text: 'Zink', stoff: 'zink', farbe: '#8f979b', bild: ZB.verkleidung('zink') },
-    { wert: 'holz', text: 'Lärchenholz', stoff: 'holz', farbe: '#a98159', bild: ZB.verkleidung('holz') },
-    { wert: 'putz', text: 'Putz wie das Haus', stoff: 'putz', farbe: null, bild: ZB.verkleidung('putz') }
+    { wert: 'schiefer', text: 'Schiefer', info: 'Dunkle Schuppen aus Naturstein.', grund: 'Hält Jahrzehnte ohne Anstrich und passt zu fast jedem Ziegel.', stoff: 'schiefer', farbe: '#3d4247', bild: ZB.verkleidung('schiefer') },
+    { wert: 'zink', text: 'Zink', info: 'Blech mit stehenden Falzen.', grund: 'Schlank, dicht und fast ohne Pflege.', stoff: 'zink', farbe: '#8f979b', bild: ZB.verkleidung('zink') },
+    { wert: 'holz', text: 'Lärchenholz', info: 'Waagerechte Bretter aus Lärche.', grund: 'Warm und natürlich, wird mit der Zeit silbergrau.', stoff: 'holz', farbe: '#a98159', bild: ZB.verkleidung('holz') },
+    { wert: 'putz', text: 'Putz wie das Haus', info: 'Gleicher Putz wie die Hauswand.', grund: 'Die Gaube fügt sich unauffällig ins Haus ein.', stoff: 'putz', farbe: null, bild: ZB.verkleidung('putz') }
   ];
   /* Beispielpreise, netto, frei gewählt und rund. Aus keinem Angebot und keiner Preisliste. Dein Betrieb hinterlegt die eigenen. */
   var PREIS = {
@@ -190,8 +187,10 @@
 
   HW.dzGaube = function (wurzel, o) {
     o = o || {};
-    var haus = HW.haus, zahl = HW.zahl(wurzel.querySelector('[data-hw-zahl]'));
+    var haus = HW.dzHaus.hausNeu({ breite: 9, laenge: 11, neigung: 38, ueberstand: 0.3 });   // eigenes Haus dieser Station
+    var zahl = HW.zahl(wurzel.querySelector('[data-hw-zahl]'));
     var SCHAU = { form: 'schlepp', breite: 2.5, lage: 'mitte', fenster: 'zwei', verkleidung: 'schiefer' };
+    var jetzt = null, jetztUhr = 0, ladeUhr = 0, ladeZuletzt = 0;
     var g = {}, offen = {}, k; for (k in SCHAU) g[k] = SCHAU[k];
     var TEILE = { form: ['Gaubendach'], fenster: ['Fenster'], verkleidung: ['Verkleidung'] };
     var m = modell(haus, g);
@@ -201,8 +200,19 @@
     var buehne = HW.buehne(wurzel.querySelector('[data-hw-buehne]'), { label: 'Haus mit Dachgaube als 3D-Modell', grundriss: false, ansicht: 'iso' }, function (b) {
       HW.dzHaus.laden(b, m, { kamera: { richtung: [-0.55, -1, 0.5] } }); farben(b);
     });
-    function neu() { m = modell(haus, g); buehne.tu(function (b) { HW.dzHaus.laden(b, m); farben(b); }); }
-    function zahlFrage() { var p = preis(g, m); zahl.zeige(p.von, 'bis ' + HW.zahlText(p.bis, 0) + ' € Richtpreis, netto', 0); }   // große Zahl: immer der Richtpreis (P2, 10.12.)
+    /* Neu bauen, ohne dass sich die Kamera bewegt (Leon R15). Beim Schieben höchstens alle 90 ms, beim Loslassen sofort. */
+    function neu(sofort) {
+      clearTimeout(ladeUhr);
+      var warte = 90 - (Date.now() - ladeZuletzt);
+      function los() { ladeUhr = 0; ladeZuletzt = Date.now(); m = modell(haus, g); buehne.tu(function (b) { var bl = b.blick(); HW.dzHaus.laden(b, m, { fahrt: false }); if (bl) b.blick(bl); farben(b); }); zahlFrage(); }
+      if (sofort !== false || warte <= 0) los(); else ladeUhr = setTimeout(los, warte);
+    }
+    /* Große Zahl: der Richtpreis; beim Schieben kurz das geschobene Maß */
+    function zahlFrage() {
+      if (jetzt === 'breite') return zahl.zeige(g.breite, 'm Breite', 2);
+      if (jetzt === 'neigung') return zahl.zeige(haus.neigung, '° Dachneigung', 0);
+      var p = preis(g, m); zahl.zeige(p.von, 'bis ' + HW.zahlText(p.bis, 0) + ' € Richtpreis, netto', 0);
+    }
     function maxBreite() { return Math.max(2, Math.min(4.5, Math.floor((haus.laenge - 2.4) * 10) / 10)); }
 
     var ctl = HW.fuehrung(wurzel, {
@@ -211,21 +221,28 @@
         { id: 'form', art: 'wahl', kurz: 'Form', frage: 'Welche Gaube soll es werden?', optionen: FORMEN, vorschlag: 'schlepp',
           begruendung: 'Bringt mit wenig Aufwand die meiste Stehhöhe und viel Licht unters Dach.' },
         { id: 'breite', art: 'mass', kurz: 'Breite', frage: 'Wie breit soll die Gaube werden?',
-          zoll: { name: 'Breite', min: 1.5, max: maxBreite(), schritt: 0.05, wert: 2.5, einheit: 'm', nachkomma: 2, knopf: 0.1 },
+          zoll: { name: 'Breite', min: 1.5, max: maxBreite(), schritt: 0.05, wert: 2.5, einheit: 'm', nachkomma: 2 },
           vorschlag: 'Platz für ein breites Doppelfenster, und das Dach behält seine ruhige Fläche.' },
         { id: 'lage', art: 'wahl', kurz: 'Lage', frage: 'Wo soll sie auf dem Dach sitzen?', optionen: LAGEN, vorschlag: 'mitte',
           begruendung: 'Mittig wirkt das Haus von der Straße aus ruhig und ausgewogen.' },
         { id: 'fenster', art: 'wahl', kurz: 'Fenster', frage: 'Welche Fenster soll die Gaube bekommen?', optionen: FENSTER, vorschlag: 'zwei',
           begruendung: 'Viel Licht, und jeder Flügel lässt sich leicht öffnen und putzen.' },
         { id: 'verkleidung', art: 'wahl', kurz: 'Verkleidung', frage: 'Womit soll die Gaube verkleidet werden?', optionen: VERKLEIDUNG, vorschlag: 'schiefer',
-          begruendung: 'Hält Jahrzehnte ohne Anstrich und passt zu fast jedem Ziegel.' }
+          begruendung: 'Hält Jahrzehnte ohne Anstrich und passt zu fast jedem Ziegel.' },
+        { id: 'neigung', art: 'mass', kurz: 'Dachneigung', frage: 'Wie steil ist dein Dach?',
+          zoll: { name: 'Dachneigung', min: 30, max: 50, schritt: 1, wert: 38, einheit: '°', nachkomma: 0, teilung: 1 } }
       ],
-      beiStart: function (a) { for (var x in a) g[x] = a[x]; neu(); zahlFrage(); },
-      beiFrage: function (id) { zahlFrage(id); },
+      beiStart: function (a) { for (var x in a) if (x !== 'neigung') g[x] = a[x]; haus.setze({ neigung: a.neigung }); jetzt = null; neu(); },
       beiAntwort: function (id, wert, a, info) {
-        var anders = g[id] !== wert; g[id] = wert;
-        if (anders || info.fest) neu();
-        zahlFrage(id);
+        var anders;
+        if (id === 'neigung') { anders = haus.neigung !== wert; haus.setze({ neigung: wert }); }
+        else { anders = g[id] !== wert; g[id] = wert; }
+        if (id === 'breite' || id === 'neigung') {
+          jetzt = id; clearTimeout(jetztUhr);
+          if (info.fest) jetztUhr = setTimeout(function () { jetzt = null; zahlFrage(); }, 1600);
+        }
+        if (anders || info.fest) neu(info.fest);
+        zahlFrage();
         if (info.fest) HW.ereignis('Gaube: ' + id, String(wert), o.station || wurzel);
       },
       zettel: function () {
@@ -234,7 +251,6 @@
       }
     });
     zahlFrage();
-    haus.beiAenderung(function () { neu(); });
 
     function titel() { return finde(FORMEN, g.form).text + ', ' + HW.meter(g.breite) + ' breit'; }
     function zeichnung() {
@@ -258,10 +274,10 @@
         '<div class="hw-zettel-zeichnung">' + zeichnung() + '</div>' +
         '<dl class="hw-zeilen"><div><dt>Form</dt><dd>' + HW.esc(finde(FORMEN, g.form).text) + '</dd></div>' +
         '<div><dt>Breite</dt><dd>' + HW.meter(g.breite) + '</dd></div>' +
-        '<div><dt>Lage</dt><dd>' + HW.esc(finde(LAGEN, g.lage).text) + ' auf der Dachfläche</dd></div>' +
+        '<div><dt>Lage</dt><dd>' + HW.esc(finde(LAGEN, g.lage).text) + '</dd></div>' +
         '<div><dt>Fenster</dt><dd>' + HW.esc(finde(FENSTER, g.fenster).text) + ', ' + HW.zahlText(m.masse.glas, 1) + NB + 'm² Glas</dd></div>' +
         '<div><dt>Verkleidung</dt><dd>' + HW.esc(finde(VERKLEIDUNG, g.verkleidung).text) + '</dd></div>' +
-        '<div><dt>Haus</dt><dd>' + HW.esc(haus.text()) + '</dd></div></dl>' +
+        '<div><dt>Dachneigung</dt><dd>' + HW.zahlText(haus.neigung, 0) + '°</dd></div></dl>' +
         '<dl class="hw-zeilen hw-st-dz_gaube-posten">' + p.zeilen.map(function (z) {
           return '<div><dt><b>' + HW.esc(z[0]) + '</b><span>' + HW.esc(z[1]) + '</span></dt><dd>' + HW.euro(Math.round(z[2] / 10) * 10) + '</dd></div>';
         }).join('') + '</dl>' +
@@ -270,12 +286,14 @@
     }
     function hinten(p) {
       return '<dl class="hw-zeilen"><div><dt>Von</dt><dd>Lea Beispiel, 48429 Rheine</dd></div>' +
-        '<div><dt>Wunsch</dt><dd>' + HW.esc(titel()) + ', ' + HW.esc(finde(LAGEN, g.lage).text.toLowerCase()) + '</dd></div>' +
+        '<div><dt>Form</dt><dd>' + HW.esc(finde(FORMEN, g.form).text) + '</dd></div>' +
+        '<div><dt>Breite</dt><dd>' + HW.meter(g.breite) + '</dd></div>' +
+        '<div><dt>Lage</dt><dd>' + HW.esc(finde(LAGEN, g.lage).text) + '</dd></div>' +
         '<div><dt>Fenster</dt><dd>' + HW.esc(finde(FENSTER, g.fenster).text) + '</dd></div>' +
         '<div><dt>Verkleidung</dt><dd>' + HW.esc(finde(VERKLEIDUNG, g.verkleidung).text) + '</dd></div>' +
-        '<div><dt>Haus</dt><dd>' + HW.esc(haus.text()) + '</dd></div>' +
+        '<div><dt>Dachneigung</dt><dd>' + HW.zahlText(haus.neigung, 0) + '°</dd></div>' +
         '<div><dt>Richtpreis</dt><dd>' + HW.euroSpanne(p.von, p.bis) + '</dd></div>' +
-        '<div><dt>Rückruf</dt><dd>werktags ab 16 Uhr</dd></div></dl>' +
+        '</dl>' +
         '<ul class="hw-anhaenge"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5 10a1.8 1.8 0 0 0 2.5 2.5l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.6 4.6 0 0 0 6.5 6.5L14 10"/></svg>gaube-ansicht.pdf</li>' +
         '<li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5 10a1.8 1.8 0 0 0 2.5 2.5l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.6 4.6 0 0 0 6.5 6.5L14 10"/></svg>foto-dach.jpg</li></ul>';
     }
@@ -286,10 +304,9 @@
   };
   HW.dzGaube.modell = modell;
 
-  /* Reiter „Gaube“ im Dach-Planer */
+  /* Station „Gauben-Planer“ */
   if (typeof HW.station === 'function') HW.station('dz_gaube', function (el) {
     var g = HW.dzGaube(el, { station: el });
     g.start();
-    if (HW.dzTeil) HW.dzTeil('dz_gaube', { buehne: g.buehne, heim: { richtung: [-0.42, -1, 0.42] } });
   });
 })();

@@ -58,6 +58,9 @@
     var nk = o.nachkomma != null ? o.nachkomma : dezimalen(schritt), einheit = o.einheit || '', name = o.name || 'Wert';
     var teil = +o.teilung || SCHRITTE.filter(function (s) { return s >= schritt - 1e-9 && (max - min) / s <= 60; })[0] || (max - min) / 20;
     var knopf = +o.knopf || teil;
+    // P5, 10.12. spät (Leon R5, Regel 2): Längen und Flächen = Name, große Zahl, Schieber (wie Schophuis). Minus/Plus nur noch,
+    // wenn eine Station sie ausdrücklich will (o.schritte: true, oder o.knopf gesetzt, z. B. „Aufschneiden 1 von 7“). Stückzahlen: HW.zaehler.
+    var schritte = o.schritte != null ? !!o.schritte : o.knopf != null;
     var wert = NaN, id = neueId('zoll'), fertigWartet = null, rafId = 0;
 
     function runde(w) {
@@ -77,16 +80,17 @@
     }
 
     el.classList.add('hw-zoll');
+    el.classList.toggle('hw-zoll-ohne-schritte', !schritte);
     el.innerHTML =
       '<div class="hw-zoll-kopf"><label class="hw-zoll-name" for="' + id + '-feld">' + esc(o.label || name) + '</label>' +
       '<span class="hw-zoll-feld"><input class="hw-zahlenfeld" id="' + id + '-feld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="' + id + '-bereich">' +
       (einheit ? '<span class="hw-zoll-einheit" aria-hidden="true">' + esc(einheit) + '</span>' : '') + '</span></div>' +
-      '<button type="button" class="hw-zoll-schritt" data-hw-zoll="minus" aria-label="' + esc(name) + ' kleiner, minus ' + esc(text(knopf)) + '"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12"/></svg></button>' +
+      '<button type="button" class="hw-zoll-schritt" data-hw-zoll="minus" aria-label="' + esc(name) + ' kleiner, minus ' + esc(text(knopf)) + '"' + (schritte ? '' : ' hidden') + '><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12"/></svg></button>' +
       '<input class="hw-zoll-range" type="range" min="' + min + '" max="' + max + '" step="' + schritt + '" aria-label="' + esc(name) + '" aria-describedby="' + id + '-bereich">' +
       '<div class="hw-zoll-band" aria-hidden="true"><div class="hw-zoll-gelb"><svg class="hw-zoll-teilung" focusable="false">' + striche + zahlen + '</svg></div>' +
       (o.marke != null && isFinite(+o.marke) ? '<span class="hw-zoll-marke" title="Meine Empfehlung" style="--hw-m:' + Math.min(1, Math.max(0, (+o.marke - min) / (max - min))).toFixed(5) + '"></span>' : '') +
       '<div class="hw-zoll-griff"></div></div>' +
-      '<button type="button" class="hw-zoll-schritt" data-hw-zoll="plus" aria-label="' + esc(name) + ' größer, plus ' + esc(text(knopf)) + '"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M9 3v12"/></svg></button>' +
+      '<button type="button" class="hw-zoll-schritt" data-hw-zoll="plus" aria-label="' + esc(name) + ' größer, plus ' + esc(text(knopf)) + '"' + (schritte ? '' : ' hidden') + '><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M9 3v12"/></svg></button>' +
       '<span class="hw-nurvorlesen" id="' + id + '-bereich">Von ' + esc(text(min)) + ' bis ' + esc(text(max)) + '.</span>';
     var feld = el.querySelector('.hw-zahlenfeld'), range = el.querySelector('.hw-zoll-range'), band = el.querySelector('.hw-zoll-band'),
       griff = el.querySelector('.hw-zoll-griff'), minus = el.querySelector('[data-hw-zoll="minus"]'), plus = el.querySelector('[data-hw-zoll="plus"]');
@@ -185,6 +189,92 @@
         setTimeout(function () { el.removeAttribute('data-hw-ruck'); }, 1000);
       }
     };
+  }
+
+  /* ================================================================== Zähler (P5, 10.12. spät, Leon R5/R6): Stückzahlen exakt mit Minus und Plus, Tippen erlaubt
+     HW.zaehler(el, { name, label, min, max, wert, einheit, einheitEins }, beiAenderung) -> { setze(wert, still), wert(), el }
+       name: Name links (wie beim Zollstock), große Zahl in der Mitte zwischen Minus und Plus, einheit dahinter („Stück“, einheitEins für 1).
+       beiAenderung(wert, { fertig: true, quelle }) bei jedem Klick und nach dem Tippen. */
+  function stueckZaehler(el, o, beiAenderung) {
+    o = o || {};
+    var min = o.min != null ? +o.min : 0, max = o.max != null ? +o.max : 99, name = o.name || 'Anzahl', id = neueId('zaehl'), wert = NaN;
+    function einheit(w) { return w === 1 && o.einheitEins ? o.einheitEins : (o.einheit || ''); }
+    el.classList.add('hw-zaehler');
+    el.innerHTML = '<label class="hw-zoll-name hw-zaehler-name" for="' + id + '">' + esc(o.label || name) + '</label>' +
+      '<span class="hw-zaehler-feld">' +
+      '<button type="button" class="hw-zaehler-knopf" data-hw-zaehler="minus"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12"/></svg><span class="hw-nurvorlesen">' + esc(name) + ' eins weniger</span></button>' +
+      '<input class="hw-zaehler-zahl" id="' + id + '" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">' +
+      '<span class="hw-zaehler-einheit" aria-hidden="true"></span>' +
+      '<button type="button" class="hw-zaehler-knopf" data-hw-zaehler="plus"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M9 3v12"/></svg><span class="hw-nurvorlesen">' + esc(name) + ' eins mehr</span></button>' +
+      '</span>';
+    var feld = el.querySelector('input'), ein = el.querySelector('.hw-zaehler-einheit'), minus = el.querySelector('[data-hw-zaehler="minus"]'), plus = el.querySelector('[data-hw-zaehler="plus"]');
+    function setze(w, still, quelle) {
+      w = Math.round(+w); if (!isFinite(w)) { feld.value = isFinite(wert) ? String(wert) : ''; return wert; }
+      w = Math.min(max, Math.max(min, w));
+      var anders = w !== wert; wert = w;
+      if (document.activeElement !== feld || quelle !== 'feld') feld.value = String(w);
+      ein.textContent = einheit(w);
+      feld.setAttribute('aria-valuetext', w + ' ' + einheit(w));
+      minus.disabled = w <= min; plus.disabled = w >= max;
+      if (!still && anders && beiAenderung) beiAenderung(w, { fertig: true, quelle: quelle || 'code' });
+      return w;
+    }
+    minus.addEventListener('click', function () { setze(wert - 1, false, 'knopf'); });
+    plus.addEventListener('click', function () { setze(wert + 1, false, 'knopf'); });
+    feld.addEventListener('input', function () { var x = liesZahl(feld.value); if (isFinite(x) && x >= min) setze(x, false, 'feld'); });
+    feld.addEventListener('change', function () { setze(liesZahl(feld.value), false, 'feld'); feld.value = String(wert); });
+    feld.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowUp') { e.preventDefault(); setze(wert + 1, false, 'tasten'); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); setze(wert - 1, false, 'tasten'); }
+      else if (e.key === 'Enter') { e.preventDefault(); setze(liesZahl(feld.value), false, 'feld'); feld.value = String(wert); }
+    });
+    feld.addEventListener('blur', function () { feld.value = String(wert); });
+    setze(o.wert != null ? o.wert : min, true);
+    return { el: el, wert: function () { return wert; }, setze: function (w, still) { return setze(w, still !== false, 'code'); } };
+  }
+
+  /* ================================================================== Offene Antwort (P5, 10.12. spät, Leon R2, Regel 3): typische Werte als Knöpfe,
+     „Ich möchte beraten werden“ und ein Freitextfeld.
+     HW.typisch(el, { name, optionen: ['30 × 60 cm', …] oder [{ wert, text }], beraten: true, frei: true, platzhalter, wert, kopf }, beiAenderung)
+       -> { setze(wert, still), wert(), el }
+       Wert ist IMMER ein Text: der Text des getippten Knopfs, HW.BERATEN („Ich möchte beraten werden“) oder das Eingetippte ('' = nichts).
+       beiAenderung(wert, { fertig }) fertig = false während des Tippens. */
+  var BERATEN = 'Ich möchte beraten werden';
+  function typisch(el, o, beiAenderung) {
+    o = o || {};
+    var liste = (o.optionen || []).map(function (x) { return typeof x === 'object' ? x : { wert: x, text: x }; });
+    var mitBeraten = o.beraten !== false, mitFrei = o.frei !== false, id = neueId('typ'), wert = '';
+    el.classList.add('hw-typ');
+    el.innerHTML = '<div class="hw-typ-knoepfe" role="group"' + (o.kopf ? ' aria-labelledby="' + esc(o.kopf) + '"' : ' aria-label="' + esc(o.name || 'Antwort') + '"') + '>' +
+      liste.map(function (x, i) { return '<button type="button" class="hw-typ-knopf" data-hw-typ="' + i + '" aria-pressed="false">' + esc(x.text) + '</button>'; }).join('') +
+      (mitBeraten ? '<button type="button" class="hw-typ-knopf hw-typ-beraten" data-hw-typ="beraten" aria-pressed="false">' + esc(BERATEN) + '</button>' : '') + '</div>' +
+      (mitFrei ? '<label class="hw-typ-frei"><span class="hw-nurvorlesen">' + esc(o.name ? o.name + ' in eigenen Worten' : 'In eigenen Worten') + '</span>' +
+        '<input type="text" id="' + id + '" autocomplete="off" placeholder="' + esc(o.platzhalter || 'Oder in eigenen Worten …') + '"></label>' : '');
+    var feld = el.querySelector('.hw-typ-frei input');
+    function textVon(k) { return k === 'beraten' ? BERATEN : (liste[+k] ? liste[+k].text : ''); }
+    function zeige() {
+      Array.prototype.forEach.call(el.querySelectorAll('[data-hw-typ]'), function (b) { b.setAttribute('aria-pressed', String(textVon(b.getAttribute('data-hw-typ')) === wert && wert !== '')); });
+      var istKnopf = wert === BERATEN || liste.some(function (x) { return x.text === wert; });
+      if (feld && document.activeElement !== feld) feld.value = istKnopf ? '' : wert;
+      el.classList.toggle('hw-typ-eigen', !!wert && !istKnopf);
+    }
+    function setze(w, still, fertig) {
+      w = w == null ? '' : String(w);
+      var anders = w !== wert; wert = w; zeige();
+      if (!still && anders && beiAenderung) beiAenderung(wert, { fertig: fertig !== false });
+      return wert;
+    }
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-hw-typ]'); if (!b || !el.contains(b)) return;
+      if (feld) feld.value = '';
+      setze(textVon(b.getAttribute('data-hw-typ')), false, true);
+    });
+    if (feld) {
+      feld.addEventListener('input', function () { setze(feld.value.trim(), false, false); });
+      feld.addEventListener('change', function () { var t = feld.value.trim(); wert = null; setze(t, false, true); });
+    }
+    setze(o.wert, true);
+    return { el: el, wert: function () { return wert; }, setze: function (w, still) { return setze(w, still !== false, true); } };
   }
 
   /* ================================================================== Große Zahl
@@ -838,35 +928,43 @@
     };
   })(riss);
 
-  /* ================================================================== Führung: der Planer ist sofort startklar und kompakt (Leon 10.12., P3 10.12. abends)
-     HW.fuehrung(stationEl, plan) füllt das .hw-pult der Station. Jede Frage ist EINE Zeile mit Frage und gewählter Antwort
-     („Dach · Trapezblech“), optional in Gruppen. Antippen klappt genau diese Frage direkt darunter auf (Optionen mit Zeichnungen,
-     „Meine Empfehlung“ markiert, Maße mit Zollstock); die vorher offene schließt sich. Jede Antwort ist mit meiner Empfehlung
-     vorausgefüllt. Unter den Zeilen das Ergebnis kurz (der Preis aus dem Blatt) mit dem Knopf „So kommt die Anfrage bei dir an“:
-     der öffnet das helle Blatt als Überlagerung (Rückseite: die Anfrage mit Demo-Satz; „Ergebnis im Detail“ wendet auf die Vorderseite).
-     Jede Änderung ruft beiAntwort und zeichnet Zeile, Ergebnis und Blatt neu (beim Ziehen höchstens alle 140 ms).
+  /* ================================================================== Führung (P5, 10.12. spät; Leon R3, R7, R11, R13, Regeln 1 bis 6 aus brief-runde3.md)
+     HW.fuehrung(stationEl, plan) füllt das .hw-pult der Station.
+     START: ganz eingeklappt. Jede Frage ist EINE Zeile „Name · Antwort“ (vorausgefüllt mit meiner Empfehlung), darunter Ergebnis kurz
+     mit dem Knopf „So kommt die Anfrage bei dir an“. Modell und große Zahl zeigen schon das fertige Ergebnis.
+     ERSTES ANFASSEN (Tipp auf eine Zeile, Klick in die Fragen): ALLE Fragen klappen auf und stehen untereinander (Schieber, Plus/Minus,
+     Kacheln, typische Werte). Die angetippte Frage bleibt dabei unter dem Finger (Scrollstand wird gehalten), die Seite scrollt NIE von selbst.
+     „Planer zuklappen“ unter dem Ergebnis klappt wieder ein (das Ergebnis bleibt an seinem Platz).
+     DIE ANFRAGE: der Knopf „So kommt die Anfrage bei dir an“ klappt das helle Blatt direkt darunter auf (kein eigenes Fenster):
+     Rückseite = die Anfrage mit Demo-Satz, „Ergebnis im Detail“ wendet aufs Ergebnis, „Anfrage zuklappen“ oder Esc schließen.
      plan = {
-       satz: 'eigener Satz über der Liste' (Vorgabe seit 10.12. abends: keiner),
+       satz: 'eigener Satz über der Liste' (Vorgabe: keiner),
        fragen: [
-         { id, art: 'mass', frage, zoll: {…} oder [ {key, …}, {key, …} ], vorschlag: 'Satz' (Begründung zum Startwert) oder hinweis: 'Satz' },
-         { id, art: 'wahl', frage, optionen: [ { wert, text, info, grund, bild } ], vorschlag: wert, begruendung: 'Satz' },
-         { id, art: 'mehr', frage, optionen: […], vorschlag: [werte], start: [werte] }   Antwort: Array
-         { id, art: 'janein', frage, vorschlag: true|false|null, begruendung },
-         { id, art: 'frei', frage, start, baue: function (feldEl, wert, setze, alle) {} }   setze(wert, fest) (fest Vorgabe true)
-         jede Frage dazu freiwillig: gruppe: 'Größe' (Zwischentitel, gleiche Gruppen hintereinander), sichtbar: function (alle) -> bool,
-           info: 'Satz' (oben in der aufgeklappten Frage), kurz: 'Dach' (Name in der Zeile; Vorgabe: Name des Zollstocks, sonst frage),
-           anzeige: function (wert, alle) -> 'Text' (Antwort in der Zeile; Vorgabe: Name der Option, Maß mit Einheit, Ja/Nein; bei frei nötig)
+         { id, art: 'mass',    frage, zoll: {…} oder [ {key, …}, {key, …} ], vorschlag: 'Satz' (Begründung zum Startwert) oder hinweis: 'Satz' }
+                               Längen und Flächen: Name, große Zahl, Schieber (Minus/Plus nur mit zoll.schritte: true)
+         { id, art: 'zahl',    frage, zahl: { name, min, max, wert, einheit: 'Stück', einheitEins } }   Stückzahl exakt mit Minus/Plus (+ Tippen)
+         { id, art: 'typisch', frage, optionen: ['…', …], beraten: true, frei: true, platzhalter, start: '' }
+                               offene Antwort: typische Werte als Knöpfe, „Ich möchte beraten werden“, Freitext. Antwort: Text ('' = noch offen)
+         { id, art: 'wahl',    frage, optionen: [ { wert, text, info, grund, bild } ], vorschlag: wert, begruendung: 'Satz' }
+                               mit Zeichnungen als Kacheln: unter den Kacheln steht der Text der GEWÄHLTEN Option (grund/begruendung, wenn sie
+                               meine Empfehlung ist, sonst ihr info) und wechselt mit (Regel 4). Ohne Zeichnung: Zeilen mit info und grund.
+         { id, art: 'mehr',    frage, optionen: […], vorschlag: [werte], start: [werte] }   Antwort: Array
+         { id, art: 'janein',  frage, vorschlag: true|false|null, begruendung },
+         { id, art: 'frei',    frage, start, baue: function (feldEl, wert, setze, alle) {} }   setze(wert, fest) (fest Vorgabe true)
+         jede Frage dazu freiwillig: gruppe: 'Größe' (Zwischentitel), sichtbar: function (alle) -> bool, info: 'Satz' (nur wenn wirklich nötig),
+           kurz: 'Dach' (Name in der Zeile), anzeige: function (wert, alle) -> 'Text' (Antwort in der Zeile; bei frei nötig)
        ],
        kurz(alle) -> HTML                Ergebnis kurz unter den Zeilen (Vorgabe: .hw-preis aus zettel().vorn, ohne Preis dessen h3)
-       beiStart(alle)                    nach dem ersten Aufbau und nach „Alles auf meine Empfehlung“ (alle Antworten = Startwerte)
-       beiFrage(id, alle)                der Besucher arbeitet in dieser Frage (Aufklappen, Fokus, Tippen, Ziehen): Modell darf sie hervorheben
-       beiAntwort(id, wert, alle, {fest}) jede Änderung; fest = false nur während des Ziehens
-       zettel(alle) -> { vorn, hinten, eingang }   wird nach JEDER Änderung neu gerufen: bitte ohne Nebenwirkungen und schnell
+       beiStart(alle)                    nach dem ersten Aufbau und nach „Alles zurück auf meine Empfehlung“
+       beiFrage(id, alle)                der Besucher arbeitet in dieser Frage: Modell darf sie hervorheben
+       beiAntwort(id, wert, alle, {fest}) jede Änderung; fest = false nur während des Ziehens oder Tippens
+       beiGanz(an, alle)                 der Planer ist auf- (an = true) oder wieder zugeklappt
+       zettel(alle) -> { vorn, hinten, eingang }   nach JEDER Änderung neu gerufen: ohne Nebenwirkungen und schnell
        beiZettel(seite, alle)            nach jedem Neuzeichnen des Blatts und nach jedem Wenden
      }
-     Rückgabe: { antworten(), frage(i oder id), zettel(), wende(seite), neu(), schritt(), zoll(key, id), setzeAntwort(id, wert),
-                 frageNeu(id), alleNeu(), aktiv(), erneuern(), oeffne(id|null), offen(), blattZu() }
-     Ausführlich: neubau/notiz-p2-planer.md und neubau/notiz-p3-rahmen.md */
+     Rückgabe: { antworten(), frage(i oder id), zettel(), wende(seite), neu(), schritt(), zoll(key, id), setzeAntwort(id, wert, still),
+                 setzeAntworten(o), frageNeu(id), alleNeu(), aktiv(), erneuern(), oeffne(id|null), offen(), blattZu(), ganz(an?) }
+     Ausführlich: neubau/notiz-p5-rahmen.md (gilt ab 10.12. spät), ältere Teile in notiz-p2-planer.md und notiz-p3-rahmen.md */
   var JA_NEIN = [{ wert: true, text: 'Ja' }, { wert: false, text: 'Nein' }];
   var EINGANG = { bausatz: 'Samstag, 7:40 Uhr', fenster: 'Mittwoch, 22:05 Uhr', verlegen: 'Freitag, 19:30 Uhr', foto: 'Pfingstmontag, 10:12 Uhr',
     dz_dachstuhl: 'Dienstag, 20:48 Uhr', dz_dachrechner: 'Samstag, 16:25 Uhr', dz_dachfenster: 'Donnerstag, 23:10 Uhr', dz_schichten: 'Ostermontag, 9:55 Uhr',
@@ -877,11 +975,22 @@
   var KREUZ = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>';
   function cssWert(s) { return String(s).replace(/["\\]/g, '\\$&'); }
   function gleich(a, b) { try { return JSON.stringify(a) === JSON.stringify(b); } catch (e) { return a === b; } }
+  /* Scrollstand halten: el bleibt nach der Änderung dort, wo es vorher auf dem Bildschirm stand (kein Springen, nie weich) */
+  function halte(el, aendern) {
+    var vor = el && el.getBoundingClientRect().top, alt = html.style.overflowAnchor;
+    html.style.overflowAnchor = 'none';   // das „scroll anchoring“ des Browsers würde sonst mitkorrigieren (doppelt)
+    try {
+      aendern();
+      if (!el || !el.isConnected) return;
+      var nach = el.getBoundingClientRect().top;
+      if (Math.abs(nach - vor) > 0.5) window.scrollTo({ top: window.scrollY + nach - vor, behavior: 'instant' });
+    } finally { html.style.overflowAnchor = alt; }
+  }
   function fuehrung(st, plan) {
     var pult = st.querySelector('.hw-pult');
     if (!pult) throw new Error('HW.fuehrung: .hw-pult fehlt');
-    var fragen = plan.fragen || [], antworten = {}, start = {}, steuer = {}, aktivId = null, offenId = null, bauen = false, seite = 'vorn', gebaut = false,
-      zT = 0, zZuletzt = 0, liste, zettelEl, blattEl, ergebnisEl, kurzEl, vorherFokus = null;
+    var fragen = plan.fragen || [], antworten = {}, start = {}, steuer = {}, aktivId = null, ganz = false, bauen = false, seite = 'vorn', gebaut = false,
+      zT = 0, zZuletzt = 0, liste, zettelEl, blattEl, ergebnisEl, kurzEl, zuKnopf, blattId = neueId('blatt');
     var stEl = st.closest('[data-hw-station]') || st, stName = stEl.getAttribute('data-hw-station') || st.id || 'planer';
     function F(id) { for (var i = 0; i < fragen.length; i++) if (fragen[i].id === id) return fragen[i]; return null; }
     function startwert(f) {
@@ -889,6 +998,8 @@
         if (Array.isArray(f.zoll)) { var o = {}; f.zoll.forEach(function (z) { o[z.key] = z.wert; }); return o; }
         return f.zoll.wert;
       }
+      if (f.art === 'zahl') return f.start != null ? f.start : (f.zahl && f.zahl.wert != null ? f.zahl.wert : 1);
+      if (f.art === 'typisch') return f.start != null ? String(f.start) : (f.vorschlag != null ? String(f.vorschlag) : '');
       if (f.art === 'wahl') return f.vorschlag != null ? f.vorschlag : (f.start != null ? f.start : (f.optionen && f.optionen[0] ? f.optionen[0].wert : null));
       if (f.art === 'mehr') return (f.start || f.vorschlag || []).slice();
       if (f.art === 'janein') return f.vorschlag != null ? f.vorschlag : (f.start != null ? f.start : false);
@@ -904,12 +1015,15 @@
 
     /* ---------- Zeile: Name und gewählte Antwort ---------- */
     function mitBild(f) { return (f.art === 'wahl' || f.art === 'mehr') && (f.optionen || []).some(function (o) { return !!o.bild; }); }
-    function optionText(l, w) { for (var i = 0; i < l.length; i++) if (l[i].wert === w) return l[i].text; return ''; }
+    function optionVon(l, w) { for (var i = 0; i < l.length; i++) if (l[i].wert === w) return l[i]; return null; }
+    function optionText(l, w) { var o = optionVon(l, w); return o ? o.text : ''; }
     function zeilenName(f) {
       if (f.kurz) return f.kurz;
       if (f.art === 'mass' && f.zoll && !Array.isArray(f.zoll) && f.zoll.name) return f.zoll.name;
+      if (f.art === 'zahl' && f.zahl && f.zahl.name) return f.zahl.name;
       return f.frage || '';
     }
+    function einControl(f) { return (f.art === 'mass' && !Array.isArray(f.zoll)) || f.art === 'zahl'; }   // eigener Name am Bedienteil: Zeile im offenen Planer nicht nötig
     function zollText(z, ohneEinheit) {
       return zahlText(z.wert, z.nachkomma != null ? z.nachkomma : dezimalen(z.schritt || 0.01)) + (z.einheit && !ohneEinheit ? (z.einheit === '°' ? '' : NBSP) + z.einheit : '');
     }
@@ -923,6 +1037,8 @@
         }
         return zollText(mische(mische({}, f.zoll), { wert: w }));
       }
+      if (f.art === 'zahl') { var zz = f.zahl || {}; return w + (zz.einheit ? NBSP + (w === 1 && zz.einheitEins ? zz.einheitEins : zz.einheit) : ''); }
+      if (f.art === 'typisch') return w ? String(w) : 'noch offen';
       if (f.art === 'wahl') return optionText(f.optionen || [], w);
       if (f.art === 'janein') return w === true ? 'Ja' : (w === false ? 'Nein' : '');
       if (f.art === 'mehr') { var t2 = (w || []).map(function (x) { return optionText(f.optionen || [], x); }).filter(Boolean); return t2.length ? t2.join(', ') : 'nichts'; }
@@ -939,23 +1055,29 @@
       if (f.art === 'janein') return wahlen({ optionen: JA_NEIN, wert: antworten[f.id], vorschlag: f.vorschlag, begruendung: f.begruendung, kopf: kopfId, name: nm, zwei: true });
       return '';
     }
+    /* Regel 4: unter Kacheln steht der Text der GEWÄHLTEN Option (meine Empfehlung: ihre Begründung, sonst ihr info) */
+    function wahlText(f) {
+      var op = optionVon(f.optionen || [], antworten[f.id]); if (!op) return { text: '', empf: false };
+      var empf = f.vorschlag != null && op.wert === f.vorschlag;
+      return { text: empf ? (op.grund || f.begruendung || op.info || '') : (op.info || ''), empf: empf };
+    }
     function vorHTML(f) {
       if (f.art === 'mass' && f.vorschlag && !Array.isArray(f.zoll))
-        return '<p class="hw-vorschlag"><b>Meine Empfehlung: ' + esc(zollText(f.zoll)) + '.</b> <span>' + esc(f.vorschlag) + '</span> <button type="button" class="hw-knopf-still" data-hw-vorschlag-weg hidden>Zurück zu meiner Empfehlung</button></p>';
+        return '<p class="hw-vorschlag" data-hw-vorschlag-satz><b>Meine Empfehlung: ' + esc(zollText(f.zoll)) + '.</b> <span>' + esc(f.vorschlag) + '</span></p>' +
+          '<p class="hw-vorschlag-zurueck" data-hw-vorschlag-zurueck hidden><button type="button" class="hw-knopf-still" data-hw-vorschlag-weg>Zurück zu meiner Empfehlung: ' + esc(zollText(f.zoll)) + '</button></p>';
       if (f.art === 'mass' && f.vorschlag) return '<p class="hw-vorschlag"><b>Meine Empfehlung.</b> <span>' + esc(f.vorschlag) + '</span></p>';
-      // Kacheln mit Zeichnung: „Meine Empfehlung“ steht an der Kachel, ihre Begründung einmal darunter (in der Kachel wäre sie zu eng)
-      if (mitBild(f) && f.vorschlag != null && !Array.isArray(f.vorschlag)) {
-        var op = (f.optionen || []).filter(function (o) { return o.wert === f.vorschlag; })[0], g = op && (op.grund || f.begruendung);
-        if (g) return '<p class="hw-vorschlag hw-vorschlag-wahl"><span>' + esc(g) + '</span></p>';
+      if (mitBild(f) && f.art === 'wahl') {
+        var t = wahlText(f);
+        return '<p class="hw-vorschlag hw-vorschlag-wahl' + (t.empf ? '' : ' hw-vorschlag-hinweis') + '" data-hw-wahl-text aria-live="polite"' + (t.text ? '' : ' hidden') + '><span>' + esc(t.text) + '</span></p>';
       }
       if (f.hinweis) return '<p class="hw-vorschlag hw-vorschlag-hinweis"><span>' + esc(f.hinweis) + '</span></p>';
       return '';
     }
     function frageHTML(f) {
-      var kopfId = neueId('frage'), offen = f.id === offenId;
-      return '<section class="hw-frage' + (offen ? ' hw-frage-offen' : '') + (f.id === aktivId ? ' hw-frage-aktiv' : '') + '" data-hw-frage-id="' + esc(f.id) + '" data-hw-art="' + esc(f.art || 'frei') + '"' +
-        (mitBild(f) ? ' data-hw-kacheln' : '') + ' aria-labelledby="' + kopfId + '"' + (sichtbarIst(f) ? '' : ' hidden') + '>' +
-        '<h3 class="hw-frage-kopf"><button type="button" class="hw-frage-zeile" id="' + kopfId + '" data-hw-frage-auf aria-expanded="' + offen + '" aria-controls="' + kopfId + '-auf">' +
+      var kopfId = neueId('frage');
+      return '<section class="hw-frage' + (ganz ? ' hw-frage-offen' : '') + (f.id === aktivId ? ' hw-frage-aktiv' : '') + '" data-hw-frage-id="' + esc(f.id) + '" data-hw-art="' + esc(f.art || 'frei') + '"' +
+        (mitBild(f) ? ' data-hw-kacheln' : '') + (einControl(f) ? ' data-hw-ein' : '') + ' aria-labelledby="' + kopfId + '"' + (sichtbarIst(f) ? '' : ' hidden') + '>' +
+        '<h3 class="hw-frage-kopf"><button type="button" class="hw-frage-zeile" id="' + kopfId + '" data-hw-frage-auf aria-expanded="' + ganz + '" aria-controls="' + kopfId + '-auf"' + (ganz ? ' tabindex="-1"' : '') + '>' +
         '<span class="hw-frage-nr" aria-hidden="true"></span><span class="hw-frage-name">' + esc(zeilenName(f)) + '</span>' +
         '<span class="hw-frage-wert" data-hw-frage-wert>' + esc(wertText(f)) + '</span>' + PFEIL_AUF + '</button></h3>' +
         '<div class="hw-frage-auf" id="' + kopfId + '-auf">' +
@@ -965,7 +1087,7 @@
     }
     function frageBinden(f) {
       var s = sec(f.id); if (!s) return;
-      var ort = s.querySelector('.hw-frage-feld'); steuer[f.id] = {};
+      var ort = s.querySelector('.hw-frage-feld'), kopfId = s.querySelector('[data-hw-frage-auf]').id; steuer[f.id] = {};
       if (f.art === 'mass') {
         var mehrere = Array.isArray(f.zoll), l = mehrere ? f.zoll : [f.zoll];
         l.forEach(function (z) {
@@ -978,15 +1100,31 @@
             antworte(f, neu, info.fertig);
           });
         });
+      } else if (f.art === 'zahl') {
+        var dz = document.createElement('div'); ort.appendChild(dz);
+        steuer[f.id].wert = stueckZaehler(dz, mische(mische({ name: zeilenName(f) }, f.zahl || {}), { wert: antworten[f.id] }), function (w) { antworte(f, w, true); });
+      } else if (f.art === 'typisch') {
+        var dt = document.createElement('div'); ort.appendChild(dt);
+        steuer[f.id].wert = typisch(dt, { name: zeilenName(f), optionen: f.optionen || [], beraten: f.beraten, frei: f.frei, platzhalter: f.platzhalter, wert: antworten[f.id], kopf: kopfId },
+          function (w, info) { antworte(f, w, info.fertig); });
       } else if (f.art === 'frei' && typeof f.baue === 'function') {
         try { f.baue(ort, antworten[f.id], function (w, fest) { antworte(f, w, fest !== false); }, alle()); } catch (e) { if (window.console) console.warn('HW.fuehrung: Fehler in baue()', e); }
       }
       vorschlagZeigen(f);
     }
     function vorschlagZeigen(f) {
-      var s = sec(f.id), p = s && s.querySelector('[data-hw-vorschlag-weg]');
-      if (!p || f.art !== 'mass' || Array.isArray(f.zoll)) return;
-      p.hidden = Math.abs(antworten[f.id] - f.zoll.wert) < 1e-9;
+      var s = sec(f.id); if (!s) return;
+      if (f.art === 'mass' && !Array.isArray(f.zoll)) {
+        var satz = s.querySelector('[data-hw-vorschlag-satz]'), zur = s.querySelector('[data-hw-vorschlag-zurueck]');
+        if (!satz || !zur) return;
+        var gleichW = Math.abs(antworten[f.id] - f.zoll.wert) < 1e-9;
+        satz.hidden = !gleichW; zur.hidden = gleichW;
+      } else if (f.art === 'wahl' && mitBild(f)) {
+        var p = s.querySelector('[data-hw-wahl-text]'); if (!p) return;
+        var t = wahlText(f);
+        p.hidden = !t.text; p.classList.toggle('hw-vorschlag-hinweis', !t.empf);
+        var sp = p.querySelector('span'); if (sp && sp.textContent !== t.text) sp.textContent = t.text;
+      }
     }
     function baueListe() {
       var s = '', gruppe = null;
@@ -999,11 +1137,10 @@
       bauen = true; try { fragen.forEach(frageBinden); } finally { bauen = false; }
       ordnen();
     }
-    /* sichtbare Fragen nummerieren, leere Gruppen ausblenden; eine offene Frage, die verschwindet, schließt */
+    /* sichtbare Fragen nummerieren, leere Gruppen ausblenden */
     function ordnen() {
       if (!liste) return;
       fragen.forEach(function (f) { var s = sec(f.id); if (s) s.hidden = !sichtbarIst(f); });
-      var o = sec(offenId); if (o && o.hidden) oeffne(null, { still: true });
       var n = 0, kopf = null, inGruppe = 0;
       Array.prototype.forEach.call(liste.children, function (c) {
         if (c.classList.contains('hw-gruppe')) { if (kopf) kopf.hidden = !inGruppe; kopf = c; inGruppe = 0; return; }
@@ -1018,32 +1155,33 @@
       aktivId = id;
       if (liste) Array.prototype.forEach.call(liste.querySelectorAll('.hw-frage'), function (s) { s.classList.toggle('hw-frage-aktiv', s.getAttribute('data-hw-frage-id') === id); });
       if (id) st.setAttribute('data-hw-frage', id); else st.removeAttribute('data-hw-frage');
+      if (ganz && id) st.setAttribute('data-hw-offen', id);
       ruf('beiFrage', id, alle());
     }
-    /* Aufklappen: genau eine Frage ist offen. Die angetippte Zeile bleibt an ihrem Platz, auch wenn darüber eine Frage zugeht;
-       die offene Frage wird ganz ins Bild geholt (am Handy unter der klebenden Bühne). o.auf: nur öffnen (nicht umschalten), o.still: nicht scrollen */
-    function oeffne(id, o) {
-      o = o || {};
-      if (!liste) return;
-      var neuId = id == null ? null : (o.auf || id !== offenId ? id : null);
-      if (neuId === offenId) return;
-      var anker = sec(id != null ? id : offenId), vor = anker ? anker.getBoundingClientRect().top : 0;
-      offenId = neuId;
-      Array.prototype.forEach.call(liste.querySelectorAll('.hw-frage'), function (s) {
-        var an = s.getAttribute('data-hw-frage-id') === neuId;
-        s.classList.toggle('hw-frage-offen', an);
-        var k = s.querySelector('[data-hw-frage-auf]'); if (k) k.setAttribute('aria-expanded', String(an));
+    /* Auf- und zuklappen: immer der ganze Planer. anker bleibt an seinem Platz auf dem Bildschirm. */
+    function setzeGanz(an, anker) {
+      sicher();
+      an = !!an;
+      if (an === ganz) return;
+      halte(anker, function () {
+        ganz = an;
+        if (an) liste.setAttribute('data-hw-ganz', ''); else liste.removeAttribute('data-hw-ganz');
+        pult.classList.toggle('hw-pult-ganz', an);
+        Array.prototype.forEach.call(liste.querySelectorAll('.hw-frage'), function (s) {
+          s.classList.toggle('hw-frage-offen', an);
+          var k = s.querySelector('[data-hw-frage-auf]');
+          if (k) { k.setAttribute('aria-expanded', String(an)); if (an) k.setAttribute('tabindex', '-1'); else k.removeAttribute('tabindex'); }
+        });
+        if (an) { st.setAttribute('data-hw-ganz', ''); st.setAttribute('data-hw-offen', aktivId || ''); }
+        else { st.removeAttribute('data-hw-ganz'); st.removeAttribute('data-hw-offen'); }
+        if (zuKnopf) zuKnopf.hidden = !an;
       });
-      if (neuId) st.setAttribute('data-hw-offen', neuId); else st.removeAttribute('data-hw-offen');
-      if (o.still || !anker) return;
-      var nach = anker.getBoundingClientRect().top;
-      if (Math.abs(nach - vor) > 1) window.scrollTo({ top: window.scrollY + nach - vor, behavior: 'instant' });
-      if (!neuId) return;
-      var r = anker.getBoundingClientRect(), oben = obenFrei() + 8, unten = window.innerHeight - 12, d = 0;
-      if (r.top < oben) d = r.top - oben;
-      else if (r.bottom > unten) d = Math.min(r.bottom - unten, r.top - oben);
-      if (Math.abs(d) > 2) window.scrollTo({ top: window.scrollY + d, behavior: ruhig() ? 'auto' : 'smooth' });
+      ruf('beiGanz', an, alle());
+      if (an && HW.ereignis) HW.ereignis('Planer: aufgeklappt', stName, st);
     }
+    /* rückwärts verträglich: oeffne(id) klappt den ganzen Planer auf (id bleibt an ihrem Platz), oeffne(null) klappt zu */
+    function knopfAnker() { return ergebnisEl.querySelector('[data-hw-wende]') || ergebnisEl; }   // beim Zuklappen bleibt der Knopf zur Anfrage stehen
+    function oeffne(id) { if (id == null) { setzeGanz(false, knopfAnker()); return; } setzeGanz(true, sec(id)); }
     function antworte(f, wert, fest) {
       antworten[f.id] = kopie(wert);
       if (bauen) return;   // setze() aus baue() während des Aufbaus: nur merken, nichts auslösen
@@ -1053,7 +1191,7 @@
       zettelBald(fest);
     }
 
-    /* ---------- Ergebnis kurz und das Blatt (Überlagerung: hinten die Anfrage, vorn das Ergebnis im Detail) ---------- */
+    /* ---------- Ergebnis kurz und das Blatt (klappt unter dem Ergebnis auf: hinten die Anfrage, vorn das Ergebnis im Detail) ---------- */
     function offeneDetails(box) { return Array.prototype.map.call(box.querySelectorAll('details'), function (d) { return d.open; }); }
     function kurzHTML() {
       if (typeof plan.kurz === 'function') return ruf('kurz', alle()) || '';
@@ -1088,7 +1226,7 @@
       zT = setTimeout(zettelZeigen, Math.max(0, 140 - (Date.now() - zZuletzt)));
     }
 
-    /* ---------- Sichtbar machen (am Handy klebt das Modell oben: so weit scrollen, dass nichts darunter verschwindet) ---------- */
+    /* ---------- Sichtbar machen (nur auf ausdrücklichen Wunsch einer Station: frage(), zettel()) ---------- */
     function obenFrei() {
       if (!handy()) return 0;
       var b = st.querySelector('.hw-buehne') || stEl.querySelector('.hw-buehne');
@@ -1099,46 +1237,53 @@
       if (!el) return;
       var r = el.getBoundingClientRect(), oben = obenFrei() + 12;
       if (!immer && r.top >= oben && r.top < window.innerHeight * 0.7) return;
-      window.scrollTo({ top: window.scrollY + r.top - oben, behavior: ruhig() ? 'auto' : 'smooth' });
+      window.scrollTo({ top: window.scrollY + r.top - oben, behavior: 'auto' });
     }
     function fokus(el) { if (!el) return; if (!el.hasAttribute('tabindex') && !/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) el.setAttribute('tabindex', '-1'); try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+    function wendeKnoepfe(an) { Array.prototype.forEach.call(ergebnisEl.querySelectorAll('[data-hw-wende]'), function (k) { k.setAttribute('aria-expanded', String(an)); }); }
     function blattAuf() {
-      if (blattEl.open) return;
-      vorherFokus = document.activeElement;
+      if (!blattEl.hidden) return;
       zettelZeigen();
-      if (typeof blattEl.showModal === 'function') { try { blattEl.showModal(); } catch (e) { blattEl.setAttribute('open', ''); } }
-      else blattEl.setAttribute('open', '');
-      blattEl.scrollTop = 0;
+      blattEl.hidden = false;   // klappt direkt unter dem Knopf auf: der Knopf bleibt, wo er ist, nichts scrollt
       st.setAttribute('data-hw-blatt-offen', '');
+      wendeKnoepfe(true);
     }
-    function blattZu() {
-      if (!blattEl || !blattEl.open) return;
-      if (typeof blattEl.close === 'function') blattEl.close(); else { blattEl.removeAttribute('open'); nachZu(); }
-    }
-    function nachZu() {
+    function blattZu(von) {
+      if (!blattEl || blattEl.hidden) return;
+      var k = ergebnisEl.querySelector('[data-hw-wende]'), y = von && von.getBoundingClientRect ? von.getBoundingClientRect().top : null;
+      var hatteFokus = !!(document.activeElement && blattEl.contains(document.activeElement));
+      blattEl.hidden = true;
       st.removeAttribute('data-hw-blatt-offen');
-      var k = vorherFokus && pult.contains(vorherFokus) && !blattEl.contains(vorherFokus) ? vorherFokus : ergebnisEl.querySelector('[data-hw-wende]');
-      vorherFokus = null;
-      if (k && k.offsetWidth) fokus(k);
+      wendeKnoepfe(false);
+      // Zugeklappt von weiter unten: das Blatt faltet sich in den Knopf zurück (der Knopf erscheint dort, wo der Finger war)
+      var r = k.getBoundingClientRect(), oben = obenFrei() + 8;
+      if (y != null && (r.top < oben || r.top > window.innerHeight - 60)) window.scrollTo({ top: window.scrollY + r.top - Math.max(oben, Math.min(y, window.innerHeight - 140)), behavior: 'instant' });
+      if (von || hatteFokus) fokus(k);
     }
     function wende(s) {
       sicher();
       seite = s === 'hinten' ? 'hinten' : 'vorn';
       var vorn = zettelEl.querySelector('.hw-zettel-vorn'), hinten = zettelEl.querySelector('.hw-zettel-hinten'), zu = seite === 'hinten' ? hinten : vorn, weg = seite === 'hinten' ? vorn : hinten;
+      var warZu = blattEl.hidden;
       zettelEl.setAttribute('data-hw-seite', seite);   // vor dem Öffnen gesetzt: das Blatt erscheint gleich auf der richtigen Seite, ohne Drehung
       zu.removeAttribute('inert'); weg.setAttribute('inert', '');
       if (seite === 'hinten') blattAuf();
       ruf('beiZettel', seite, alle());
-      if (blattEl.open) { blattEl.scrollTop = 0; fokus(zu.querySelector('h3') || zu); }
+      if (!blattEl.hidden) {
+        fokus(zu.querySelector('h3') || zu);
+        // Wenden mitten im Blatt: der Blattanfang bleibt im Bild (sonst stünde man nach dem Wenden mitten in der anderen Seite)
+        if (!warZu) { var r = blattEl.getBoundingClientRect(), oben = obenFrei() + 8; if (r.top < oben) window.scrollTo({ top: window.scrollY + r.top - oben, behavior: 'instant' }); }
+      }
     }
     function neu() {
       sicher();
-      zurueckSetzen(); aktivId = null; st.removeAttribute('data-hw-frage');
-      baueListe();
-      startMerken();
-      ruf('beiStart', alle());
-      if (blattEl.open && seite !== 'hinten') wende('hinten');
-      zettelZeigen();
+      halte(ergebnisEl, function () {
+        zurueckSetzen(); aktivId = null; st.removeAttribute('data-hw-frage');
+        baueListe();
+        startMerken();
+        ruf('beiStart', alle());
+        zettelZeigen();
+      });
     }
 
     /* ---------- Aufbau ---------- */
@@ -1151,24 +1296,24 @@
       pult.innerHTML = (satz ? '<p class="hw-planer-satz">' + esc(satz) + '</p>' : '') +
         '<div class="hw-fragen"></div>' +
         '<div class="hw-planer-ergebnis" data-hw-ergebnis><div class="hw-planer-kurz" aria-live="polite"></div>' +
-        '<div class="hw-planer-knoepfe"><button type="button" class="hw-knopf-haupt hw-zettel-wende" data-hw-wende aria-haspopup="dialog">So kommt die Anfrage bei dir an</button>' +
-        '<button type="button" class="hw-knopf-still" data-hw-neu hidden>Alles zurück auf meine Empfehlung</button></div></div>' +
-        '<dialog class="hw-blatt" aria-label="Die Anfrage, wie sie bei dir ankommt">' +
-        '<div class="hw-blatt-leiste"><button type="button" class="hw-blatt-zu" data-hw-blatt-zu aria-label="Schließen">' + KREUZ + '</button></div>' +
+        '<div class="hw-planer-knoepfe"><button type="button" class="hw-knopf-haupt hw-zettel-wende" data-hw-wende aria-expanded="false" aria-controls="' + blattId + '">So kommt die Anfrage bei dir an</button>' +
+        '<button type="button" class="hw-knopf-still" data-hw-neu hidden>Alles zurück auf meine Empfehlung</button>' +
+        '<button type="button" class="hw-knopf-still" data-hw-zuklappen hidden>Planer zuklappen</button></div></div>' +
+        '<div class="hw-blatt" id="' + blattId + '" role="region" aria-label="Die Anfrage, wie sie bei dir ankommt" hidden>' +
+        '<div class="hw-blatt-leiste"><button type="button" class="hw-blatt-zu" data-hw-blatt-zu aria-label="Anfrage zuklappen">' + KREUZ + '</button></div>' +
         '<div class="hw-zettel" data-hw-seite="vorn"><div class="hw-zettel-blatt">' +
         '<section class="hw-zettel-seite hw-zettel-vorn" aria-label="Ergebnis im Detail"><div class="hw-zettel-inhalt"></div>' +
         '<div class="hw-zettel-knoepfe"><button type="button" class="hw-knopf-haupt hw-zettel-wende" data-hw-wende>So kommt die Anfrage bei dir an</button>' +
-        '<button type="button" class="hw-knopf-still" data-hw-blatt-zu>Zurück zum Planer</button></div></section>' +
+        '<button type="button" class="hw-knopf-still" data-hw-blatt-zu>Anfrage zuklappen</button></div></section>' +
         '<section class="hw-zettel-seite hw-zettel-hinten" aria-label="Die Anfrage, wie sie bei dir ankommt" inert>' +
         '<p class="hw-demo">' + esc(DEMO) + '</p>' +
         '<div class="hw-anfrage-kopf"><h3 class="hw-anfrage-titel" tabindex="-1">Neue Anfrage über deine Website</h3><p class="hw-anfrage-eingang"></p></div>' +
         '<div class="hw-zettel-inhalt"></div>' +
         '<div class="hw-zettel-knoepfe"><button type="button" class="hw-knopf" data-hw-vorn>Ergebnis im Detail</button>' +
-        '<button type="button" class="hw-knopf-still" data-hw-blatt-zu>Zurück zum Planer</button></div></section></div></div></dialog>';
-      liste = pult.querySelector('.hw-fragen'); zettelEl = pult.querySelector('.hw-zettel'); blattEl = pult.querySelector('dialog.hw-blatt');
-      ergebnisEl = pult.querySelector('.hw-planer-ergebnis'); kurzEl = pult.querySelector('.hw-planer-kurz');
-      blattEl.addEventListener('close', nachZu);
-      blattEl.addEventListener('click', function (e) { if (e.target === blattEl) blattZu(); });   // Tipp neben das Blatt schließt
+        '<button type="button" class="hw-knopf-still" data-hw-blatt-zu>Anfrage zuklappen</button></div></section></div></div></div>';
+      liste = pult.querySelector('.hw-fragen'); zettelEl = pult.querySelector('.hw-zettel'); blattEl = pult.querySelector('.hw-blatt');
+      ergebnisEl = pult.querySelector('.hw-planer-ergebnis'); kurzEl = pult.querySelector('.hw-planer-kurz'); zuKnopf = pult.querySelector('[data-hw-zuklappen]');
+      blattEl.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); blattZu(ergebnisEl.querySelector('[data-hw-wende]')); } });
       zurueckSetzen();
       baueListe(); startMerken();
       st.setAttribute('data-hw-schritt', 'planen'); stEl.setAttribute('data-hw-schritt', 'planen');
@@ -1183,15 +1328,24 @@
     }
 
     pult.addEventListener('click', function (e) {
-      var k = e.target.closest('button'); if (!k || !pult.contains(k)) return;
-      if (k.hasAttribute('data-hw-frage-auf')) { var q = k.closest('.hw-frage'); if (q) oeffne(q.getAttribute('data-hw-frage-id')); }
+      var k = e.target.closest('button');
+      // Erstes Anfassen: ein Tipp irgendwo in die Fragen klappt den ganzen Planer auf (die angetippte Frage bleibt unter dem Finger)
+      if (!ganz && liste && liste.contains(e.target)) {
+        var q0 = e.target.closest('.hw-frage');
+        setzeGanz(true, q0 || liste);
+        if (q0) aktiv(q0.getAttribute('data-hw-frage-id'));
+        return;
+      }
+      if (!k || !pult.contains(k)) return;
+      if (k.hasAttribute('data-hw-frage-auf')) { var q = k.closest('.hw-frage'); if (q) aktiv(q.getAttribute('data-hw-frage-id')); }
       else if (k.hasAttribute('data-hw-wende')) { wende('hinten'); HW.ereignis && HW.ereignis('Planer: Anfrage angesehen', stName, st); }
       else if (k.hasAttribute('data-hw-vorn')) wende('vorn');
-      else if (k.hasAttribute('data-hw-blatt-zu')) blattZu();
+      else if (k.hasAttribute('data-hw-blatt-zu')) blattZu(k);
       else if (k.hasAttribute('data-hw-neu')) neu();
+      else if (k.hasAttribute('data-hw-zuklappen')) { setzeGanz(false, knopfAnker()); fokus(knopfAnker()); }
       else if (k.hasAttribute('data-hw-vorschlag-weg')) {
         var s = k.closest('.hw-frage'), f = s && F(s.getAttribute('data-hw-frage-id'));
-        if (f && steuer[f.id] && steuer[f.id].wert) steuer[f.id].wert.setze(f.zoll.wert, false);
+        if (f && steuer[f.id] && steuer[f.id].wert) { steuer[f.id].wert.setze(f.zoll.wert, false); var r = s.querySelector('.hw-zoll-range'); if (r) fokus(r); }
       }
     });
     pult.addEventListener('change', function (e) {
@@ -1224,6 +1378,8 @@
       if (f.art === 'mass') {
         if (Array.isArray(f.zoll)) f.zoll.forEach(function (z) { if (t[z.key] && w && w[z.key] != null) t[z.key].setze(w[z.key]); });
         else if (t.wert) t.wert.setze(w);
+      } else if (f.art === 'zahl' || f.art === 'typisch') {
+        if (t.wert) t.wert.setze(w);
       } else if (s && (f.art === 'wahl' || f.art === 'janein' || f.art === 'mehr')) {
         var l = f.art === 'janein' ? JA_NEIN : (f.optionen || []);
         Array.prototype.forEach.call(s.querySelectorAll('.hw-wahl input'), function (x) { var op = l[+x.value]; x.checked = !!op && (x.type === 'checkbox' ? istIn(op.wert, w || []) : op.wert === w); });
@@ -1244,8 +1400,7 @@
       frage: function (k) {
         sicher();
         var f = typeof k === 'number' ? fragen.filter(sichtbarIst)[Math.max(0, k)] : F(k); if (!f) return;
-        oeffne(f.id, { auf: true, still: true });
-        var s = sec(f.id); aktiv(f.id); zeige(s, true); fokus(s.querySelector('[data-hw-frage-auf]'));
+        var s = sec(f.id); setzeGanz(true, s); aktiv(f.id); zeige(s, true); fokus(s.querySelector('input, button:not([data-hw-frage-auf])') || s);
       },
       zettel: function () { sicher(); zettelZeigen(); zeige(ergebnisEl, true); fokus(ergebnisEl.querySelector('[data-hw-wende]')); },
       wende: wende, neu: neu,
@@ -1260,8 +1415,9 @@
       alleNeu: function () { sicher(); var a = aktivId; baueListe(); if (a) { aktivId = null; aktiv(a); } },
       aktiv: function () { return aktivId; },
       erneuern: function () { sicher(); zettelZeigen(); },
-      oeffne: function (id) { sicher(); oeffne(id, { auf: true }); if (id) aktiv(id); },
-      offen: function () { return offenId; },
+      oeffne: function (id) { sicher(); oeffne(id); if (id) aktiv(id); },
+      offen: function () { if (!ganz) return null; if (aktivId) return aktivId; var f = fragen.filter(sichtbarIst)[0]; return f ? f.id : null; },
+      ganz: function (an) { if (an != null) setzeGanz(an, knopfAnker()); return ganz; },
       blattZu: function () { blattZu(); }
     };
   }
@@ -1364,7 +1520,7 @@
   haus.text = function () { return zahlText(haus.breite, 2) + ' × ' + zahlText(haus.laenge, 2) + NBSP + 'm, ' + zahlText(haus.neigung, 0) + '°'; };
 
   mische(HW, {
-    zollstock: zollstock, fuehrung: fuehrung, zahl: zahl, buehne: buehne, haus: haus, wahlen: wahlen, wahlBinden: wahlBinden, riss: riss, TEXT_DEMO: DEMO,
+    zollstock: zollstock, zaehler: stueckZaehler, typisch: typisch, BERATEN: BERATEN, fuehrung: fuehrung, zahl: zahl, buehne: buehne, haus: haus, wahlen: wahlen, wahlBinden: wahlBinden, riss: riss, TEXT_DEMO: DEMO,
     zahlText: zahlText, meter: meter, euro: euro, euroSpanne: euroSpanne, liesZahl: liesZahl, esc: esc, massLinie: massLinie,
     TEXT_OHNE3D: OHNE3D, TEXT_TIPP: TIPP
   });

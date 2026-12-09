@@ -431,9 +431,12 @@
       var hinten =
         '<dl class="hw-zeilen"><div><dt>Von</dt><dd>Paul Beispiel, 48432 Rheine</dd></div>' +
         '<div><dt>Wunsch</dt><dd>' + HW.esc(b.name) + ', ' + HW.zahlText(flaeche, 2) + NB + 'm²</dd></div>' +
-        '<div><dt>Belag</dt><dd>' + HW.esc(f.text) + ', ' + HW.esc(musterName(z.muster)) + '</dd></div>' +
+        '<div><dt>Belag</dt><dd>' + HW.esc(b.name) + '</dd></div>' +   // Regel 5 (P5): dieselben Namen und dieselbe Reihenfolge wie im Planer
+        '<div><dt>Fläche</dt><dd>' + HW.zahlText(z.b, 2) + ' × ' + HW.meter(z.l) + ' = ' + HW.zahlText(flaeche, 2) + NB + 'm²</dd></div>' +
+        '<div><dt>Format</dt><dd>' + HW.esc(f.text) + '</dd></div>' +
+        '<div><dt>Muster</dt><dd>' + HW.esc(musterName(z.muster)) + '</dd></div>' +
         '<div><dt>Menge</dt><dd>' + n.bestellen + ' ' + nm + ' (' + n.ganz + ' ganze, ' + n.rand + ' Randstücke, ' + n.reserve + ' Reserve)</dd></div>' +
-        '<div><dt>Beispielpreis</dt><dd>' + HW.euro(p.rund) + ' mit Material</dd></div><div><dt>Rückruf</dt><dd>werktags ab 17 Uhr</dd></div></dl>' +
+        '<div><dt>Beispielpreis</dt><dd>' + HW.euro(p.rund) + ' mit Material</dd></div></dl>' +
         '<ul class="hw-anhaenge"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5 10a1.8 1.8 0 0 0 2.5 2.5l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.6 4.6 0 0 0 6.5 6.5L14 10"/></svg>verlegeplan.pdf</li></ul>';
       return { vorn: vorn, hinten: hinten };
     }

@@ -11,7 +11,8 @@
    Nach dem Laden setzt HW.dzHaus.veredle(b) Oberflächen, Normalen (rund bei Rinne, Rohr, First) und Texturkoordinaten in Metern.
    Planzustand (b.plan), Ein- und Ausblenden und Maße der Bühne funktionieren unverändert.
 
-   HW.dzHaus.masse(h, o)              Grundmaße G aus HW.haus (Meter, Grad) und o.deckung ('ton', 'dachstein', 'schiefer', 'zink')
+   HW.dzHaus.hausNeu({breite, laenge, neigung, ueberstand})  eigenes Haus einer Station (Meter, Grad), mit sparrenlaenge, dachflaeche, setze(), text()
+   HW.dzHaus.masse(h, o)              Grundmaße G aus einem Haus (Meter, Grad) und o.deckung ('ton', 'dachstein', 'schiefer', 'zink')
    HW.dzHaus.huelle(G, o)             Körper des Hauses ohne Deckung (Kontext, Gruppe 'Haus')
    HW.dzHaus.deckung(G, o)            Deckung beider Seiten, First, Ortgang; o.reihen: true = einzelne Reihen mit ids (Dachrechner)
    HW.dzHaus.dachfenster(G, sg, x, y) Dachfenster mit Eindeckrahmen auf der Dachseite sg (−1 vorn, +1 hinten), x längs, y entlang der Fläche
@@ -743,10 +744,26 @@
   }
   function laden(b, modell, o) { registriere(); b.laden(modell, o); return veredle(b); }
 
+  /* Ein eigenes Haus je Station (D5, 10.12. spät: kein gemeinsames Haus mehr über allen Planern). Meter und Grad, wie früher HW.haus:
+     Sparrenlänge s = (breite / 2 + ueberstand) / cos(neigung), Dachfläche = 2 · s · (laenge + 2 · ueberstand). */
+  function hausNeu(o) {
+    var h = { breite: 9, laenge: 11, neigung: 38, ueberstand: 0.3 };
+    function rechne() {
+      var a = h.neigung * RAD;
+      h.sparrenlaenge = (h.breite / 2 + h.ueberstand) / Math.cos(a);
+      h.dachflaeche = 2 * h.sparrenlaenge * (h.laenge + 2 * h.ueberstand);
+      h.firsthoehe = h.breite / 2 * Math.tan(a);
+    }
+    h.setze = function (x) { ['breite', 'laenge', 'neigung', 'ueberstand'].forEach(function (k) { if (x && x[k] != null && isFinite(+x[k])) h[k] = +x[k]; }); rechne(); return h; };
+    h.text = function () { return HW.zahlText(h.breite, 2) + ' × ' + HW.zahlText(h.laenge, 2) + ' m, ' + HW.zahlText(h.neigung, 0) + '°'; };
+    h.beiAenderung = function () { return function () { }; };   // für alte Aufrufer: dieses Haus ändert nur seine eigene Station
+    return h.setze(o || {});
+  }
+
   HW.dzHaus = {
     masse: masse, huelle: huelle, deckung: deckung, dachrechner: dachrechner,
     dachfenster: function (G, sg, x, y, bw, bh) { var S = new Sammlung({ gruppe: 'Haus', waehlbar: false }); dachfenster(S, G, sg, x, y, bw, bh); return S.liste(); },
     fenster: fenster, wand: wand, Netz: Netz, Sammlung: Sammlung, R: R, P: P, WELT: WELT, ankerVon: ankerVon,
-    registriere: registriere, veredle: veredle, laden: laden, texturen: texturen, DECK: DECK, STOFFE: STOFFE, handy: HANDY
+    registriere: registriere, veredle: veredle, laden: laden, hausNeu: hausNeu, texturen: texturen, DECK: DECK, STOFFE: STOFFE, handy: HANDY
   };
 })();

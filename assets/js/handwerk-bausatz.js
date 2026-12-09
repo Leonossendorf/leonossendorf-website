@@ -3,7 +3,7 @@
    eigene runde Beispielsätze (PREIS unten, nicht HWHolz.BEISPIEL_SAETZE und nichts von Schophuis). Seite 1 fragt zusätzlich das Dach.
    P2, 10.12. (Leon 13/14): sofort startklar, alle Fragen untereinander, meine Empfehlung vorausgewählt; Modell, Preis (große Zahl) und
    das helle Blatt des Rahmens folgen jeder Änderung. Kein eigenes Anfrage-Blatt mehr (das Blatt des Rahmens zeigt Ergebnis und Anfrage).
-   Seite 1: Carport. Seite 2 (data-hw-bausatz-seite="dz"): vorweg „Was soll es werden?“ mit Terrassendach, Gartenhaus, Dachgaube.
+   Seite 1: Carport. Seite 2 (data-hw-bausatz-seite="dz"): vorweg „Was soll es werden?“ mit Terrassendach und Gartenhaus (P5, 10.12. spät: Dachgaube hat dort einen eigenen Planer).
    Die bearbeitete Frage zeigt ihre Maßlinie im Modell. Beim Ziehen wächst das Modell;
    kommt ein Holz dazu (z. B. ein Sparren), leuchtet es kurz als Risslinie auf und wird Holz.
    „Zerlegen“ (Schaustand und Ergebnis) hebt die Baugruppen geordnet in Ebenen und schreibt die Nummern der Stückliste daran.
@@ -49,7 +49,7 @@
       dach: 'Glas (Beispiel)'
     },
     gartenhaus: {
-      name: 'Gartenhaus', datei: 'gartenhaus', text: 'Gartenhaus', info: 'Holzständer, Satteldach, eine Tür.', bild: BILD.gartenhaus,
+      name: 'Gartenhaus', datei: 'gartenhaus', text: 'Gartenhaus', info: 'Holzständer, Satteldach, eine Tür. Platz für Fahrräder, Rasenmäher und Werkzeug.', bild: BILD.gartenhaus,
       kamera: 'iso',
       fragen: {
         b: { frage: 'Wie breit soll es werden?', zoll: { name: 'Breite', min: 2, max: 5, schritt: 0.05, wert: 3, einheit: 'm', nachkomma: 2 },
@@ -81,14 +81,17 @@
       dach: ''
     }
   };
-  var DZ_ARTEN = ['terrassendach', 'gartenhaus', 'dachgaube'];
+  // P5, 10.12. spät (Leon R13): die Dachgaube hat auf der Dachseite ihren eigenen Planer, darum hier nur Terrassendach und Gartenhaus.
+  // Die Bauart „dachgaube“ bleibt oben in ART stehen (Modell und Preis), wird aber nicht mehr angeboten.
+  var DZ_ARTEN = ['terrassendach', 'gartenhaus'];
   /* Dach des Carports (nur Seite 1). „Meine Empfehlung“: Trapezblech, positiv begründet, fest an der Option (Rahmen). */
+  // Leon R8 / Regel 4: jeder Text gehört zu SEINER Option; der Rahmen zeigt unter den Kacheln den Text der gewählten (grund bei meiner Empfehlung, sonst info)
   var DACH = [
-    { wert: 'trapez', text: 'Trapezblech', info: 'Gekantete Stahlbleche, leicht und robust.', bild: Z.trapez() },
-    { wert: 'blech', text: 'Stehfalzblech', info: 'Glatte Bahnen mit hochgefalzten Rändern, sehr edel.', bild: Z.stehfalz() },
-    { wert: 'bahn', text: 'Dachbahn mit Begrünung', info: 'Kunststoffbahn, darauf wächst ein Gründach.', bild: Z.gruendach() }
+    { wert: 'trapez', text: 'Trapezblech', info: 'Gekantete Stahlbleche, leicht und robust.', grund: 'Hält Jahrzehnte, ist in einem Tag montiert und das günstigste Dach, das ganz dicht bleibt.', bild: Z.trapez() },
+    { wert: 'blech', text: 'Stehfalzblech', info: 'Glatte Bahnen mit hochgefalzten Rändern. Sieht edel aus und hält sehr lange, kostet aber etwa doppelt so viel wie Trapezblech.', bild: Z.stehfalz() },
+    { wert: 'bahn', text: 'Dachbahn mit Begrünung', info: 'Eine dichte Bahn, darauf wachsen Pflanzen. Hält Regenwasser zurück und bleibt im Sommer kühl.', bild: Z.gruendach() }
   ];
-  var DACH_GRUND = 'Hält Jahrzehnte, ist in einem Tag montiert und das günstigste Dach, das ganz dicht bleibt.';
+  var DACH_GRUND = DACH[0].grund;
   function dachName(w) { for (var i = 0; i < DACH.length; i++) if (DACH[i].wert === w) return DACH[i].text; return ''; }
 
   /* ---------- Beispielpreis „alles aus einer Hand“ (frei gewählte runde Beispielsätze, netto) ----------
@@ -406,7 +409,8 @@
       m.zeilen.forEach(function (r) { if (WORT[r.name] && namen.indexOf(r.name) < 0) namen.push(r.name); });
       var woerter = namen.length ? '<details class="hw-alle"><summary>Was die Teile sind</summary><dl class="hw-zeilen">' +
         namen.map(function (n) { return '<div><dt>' + HW.esc(n) + '</dt><dd>' + HW.esc(WORT[n]) + '</dd></div>'; }).join('') + '</dl></details>' : '';
-      var masz = ['b', 't', 'h'].map(function (key) { return '<div><dt>' + HW.esc(A().fragen[key].zeile) + '</dt><dd>' + wert(key) + '</dd></div>'; }).join('');
+      // Regel 5 (P5, 10.12. spät): auf dem Blatt dieselben Namen wie im Planer, in derselben Reihenfolge
+      var masz = ['b', 't', 'h'].map(function (key) { return '<div><dt>' + HW.esc(A().fragen[key].zoll.name) + '</dt><dd>' + wert(key) + '</dd></div>'; }).join('');
       var hinweise = (m.hinweise || []).map(function (h) { return '<p class="hw-hinweis">' + HW.esc(h) + '</p>'; }).join('');   // steht hinter „Mehr dazu“
       var vorn =
         '<div><p class="hw-zettel-marke">Dein Ergebnis</p><h3>' + HW.esc(tt) + '</h3></div>' +
@@ -421,10 +425,10 @@
         '<p class="hw-hinweis">Beispielpreise mit frei gewählten Sätzen. Dein Betrieb hinterlegt die eigenen. Holzstärken sind Beispiele, die Statik rechnet der Betrieb.</p></details>';
       var clip = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5 10a1.8 1.8 0 0 0 2.5 2.5l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.6 4.6 0 0 0 6.5 6.5L14 10"/></svg>';
       var hinten =
-        '<dl class="hw-zeilen"><div><dt>Von</dt><dd>' + (dz ? 'Petra Beispiel, 49479 Ibbenbüren' : 'Ben Beispiel, 48477 Hörstel') + '</dd></div><div><dt>Wunsch</dt><dd>' + HW.esc(tt) + '</dd></div>' + masz +
+        '<dl class="hw-zeilen"><div><dt>Von</dt><dd>' + (dz ? 'Petra Beispiel, 49479 Ibbenbüren' : 'Ben Beispiel, 48477 Hörstel') + '</dd></div><div><dt>Wunsch</dt><dd>' + HW.esc(tt) + '</dd></div>' +
+        (dz ? '<div><dt>Bauart</dt><dd>' + HW.esc(A().name) + '</dd></div>' : '') + masz +
         (art === 'carport' ? '<div><dt>Dach</dt><dd>' + HW.esc(dachName(z.dach)) + '</dd></div>' : '') +
-        '<div><dt>Holz</dt><dd>' + k.teile + ' Teile, ' + HW.zahlText(k.lfm, 1) + NB + 'm</dd></div><div><dt>Beispielpreis</dt><dd>' + HW.euro(p.rund) + ', alles aus einer Hand</dd></div>' +
-        '<div><dt>Rückruf</dt><dd>abends ab 18 Uhr</dd></div></dl>' +
+        '<div><dt>Holz</dt><dd>' + k.teile + ' Teile, ' + HW.zahlText(k.lfm, 1) + NB + 'm</dd></div><div><dt>Beispielpreis</dt><dd>' + HW.euro(p.rund) + ', alles aus einer Hand</dd></div></dl>' +
         '<ul class="hw-anhaenge"><li>' + clip + A().datei + '-plan.pdf</li><li>' + clip + 'stueckliste.csv</li></ul>';
       return { vorn: vorn, hinten: hinten };
     }

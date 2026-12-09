@@ -11,8 +11,9 @@
    - Die Knoepfe sitzen unten rechts ueber dem Hinweissatz (oben rechts und oben links gehoeren den Stationen), in schmalen Buehnen (unter 560 px,
      Klasse hw3d-schmal) mit zweizeiligem „Ganze Ansicht“. Lage verschieben: CSS --hw3d-bedien-unten, --hw3d-bedien-rechts.
    - Bedienung: Ziehen dreht. Rechte Maustaste oder Umschalt + Ziehen verschiebt. Doppelklick zoomt auf die Stelle.
-     Das Mausrad zoomt erst, nachdem man die Buehne einmal angeklickt oder gezogen hat (Klasse hw3d-aktiv), auf die Stelle unter dem Zeiger
-     und nur bis zur Grenze: an der Grenze und sobald der Zeiger die Buehne verlaesst, rollt das Rad wieder die Seite.
+     Mausrad (P5, 10.12. spaet, Leon R9, gilt fuer alle Modelle gleich): Zeiger ueber dem Modell = das Modell zoomt (auf die Stelle
+     unter dem Zeiger, an der Grenze passiert nichts); ueberall sonst rollt die Seite. Eine laufende Scroll-Bewegung der Seite
+     (Rad zuletzt vor weniger als 0,3 s an der Seite) rollt weiter, auch wenn das Modell dabei unter den Zeiger gleitet.
      Finger: einer quer dreht, einer hoch oder runter rollt die Seite, zwei zoomen und verschieben.
      Knoepfe „Ganze Ansicht“, „−“, „+“ an jeder Buehne (.hw3d-bedien, abschalten mit bedien: false).
    Einstieg: var b = HW3D.buehne(element, optionen); b.laden(modell); ... b.zerstoere(); */
@@ -22,6 +23,9 @@
   HW3D.version = '2.0';
   var html = document.documentElement, T = null, RAD = Math.PI / 180;
   var grob = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+  // Wann hat das Mausrad zuletzt die Seite gerollt? (alle Buehnen teilen sich das: eine laufende Scroll-Bewegung wird nie zum Zoom)
+  var radSeite = -1e9;
+  window.addEventListener('wheel', function (e) { if (!e.defaultPrevented) radSeite = performance.now(); }, { passive: true });
 
   /* ---------- Vorgaben (die Gestaltung darf diese Werte ueberschreiben, bevor eine Buehne entsteht) ----------
      Gestaltung „Schauraum“ (Bauplan Neubau 09.12.2026): dunkler Raum, matte Stoffe, ein warmer Lichtkegel von links vorn oben,
@@ -555,13 +559,13 @@
     this._hoere(c, 'pointercancel', function (e) { if (e.pointerType === 'touch') finger_weg(e, false); else maus = null; });
     this._hoere(el, 'pointerleave', function (e) { if (e.pointerType !== 'touch') { self._setzeAktiv(false); self._setzeUeber(null); } });
     this._hoere(c, 'blur', function () { self._setzeAktiv(false); });
-    /* Mausrad: zoomt nur in der aktiven Buehne (einmal angeklickt oder gezogen, Zeiger noch darueber), auf die Stelle unter dem Zeiger.
-       An der Grenze (ganz nah, ganze Ansicht) wird nichts festgehalten: Dann rollt die Seite. */
+    /* Mausrad (Leon R9): Zeiger ueber dem Modell = zoomen, sonst rollt die Seite. Kein vorheriges Anklicken noetig. */
     this._hoere(c, 'wheel', function (e) {
-      if (!self._aktiv || self.opt.zoom === false || e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (self.opt.zoom === false || e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (performance.now() - radSeite < 300 || !self._ueberModell(e.clientX, e.clientY)) return;   // gehoert der Seite
+      e.preventDefault();
       var dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
-      if (!self._zoomAuf(Math.exp(begrenze(dy, -240, 240) * 0.0022), e.clientX, e.clientY)) return;
-      e.preventDefault(); self._eingriff();
+      if (self._zoomAuf(Math.exp(begrenze(dy, -240, 240) * 0.0022), e.clientX, e.clientY)) self._eingriff();
     }, { passive: false });
     this._hoere(c, 'dblclick', function (e) {
       if (self.opt.zoom === false) return;
@@ -596,6 +600,16 @@
     return null;
   };
   /* Punkt der Szene unter dem Zeiger: am Modell, sonst auf der Ebene durch das Ziel quer zum Blick */
+  /* Liegt unter dem Zeiger ein sichtbares Teil des Modells (oder seiner Umgebung, z. B. Wand und Boden beim Fenster)? */
+  p._ueberModell = function (cx, cy) {
+    if (!this.teile || !this.teile.length || !this.camera) return false;
+    var r = this.canvas.getBoundingClientRect(), netze = [], i;
+    if (cx < r.left || cx > r.right || cy < r.top || cy > r.bottom) return false;
+    this._maus.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+    this._strahl.setFromCamera(this._maus, this.camera);
+    for (i = 0; i < this.teile.length; i++) { var t = this.teile[i]; if (t.mesh && t.mesh.visible) netze.push(t.mesh); }
+    return this._strahl.intersectObjects(netze, false).length > 0;
+  };
   p._punktUnter = function (cx, cy) {
     var r = this.canvas.getBoundingClientRect(), netze = [], i;
     this._maus.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);

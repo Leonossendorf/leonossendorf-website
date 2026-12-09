@@ -1,21 +1,18 @@
-/* handwerk-dz_dachrechner.js: Teil „Deckung und Preis“ des Dach-Planers (Unterseite Dachdecker und Zimmerer).
-   Seit D3 (10.12.): Die Hausmaße stehen EINMAL oben im Dach-Planer (Haus-Leiste, handwerk-dz_weg.js); hier nur Deckung und Dämmung.
-   Ändert sich das Haus, zeigt die große Zahl kurz die Dachfläche und die Maßlinien, dann wieder den Richtpreis.
-   Quellen, Rechenweg und Gesetz stehen auf dem Blatt nur hinter „Mehr dazu“ (Leon 10.12.: „Sowas … bläht das unnötig auf“).
-   Ablauf (P2, 10.12.): sofort startklar (Haus aus HW.haus, mit Tonziegeln gedeckt und gedämmt, Richtpreis als große Zahl).
-   Untereinander: Deckung (Reihen laufen beim Umschalten von der Traufe zum First neu hoch,
-   Hinweis, ob die Deckung zur Neigung passt, mit Quelle; Zahl: erst Dachfläche, dann Stückzahl bzw. Menge) -> Frage 2 Dämmung ->
-   Zettel mit Zeichnung, Materialliste, Richtpreis als Spanne (eigene runde Beispielpreise je m²) und Wende zur Anfrage.
+/* handwerk-dz_dachrechner.js: Station „Neues Dach: Deckung und Richtpreis“ (Unterseite Dachdecker und Zimmerer).
+   Stationsbau 08.12., P2/D3 10.12., D5 10.12.2026 spät: wieder eine eigene Station mit eigenem Haus (HW.dzHaus.hausNeu), keine gemeinsame Haus-Leiste.
+   Leon 10.12. spät: „Es fehlt der Wow-Effekt: hier kann der Kunde einfach schieben.“ (R15) · „Text muss zur gewählten Option passen.“ (R8)
+   Fragen: Hausmaße (drei Schieber; das Haus wächst beim Schieben mit, die große Zahl zeigt dabei die Dachfläche), Deckung (Reihen laufen beim
+   Umschalten von der Traufe zum First neu hoch, Hinweis, ob die Deckung zur Neigung passt), Dämmung, Rinnen. Jede Option trägt ihren eigenen Satz.
+   Blatt: Zeichnung, Materialliste, Richtpreis als Spanne (eigene runde Beispielpreise je m²), Quellen und Gesetz nur hinter „Mehr dazu“.
    Bei „Weiß ich nicht“ zur Dämmung zwei Zeilen „ohne Dämmung“ und „mit Dämmung“ statt einer sehr weiten Spanne (08.12.).
-   Die Hausmaße oben ändern das gemeinsame Haus (HW.haus) für alle Dach-Stationen.
-   Neu 09.12. (N1): Haus aus handwerk-dz_haus.js auf Schauraum-Niveau (vorher heller Kasten mit flachen Fenstern).
-   Braucht: data-hw-braucht="holz dz_weg dz_haus" (three.js, HW3D, HWHolz für die Sparren, das gemeinsame Haus); rahmen (HW.zollstock, HW.fuehrung, HW.zahl, HW.buehne, HW.haus) lädt der Kern. */
+   Haus aus handwerk-dz_haus.js (N1, 09.12.). Braucht: data-hw-braucht="holz dz_haus"; rahmen (HW.fuehrung, HW.zahl, HW.buehne) lädt der Kern. */
 (function () {
   'use strict';
 
   /* Beispielpreise je m², netto, frei gewählt und rund. Deckung: alte Deckung runter, Lattung bzw. Schalung, Bahn, neue Deckung, Arbeit.
      Dämmung: Zuschlag je m² gedämmter Dachfläche (zwischen den Sparren, über dem beheizten Haus). Keine Werte eines Betriebs. */
-  var PREISE = { ton: [140, 180], dachstein: [115, 150], schiefer: [210, 280], zink: [190, 250], daemmung: [70, 110] };
+  var PREISE = { ton: [140, 180], dachstein: [115, 150], schiefer: [210, 280], zink: [190, 250], daemmung: [70, 110],
+    rinneJeM: [55, 80], fallrohr: [150, 220] };   // Rinne je Meter Traufe (beide Seiten), je Fallrohr (zwei Stück)
   var VERSCHNITT = 0.05;      // 5 % beim einfachen Satteldach (deutschland-rechner.de, Dachziegel-Rechner)
   var LATTABSTAND = 0.34;     // Faustregel ohne Quelle: Traglatten etwa alle 34 cm (hängt vom Ziegel ab)
   var BAHN_UEBERLAPPUNG = 0.1; // Faustregel ohne Quelle: 10 % mehr Bahn wegen Überlappung
@@ -34,23 +31,23 @@
   /* Deckungen. rdn = Regeldachneigung (darüber ohne Zusatzmaßnahme regensicher), min = kleinste zulässige Neigung. */
   var ZB = HW.riss.bild;
   var DECKUNG = [
-    { wert: 'ton', text: 'Tonziegel', stoff: 'tonziegel', muster: 'ziegel', rdn: 22, min: 10, jeM2: 12, einheit: 'Tonziegel', mehr: 'Tonziegeln',
+    { wert: 'ton', text: 'Tonziegel', info: 'Gebrannter Ton, die klassische rote Deckung.', grund: 'Hält 60 Jahre und länger und bleibt farbecht.', stoff: 'tonziegel', muster: 'ziegel', rdn: 22, min: 10, jeM2: 12, einheit: 'Tonziegel', mehr: 'Tonziegeln',
       wer: 'Flachdachziegel aus Ton', quelle: Q.baunetzZiegel, quelleName: 'BauNetz Wissen',
       bild: ZB.deckung('ton') },
-    { wert: 'dachstein', text: 'Dachstein aus Beton', stoff: 'dachstein', muster: 'ziegel', rdn: 22, min: 10, jeM2: 10.5, einheit: 'Dachsteine', mehr: 'Dachsteinen',
+    { wert: 'dachstein', text: 'Dachstein aus Beton', info: 'Schwerer und günstiger als Ton.', grund: 'Robust, sturmsicher und günstiger als Tonziegel.', stoff: 'dachstein', muster: 'ziegel', rdn: 22, min: 10, jeM2: 10.5, einheit: 'Dachsteine', mehr: 'Dachsteinen',
       wer: 'Dachsteine aus Beton mit hoch liegendem Falz', quelle: Q.bmi, quelleName: 'Datenblatt BMI',
       bild: ZB.deckung('dachstein') },
-    { wert: 'schiefer', text: 'Schiefer', stoff: 'schiefer', muster: 'schiefer', rdn: 25, min: 15, einheit: 'm² Schiefer', mehr: 'Schiefer',
+    { wert: 'schiefer', text: 'Schiefer', info: 'Naturstein, jede Platte von Hand gesetzt.', grund: 'Edel und sehr langlebig, wenn das Dach steil genug ist.', stoff: 'schiefer', muster: 'schiefer', rdn: 25, min: 15, einheit: 'm² Schiefer', mehr: 'Schiefer',
       wer: 'Schiefer in altdeutscher Deckung', quelle: Q.schiefer, quelleName: 'BauNetz Wissen',
       bild: ZB.deckung('schiefer') },
-    { wert: 'zink', text: 'Zink mit Stehfalz', stoff: 'zink', muster: 'blech', rdn: 3, min: 3, einheit: 'Blechbahnen', mehr: 'Stehfalz aus Zink',
+    { wert: 'zink', text: 'Zink mit Stehfalz', info: 'Bahnen aus Metall, auch für flache Dächer.', grund: 'Leicht und dicht, auch bei wenig Neigung.', stoff: 'zink', muster: 'blech', rdn: 3, min: 3, einheit: 'Blechbahnen', mehr: 'Stehfalz aus Zink',
       wer: 'Zink mit Stehfalz', quelle: Q.zink, quelleName: 'RHEINZINK',
       bild: ZB.deckung('zink') }
   ];
   var DAEMMUNG = [
-    { wert: 'ja', text: 'Ja', info: 'Zwischen den Sparren, mit Dampfbremse.', bild: ZB.daemmung('ja') },
-    { wert: 'nein', text: 'Nein', bild: ZB.daemmung('nein') },
-    { wert: 'offen', text: 'Weiß ich nicht', info: 'Der Betrieb rechnet beides.', bild: ZB.daemmung('offen') }
+    { wert: 'ja', text: 'Ja', info: 'Zwischen den Sparren, mit Dampfbremse.', grund: 'Das Gerüst steht dann sowieso, und das Haus bleibt warm.', bild: ZB.daemmung('ja') },
+    { wert: 'nein', text: 'Nein', info: 'Nur die Deckung wird erneuert.', grund: 'Passt, wenn das Dach schon gut gedämmt ist.', bild: ZB.daemmung('nein') },
+    { wert: 'offen', text: 'Weiß ich nicht', info: 'Der Betrieb rechnet beides.', grund: 'Du siehst beide Preise und entscheidest später.', bild: ZB.daemmung('offen') }
   ];
   function deckung(w) { for (var i = 0; i < DECKUNG.length; i++) if (DECKUNG[i].wert === w) return DECKUNG[i]; return DECKUNG[0]; }
 
@@ -59,8 +56,9 @@
      First, Dämmung und Sparren. Ids der Reihen ('reihe-l-0' …), 'first', 'ortgang-l/-r' (Name 'First'), Gruppen 'Deckung', 'Dämmung', 'Sparren'. */
 
   HW.station('dz_dachrechner', function (el, HW) {
-    var haus = HW.haus, pult = el.querySelector('[data-hw-pult]'), zahl = HW.zahl(el.querySelector('[data-hw-zahl]'));
-    var z = { deckung: 'ton', daemmung: 'ja' }, offen = {}, jetzt = null, timer = [], m = null, fue = null;
+    var haus = HW.dzHaus.hausNeu({ breite: 9, laenge: 11, neigung: 38, ueberstand: 0.3 });   // eigenes Haus dieser Station
+    var pult = el.querySelector('[data-hw-pult]'), zahl = HW.zahl(el.querySelector('[data-hw-zahl]'));
+    var z = { deckung: 'ton', daemmung: 'ja', rinne: true }, offen = {}, jetzt = null, timer = [], m = null, fue = null;
 
     /* ---------- Rechnen (Meter, m², Euro) ---------- */
     function werte() {
@@ -72,6 +70,9 @@
       else r.menge = 2 * Math.ceil(traufe / SCHAR);
       var p = PREISE[d.wert], q = PREISE.daemmung;
       r.deck = [A * p[0], A * p[1]]; r.daem = [Ad * q[0], Ad * q[1]];
+      r.rinneM = 2 * traufe;
+      r.rin = z.rinne ? [r.rinneM * PREISE.rinneJeM[0] + 2 * PREISE.fallrohr[0], r.rinneM * PREISE.rinneJeM[1] + 2 * PREISE.fallrohr[1]] : [0, 0];
+      r.deck = [r.deck[0] + r.rin[0], r.deck[1] + r.rin[1]];   // Rinnen gehören zum Dach: in beiden Spannen
       // Spannen auf 500 € gerundet: ohne und mit Dämmung. Bei „Weiß ich nicht“ zeigt der Zettel beide Zeilen statt einer sehr weiten Spanne;
       // die große Zahl nimmt dann die Spanne ohne Dämmung (r.zwei = true).
       r.ohne = [Math.floor(r.deck[0] / 500) * 500, Math.ceil(r.deck[1] / 500) * 500];
@@ -116,9 +117,12 @@
       b.masse([{ von: P.traufeL, bis: P.traufeR, versatz: [0, -700, -200] }, { von: P.traufeL, bis: P.firstL, versatz: [-700, 0, 0] }]);
     }
     var buehne = HW.buehne(el.querySelector('[data-hw-buehne]'), { label: 'Haus mit Satteldach als 3D-Modell', ansicht: 'schraeg' }, function (b) {
-      m = modell(); HW.dzHaus.laden(b, m, { kamera: 'schraeg' }); anwenden(b, 0);
+      // Kamera einmal auf ein großes Haus (11 × 13 m, 45°) ausrichten, dann das echte Modell: beim Schieben bleibt sie stehen
+      HW.dzHaus.laden(b, HW.dzHaus.dachrechner(HW.dzHaus.hausNeu({ breite: 11, laenge: 13, neigung: 45, ueberstand: 0.3 }), 'ton'), { kamera: 'schraeg' });
+      m = modell(); var bl = b.blick(); HW.dzHaus.laden(b, m, { fahrt: false }); if (bl) b.blick(bl); anwenden(b, 0);
     });
-    function neuLaden() { m = modell(); buehne.tu(function (b) { HW.dzHaus.laden(b, m); anwenden(b, 0); }); }
+    /* Modell tauschen, ohne dass sich die Kamera bewegt (Leon R15: „Kamera ruhig, keine Sprünge“): das Haus wächst sichtbar mit */
+    function neuLaden() { m = modell(); buehne.tu(function (b) { var bl = b.blick(); HW.dzHaus.laden(b, m, { fahrt: false }); if (bl) b.blick(bl); anwenden(b, 0); }); }
     function stoppReihen() { timer.forEach(clearTimeout); timer = []; }
     // Die Reihen laufen von der Traufe zum First neu hoch (Bewegung aus: sofort fertig)
     function reihenLaufen() {
@@ -154,27 +158,51 @@
     }
     function hausWert() { return { breite: haus.breite, laenge: haus.laenge, neigung: haus.neigung }; }
 
-    /* ---------- Führung: Haus (aus Schritt 1, gilt für alle Dach-Schritte), Deckung, Dämmung ---------- */
-    var eigen = false;   // true, solange der Zollstock dieser Station das Haus ändert (dann nicht zurückschreiben)
+    /* ---------- Führung: Hausmaße (Schieber), Deckung, Dämmung, Rinnen ---------- */
+    var hausUhr = 0, ladeUhr = 0, ladeZuletzt = 0;
+    function hausGeschoben(fest) {   // das Haus wächst beim Schieben mit: höchstens alle 90 ms neu gebaut, beim Loslassen sofort
+      stoppReihen(); jetzt = 'haus'; clearTimeout(hausUhr); clearTimeout(ladeUhr);
+      var warte = 90 - (Date.now() - ladeZuletzt);
+      function los() { ladeUhr = 0; ladeZuletzt = Date.now(); neuLaden(); }
+      if (fest || warte <= 0) los(); else ladeUhr = setTimeout(los, warte);
+      zahlZeigen(); passtZeigen();
+      if (fest) hausUhr = setTimeout(function () { if (jetzt !== 'haus') return; jetzt = null; buehne.tu(function (b) { masse(b); }); zahlZeigen(); }, 1600);
+    }
     fue = HW.fuehrung(el, {
       satz: false,
+      einstieg: 'haus',
       fragen: [
+        { id: 'haus', art: 'mass', kurz: 'Haus', frage: 'Wie groß ist das Haus?',
+          anzeige: function (w) { return w ? HW.zahlText(w.breite, 2) + ' × ' + HW.zahlText(w.laenge, 2) + ' m, ' + HW.zahlText(w.neigung, 0) + '°' : haus.text(); },
+          zoll: [{ key: 'breite', name: 'Breite', min: 6, max: 12, schritt: 0.1, wert: 9, einheit: 'm', nachkomma: 2 },
+                 { key: 'laenge', name: 'Länge', min: 6, max: 14, schritt: 0.1, wert: 11, einheit: 'm', nachkomma: 2 },
+                 { key: 'neigung', name: 'Neigung', min: 15, max: 50, schritt: 1, wert: 38, einheit: '°', nachkomma: 0, teilung: 1 }] },
         { id: 'deckung', art: 'wahl', kurz: 'Deckung', frage: 'Womit soll gedeckt werden?', optionen: DECKUNG, vorschlag: 'ton',
           begruendung: 'Passt zu deiner Dachneigung und hält viele Jahrzehnte.' },
         { id: 'daemmung', art: 'wahl', kurz: 'Dämmung', frage: 'Soll das Dach dabei gedämmt werden?', optionen: DAEMMUNG, vorschlag: 'ja',
-          begruendung: 'Das Gerüst steht dann sowieso, und das Haus bleibt warm.' }
+          begruendung: 'Das Gerüst steht dann sowieso, und das Haus bleibt warm.' },
+        { id: 'rinne', art: 'janein', kurz: 'Rinnen', frage: 'Sollen Rinnen und Fallrohre gleich mit erneuert werden?', vorschlag: true,
+          begruendung: 'Das Gerüst steht ohnehin, und neue Rinnen halten so lange wie das neue Dach.' }
       ],
       beiStart: function (a) {
         stoppReihen();
-        z.deckung = a.deckung; z.daemmung = a.daemmung; offen = {}; jetzt = null;
+        z.deckung = a.deckung; z.daemmung = a.daemmung; z.rinne = a.rinne !== false; offen = {}; jetzt = null;
+        if (a.haus) haus.setze(a.haus);
         neuLaden(); passtZeigen(); zahlZeigen();
       },
       beiFrage: function (id) {
+        if (id === 'haus') return;   // die Zahl wechselt erst beim Schieben
         jetzt = id;
         buehne.tu(function (b) { anwenden(b, 0); });
         zahlZeigen();
       },
       beiAntwort: function (id, wert, a, info) {
+        if (id === 'haus') {
+          haus.setze(wert); hausGeschoben(info.fest);
+          if (info.fest) HW.ereignis('Dachrechner: Haus', haus.text(), el);
+          return;
+        }
+        if (id === 'rinne') { z.rinne = !!wert; zahlZeigen(); return; }
         if (id === 'deckung') {
           var neu = wert !== z.deckung;
           z.deckung = wert;
@@ -190,14 +218,6 @@
       zettel: function () { return zettel(); }
     });
 
-    /* Das Haus ändert sich (hier oder in einer anderen Station): Modell, Zahlen, Hinweis und Blatt ziehen mit */
-    var hausUhr = 0;
-    haus.beiAenderung(function () {
-      stoppReihen(); jetzt = 'haus'; neuLaden(); zahlZeigen(); passtZeigen(); fue.erneuern();
-      clearTimeout(hausUhr);
-      hausUhr = setTimeout(function () { if (jetzt !== 'haus') return; jetzt = null; buehne.tu(function (b) { masse(b); }); zahlZeigen(); }, 2200);
-    });
-    if (HW.dzTeil) HW.dzTeil('dz_dachrechner', { buehne: buehne, heim: { richtung: [0.62, -1, 0.475] } });
 
     zahlZeigen();
 
@@ -245,11 +265,16 @@
       }
       return '<p class="hw-preis hw-st-dz_dachrechner-zwei">' + name + zeile('ohne Dämmung', r.ohne) + zeile('mit Dämmung', r.mit) + '</p>';
     }
+    /* Die Fragen des Planers in seiner Reihenfolge und mit seinen Wörtern (Leon R1, Regel 5) */
+    function felder(dText) {
+      return [['Haus', haus.text()], ['Deckung', deckung(z.deckung).text], ['Dämmung', dText], ['Rinnen', z.rinne ? 'Ja' : 'Nein']]
+        .map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + HW.esc(f[1]) + '</dd></div>'; }).join('');
+    }
     function zettel() {
       var r = werte(), d = r.d, ps = passtSatz(d), dm = z.daemmung, euro = ' €';
       var mengeText = d.jeM2 ? 'rund ' + HW.zahlText(r.menge, 0) + ' Stück' : d.wert === 'schiefer' ? HW.zahlText(r.menge, 0) + ' m²' : r.menge + ' Bahnen, je ' + HW.meter(r.s);
       var titel = 'Neues Dach mit ' + d.mehr;
-      var dText = dm === 'ja' ? 'Ja, zwischen den Sparren' : dm === 'nein' ? 'Nein' : 'Noch offen';
+      var dText = dm === 'ja' ? 'Ja' : dm === 'nein' ? 'Nein' : 'Weiß ich nicht';
       var zeilen = [[d.text, mengeText]];
       if (d.jeM2) zeilen.push(['Traglatten 30 × 50 mm', HW.zahlText(Math.ceil(r.A / LATTABSTAND / 10) * 10, 0) + ' m']);
       else zeilen.push(['Holzschalung', HW.zahlText(Math.ceil(r.A), 0) + ' m²']);
@@ -259,20 +284,20 @@
       zeilen.push(['First', HW.meter(r.traufe)]);
       zeilen.push([d.wert === 'zink' ? 'Ortgangblech, beide Giebel' : d.wert === 'schiefer' ? 'Ortgang, beide Giebel' : 'Ortgangziegel, beide Giebel', HW.meter(4 * r.s)]);
       if (dm !== 'nein') zeilen.push(['Dämmung zwischen den Sparren' + (dm === 'offen' ? ', falls gewünscht' : ''), HW.zahlText(Math.ceil(r.Ad), 0) + ' m²']);
+      if (z.rinne) { zeilen.push(['Dachrinne, beide Traufen', HW.meter(r.rinneM)]); zeilen.push(['Fallrohre', '2 Stück']); }
       var liste = '<table class="hw-liste"><thead><tr><th>Material</th><th class="hw-zahlspalte">Menge</th></tr></thead><tbody>' +
         zeilen.map(function (x) { return '<tr><td>' + HW.esc(x[0]) + '</td><td class="hw-zahlspalte">' + x[1] + '</td></tr>'; }).join('') + '</tbody></table>';
       var p = PREISE[d.wert], q = PREISE.daemmung;
       var posten = '<dl class="hw-zeilen"><div><dt>Deckung: ' + HW.zahlText(r.A, 0) + ' m² zu ' + p[0] + ' bis ' + p[1] + euro + ' je m²</dt><dd>' +
-        HW.euroSpanne(Math.round(r.deck[0] / 10) * 10, Math.round(r.deck[1] / 10) * 10) + '</dd></div>';
+        HW.euroSpanne(Math.round(r.A * p[0] / 10) * 10, Math.round(r.A * p[1] / 10) * 10) + '</dd></div>';
+      if (z.rinne) posten += '<div><dt>Rinnen ' + HW.meter(r.rinneM) + ' und 2 Fallrohre</dt><dd>' + HW.euroSpanne(Math.round(r.rin[0] / 10) * 10, Math.round(r.rin[1] / 10) * 10) + '</dd></div>';
       if (dm !== 'nein') posten += '<div><dt>Dämmung: ' + HW.zahlText(r.Ad, 0) + ' m² zu ' + q[0] + ' bis ' + q[1] + euro + ' je m²' + (dm === 'offen' ? ', falls gewünscht' : '') + '</dt><dd>' +
         HW.euroSpanne(Math.round(r.daem[0] / 10) * 10, Math.round(r.daem[1] / 10) * 10) + '</dd></div>';
       posten += '</dl>';
       var vorn =
         '<div><p class="hw-zettel-marke">Dein Ergebnis</p><h3>' + HW.esc(titel) + '</h3></div>' +
         '<div class="hw-zettel-zeichnung">' + zeichnung(r) + '</div>' +
-        '<dl class="hw-zeilen"><div><dt>Haus</dt><dd>' + HW.esc(haus.text()) + '</dd></div>' +
-        '<div><dt>Dachfläche, beide Seiten</dt><dd>' + HW.zahlText(r.A, 0) + ' m²</dd></div>' +
-        '<div><dt>Deckung</dt><dd>' + HW.esc(d.text) + '</dd></div><div><dt>Dämmung</dt><dd>' + dText + '</dd></div></dl>' +
+        '<dl class="hw-zeilen">' + felder(dText) + '<div><dt>Dachfläche, beide Seiten</dt><dd>' + HW.zahlText(r.A, 0) + ' m²</dd></div></dl>' +
         (ps.st !== 'gut' ? '<p class="hw-st-dz_dachrechner-passt" data-hw-dr-stufe="' + ps.st + '">' + ps.html + '</p>' : '') +
         liste + posten +
         preisBlock(r) +
@@ -287,13 +312,12 @@
         '</details>';
       var hinten =
         '<dl class="hw-zeilen"><div><dt>Von</dt><dd>Lars Beispiel, 48431 Rheine</dd></div>' +
-        '<div><dt>Wunsch</dt><dd>' + HW.esc(titel) + (dm === 'ja' ? ', mit Dämmung' : dm === 'offen' ? ', Dämmung offen' : '') + '</dd></div>' +
-        '<div><dt>Haus</dt><dd>' + HW.esc(haus.text()) + '</dd></div>' +
+        felder(dText) +
         '<div><dt>Dachfläche</dt><dd>' + HW.zahlText(r.A, 0) + ' m²</dd></div>' +
         (r.zwei ? '<div><dt>Richtpreis ohne Dämmung</dt><dd>' + HW.euroSpanne(r.ohne[0], r.ohne[1]) + ' netto</dd></div>' +
           '<div><dt>Richtpreis mit Dämmung</dt><dd>' + HW.euroSpanne(r.mit[0], r.mit[1]) + ' netto</dd></div>'
           : '<div><dt>Richtpreis</dt><dd>' + HW.euroSpanne(r.von, r.bis) + ' netto</dd></div>') +
-        '<div><dt>Rückruf</dt><dd>werktags ab 17 Uhr</dd></div></dl>' +
+        '</dl>' +
         '<ul class="hw-anhaenge"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5 10a1.8 1.8 0 0 0 2.5 2.5l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.6 4.6 0 0 0 6.5 6.5L14 10"/></svg>dachrechner-ergebnis.pdf</li>' +
         '<li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5 10a1.8 1.8 0 0 0 2.5 2.5l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.6 4.6 0 0 0 6.5 6.5L14 10"/></svg>materialliste.csv</li></ul>';
       return { vorn: vorn, hinten: hinten };

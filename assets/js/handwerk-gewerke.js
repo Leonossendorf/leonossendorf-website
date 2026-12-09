@@ -31,9 +31,11 @@
       var dz = id === 'dach' || id === 'zimmerer';
       if (dz) feld.setAttribute('data-hw-gw-dz', ''); else feld.removeAttribute('data-hw-gw-dz');
       var fuer = HW.esc(k.getAttribute('data-hw-gw-fuer'));
+      // Leon R4 (10.12. spät): kein Satz, der nur sagt, was man ohnehin sieht. Rückmeldung nur, wo es einen Weg gibt (Dach und Holz, anderes Gewerk).
       if (id === 'anderes') satz.innerHTML = 'Auch für <b>dein Gewerk</b> baue ich die passende Website. Schreib mir kurz, was du machst.';
-      else if (dz) satz.innerHTML = 'Darunter siehst du eine Anfrage für <b>' + fuer + '</b>. Noch mehr Beispiele für Dach und Holz zeigt die eigene Seite.';
-      else satz.innerHTML = 'Darunter siehst du jetzt eine Anfrage für <b>' + fuer + '</b>.';
+      else if (dz) satz.innerHTML = 'Für <b>' + fuer + '</b> gibt es eine eigene Seite mit Beispielen rund um Dach und Holz.';
+      else satz.textContent = '';
+      antwort.hidden = !dz && id !== 'anderes';
       nennen.hidden = id !== 'anderes';
       if (bewegt && !HW.ruhig()) {
         antwort.classList.remove('hw-gw-neu'); void antwort.offsetWidth; antwort.classList.add('hw-gw-neu');

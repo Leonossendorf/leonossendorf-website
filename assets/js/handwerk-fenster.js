@@ -297,7 +297,7 @@
   function name(liste, w) { for (var i = 0; i < liste.length; i++) if (liste[i].wert === w) return liste[i].text; return ''; }
 
   HW.station('fenster', function (el, HW) {
-    var START_Z = { b: SCHAU.b, h: SCHAU.h, unbekannt: false, teilung: SCHAU.teilung, art: SCHAU.art, material: 'kunststoffanthrazit', glas: 'drei', sicher: 'rc2', rollladen: 'keiner', einbau: 'komplett', anzahl: 4, termin: null };
+    var START_Z = { b: SCHAU.b, h: SCHAU.h, unbekannt: false, teilung: SCHAU.teilung, art: SCHAU.art, material: 'kunststoffanthrazit', glas: 'drei', sicher: 'rc2', rollladen: 'keiner', einbau: 'komplett', anzahl: 1, termin: null };
     var z = {}; for (var k0 in START_Z) z[k0] = START_Z[k0];
     var offen = {}, jetzt = null, stellung = START, zug = 0, teilungSelbst = false, automatik = false, gefragt = false;
     var zahl = HW.zahl(el.querySelector('[data-hw-zahl]'));
@@ -465,7 +465,8 @@
     var FRAGEN = [
       { id: 'groesse', gruppe: 'Maße', art: 'frei', frage: 'Wie groß ist das Fenster?', kurz: 'Größe', start: { b: 1.2, h: 1.4, unbekannt: false }, baue: baueGroesse,
         anzeige: function (w) { return !w ? '' : (w.unbekannt ? 'misst der Betrieb' : HW.zahlText(w.b, 2) + ' × ' + HW.meter(w.h)); } },
-      { id: 'anzahl', gruppe: 'Maße', art: 'mass', frage: 'Wie viele Fenster in dieser Art?', zoll: { name: 'Anzahl', min: 1, max: 20, schritt: 1, wert: 4, einheit: 'Stück', nachkomma: 0, knopf: 1, teilung: 1 } },
+      // P5, 10.12. spät (Leon R6, R11, Regel 2): keine vorgetäuschte Menge, die Anzahl ist exakt (Minus/Plus, Tippen erlaubt) und startet bei einem Fenster
+      { id: 'anzahl', gruppe: 'Maße', art: 'zahl', frage: 'Wie viele Fenster in dieser Art?', kurz: 'Anzahl', zahl: { name: 'Anzahl', min: 1, max: 40, wert: 1, einheit: 'Fenster' } },
       { id: 'teilung', gruppe: 'Aussehen', art: 'wahl', frage: 'Wie soll es aufgeteilt sein?', kurz: 'Aufteilung', optionen: TEILUNG, vorschlag: 'zwei', begruendung: VOR_ZWEI },
       { id: 'art', gruppe: 'Aussehen', art: 'wahl', frage: 'Wie soll es aufgehen?', kurz: 'Öffnen', optionen: ART, vorschlag: 'dk', begruendung: 'Zum Lüften kippen, zum Putzen ganz öffnen.' },
       { id: 'material', gruppe: 'Aussehen', art: 'wahl', frage: 'Welcher Rahmen, welche Farbe?', kurz: 'Rahmen', optionen: MATERIAL, vorschlag: 'kunststoffanthrazit', begruendung: 'Pflegeleicht, und außen passt Anthrazit zu fast jeder Fassade.' },
@@ -576,10 +577,12 @@
     function zettel() {
       var a = mod.aufteilung, P = a.P, p = preis(), titel = z.anzahl + ' Fenster ' + (z.unbekannt ? '(Maße beim Termin)' : HW.zahlText(z.b, 2) + ' × ' + HW.meter(z.h));
       var sicht = P.rahmen + (a.felder.some(function (f) { return f.art !== 'F'; }) ? P.fluegel : 0);
+      // Regel 5 (P5, 10.12. spät): dieselben Namen wie die Zeilen im Planer, in derselben Reihenfolge
       var auswahl = '<dl class="hw-zeilen">' +
-        '<div><dt>Öffnung</dt><dd>' + HW.esc(groesseText()) + '</dd></div>' +
+        '<div><dt>Größe</dt><dd>' + HW.esc(groesseText()) + '</dd></div>' +
+        '<div><dt>Anzahl</dt><dd>' + z.anzahl + ' Fenster</dd></div>' +
         '<div><dt>Aufteilung</dt><dd>' + HW.esc(teilungText()) + '</dd></div>' +
-        '<div><dt>Aufgehen</dt><dd>' + HW.esc(oeffnenText()) + '</dd></div>' +
+        '<div><dt>Öffnen</dt><dd>' + HW.esc(oeffnenText()) + '</dd></div>' +
         '<div><dt>Rahmen</dt><dd>' + HW.esc(P.name + ', ' + P.farbText) + '</dd></div>' +
         '<div><dt>Glas</dt><dd>' + HW.esc(name(GLAS, z.glas)) + '</dd></div>' +
         '<div><dt>Sicherheit</dt><dd>' + HW.esc(name(SICHER, z.sicher)) + '</dd></div>' +
