@@ -203,13 +203,14 @@ html.lw-3d .lw-k-o .lw-zeile h2{text-shadow:0 0 2.4rem rgba(0,0,0,.95),0 0 .8rem
 /* O3 (Leon 08.12.: „Bei den Umsetzungen ist noch das Problem, dass es so wirkt, als wären es nochmal neue Wünsche“): zwei Stimmen. Wünsche = die Stimme der Kunden
    (serifenlos, in Anführungszeichen); Umsetzungen = Leons Stimme: Serifenschrift kursiv wie die betonten Wörter der großen Sätze, ohne Anführungszeichen,
    darüber eine winzige Dachzeile „Lösung“ (Versalien, gesperrt, blass) */
-.lw-k-o .lw-schild.lw-zufluss{font:italic 400 clamp(1.32rem,1.62vw,1.56rem)/1.12 var(--serif);letter-spacing:.004em;color:#fff}
+/* 09.12. (Leon: „Text größer, die den Lichtstrahl füttern“): gut ein Fünftel größer (vorher clamp(1.32rem,1.62vw,1.56rem), am Handy 1.14rem), dafür etwas mehr Breite */
+.lw-k-o .lw-schild.lw-zufluss{font:italic 400 clamp(1.62rem,2vw,1.94rem)/1.1 var(--serif);letter-spacing:.004em;color:#fff}
 .lw-k-o .lw-schild.lw-zufluss:before{content:"Lösung";display:block;position:static;width:auto;height:auto;background:none;margin:0 0 .42rem;
-  font:600 .6rem/1 var(--sans);font-style:normal;letter-spacing:.3em;text-transform:uppercase;color:rgba(196,204,222,.58);text-shadow:none}
-@media (min-width:861px){.lw-k-o .lw-schild.lw-zufluss{max-width:17.5rem}}
+  font:600 .68rem/1 var(--sans);font-style:normal;letter-spacing:.3em;text-transform:uppercase;color:rgba(196,204,222,.58);text-shadow:none}
+@media (min-width:861px){.lw-k-o .lw-schild.lw-zufluss{max-width:21.5rem}}
 @media (max-width:860px){
-  .lw-k-o .lw-schild.lw-zufluss{font-size:1.14rem;line-height:1.1}
-  .lw-k-o .lw-schild.lw-zufluss:before{font-size:.54rem;letter-spacing:.26em;margin-bottom:.3rem}
+  .lw-k-o .lw-schild.lw-zufluss{font-size:1.32rem;line-height:1.08;max-width:min(11rem,42vw)}
+  .lw-k-o .lw-schild.lw-zufluss:before{font-size:.58rem;letter-spacing:.26em;margin-bottom:.3rem}
 }
 /* O3: „Mit meinen Lösungen wächst der Lichtstrahl.“ ist eine Spur breiter als die anderen Sätze: am Computer etwas mehr Platz, damit er wie sie in einer Zeile steht */
 @media (min-width:861px){html.lw-3d .lw-k-o [data-lw-ort=loesungen] .lw-text{max-width:min(80rem,94vw)}}
