@@ -214,3 +214,10 @@ html.lw-3d .lw-k-o .lw-zeile h2{text-shadow:0 0 2.4rem rgba(0,0,0,.95),0 0 .8rem
 }
 /* O3: „Mit meinen Lösungen wächst der Lichtstrahl.“ ist eine Spur breiter als die anderen Sätze: am Computer etwas mehr Platz, damit er wie sie in einer Zeile steht */
 @media (min-width:861px){html.lw-3d .lw-k-o [data-lw-ort=loesungen] .lw-text{max-width:min(80rem,94vw)}}
+/* Handy 09.12. (Leon: „Jetzt optimiere die ganze Seite fürs Handy. Bei mir ruckelt es“): Milchglas (backdrop-filter) über der bewegten 3D-Fläche muss das Handy
+   in jedem Bild neu rechnen. Am Handy und am Tablet stattdessen ein dichterer dunkler Grund: sieht fast gleich aus, kostet nichts. */
+@media (max-width:860px),(pointer:coarse){
+  html.lw-3d .lw-k-o .lw-schluss .lw-text{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,6,10,.88)}
+  html.lw-3d .lw-k-o .lw-weiter{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(4,5,9,.8)}
+  html.lw-3d .lw-k-o .lw-tauch:after{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(4,5,9,.82)}
+}
