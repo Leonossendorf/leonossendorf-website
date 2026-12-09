@@ -6,35 +6,48 @@
    - "Bewegung aus" (html.ruhig) und die Systemeinstellung fuer weniger Bewegung: keine Eigendrehung, keine Fahrten,
      Zustaende springen direkt.
    - Ohne WebGL: Standbild und ein Satz, kein Fehler.
+   - Schauraum (Neubau 09.12.2026, Helfer H): dunkler Raum, ein warmer Lichtkegel von links vorn oben, weicher Schatten auf dunklem Boden,
+     matte Stoffe, dieselbe Tonwertkurve wie im Hero (ACES). Flaechen im Planzustand und alle Linien bleiben genau in den Farben der Seite.
+   - Die Knoepfe sitzen unten rechts ueber dem Hinweissatz (oben rechts und oben links gehoeren den Stationen), in schmalen Buehnen (unter 560 px,
+     Klasse hw3d-schmal) mit zweizeiligem „Ganze Ansicht“. Lage verschieben: CSS --hw3d-bedien-unten, --hw3d-bedien-rechts.
+   - Bedienung: Ziehen dreht. Rechte Maustaste oder Umschalt + Ziehen verschiebt. Doppelklick zoomt auf die Stelle.
+     Das Mausrad zoomt erst, nachdem man die Buehne einmal angeklickt oder gezogen hat (Klasse hw3d-aktiv), auf die Stelle unter dem Zeiger
+     und nur bis zur Grenze: an der Grenze und sobald der Zeiger die Buehne verlaesst, rollt das Rad wieder die Seite.
+     Finger: einer quer dreht, einer hoch oder runter rollt die Seite, zwei zoomen und verschieben.
+     Knoepfe „Ganze Ansicht“, „−“, „+“ an jeder Buehne (.hw3d-bedien, abschalten mit bedien: false).
    Einstieg: var b = HW3D.buehne(element, optionen); b.laden(modell); ... b.zerstoere(); */
 (function () {
   'use strict';
   var HW3D = window.HW3D = window.HW3D || {};
-  HW3D.version = '1.1';
+  HW3D.version = '2.0';
   var html = document.documentElement, T = null, RAD = Math.PI / 180;
   var grob = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
 
   /* ---------- Vorgaben (die Gestaltung darf diese Werte ueberschreiben, bevor eine Buehne entsteht) ----------
-     Gestaltung nach karte/konzept.md Abschnitt 3 („Plan wird Material“, 08.12.2026): matte Stoffe, Sonne von links vorn oben,
-     langer weicher Schatten, Kamera 28° Bildwinkel von links vorn und 22° von oben. */
+     Gestaltung „Schauraum“ (Bauplan Neubau 09.12.2026): dunkler Raum, matte Stoffe, ein warmer Lichtkegel von links vorn oben,
+     weicher Schatten auf dunklem Boden, Kamera 28° Bildwinkel von links vorn und 22° von oben. */
   HW3D.STANDARD = {
     label: '3D-Ansicht',                     // Name fuer Vorleseprogramme
     hintergrund: null,                       // null = durchsichtig, sonst Farbe
     holz: '#dcb47f',                         // Holzfarbe (Fichte)
     palette: ['#dcb47f', '#c08a4f', '#8ea779', '#6d94b3', '#c9a637', '#b27b90', '#7d8087', '#e09f6e', '#5d908a', '#a78b69'],
-    akzent: '#c9470a',                       // gewaehltes Teil, Markierung (Rot der Seite)
-    kanten: { an: true, farbe: '#6b4e2a', grau: '#3c4046', deckkraft: 0.55, winkel: 28, ab: 900 },   // ab: mehr Teile -> keine Kanten
-    plan: '#1b47c4', planGrund: '#f1f1ef',   // Planzustand: Kantenfarbe und Flaechenfarbe (CSS --hw3d-plan / --hw3d-plan-grund gehen vor)
-    grundriss: true,                         // Grundriss des Modells als blaue Risslinie auf dem Boden
+    akzent: '#e9562d',                       // gewaehltes Teil, Markierung (Mennige)
+    kanten: { an: true, farbe: '#5f4526', grau: '#33363b', deckkraft: 0.46, winkel: 28, ab: 900 },   // ab: mehr Teile -> keine Kanten
+    plan: '#f1ede4', planGrund: '#101113',   // Planzustand: Kantenfarbe (Kalkweiss) und Flaechenfarbe (Graphit); CSS --hw3d-plan / --hw3d-plan-grund gehen vor
+    grundriss: true,                         // Grundriss des Modells als feine Risslinie auf dem Boden
     maserung: true,                          // feine Holzmaserung
-    boden: { farbe: '#ffffff', deckkraft: 0, groesse: 2.4 },    // weiche Bodenscheibe (deckkraft 0 = nur der Schatten)
+    boden: { farbe: '#ffffff', deckkraft: 0, groesse: 2.4, raum: '#222326' },    // weiche Bodenscheibe (deckkraft 0 = nur der Schatten); raum: Farbe des dunklen Bodens im Lichtkegel
+    raum: true,                              // Schauraum: dunkler Boden, der Licht und Schatten faengt (nur auf dunklem Seitengrund), Spiegelung des Raums auf den Stoffen
+    tonwert: 1.02,                           // Belichtung der Tonwertkurve (ACES wie im Hero); 0 = ohne Kurve
     schatten: 'auto',                        // true | false | 'auto' (auf schwachen Handys nur ein weicher Fleck)
     schattenGroesse: grob ? 1024 : 2048, schattenDeckkraft: 0.28,   // CSS --hw3d-schatten geht vor (dunkle Abschnitte .5)
-    licht: { himmel: '#ffffff', erde: '#cfd3d6', umgebung: 0.7, sonne: '#fff1dc', staerke: 1.05, aufhellung: 0.12 },
+    licht: { himmel: '#c9d2de', erde: '#2a2521', umgebung: 0.2, sonne: '#ffecd6', staerke: 3.1, aufhellung: 0.3, raum: 0.6, kegel: 2.1, weich: 0.85 },   // raum: Staerke der Raumspiegelung; kegel: Radius des Lichtkegels in Modellradien
     maxPixel: 2, glaetten: true,
     sichtfeld: 28, rand: 1.08, ansicht: 'iso',
     kippen: [6, 88],                         // Blickwinkel ueber dem Boden in Grad (nie unter den Boden)
-    zoom: true,
+    zoom: true,                              // Mausrad (nach dem ersten Klick), zwei Finger, Doppelklick, Knoepfe
+    verschieben: true,                       // rechte Maustaste oder Umschalt + Ziehen, zwei Finger
+    bedien: true,                            // Knoepfe „Ganze Ansicht“, „−“, „+“ unten rechts in der Buehne
     drehen: false, drehTempo: 7, drehDauer: 20,   // Eigendrehung bis zur ersten Beruehrung: Grad je Sekunde, hoechstens so viele Sekunden
     fahrtDauer: 700, aufbauDauer: 2600,
     standbild: '', standbildAlt: '', ohneText: '',
@@ -135,7 +148,18 @@
       '.hw3d-etikett{position:absolute;top:0;left:0;white-space:nowrap;font-size:13px;font-weight:600;line-height:1.2;padding:3px 8px;border-radius:6px;background:var(--hw3d-etikett-bg,rgba(255,255,255,.94));color:var(--hw3d-etikett-fg,#1d1d1f);box-shadow:0 1px 4px rgba(0,0,0,.18)}' +
       '.hw3d-standbild{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;display:block}' +
       '.hw3d-hinweis{position:absolute;left:1rem;right:1rem;bottom:1rem;z-index:2;margin:0;padding:.7em 1em;border-radius:.7em;line-height:1.35;background:var(--hw3d-etikett-bg,rgba(255,255,255,.94));color:var(--hw3d-etikett-fg,#1d1d1f);box-shadow:0 1px 4px rgba(0,0,0,.18)}' +
-      '.hw3d-leer .hw3d-hinweis{bottom:auto;top:50%;transform:translateY(-50%);text-align:center;box-shadow:none;background:none}';
+      '.hw3d-leer .hw3d-hinweis{bottom:auto;top:50%;transform:translateY(-50%);text-align:center;box-shadow:none;background:none}' +
+      '.hw3d-bedien{position:absolute;right:var(--hw3d-bedien-rechts,var(--hw-innen,.5rem));bottom:var(--hw3d-bedien-unten,2.1rem);z-index:3;display:flex;align-items:flex-end;gap:6px;visibility:hidden}' +
+      '.hw3d-schmal>.hw3d-bedien .hw3d-k-ganz{width:4.25rem;padding:0 .3rem;white-space:normal;font-size:.75rem;line-height:1.15}' +
+      '.hw3d-laeuft>.hw3d-bedien{visibility:visible}' +
+      '.hw3d-bedien button{display:grid;place-items:center;height:44px;min-width:44px;margin:0;padding:0;border:0;border-radius:2px;background:var(--hw3d-knopf-bg,rgba(16,17,19,.82));box-shadow:inset 0 0 0 1px var(--hw3d-knopf-rand,rgba(241,237,228,.34));color:var(--hw3d-knopf-fg,#f1ede4);font-family:inherit;font-size:.875rem;font-weight:500;line-height:1;letter-spacing:.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .18s,opacity .2s}' +
+      '.hw3d-bedien .hw3d-k-ganz{padding:0 .85rem;white-space:nowrap}' +
+      '.hw3d-bedien button:hover{box-shadow:inset 0 0 0 1px var(--hw3d-knopf-fg,#f1ede4)}' +
+      '.hw3d-bedien button[aria-disabled="true"]{color:var(--hw3d-knopf-aus,rgba(241,237,228,.4));cursor:default;box-shadow:inset 0 0 0 1px var(--hw3d-knopf-rand-aus,rgba(241,237,228,.14))}' +
+      '.hw3d-bedien button:focus-visible{outline:2px solid var(--hw3d-fokus,#e9562d);outline-offset:2px}' +
+      'html.kontrast .hw3d-bedien button{background:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}' +
+      'html.kontrast .hw3d-bedien button[aria-disabled="true"]{color:#8a8a8a;box-shadow:inset 0 0 0 2px #8a8a8a}' +
+      '.hw3d-bedien svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}';
     document.head.appendChild(s);
   }
 
@@ -155,6 +179,32 @@
   function zufall(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   function v3(a) { return a && a.length === 3 ? new T.Vector3(a[0], a[1], a[2]) : (a ? new T.Vector3(a.x || 0, a.y || 0, a.z || 0) : new T.Vector3()); }
   function nachWelt(a) { return new T.Vector3(a[0], a[2], -a[1]); }   // Richtung aus dem Modell (Z oben) in die Szene (Y oben)
+  /* Der Raum als Spiegelung auf den Stoffen: dunkel, ein grosses warmes Oberlicht, drei schwache Streifen (wie im Hero, handwerk-schau-buehne.js) */
+  function raumlicht(renderer) {
+    var pm = new T.PMREMGenerator(renderer), es = new T.Scene(), geo = [], mat = [];
+    function dazu(g, m, x, y, z) { var me = new T.Mesh(g, m); geo.push(g); mat.push(m); if (x != null) { me.position.set(x, y, z); me.lookAt(0, 0, 0); } es.add(me); }
+    dazu(new T.BoxGeometry(90, 60, 90), new T.MeshBasicMaterial({ color: new T.Color(0.012, 0.0125, 0.014), side: T.BackSide }));
+    function wanne(w, h, x, y, z, r, g, b) { dazu(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(r, g, b), side: T.DoubleSide }), x, y, z); }
+    wanne(30, 18, -10, 26, 12, 3.3, 3.05, 2.75);
+    wanne(34, 6, 30, 9, -8, 0.55, 0.65, 0.8);
+    wanne(16, 9, -30, 8, -14, 0.4, 0.4, 0.42);
+    wanne(46, 4, 0, 4, 36, 0.45, 0.42, 0.38);
+    var tex = pm.fromScene(es, 0.035).texture; pm.dispose();
+    geo.forEach(function (g) { g.dispose(); }); mat.forEach(function (m) { m.dispose(); });
+    return tex;
+  }
+  /* Gegenkurve: Welche Farbe muss ein selbstleuchtender Koerper haben, damit er NACH der Tonwertkurve (ACES) genau ziel zeigt?
+     Fuer die Flaechen im Planzustand: Sie sollen exakt in der Grundfarbe der Seite stehen. */
+  function gegenTon(ziel, belichtung) {
+    if (!(belichtung > 0)) return ziel.clone();
+    function eins(y) {
+      y = begrenze(y, 0, 0.985);
+      var a = 0.983729 * y - 1, b = 0.432951 * y - 0.0245786, c = 0.238081 * y + 0.000090537, d = Math.max(0, b * b - 4 * a * c);
+      return Math.max(0, (-b - Math.sqrt(d)) / (2 * a)) * 0.6 / belichtung;
+    }
+    return new T.Color(eins(ziel.r), eins(ziel.g), eins(ziel.b));
+  }
+  function hell(c) { return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b; }   // Helligkeit einer linearen Farbe
 
   /* ---------- Geometrie ---------- */
   var FLAECHEN = [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]];
@@ -324,18 +374,20 @@
     if (this.renderer) { try { this.renderer.dispose(); this.renderer.forceContextLoss(); } catch (e) {} this.renderer = null; }
     if (this.canvas && this.canvas.parentNode) this.canvas.parentNode.removeChild(this.canvas);
     if (this.ebene && this.ebene.parentNode) this.ebene.parentNode.removeChild(this.ebene);
-    this.canvas = this.ebene = null;
+    if (this._bedien && this._bedien.parentNode) this._bedien.parentNode.removeChild(this._bedien);
+    this.canvas = this.ebene = this._bedien = null;
   };
 
   p._baue = function () {
     var self = this, o = this.opt, el = this.el;
     var r = this.renderer = new T.WebGLRenderer({ antialias: !!o.glaetten, alpha: true, preserveDrawingBuffer: false, powerPreference: 'default' });
     r.outputEncoding = T.sRGBEncoding;
+    if (o.tonwert > 0) { r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = o.tonwert; }
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, o.maxPixel || 2));
     if (o.hintergrund) r.setClearColor(farbe(o.hintergrund), 1); else r.setClearColor(0x000000, 0);
     var schwach = (window.matchMedia && matchMedia('(pointer: coarse)').matches) && ((navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4));
     this.schattenAn = o.schatten === 'auto' ? !schwach : !!o.schatten;
-    r.shadowMap.enabled = this.schattenAn; r.shadowMap.type = T.PCFShadowMap; r.shadowMap.autoUpdate = false;
+    r.shadowMap.enabled = this.schattenAn; r.shadowMap.type = T.PCFSoftShadowMap; r.shadowMap.autoUpdate = false;
     var c = this.canvas = r.domElement;
     c.setAttribute('tabindex', '0'); c.setAttribute('role', 'img');
     c.setAttribute('aria-label', (o.label || '3D-Ansicht') + '. Drehen mit den Pfeiltasten, größer und kleiner mit Plus und Minus.');
@@ -348,11 +400,13 @@
     this.welt = new T.Group(); this.welt.rotation.x = -Math.PI / 2; this.welt.scale.setScalar(0.001); sz.add(this.welt);
     this.camera = new T.PerspectiveCamera(o.sichtfeld, 1, 0.05, 500); this.camera.position.set(8, 6, 10);
     var L = o.licht;
+    if (o.raum && L.raum > 0) { try { this._raumBild = raumlicht(r); sz.environment = this._raumBild; } catch (e) { this._raumBild = null; } }
     sz.add(new T.HemisphereLight(farbe(L.himmel), farbe(L.erde), L.umgebung));
-    var sonne = this.sonne = new T.DirectionalLight(farbe(L.sonne), L.staerke);
-    sonne.castShadow = this.schattenAn; sonne.shadow.mapSize.set(o.schattenGroesse, o.schattenGroesse); sonne.shadow.radius = 4; sonne.shadow.bias = -0.0004;
+    // Die „Sonne“ ist ein Lichtkegel (Strahler des Schauraums): Er macht den hellen Fleck am Boden und den weichen Schatten
+    var sonne = this.sonne = new T.SpotLight(farbe(L.sonne), L.staerke, 0, 0.35, L.weich == null ? 0.85 : L.weich, 0);
+    sonne.castShadow = this.schattenAn; sonne.shadow.mapSize.set(o.schattenGroesse, o.schattenGroesse); sonne.shadow.radius = 4; sonne.shadow.bias = -0.0003;
     sz.add(sonne); sz.add(sonne.target);
-    this.fuell = new T.DirectionalLight(0xdfe8ff, L.aufhellung); sz.add(this.fuell);
+    this.fuell = new T.DirectionalLight(farbe('#b4c4dc'), L.aufhellung); sz.add(this.fuell);
 
     // Boden: Schattenfaenger (oder weicher Fleck) und, wenn gewuenscht, eine helle Scheibe
     var eben = new T.PlaneGeometry(1, 1); eben.rotateX(-Math.PI / 2); this._ebenGeo = eben;
@@ -364,6 +418,25 @@
       this.schattenBoden = new T.Mesh(eben, new T.MeshBasicMaterial({ map: this._fleckBild, transparent: true, opacity: Math.min(0.5, o.schattenDeckkraft * 1.5), depthWrite: false }));
     }
     this.schattenBoden.renderOrder = -1; sz.add(this.schattenBoden);
+    if (o.raum) {
+      // Dunkler Boden des Schauraums: faengt den Lichtkegel und den Schatten, laeuft zum Rand hin weich aus (nur auf dunklem Seitengrund sichtbar)
+      this._raumBodenBild = (function () {   // Deckkraft des Bodens: in der Mitte voll, nach aussen lang und weich auslaufend (kein sichtbarer Rand)
+        var c = document.createElement('canvas'); c.width = c.height = 256;
+        var x = c.getContext('2d'), g = x.createRadialGradient(128, 128, 0, 128, 128, 128), i, q, a;
+        for (i = 0; i <= 16; i++) { q = i / 16; a = 1 - begrenze((q - 0.3) / 0.7, 0, 1); a = a * a * (3 - 2 * a); a = Math.round(255 * a * a); g.addColorStop(q, 'rgb(' + a + ',' + a + ',' + a + ')'); }
+        x.fillStyle = '#000'; x.fillRect(0, 0, 256, 256); x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+        return new T.CanvasTexture(c);
+      })();
+      this.raumBoden = new T.Mesh(eben, new T.MeshStandardMaterial({ color: farbe((o.boden && o.boden.raum) || '#222326'), roughness: 0.92, metalness: 0, alphaMap: this._raumBodenBild, transparent: true, depthWrite: false }));
+      // ... und zusaetzlich zu allen vier Raendern der Zeichenflaeche hin, damit der Boden nie mit einer harten Kante endet (auch nah herangezoomt)
+      var bildMass = this._bildMass = { value: new T.Vector2(1, 1) };
+      this.raumBoden.material.onBeforeCompile = function (sh) {
+        sh.uniforms.hwBildMass = bildMass;
+        sh.fragmentShader = 'uniform vec2 hwBildMass;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
+          '#include <dithering_fragment>\n  vec2 hwUv = gl_FragCoord.xy / hwBildMass;\n  gl_FragColor.a *= smoothstep(0.0, 0.12, hwUv.x) * smoothstep(0.0, 0.12, 1.0 - hwUv.x) * smoothstep(0.0, 0.11, hwUv.y) * smoothstep(0.0, 0.1, 1.0 - hwUv.y);');
+      };
+      this.raumBoden.material.envMapIntensity = 0.25; this.raumBoden.receiveShadow = this.schattenAn; this.raumBoden.renderOrder = -3; this.raumBoden.visible = false; sz.add(this.raumBoden);
+    }
     if (o.boden && o.boden.deckkraft > 0) {
       var bc = new T.Color(o.boden.farbe);
       this._bodenBild = scheibenBild(Math.round(bc.r * 255) + ',' + Math.round(bc.g * 255) + ',' + Math.round(bc.b * 255), 1, 0);
@@ -371,20 +444,23 @@
       this.boden.renderOrder = -2; sz.add(this.boden);
     }
 
-    this._kantenHolz = new T.LineBasicMaterial({ color: farbe(o.kanten.farbe), transparent: true, opacity: o.kanten.deckkraft });
-    this._kantenGrau = new T.LineBasicMaterial({ color: farbe(o.kanten.grau), transparent: true, opacity: o.kanten.deckkraft * 0.8 });
-    this._akzent = farbe(o.akzent); this._grau = farbe('#d6d6d4');
+    this._kantenHolz = new T.LineBasicMaterial({ color: farbe(o.kanten.farbe), transparent: true, opacity: o.kanten.deckkraft, toneMapped: false });
+    this._kantenGrau = new T.LineBasicMaterial({ color: farbe(o.kanten.grau), transparent: true, opacity: o.kanten.deckkraft * 0.8, toneMapped: false });
+    this._akzent = farbe(o.akzent); this._grau = farbe('#8d8e90');
     this._strahl = new T.Raycaster(); this._maus = new T.Vector2(); this._v = new T.Vector3(); this._geos = new Map(); this._waehlbar = [];
 
     var k = this.controls = new T.OrbitControls(this.camera, c);
-    k.enablePan = false; k.enableZoom = false; k.rotateSpeed = 0.85; k.zoomSpeed = 0.9; k.dampingFactor = 0.14; k.enableDamping = !ruhig();
+    k.enablePan = o.verschieben !== false; k.screenSpacePanning = true; k.panSpeed = 1; k.enableZoom = false;   // das Mausrad macht die Buehne selbst (siehe _eingaben)
+    k.mouseButtons = { LEFT: T.MOUSE.ROTATE, MIDDLE: T.MOUSE.PAN, RIGHT: T.MOUSE.PAN };
+    k.rotateSpeed = 0.85; k.zoomSpeed = 0.9; k.dampingFactor = 0.14; k.enableDamping = !ruhig();
     k.minPolarAngle = (90 - o.kippen[1]) * RAD; k.maxPolarAngle = (90 - o.kippen[0]) * RAD;
-    var beiAenderung = function () { self.anfordern(); }, beiStart = function () { self._eingriff(); };
+    var beiAenderung = function () { if (!self._inGrenze) self._zielGrenze(); self.anfordern(); }, beiStart = function () { self._eingriff(); };
     k.addEventListener('change', beiAenderung); k.addEventListener('start', beiStart);
     this._ab.push(function () { k.removeEventListener('change', beiAenderung); k.removeEventListener('start', beiStart); });
     this._bildFn = function (zeit) { self._bild(zeit); };
 
     this._eingaben();
+    if (o.bedien !== false) this._bedienBau();
     // Nur zeichnen, wenn die Buehne im Bild ist und der Tab offen
     if (window.IntersectionObserver) {
       this._io = new IntersectionObserver(function (e) { self._sichtbar = e[e.length - 1].isIntersecting; if (self._sichtbar) self.anfordern(); }, { rootMargin: '60px' });
@@ -405,6 +481,10 @@
     var cs = getComputedStyle(this.el), o = this.opt;
     function lies(n, ersatz) { var v = (cs.getPropertyValue(n) || '').trim(); try { return farbe(v || ersatz); } catch (e) { return farbe(ersatz); } }
     this._planF = lies('--hw3d-plan', o.plan); this._planG = lies('--hw3d-plan-grund', o.planGrund);
+    this._planGT = gegenTon(this._planG, o.tonwert);
+    // dunkler Boden nur auf dunklem Seitengrund; auf hellem Grund (Papier) bleibt es beim reinen Schatten
+    var dunkel = hell(this._planG) < 0.2;
+    if (this.raumBoden) { this.raumBoden.visible = dunkel; this.schattenBoden.visible = !dunkel || !this.schattenAn; this.el.classList.toggle('hw3d-raum', dunkel); }
     var sd = parseFloat(cs.getPropertyValue('--hw3d-schatten'));
     if (!this._schattenEigen && sd >= 0 && sd <= 1 && this.schattenBoden) this.schattenBoden.material.opacity = this.schattenAn ? sd : Math.min(0.5, sd * 1.5);
     if (this._grundriss) this._grundriss.material.color.copy(this._planF);
@@ -415,7 +495,7 @@
   p._eingriff = function () { this._nutzer = true; this._dreht = false; this._stoppeFahrt('kamera'); };
   p._setzeAktiv = function (an) {
     if (this._aktiv === an || !this.controls) return;
-    this._aktiv = an; this.controls.enableZoom = an && this.opt.zoom !== false;
+    this._aktiv = an;
     this.el.classList.toggle('hw3d-aktiv', an);
     if (this.opt.onAktiv) this.opt.onAktiv(an, this);
   };
@@ -425,11 +505,11 @@
     ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(function (n) {
       self._hoere(el, n, function (e) { if (e.target === c) e.stopPropagation(); }, { capture: true, passive: true });
     });
-    function abstand() { var a = [], k; for (k in finger) a.push(finger[k]); return a.length < 2 ? 0 : Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); }
+    function zwei() { var a = [], k; for (k in finger) a.push(finger[k]); return a.length < 2 ? null : { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2 }; }
     this._hoere(c, 'pointerdown', function (e) {
       if (e.pointerType === 'touch') {
         finger[e.pointerId] = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: performance.now(), weg: 0 }; zahl++;
-        if (zahl === 2) { kneif = { d: abstand(), r: self.camera.position.distanceTo(self.controls.target) }; self._eingriff(); }
+        if (zahl === 2) { kneif = zwei(); if (kneif) kneif.punkt = self._punktUnter(kneif.x, kneif.y); self._eingriff(); }
         return;
       }
       maus = { x: e.clientX, y: e.clientY, t0: performance.now() };
@@ -447,8 +527,12 @@
             self._eingriff();
             self._dreheKamera(-dx * 2 * Math.PI / Math.max(200, self.breite) * 0.55, -dy * Math.PI / Math.max(200, self.hoehe) * 0.55);
           }
-        } else if (zahl === 2 && kneif && kneif.d > 10) {
-          var d = abstand(); if (d > 10) self._setzeAbstand(kneif.r * kneif.d / d);
+        } else if (zahl === 2 && kneif) {
+          // zwei Finger: auseinander und zusammen zoomt auf die Stelle zwischen den Fingern, gemeinsam schieben verschiebt
+          var z = zwei(); if (!z) return;
+          if (self.opt.zoom !== false && z.d > 10 && kneif.d > 10) self._zoomAuf(kneif.d / z.d, null, null, kneif.punkt);
+          if (self.opt.verschieben !== false) self._schiebe(z.x - kneif.x, z.y - kneif.y);
+          kneif.d = z.d; kneif.x = z.x; kneif.y = z.y;
         }
         return;
       }
@@ -471,6 +555,21 @@
     this._hoere(c, 'pointercancel', function (e) { if (e.pointerType === 'touch') finger_weg(e, false); else maus = null; });
     this._hoere(el, 'pointerleave', function (e) { if (e.pointerType !== 'touch') { self._setzeAktiv(false); self._setzeUeber(null); } });
     this._hoere(c, 'blur', function () { self._setzeAktiv(false); });
+    /* Mausrad: zoomt nur in der aktiven Buehne (einmal angeklickt oder gezogen, Zeiger noch darueber), auf die Stelle unter dem Zeiger.
+       An der Grenze (ganz nah, ganze Ansicht) wird nichts festgehalten: Dann rollt die Seite. */
+    this._hoere(c, 'wheel', function (e) {
+      if (!self._aktiv || self.opt.zoom === false || e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      var dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+      if (!self._zoomAuf(Math.exp(begrenze(dy, -240, 240) * 0.0022), e.clientX, e.clientY)) return;
+      e.preventDefault(); self._eingriff();
+    }, { passive: false });
+    this._hoere(c, 'dblclick', function (e) {
+      if (self.opt.zoom === false) return;
+      var h = self._punktUnter(e.clientX, e.clientY); if (!h) return;
+      e.preventDefault(); self._eingriff();
+      var g = self._grenzen(), r = self.camera.position.distanceTo(self.controls.target);
+      if (r <= g.min * 1.08) self.ganz(); else self._fliegeZu(h, 0.5);
+    });
     this._hoere(document, 'pointerdown', function (e) { if (!el.contains(e.target)) self._setzeAktiv(false); }, true);
     this._hoere(c, 'keydown', function (e) {
       var t = e.key, schritt = 15 * RAD, getan = true;
@@ -479,9 +578,9 @@
       else if (t === 'ArrowRight') self._kameraUm(schritt, 0, 1);
       else if (t === 'ArrowUp') self._kameraUm(0, -8 * RAD, 1);
       else if (t === 'ArrowDown') self._kameraUm(0, 8 * RAD, 1);
-      else if (t === '+' || t === '=') self._kameraUm(0, 0, 0.85);
-      else if (t === '-' || t === '_') self._kameraUm(0, 0, 1 / 0.85);
-      else if (t === 'Home' || t === '0') self.ansicht(self.opt.ansicht);
+      else if (t === '+' || t === '=') self._zoomFahrt(0.8);
+      else if (t === '-' || t === '_') self._zoomFahrt(1 / 0.8);
+      else if (t === 'Home' || t === '0') { self.ganz(); return e.preventDefault(); }
       else if (t === 'Escape') self._setzeAktiv(false);
       else getan = false;
       if (getan) { e.preventDefault(); self._nutzer = true; self._dreht = false; }
@@ -495,6 +594,39 @@
     var h = this._strahl.intersectObjects(this._waehlbar, false);
     for (var i = 0; i < h.length; i++) if (h[i].object.visible) return h[i].object.userData.t;
     return null;
+  };
+  /* Punkt der Szene unter dem Zeiger: am Modell, sonst auf der Ebene durch das Ziel quer zum Blick */
+  p._punktUnter = function (cx, cy) {
+    var r = this.canvas.getBoundingClientRect(), netze = [], i;
+    this._maus.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+    this._strahl.setFromCamera(this._maus, this.camera);
+    for (i = 0; i < this.teile.length; i++) { var t = this.teile[i]; if (t.mesh.visible && t.mat.opacity > 0.25) netze.push(t.mesh); }
+    var h = this._strahl.intersectObjects(netze, false);
+    if (h.length) return h[0].point.clone();
+    var e = new T.Plane().setFromNormalAndCoplanarPoint(this._richtung(), this.controls.target), v = new T.Vector3();
+    return this._strahl.ray.intersectPlane(e, v) ? v : null;
+  };
+  /* Knoepfe an der Buehne: Ganze Ansicht, heraus, hinein */
+  p._bedienBau = function () {
+    var self = this, d = this._bedien = document.createElement('div');
+    d.className = 'hw3d-bedien'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Ansicht des Modells');
+    function knopf(klasse, name, inhalt, fn) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = klasse; if (name) b.setAttribute('aria-label', name); b.innerHTML = inhalt;
+      self._hoere(b, 'click', function () { if (b.getAttribute('aria-disabled') === 'true') return; self._nutzer = true; self._dreht = false; fn(); });
+      d.appendChild(b); return b;
+    }
+    this._kGanz = knopf('hw3d-k-ganz', '', 'Ganze Ansicht', function () { self.ganz(); });
+    this._kRaus = knopf('hw3d-k-raus', 'Herauszoomen', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg>', function () { self._zoomFahrt(1 / 0.66); });
+    this._kRein = knopf('hw3d-k-rein', 'Hineinzoomen', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg>', function () { self._zoomFahrt(0.66); });
+    if (this.opt.zoom === false) { this._kRaus.style.display = 'none'; this._kRein.style.display = 'none'; }
+    this.el.appendChild(d);
+  };
+  p._bedienStand = function () {
+    if (!this._bedien) return;
+    var r = this.camera.position.distanceTo(this.controls.target), g = this._grenzen(), raus = r >= g.max * 0.995, rein = r <= g.min * 1.005;
+    var heim = raus && !this._nutzer && (!this._heimZiel || this.controls.target.distanceTo(this._heimZiel) < (this._heimR || 1) * 0.02);
+    function setze(b, aus) { if ((b.getAttribute('aria-disabled') === 'true') !== aus) { if (aus) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); } }
+    setze(this._kRaus, raus); setze(this._kRein, rein); setze(this._kGanz, heim);
   };
   p._tipp = function (cx, cy) { var t = this._treffer(cx, cy); this.waehle(t ? t.id : null); };
   p._setzeUeber = function (t) {
@@ -526,8 +658,10 @@
   };
   p._zeichne = function () {
     if (this._schattenAlt) { this._schattenAlt = false; if (this.schattenAn) { this.renderer.shadowMap.needsUpdate = true; this.zaehler.schatten++; } }
+    if (this._bildMass) this.renderer.getDrawingBufferSize(this._bildMass.value);
     this.renderer.render(this.scene, this.camera);
     this.zaehler.bilder++;
+    this._bedienStand();
     if (!this._laeuft && this._hatModell) { this._laeuft = true; this._standbilder.forEach(function (b) { b.style.visibility = 'hidden'; }); this.el.classList.add('hw3d-laeuft'); }
     this._ebeneNachfuehren();
     if (this.opt.onBild) this.opt.onBild(this);
@@ -539,10 +673,12 @@
     if (w < 2 || h < 2) { this.breite = 0; return this; }
     if (w === this.breite && h === this.hoehe) return this;
     this.breite = w; this.hoehe = h;
+    this.el.classList.toggle('hw3d-schmal', w < 560);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.opt.maxPixel || 2));
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
     if (this._hatModell && !this._nutzer) this._stelleKamera(this._richtung(), false);
+    else if (this._hatModell) this._setzeAbstand(this._kugel().radius);   // neue Form der Buehne: Abstand in die neuen Grenzen
     return this.anfordern();
   };
 
@@ -616,12 +752,64 @@
     this._setzeKugel(s);
     if (!still) this.anfordern(); else this._offen = true;
   };
+  /* Grenzen fuer das Zoomen von Hand: hinein bis minDistance, heraus bis zur ganzen Ansicht (weiter weg gibt es nichts zu sehen) */
+  p._grenzen = function () {
+    var k = this.controls, max = this._heimKiste ? this._passAbstand(this._richtung(), this._heimKiste) : k.maxDistance;   // ganze Ansicht in der jetzigen Blickrichtung
+    return { min: Math.min(k.minDistance, max * 0.9), max: max };
+  };
+  /* Heimat fuer Zoom und Verschieben von Hand: Kiste, Mitte und Groesse des ganzen Modells (im laufenden Zerlegungsgrad oder in der uebergebenen Kiste) */
+  p._heimNeu = function (kiste) {
+    var g = this._heimKiste = kiste || this._rahmenSzene(this._ex);
+    this._heimZiel = g.getCenter(new T.Vector3()); this._heimR = Math.max(0.05, g.getSize(new T.Vector3()).length() / 2);
+  };
   p._setzeAbstand = function (r) {
-    var s = this._kugel(); s.radius = begrenze(r, this.controls.minDistance, this.controls.maxDistance);
+    var s = this._kugel(), g = this._grenzen(); s.radius = begrenze(r, g.min, g.max);
     this._setzeKugel(s); this.anfordern();
   };
+  /* Zoom um den Faktor f (kleiner 1 = hinein) auf die Stelle unter dem Zeiger (cx, cy) oder auf punkt (Szene). Gibt false zurueck,
+     wenn die Grenze erreicht ist (dann darf die Seite rollen). Beim Herauszoomen wandert das Ziel zurueck zur Mitte des Modells. */
+  p._zoomAuf = function (f, cx, cy, punkt) {
+    var k = this.controls, s = this._kugel(), g = this._grenzen(), r0 = s.radius, r1 = begrenze(r0 * f, Math.min(g.min, r0), Math.max(g.max, r0));
+    if (Math.abs(r1 - r0) < r0 * 1e-3) return false;
+    var h = punkt || (cx != null ? this._punktUnter(cx, cy) : null), q = r1 / r0;
+    this._stoppeFahrt('kamera');
+    if (h) k.target.sub(h).multiplyScalar(q).add(h);
+    if (r1 > r0 && this._heimZiel) { var rest = g.max - r0; k.target.lerp(this._heimZiel, rest > 1e-6 ? Math.min(1, (r1 - r0) / rest) : 1); }
+    s.radius = r1; this._setzeKugel(s); this._zielGrenze(); this.anfordern();
+    return true;
+  };
+  /* Das Ziel der Kamera bleibt beim Modell: je weiter hineingezoomt, desto weiter darf verschoben werden (ganze Ansicht: fast gar nicht) */
+  p._zielGrenze = function () {
+    if (!this._heimZiel || !this._hatModell) return;
+    var k = this.controls, g = this._grenzen(), r = this.camera.position.distanceTo(k.target), q = begrenze((r - g.min) / Math.max(1e-6, g.max - g.min), 0, 1);
+    var frei = this._heimR * (0.1 + 1.0 * (1 - q * q * q)), d = this._v.copy(k.target).sub(this._heimZiel), l = d.length();
+    if (l <= frei) return;
+    d.multiplyScalar(frei / l - 1);   // zurueck auf den Rand des erlaubten Bereichs: Ziel und Kamera gemeinsam
+    this._inGrenze = true; k.target.add(d); this.camera.position.add(d); this._inGrenze = false;
+  };
+  /* Verschieben um Bildpunkte (zwei Finger) */
+  p._schiebe = function (dx, dy) {
+    if (!dx && !dy) return;
+    var cam = this.camera, k = this.controls, m = 2 * cam.position.distanceTo(k.target) * Math.tan(cam.fov * RAD / 2) / Math.max(1, this.hoehe);
+    cam.updateMatrixWorld();
+    var d = new T.Vector3().setFromMatrixColumn(cam.matrixWorld, 0).multiplyScalar(-dx * m).add(new T.Vector3().setFromMatrixColumn(cam.matrixWorld, 1).multiplyScalar(dy * m));
+    this._stoppeFahrt('kamera'); k.target.add(d); cam.position.add(d); this._zielGrenze(); this.anfordern();
+  };
+  /* weiche Zoom-Fahrt (Knoepfe, Tasten): um den Faktor f, beim Herauszoomen zurueck zur Mitte */
+  p._zoomFahrt = function (f) {
+    var self = this, g = this._grenzen(), r0 = this._kugel().radius, r1 = begrenze(r0 * f, Math.min(g.min, r0), Math.max(g.max, r0));
+    if (Math.abs(r1 - r0) < r0 * 1e-3) return Promise.resolve();
+    var z0 = this.controls.target.clone(), z1 = z0.clone();
+    if (r1 > r0 && this._heimZiel) { var rest = g.max - r0; z1.lerp(this._heimZiel, rest > 1e-6 ? Math.min(1, (r1 - r0) / rest) : 1); }
+    return this._fahre('kamera', 240, function (k) { var s = self._kugel(); self.controls.target.lerpVectors(z0, z1, k); s.radius = r0 + (r1 - r0) * k; self._setzeKugel(s); }, { schatten: false });
+  };
+  /* Fahrt auf einen Punkt der Szene zu (Doppelklick): Ziel = punkt, Abstand mal f */
+  p._fliegeZu = function (punkt, f) {
+    var self = this, k = this.controls, g = this._grenzen(), s0 = this._kugel(), z0 = k.target.clone(), r1 = begrenze(s0.radius * f, g.min, Math.max(g.max, s0.radius));
+    return this._fahre('kamera', 420, function (q) { k.target.lerpVectors(z0, punkt, q); self._setzeKugel(new T.Spherical(s0.radius + (r1 - s0.radius) * q, s0.phi, s0.theta)); if (q >= 1) self._zielGrenze(); }, { schatten: false });
+  };
   p._kameraUm = function (dTheta, dPhi, faktor) {
-    var self = this, s0 = this._kugel(), r1 = begrenze(s0.radius * faktor, this.controls.minDistance, this.controls.maxDistance);
+    var self = this, s0 = this._kugel(), g = this._grenzen(), r1 = faktor === 1 ? s0.radius : begrenze(s0.radius * faktor, Math.min(g.min, s0.radius), Math.max(g.max, s0.radius));
     return this._fahre('kamera', 170, function (k) { self._setzeKugel(new T.Spherical(s0.radius + (r1 - s0.radius) * k, s0.phi + dPhi * k, s0.theta + dTheta * k)); }, { schatten: false });
   };
   /* Abstand, bei dem der Rahmen (min, max in Metern, Szene) aus der Richtung dir ganz ins Bild passt */
@@ -637,7 +825,8 @@
     var kugel = kiste.getSize(v).length() / 2 / Math.sin(Math.atan(Math.min(th, tb)));
     return Math.max(d, kugel * 0.72) * this.opt.rand;
   };
-  p._stelleKamera = function (dir, fahrt, kiste, dauer) {
+  p._stelleKamera = function (dir, fahrt, kiste, dauer, ganz) {
+    this._heimNeu(ganz ? kiste : null);
     kiste = kiste || this._rahmenSzene(this._ex);
     var self = this, ziel = kiste.getCenter(new T.Vector3()), r1 = this._passAbstand(dir, kiste), k = this.controls;
     var heim = this._passAbstand(dir, this._rahmenSzene(0));
@@ -658,7 +847,15 @@
     o = o || {};
     var r = name && name.richtung ? name.richtung : (HW3D.ANSICHTEN[name] || HW3D.ANSICHTEN.iso);
     this._dreht = false; this._nutzer = false;
-    return this._stelleKamera(nachWelt(r).normalize(), o.dauer !== 0, null, o.dauer);
+    this._heimDir = nachWelt(r).normalize();
+    return this._stelleKamera(this._heimDir.clone(), o.dauer !== 0, null, o.dauer);
+  };
+  /* Ganze Ansicht: zurueck zur Blickrichtung des letzten laden() oder ansicht(), Modell ganz im Bild. o.dauer in ms (0 = sofort). */
+  p.ganz = function (o) {
+    o = o || {};
+    this._dreht = false; this._nutzer = false;
+    var dir = this._heimDir ? this._heimDir.clone() : nachWelt(HW3D.ANSICHTEN[this.opt.ansicht] || HW3D.ANSICHTEN.iso).normalize();
+    return this._stelleKamera(dir, o.dauer !== 0, null, o.dauer);
   };
   /* Kamera auf ein Teil richten */
   p.fokus = function (id, o) {
@@ -690,6 +887,7 @@
     var seite = spec.aussen || spec.form ? T.FrontSide : T.DoubleSide;
     if (st.glanz) mat = new T.MeshPhongMaterial({ shininess: 110, specular: 0xffffff, vertexColors: true, side: T.DoubleSide });
     else mat = new T.MeshStandardMaterial({ roughness: st.rauheit == null ? 0.85 : st.rauheit, metalness: st.metall || 0, vertexColors: true, side: deck < 1 ? T.DoubleSide : seite, map: holz && o.maserung ? this._maserung() : null });
+    if (mat.isMeshStandardMaterial) { mat.envMapIntensity = o.licht.raum == null ? 0.6 : o.licht.raum; mat.userData.raum = mat.envMapIntensity; }
     var mesh = new T.Mesh(f.g, mat); mesh.matrixAutoUpdate = false;
     var t = {
       id: spec.id != null ? String(spec.id) : (haupt ? 't' : 'k') + i, index: i, spec: spec, haupt: haupt, mesh: mesh, mat: mat, stoff: stoffName,
@@ -741,6 +939,7 @@
     this._messe(); this._plan(); this._lageAlle(); this._faerbe(); this._licht(); this._grundrissBau();
     var name = o.kamera && o.kamera !== 'behalten' ? o.kamera : (erstes || !dir ? this.opt.ansicht : null);
     var richtung = name ? nachWelt(name.richtung || HW3D.ANSICHTEN[name] || HW3D.ANSICHTEN.iso).normalize() : dir;
+    if (name || !this._heimDir) this._heimDir = richtung.clone();
     this._stelleKamera(richtung, !erstes && o.fahrt !== false);
     if (erstes || name) this._nutzer = false;
     var dreh = o.drehen != null ? o.drehen : this.opt.drehen;
@@ -752,6 +951,7 @@
   /* Alles vom Modell freigeben: Koerper, Kanten, Oberflaechen, Beschriftungen */
   p.leeren = function () {
     var self = this;
+    this._heimKiste = this._heimZiel = null;
     this._stoppeFahrt(function (n) { return n !== 'kamera'; });
     this.teile.forEach(function (t) {
       if (t.kanten) t.mesh.remove(t.kanten);
@@ -790,14 +990,16 @@
   };
   p._licht = function () {
     var b = this._rahmenSzene(Math.max(this._ex, 0)), c = b.getCenter(new T.Vector3()), R = Math.max(0.4, b.getSize(new T.Vector3()).length() / 2), s = this.sonne;
-    var dir = new T.Vector3(-0.78, 0.86, 0.72).normalize(), y = this._bodenZ / 1000;   // Sonne von links vorn oben, etwas tiefer: langer weicher Schatten
-    s.target.position.copy(c); s.position.copy(c).addScaledVector(dir, R * 4);
-    var k = s.shadow.camera; k.left = k.bottom = -R * 1.7; k.right = k.top = R * 1.7; k.near = R * 0.5; k.far = R * 8; k.updateProjectionMatrix();
-    s.shadow.normalBias = R * 0.0035;
-    this.fuell.position.copy(c).add(new T.Vector3(0.9, 0.35, -0.7).multiplyScalar(R * 4));
+    var dir = new T.Vector3(-0.7, 0.98, 0.72).normalize(), y = this._bodenZ / 1000, L = this.opt.licht, D = R * 6;   // Strahler von links vorn oben
+    s.target.position.copy(c); s.position.copy(c).addScaledVector(dir, D); s.target.updateMatrixWorld();
+    s.angle = Math.atan((L.kegel || 2.1) * R / D);
+    var k = s.shadow.camera; k.near = Math.max(0.01, D - R * 2.6); k.far = D + R * 4.5; k.updateProjectionMatrix();
+    s.shadow.normalBias = R * 0.004;
+    this.fuell.position.copy(c).add(new T.Vector3(0.9, 0.5, -0.8).multiplyScalar(R * 4));
     var gr = this._rahmenSzene(0), g = gr.getSize(new T.Vector3());
     if (this.schattenAn) { this.schattenBoden.scale.set(R * 7, 1, R * 7); this.schattenBoden.position.set(c.x, y + 0.002, c.z); }
     else { this.schattenBoden.scale.set(g.x * 1.5 + 0.4, 1, g.z * 1.5 + 0.4); this.schattenBoden.position.set((gr.min.x + gr.max.x) / 2, y + 0.002, (gr.min.z + gr.max.z) / 2); }
+    if (this.raumBoden) { this.raumBoden.scale.set(R * 5.6, 1, R * 5.6); this.raumBoden.position.set(c.x, y + 0.001, c.z); }
     if (this.boden) { var q = Math.max(g.x, g.z) * this.opt.boden.groesse; this.boden.scale.set(q, 1, q); this.boden.position.set((gr.min.x + gr.max.x) / 2, y, (gr.min.z + gr.max.z) / 2); }
     this._schattenAlt = true;
   };
@@ -895,8 +1097,8 @@
     var self = this, f0 = this._ex;
     this.explosionsGrad = f;
     var dauer = o.dauer == null ? 900 : o.dauer;
-    if (o.kamera !== false) this._stelleKamera(this._richtung(), true, this._rahmenSzene(f), dauer);
-    return this._fahre('explosion', dauer, function (k) { self._ex = f0 + (f - f0) * k; self._lageAlle(); }).then(function () { if (self._hatModell && !self._zerstoert) { self._licht(); self.anfordern(); } });
+    if (o.kamera !== false) this._stelleKamera(this._richtung(), true, this._rahmenSzene(f), dauer, true);
+    return this._fahre('explosion', dauer, function (k) { self._ex = f0 + (f - f0) * k; self._lageAlle(); }).then(function () { if (self._hatModell && !self._zerstoert) { self._heimNeu(); self._licht(); self.anfordern(); } });
   };
   /* Bewegliches Teil drehen oder schieben, ohne das Modell neu zu bauen.
      o.winkel in Grad, o.achse und o.punkt (im Modell, Ruhelage) legen das Gelenk fest oder aendern es, o.schub [x, y, z] in mm,
@@ -958,7 +1160,7 @@
   };
   p._faerbe = function () {
     var mf = this._modusFarben(), holz = farbe(this.opt.holz), hsl = { h: 0, s: 0, l: 0 }, c = new T.Color(), e = new T.Color();
-    var planF = this._planF || farbe(this.opt.plan), planG = this._planG || farbe(this.opt.planGrund);
+    var planF = this._planF || farbe(this.opt.plan), planG = this._planGT || gegenTon(this._planG || farbe(this.opt.planGrund), this.opt.tonwert);
     holz.getHSL(hsl);
     for (var i = 0; i < this.teile.length; i++) {
       var t = this.teile[i], mat = t.mat, op = t.deck, em = 0, rot = t.rot || t === this._wahl;
@@ -972,11 +1174,12 @@
       }
       if (t === this._wahl) { c.lerp(this._akzent, 0.3); em = 0.08; }
       else if (t === this._ueber) em = Math.max(em, 0.14);
-      // Planzustand: Flaeche deckend in der Grundfarbe der Seite (ohne Licht und Schatten), Kanten in Planblau
+      // Planzustand: Flaeche deckend in der Grundfarbe der Seite (ohne Licht und Schatten), Kanten in der Planfarbe
       var k = t.planW ? leicht(t.planW) : 0;
       op = (op + (1 - op) * k) * t.aufA;
       mat.color.copy(c);
       if (mat.emissive) mat.emissive.copy(this._akzent).multiplyScalar(em);
+      if (mat.userData.raum != null) mat.envMapIntensity = mat.userData.raum * (1 - k);   // Planflaechen spiegeln nichts
       if (k > 0) {
         mat.color.multiplyScalar(1 - k);
         if (mat.emissive) mat.emissive.multiplyScalar(1 - k).add(e.copy(planG).multiplyScalar(k));
@@ -994,7 +1197,7 @@
       }
     }
   };
-  /* Planzustand: wer (wie bei zeige) wird zur blauen Risslinie (an = true) oder zu Material (an = false).
+  /* Planzustand: wer (wie bei zeige) wird zur feinen Risslinie (an = true) oder zu Material (an = false).
      Weicher Uebergang (o.dauer, Standard 300 ms), bei Bewegung aus sofort. Promise, wenn alle Teile angekommen sind. */
   p.plan = function (wer, an, o) {
     o = o || {};
@@ -1037,7 +1240,7 @@
     var z = this._bodenZ + 3, a = b.min, c = b.max;
     var pk = [a.x, a.y, z, c.x, a.y, z, c.x, a.y, z, c.x, c.y, z, c.x, c.y, z, a.x, c.y, z, a.x, c.y, z, a.x, a.y, z];
     var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(pk), 3));
-    this._grundriss = new T.LineSegments(g, new T.LineBasicMaterial({ color: this._planF || farbe(this.opt.plan), transparent: true, opacity: 0.8 }));
+    this._grundriss = new T.LineSegments(g, new T.LineBasicMaterial({ color: this._planF || farbe(this.opt.plan), transparent: true, opacity: 0.55, toneMapped: false }));
     this._grundriss.renderOrder = -1;
     this.welt.add(this._grundriss);
   };
@@ -1159,15 +1362,16 @@
     this._zerstoert = true;
     if (this._raf) cancelAnimationFrame(this._raf); this._raf = 0;
     if (this._io) this._io.disconnect(); if (this._ro) this._ro.disconnect();
-    [this.schattenBoden, this.boden].forEach(function (m) { if (m) { m.material.dispose(); if (m.parent) m.parent.remove(m); } });
+    [this.schattenBoden, this.boden, this.raumBoden].forEach(function (m) { if (m) { m.material.dispose(); if (m.parent) m.parent.remove(m); } });
     this._ebenGeo.dispose();
-    [this._maserBild, this._fleckBild, this._bodenBild].forEach(function (t) { if (t) t.dispose(); });
+    [this._maserBild, this._fleckBild, this._bodenBild, this._raumBodenBild, this._raumBild].forEach(function (t) { if (t) t.dispose(); });
+    if (this.scene) this.scene.environment = null;
     this._kantenHolz.dispose(); this._kantenGrau.dispose();
     if (this.sonne.shadow && this.sonne.shadow.dispose) this.sonne.shadow.dispose();
     this._raeumeHuelle();
     this._standbilder.forEach(function (b) { b.style.visibility = ''; });
-    this.el.classList.remove('hw3d', 'hw3d-aktiv', 'hw3d-laeuft');
-    this.scene = this.camera = this.welt = this.sonne = this.fuell = this.schattenBoden = this.boden = null;
+    this.el.classList.remove('hw3d', 'hw3d-aktiv', 'hw3d-laeuft', 'hw3d-raum', 'hw3d-schmal');
+    this.scene = this.camera = this.welt = this.sonne = this.fuell = this.schattenBoden = this.boden = this.raumBoden = null;
   };
   p.stopp = p.zerstoere;
 
@@ -1175,7 +1379,7 @@
   var STILL = {
     laden: 'b', leeren: 'b', ansicht: 'p', fokus: 'p', aufbau: 'p', explosion: 'p', bewege: 'p', markiere: 'b', waehle: 'b', farbmodus: 'b', zeige: 'b', setze: 'b',
     beschrifte: 'b', masse: 'b', dreheUm: 'b', kippeUm: 'b', zoom: 'b', anfordern: 'b', pause: 'b', weiter: 'b', groesse: 'b', bild: 's', legende: 'l', speicher: 'n',
-    plan: 'p', gewaehlt: 'b', blick: 'n', istPlan: 'n'
+    plan: 'p', gewaehlt: 'b', blick: 'n', istPlan: 'n', ganz: 'p'
   };
   Object.keys(STILL).forEach(function (n) {
     var echt = p[n], art = STILL[n];

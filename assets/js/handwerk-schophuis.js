@@ -9,7 +9,7 @@
       Bewegung aus: sofort der Endzustand. Ohne WebGL: Standbild des fertigen Dachstuhls, die Zahl „N von N. Richtfest.“, kein Zollstock.
       Technik: Jedes Holz bekommt über b.bewege(id, { achse, punkt, winkel, schub, dauer: 0 }) seine Lage zwischen Stapel und Platz.
       Der ganze Zustand (k je Holz, 0 = im Stapel, 1 = eingebaut) lebt hier; aufbauen() legt ihn jederzeit auf eine frische Bühne.
-      Das Haus, die Stellplätze der Stapel und je Holz ein Umriss an seinem Platz stehen als blaue Risslinie (b.plan) da: noch offen.
+      Das Haus, die Stellplätze der Stapel und je Holz ein Umriss an seinem Platz stehen als helle Risslinie (b.plan) da: noch offen.
       Den Bildausschnitt rechnet rahmen() selbst (eine unsichtbare Platte, alle echten Teile ohneRahmen), siehe dort.
    2. Die Wege in den Entwurf (Seite 1 und 2): vier Links. Am Computer öffnen sie ein Vollbild-Fenster (dialog); die echte Seite wird
       erst beim Klick als iframe eingesetzt (vorher keine Verbindung zu schophuis.leonossendorf.de). Escape, „Zurück zu Leon“ und die
@@ -32,7 +32,7 @@
                                            // am Handy Platz unten für die große Zahl in der Bühne
   var FLUG = 760, TAKT = 82;               // ms: Dauer eines Fluges; Abstand zweier Hölzer beim Aufrichten von selbst
   var OHNE3D = 'Dein Gerät zeigt hier ein Bild statt des Modells.';
-  var UMRISS = true;                       // jedes Holz hat an seinem Platz einen blauen Umriss, bis es dort liegt
+  var UMRISS = true;                       // jedes Holz hat an seinem Platz einen hellen Umriss, bis es dort liegt
   var STAPEL = [                           // sortierte Stapel: welche Hölzer, wie viele nebeneinander
     { key: 'lang', arten: ['fuss', 'schwelle', 'pfette'], spalten: 6 },
     { key: 'sparren', arten: ['sparren'], spalten: 8 },
@@ -188,7 +188,7 @@
       gebaut = Math.max(gebaut, h.oben); if (h.art !== 'sparren') unterbau = Math.max(unterbau, h.oben);
     });
 
-    // 5. Umgebung: das Haus als Umriss (blaue Risslinie: noch offen) und je Holz ein Umriss an seinem Platz (die Stellplätze: oben bei 3.)
+    // 5. Umgebung: das Haus als Umriss (helle Risslinie: noch offen) und je Holz ein Umriss an seinem Platz (die Stellplätze: oben bei 3.)
     kontext.push({ id: 'haus-wand', name: 'Haus', gruppe: 'Haus', tri: HWHolz.kiste(xW, 0, zG, -xW, Ly, -DECKE), m: HWHolz.EINS, stoff: 'hauskoerper', aussen: true, waehlbar: false, schatten: false, ohneRahmen: true });
     kontext.push({ id: 'haus-decke', name: 'Decke', gruppe: 'Haus', tri: HWHolz.kiste(xW, 0, -DECKE, -xW, Ly, 0), m: HWHolz.EINS, stoff: 'hauskoerper', aussen: true, waehlbar: false, schatten: false, ohneRahmen: true });
     if (UMRISS) m.teile.forEach(function (t, nr) {
@@ -444,16 +444,16 @@
       if (neu) neu.href = url;
       var alt = rahmen.querySelector('iframe'); if (alt) alt.remove();
       clearTimeout(warte);
-      laedt.textContent = 'Der Entwurf lädt.'; laedt.hidden = false;
+      laedt.textContent = 'Die Seite lädt.'; laedt.hidden = false;
       var f = document.createElement('iframe');
       f.className = 'hw-st-schophuis-fseite';
-      f.title = 'Entwurf der Website für die Zimmerei Schophuis, ' + knopf.textContent;
+      f.title = 'Website der Zimmerei Schophuis, ' + knopf.textContent;
       f.setAttribute('referrerpolicy', 'no-referrer');
       f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-downloads allow-popups');
       f.addEventListener('load', function () { if (!f.parentNode) return; clearTimeout(warte); f.setAttribute('data-shp-da', ''); laedt.hidden = true; });
       f.src = url;
       rahmen.appendChild(f);
-      warte = setTimeout(function () { if (f.parentNode && !f.hasAttribute('data-shp-da')) laedt.textContent = 'Der Entwurf braucht gerade länger. Du kannst ihn auch in einem neuen Tab öffnen.'; }, 12000);
+      warte = setTimeout(function () { if (f.parentNode && !f.hasAttribute('data-shp-da')) laedt.textContent = 'Die Seite braucht gerade länger. Du kannst sie auch in einem neuen Tab öffnen.'; }, 12000);
     }
     function oeffne(ziel, von) {
       oeffner = von && von.getAttribute('aria-hidden') !== 'true' ? von : haupt;

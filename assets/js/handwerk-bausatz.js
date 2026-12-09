@@ -1,6 +1,9 @@
-/* handwerk-bausatz.js: Station Bausatz (Stations-Bauer, 08.12.2026).
+/* handwerk-bausatz.js: Station Bausatz (Stations-Bauer, 08.12.2026; Neubau Schauraum Helfer B, 09.12.2026).
+   Neu 09.12. (Leon): Beispielpreis „alles aus einer Hand“ (Holz, Abbund, Dach, Fundamente, Lieferung, Aufbau, Planung) mit Aufschlüsselung,
+   eigene runde Beispielsätze (PREIS unten, nicht HWHolz.BEISPIEL_SAETZE und nichts von Schophuis). Seite 1 fragt zusätzlich das Dach.
+   Neben dem Planer das helle Anfrage-Blatt (.hw-b-blatt), das sich mit jeder Antwort füllt (Schaustand: fertiges Beispiel).
    Seite 1: Carport. Seite 2 (data-hw-bausatz-seite="dz"): vorweg „Was soll es werden?“ mit Terrassendach, Gartenhaus, Dachgaube.
-   Ablauf: Schaustand (fertiges Beispiel in Material) -> „Selbst planen“ -> alles wird blaue Risslinie -> je Frage ein Maß.
+   Ablauf: Schaustand (fertiges Beispiel in Material) -> „Selbst planen“ -> alles wird helle Risslinie -> je Frage ein Maß.
    Jede Antwort macht ihre Bauteile zu Holz, die große Zahl zeigt den Wert der Frage. Beim Ziehen wächst das Modell;
    kommt ein Holz dazu (z. B. ein Sparren), leuchtet es kurz als Risslinie auf und wird Holz.
    „Zerlegen“ (Schaustand und Ergebnis) hebt die Baugruppen geordnet in Ebenen und schreibt die Nummern der Stückliste daran.
@@ -29,8 +32,8 @@
       },
       teile: { b: ['Sparren'], t: ['Pfetten'], h: ['Pfosten', 'Kopfbänder'] },
       waechst: 't',
-      modell: function (z, dach) { return HWHolz.carport({ breite: mm(z.b), tiefe: mm(z.t), hoehe: mm(z.h), dach: dach ? true : false }); },
-      dach: 'Stehfalzblech (Beispiel: Blechbahnen mit hochgefalzten Rändern)'
+      modell: function (z, dach) { return HWHolz.carport({ breite: mm(z.b), tiefe: mm(z.t), hoehe: mm(z.h), dach: dach ? (z.dach === 'blech' ? true : z.dach) : false }); },
+      dach: 'Trapezblech'
     },
     terrassendach: {
       name: 'Terrassendach', datei: 'terrassendach', text: 'Terrassen\u00addach', bild: BILD.terrassendach,
@@ -82,6 +85,24 @@
     }
   };
   var DZ_ARTEN = ['terrassendach', 'gartenhaus', 'dachgaube'];
+  /* Dach des Carports (nur Seite 1). „Mein Vorschlag“: Trapezblech, positiv begründet, fest an der Option (Rahmen). */
+  var DACH = [
+    { wert: 'trapez', text: 'Trapezblech', info: 'Gewellte Stahlbleche, leicht und robust.', bild: '<svg viewBox="0 0 48 36"><path d="M3 21h4l3-6h5l3 6h5l3-6h5l3 6h5l3-6h4M3 25h42v5H3z"/></svg>' },
+    { wert: 'blech', text: 'Stehfalzblech', info: 'Glatte Bahnen mit hochgefalzten Rändern, sehr edel.', bild: '<svg viewBox="0 0 48 36"><path d="M3 21h42M9 21v-6M19 21v-6M29 21v-6M39 21v-6M3 25h42v5H3z"/></svg>' },
+    { wert: 'bahn', text: 'Dachbahn mit Begrünung', info: 'Kunststoffbahn, darauf kann ein Gründach wachsen.', bild: '<svg viewBox="0 0 48 36"><path d="M3 17h42v4H3zM8 17c1-4 3-4 4 0M18 17c1-4 3-4 4 0M28 17c1-4 3-4 4 0M38 17c1-4 3-4 4 0M3 25h42v5H3z"/></svg>' }
+  ];
+  var DACH_GRUND = 'Hält Jahrzehnte, ist in einem Tag montiert und das günstigste Dach, das ganz dicht bleibt.';
+  function dachName(w) { for (var i = 0; i < DACH.length; i++) if (DACH[i].wert === w) return DACH[i].text; return ''; }
+
+  /* ---------- Beispielpreis „alles aus einer Hand“ (frei gewählte runde Beispielsätze, netto) ----------
+     Bewusst NICHT HWHolz.BEISPIEL_SAETZE und keine Werte aus dem Projekt Schophuis. Dein Betrieb hinterlegt die eigenen. */
+  var PREIS = {
+    holzJeM3: 980, verschnitt: 0.1, abbundJeM: 3.5, jeVerbindung: 4,
+    dachJeM2: { trapez: 42, blech: 88, bahn: 74, glas: 165, schiefer: 96 }, rinne: 180, wandanschluss: 220,
+    fundament: 165, lieferung: 190, stundensatz: 58, planung: 240,
+    gartenhaus: { wandJeM2: 48, tuer: 480, bodenJeM2: 75 },
+    dachgaube: { oeffnen: 1900, fenster: 1100, gerust: 650, wangeJeM2: 120 }
+  };
   /* Alltagswörter für die Teile der Stückliste */
   var WORT = {
     'Pfosten': 'die senkrechten Stützen',
@@ -114,7 +135,7 @@
     var dz = el.getAttribute('data-hw-bausatz-seite') === 'dz';
     var art = dz ? 'terrassendach' : 'carport';
     function A() { return ART[art]; }
-    function start(name) { var f = ART[name].fragen; return { b: f.b.zoll.wert, t: f.t.zoll.wert, h: f.h.zoll.wert }; }
+    function start(name) { var f = ART[name].fragen; return { b: f.b.zoll.wert, t: f.t.zoll.wert, h: f.h.zoll.wert, dach: 'trapez' }; }
     var z = start(art);
     var offen = {}, jetzt = null, dach = true, zerlegt = false, schritt = 'schau';
     var zahl = HW.zahl(el.querySelector('[data-hw-zahl]'));
@@ -233,6 +254,85 @@
       knopfZeigen();
     }
 
+    /* ---------- Beispielpreis „alles aus einer Hand“ ---------- */
+    function anzahl(gruppe) { return m.teile.filter(function (t) { return t.gruppe === gruppe; }).length; }
+    function preis() {
+      var k = HWHolz.kennzahlen(m.teile), P = PREIS, x = m.masse || {}, po = [];
+      function rund(v) { return Math.round(v / 10) * 10; }
+      po.push({ name: 'Holz', text: HW.zahlText(k.m3, 2) + ' m³ Bauholz, mit Verschnitt', betrag: rund(k.m3 * (1 + P.verschnitt) * P.holzJeM3) });
+      po.push({ name: 'Abbund', text: 'Zuschnitt und ' + (k.bearbSumme || 0) + ' Verbindungen, maschinell', betrag: rund(k.lfm * P.abbundJeM + (k.bearbSumme || 0) * P.jeVerbindung) });
+      var pfosten = anzahl('Pfosten'), stunden;
+      if (art === 'carport' || art === 'terrassendach') {
+        var fl = art === 'carport' ? (x.aussenBreite || mm(z.b) + 600) * (x.aussenTiefe || mm(z.t) + 400) / 1e6 : (mm(z.b) + 300) * (mm(z.t) + 200) / 1e6;
+        var sorte = art === 'carport' ? (z.dach || 'trapez') : 'glas';
+        po.push({ name: 'Dach', text: HW.zahlText(fl, 1) + ' m² ' + (art === 'carport' ? dachName(sorte) : 'Glas') + (art === 'carport' ? ', mit Rinne und Fallrohr' : ', mit Wandanschluss'),
+          betrag: rund(fl * P.dachJeM2[sorte] + (art === 'carport' ? P.rinne : P.wandanschluss)) });
+        po.push({ name: 'Fundamente', text: pfosten + ' Punktfundamente mit Pfostenträgern', betrag: pfosten * P.fundament });
+        stunden = 8 + m.teile.length * 0.4;
+      } else if (art === 'gartenhaus') {
+        var B = mm(z.b), T = mm(z.t), H = mm(z.h), nei = 25 * Math.PI / 180, dfl = (B + 600) * (T + 600) / Math.cos(nei) / 1e6;
+        var wfl = (2 * (B + T) * H + B * B / 2 * Math.tan(nei)) / 1e6, gfl = B * T / 1e6;
+        po.push({ name: 'Dach', text: HW.zahlText(dfl, 1) + ' m² Schiefer mit Schalung', betrag: rund(dfl * P.dachJeM2.schiefer) });
+        po.push({ name: 'Wände und Tür', text: HW.zahlText(wfl, 1) + ' m² Holzschalung, eine Tür', betrag: rund(wfl * P.gartenhaus.wandJeM2 + P.gartenhaus.tuer) });
+        po.push({ name: 'Fundament', text: HW.zahlText(gfl, 1) + ' m² Bodenplatte', betrag: rund(gfl * P.gartenhaus.bodenJeM2) });
+        stunden = 16 + m.teile.length * 0.45;
+      } else {
+        var Bg = mm(z.b), Hf = mm(z.h), tief = (x.tiefe || 2500), wange = 2 * (Hf * tief / 2) / 1e6, gfl2 = (Bg + 400) * (tief + 300) / 1e6;
+        po.push({ name: 'Dach öffnen', text: 'Altes Dach abdecken, Sparren auswechseln, Anschlüsse', betrag: P.dachgaube.oeffnen });
+        po.push({ name: 'Gaubendach', text: HW.zahlText(gfl2, 1) + ' m² Eindeckung', betrag: rund(gfl2 * P.dachJeM2.schiefer) });
+        po.push({ name: 'Wangen und Fenster', text: HW.zahlText(wange, 1) + ' m² Verkleidung, ein Fenster', betrag: rund(wange * P.dachgaube.wangeJeM2 + P.dachgaube.fenster) });
+        po.push({ name: 'Gerüst', text: 'Stellen und Abbauen', betrag: P.dachgaube.gerust });
+        stunden = 24 + m.teile.length * 0.5;
+      }
+      po.push({ name: 'Lieferung', text: 'Alles auf einmal, bis 30 km', betrag: P.lieferung });
+      po.push({ name: 'Aufbau', text: 'Zwei Leute, etwa ' + Math.round(stunden / 2) + ' Stunden', betrag: rund(stunden * P.stundensatz) });
+      po.push({ name: 'Planung', text: 'Zeichnung und Statik', betrag: P.planung });
+      var summe = po.reduce(function (n, p) { return n + p.betrag; }, 0);
+      return { posten: po, summe: summe, rund: Math.round(summe / 100) * 100 };
+    }
+    function postenHTML(p) {
+      return '<table><tbody>' + p.posten.map(function (x) {
+        return '<tr><td>' + HW.esc(x.name) + '<small>' + HW.esc(x.text) + '</small></td><td>' + HW.euro(x.betrag) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+    }
+
+    /* ---------- Das helle Anfrage-Blatt neben dem Planer: füllt sich mit jeder Antwort ---------- */
+    var blatt = el.querySelector('[data-hw-bs-blatt]'), offenAnzeige = {};
+    function leuchte(x) {
+      if (!x || HW.ruhig()) return;
+      x.classList.remove('hw-b-neu'); void x.offsetWidth; x.classList.add('hw-b-neu');
+      setTimeout(function () { x.classList.remove('hw-b-neu'); }, 1100);
+    }
+    function blattZeilen() {
+      var f = A().fragen, r = [];
+      r.push(['von', 'Von', dz ? 'Petra Beispiel, 49479 Ibbenbüren' : 'Ben Beispiel, 48477 Hörstel', false]);
+      r.push(['wunsch', 'Wunsch', titel(), false]);
+      ['b', 't', 'h'].forEach(function (key) { r.push([key, f[key].zeile, offenAnzeige[key] ? '' : wert(key), true]); });
+      if (art === 'carport') r.push(['dach', 'Dach', offenAnzeige.dach ? '' : dachName(z.dach), false]);
+      else if (A().dach) r.push(['dach', 'Dach', A().dach, false]);
+      var k = HWHolz.kennzahlen(m.teile);
+      r.push(['holz', 'Holz', k.teile + ' Teile, ' + HW.zahlText(k.m3, 2) + NB + 'm³', true]);
+      return r;
+    }
+    var vorher = {};
+    function blattZeigen(still) {
+      if (!blatt) return;
+      var dl = blatt.querySelector('[data-hw-bs-zeilen]'), p = preis();
+      dl.innerHTML = blattZeilen().map(function (r) {
+        return '<div data-hw-bs-z="' + r[0] + '"' + (r[2] ? '' : ' class="hw-b-offen"') + '><dt>' + HW.esc(r[1]) + '</dt><dd' + (r[3] ? ' class="hw-b-ziffern"' : '') + '>' + HW.esc(r[2] || 'noch offen') + '</dd></div>';
+      }).join('');
+      blatt.querySelector('[data-hw-bs-titel]').textContent = titel();
+      var pw = blatt.querySelector('[data-hw-bs-preis]');
+      pw.textContent = HW.euro(p.rund);
+      blatt.querySelector('[data-hw-bs-posten]').innerHTML = postenHTML(p);
+      if (!still) {
+        blattZeilen().forEach(function (r) { if (vorher[r[0]] !== undefined && vorher[r[0]] !== r[2]) leuchte(dl.querySelector('[data-hw-bs-z="' + r[0] + '"]')); });
+        if (vorher.preis !== undefined && vorher.preis !== p.rund) leuchte(blatt.querySelector('.hw-b-preis'));
+      }
+      if (still === true && Object.keys(vorher).length) return;   // beim Ziehen nicht merken: beim Loslassen leuchtet, was sich geändert hat
+      vorher = {}; blattZeilen().forEach(function (r) { vorher[r[0]] = r[2]; }); vorher.preis = p.rund;
+    }
+
     /* ---------- Fragen ---------- */
     function massFrage(key) {
       var q = A().fragen[key], f = { id: key, art: 'mass', frage: q.frage, zoll: kopie(q.zoll) };
@@ -240,10 +340,11 @@
       return f;
     }
     var fragen = [massFrage('b'), massFrage('t'), massFrage('h')];
+    if (!dz) fragen.push({ id: 'dach', art: 'wahl', frage: 'Womit soll das Dach gedeckt werden?', optionen: DACH, vorschlag: 'trapez', begruendung: DACH_GRUND });
     if (dz) fragen.unshift({
       id: 'art', art: 'wahl', frage: 'Was soll es werden?',
       optionen: DZ_ARTEN.map(function (a) { return { wert: a, text: ART[a].text, bild: ART[a].bild }; }),
-      vorschlag: 'terrassendach', begruendung: 'In drei Maßen fertig geplant.'
+      vorschlag: 'terrassendach', begruendung: 'Mit drei Maßen fertig geplant, und an der Hauswand sofort ein trockener Platz draußen.'
     });
     /* Die Maß-Fragen folgen der gewählten Bauart: Text, Grenzen und Startwert umschreiben (der Rahmen liest sie erst beim Zeigen) */
     function fragenAnpassen() {
@@ -255,12 +356,14 @@
     }
     function artWechsel(neu) {
       if (neu === art || !ART[neu]) return;
-      art = neu; z = start(art); offen = { b: true, t: true, h: true };
+      art = neu; z = start(art); offen = { b: true, t: true, h: true }; offenAnzeige = { b: true, t: true, h: true };
       fragenAnpassen();
       neuLaden(true);
+      blattZeigen();
     }
     function zahlFrage(id) {
       if (id === 'art') { zahl.leer(); return; }
+      if (id === 'dach') { zahl.zeige(preis().rund, '€ Beispielpreis'); return; }
       var q = A().fragen[id];
       zahl.zeige(z[id], q.zahl, q.zoll.nachkomma);
     }
@@ -274,40 +377,59 @@
         if (dz) { art = a.art || 'terrassendach'; fragenAnpassen(); }
         z = start(art);
         offen = { b: true, t: true, h: true }; jetzt = null; dach = false;
+        offenAnzeige = { b: true, t: true, h: true, dach: true };
         neuLaden(neueArt);
         buehne.tu(function (b) { farben(b, 300); });
         knopfZeigen();
+        el.removeAttribute('data-hw-bs-fertig');
+        blattZeigen(true);
       },
       beiFrage: function (id) {
         schritt = 'frage'; jetzt = id;
         // Passt die gemerkte Antwort nicht mehr (andere Bauart oder Neu planen), den Zollstock auf den eigenen Stand setzen
-        if (id !== 'art' && fuehrung) {
+        if (id !== 'art' && id !== 'dach' && fuehrung) {
           var w = fuehrung.antworten()[id], zs = fuehrung.zoll();
           if (zs && w !== z[id]) { abgleich = true; try { zs.setze(z[id], false); } finally { abgleich = false; } }
         }
+        if (id === 'dach' && !dach) { dach = true; neuLaden(false); }
         buehne.tu(function (b) { farben(b, 0); masse(b); });
         zahlFrage(id);
         knopfZeigen();
       },
       beiAntwort: function (id, wert, a, info) {
         if (id === 'art') { artWechsel(wert); if (info.fest) HW.ereignis('Bausatz: Bauart', ART[art].name, el); return; }
+        if (id === 'dach') {
+          var anders = z.dach !== wert; z.dach = wert; offenAnzeige.dach = false;
+          if (anders || !dach) { dach = true; neuLaden(false); }
+          zahlFrage(id); blattZeigen();
+          if (info.fest) HW.ereignis('Bausatz: Dach', dachName(wert), el);
+          return;
+        }
         if (abgleich) { z[id] = wert; return; }
-        var vorher = offen[id];
-        z[id] = wert; offen[id] = false;
-        if (!info.fest || vorher) neuLaden(false);
-        if (vorher) buehne.tu(function (b) { A().teile[id].forEach(function (g) { b.plan(g, true, { dauer: 0 }); b.plan(g, false); }); });
+        var vorher2 = offen[id];
+        z[id] = wert; offen[id] = false; offenAnzeige[id] = false;
+        if (!info.fest || vorher2) neuLaden(false);
+        if (vorher2) buehne.tu(function (b) { A().teile[id].forEach(function (g) { b.plan(g, true, { dauer: 0 }); b.plan(g, false); }); });
         zahlFrage(id);
+        blattZeigen(!info.fest);
         if (info.fest) HW.ereignis('Bausatz: ' + A().fragen[id].zoll.name, A().fragen[id].zoll.einheit === '°' ? Math.round(wert) + '°' : HW.meter(wert), el);
       },
       zettel: function (a) {
-        schritt = 'zettel'; jetzt = null; offen = {}; dach = !!A().dach;
+        schritt = 'zettel'; jetzt = null; offen = {}; offenAnzeige = {}; dach = !!A().dach;
         m = A().modell(z, dach);
         buehne.tu(function (b) { b.laden(m); farben(b, 0); masse(b); });
         teileZahl();
         knopfZeigen();
+        el.setAttribute('data-hw-bs-fertig', '');
+        blattZeigen(true);
         return zettel();
-      }
+      },
+      beiZettel: function () {}
     });
+    // „Neu planen“ und „Zurück“ zur ersten Frage: Blatt wieder sichtbar (der Rahmen ruft beiStart bzw. beiFrage)
+    var beobachter = new MutationObserver(function () { if (el.getAttribute('data-hw-schritt') !== 'zettel') el.removeAttribute('data-hw-bs-fertig'); });
+    beobachter.observe(el, { attributes: true, attributeFilter: ['data-hw-schritt'] });
+    blattZeigen(true);
 
     /* ---------- Zettel ---------- */
     /* Draufsicht aus dem Modell: jedes Holz als Umriss von oben, höhere Hölzer decken tiefere ab. Dazu zwei Maßlinien (außen). */
@@ -353,14 +475,14 @@
     }
     function wert(key) { var q = A().fragen[key]; return q.zoll.einheit === '°' ? Math.round(z[key]) + '°' : HW.meter(z[key]); }
     function zettel() {
-      var k = HWHolz.kennzahlen(m.teile), p = HWHolz.preis(m), tt = titel();
+      var k = HWHolz.kennzahlen(m.teile), p = preis(), tt = titel();
       var zeilen = m.zeilen.map(function (r, i) {
         return '<tr><td class="hw-zahlspalte">' + (i + 1) + '</td><td class="hw-zahlspalte">' + r.anzahl + '</td><td>' + HW.esc(r.name) + '</td><td>' +
           Math.min(r.B, r.H) + '×<wbr>' + Math.max(r.B, r.H) + '</td><td class="hw-zahlspalte">' + HW.meter(r.L / 1000) + '</td></tr>';
       });
       var kopf = '<thead><tr><th class="hw-zahlspalte">Nr.</th><th class="hw-zahlspalte">Stück</th><th>Teil</th><th>mm</th><th class="hw-zahlspalte">Länge</th></tr></thead>';
       var liste = '<table class="hw-liste">' + kopf + '<tbody>' + zeilen.slice(0, 6).join('') + '</tbody></table>' +
-        (zeilen.length > 6 ? '<details class="hw-alle"><summary>Alle Teile zeigen</summary><table class="hw-liste">' + kopf + '<tbody>' + zeilen.slice(6).join('') + '</tbody></table></details>' : '');
+        (zeilen.length > 6 ? '<details class="hw-alle"><summary>Restliche ' + (zeilen.length - 6) + ' Zeilen der Stückliste zeigen</summary><table class="hw-liste">' + kopf + '<tbody>' + zeilen.slice(6).join('') + '</tbody></table></details>' : '');
       var namen = [];
       m.zeilen.forEach(function (r) { if (WORT[r.name] && namen.indexOf(r.name) < 0) namen.push(r.name); });
       var woerter = namen.length ? '<details class="hw-alle"><summary>Was die Teile sind</summary><dl class="hw-zeilen">' +
@@ -371,17 +493,17 @@
         '<div><p class="hw-zettel-marke">Dein Ergebnis</p><h3>' + HW.esc(tt) + '</h3></div>' +
         '<div class="hw-zettel-zeichnung">' + zeichnung() + '</div>' +
         '<dl class="hw-zeilen">' + masz +
-        (A().dach ? '<div><dt>Dach</dt><dd>' + HW.esc(A().dach) + '</dd></div>' : '') +
+        (art === 'carport' ? '<div><dt>Dach</dt><dd>' + HW.esc(dachName(z.dach)) + '</dd></div>' : (A().dach ? '<div><dt>Dach</dt><dd>' + HW.esc(A().dach) + '</dd></div>' : '')) +
         '<div><dt>Holz</dt><dd>' + k.teile + ' Teile, ' + HW.zahlText(k.lfm, 1) + NB + 'm, ' + HW.zahlText(k.m3, 2) + NB + 'm³</dd></div></dl>' +
         liste + woerter + hinweise +
-        '<p class="hw-preis"><span class="hw-preis-name">Richtpreis für Holz, Zuschnitt und Planung, netto</span><span class="hw-preis-wert">' + HW.euroSpanne(p.von, p.bis) + '</span></p>' +
-        '<p class="hw-hinweis">Beispielpreise. Dein Betrieb hinterlegt die eigenen. Ohne Dach, Aufbau und Lieferung.' +
-        (art === 'dachgaube' ? ' Das Öffnen des Dachs und die Arbeiten am bestehenden Dach rechnet der Betrieb dazu.' : '') +
-        ' Holzstärken sind Beispiele. Die Statik rechnet der Betrieb.</p>';
+        '<p class="hw-preis"><span class="hw-preis-name">Beispielpreis, alles aus einer Hand, netto</span><span class="hw-preis-wert">' + HW.euro(p.rund) + '</span></p>' +
+        '<details class="hw-alle hw-st-bausatz-posten" open><summary>Was im Preis steckt</summary>' + postenHTML(p) + '</details>' +
+        '<p class="hw-hinweis">Beispielpreise mit frei gewählten Sätzen. Dein Betrieb hinterlegt die eigenen. Holzstärken sind Beispiele, die Statik rechnet der Betrieb.</p>';
       var clip = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5 10a1.8 1.8 0 0 0 2.5 2.5l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.6 4.6 0 0 0 6.5 6.5L14 10"/></svg>';
       var hinten =
-        '<dl class="hw-zeilen"><div><dt>Von</dt><dd>Ben Beispiel, 48477 Hörstel</dd></div><div><dt>Wunsch</dt><dd>' + HW.esc(tt) + '</dd></div>' + masz +
-        '<div><dt>Holz</dt><dd>' + k.teile + ' Teile, ' + HW.zahlText(k.lfm, 1) + NB + 'm</dd></div><div><dt>Richtpreis</dt><dd>' + HW.euroSpanne(p.von, p.bis) + '</dd></div>' +
+        '<dl class="hw-zeilen"><div><dt>Von</dt><dd>' + (dz ? 'Petra Beispiel, 49479 Ibbenbüren' : 'Ben Beispiel, 48477 Hörstel') + '</dd></div><div><dt>Wunsch</dt><dd>' + HW.esc(tt) + '</dd></div>' + masz +
+        (art === 'carport' ? '<div><dt>Dach</dt><dd>' + HW.esc(dachName(z.dach)) + '</dd></div>' : '') +
+        '<div><dt>Holz</dt><dd>' + k.teile + ' Teile, ' + HW.zahlText(k.lfm, 1) + NB + 'm</dd></div><div><dt>Beispielpreis</dt><dd>' + HW.euro(p.rund) + ', alles aus einer Hand</dd></div>' +
         '<div><dt>Rückruf</dt><dd>abends ab 18 Uhr</dd></div></dl>' +
         '<ul class="hw-anhaenge"><li>' + clip + A().datei + '-plan.pdf</li><li>' + clip + 'stueckliste.csv</li></ul>';
       return { vorn: vorn, hinten: hinten };

@@ -2,7 +2,8 @@
    Lädt der Seitenkern (handwerk.js) als Paket „rahmen“ vor JEDEM Stations-Skript. Braucht kein three.js.
    Gestaltung kommt ausschließlich aus css/basis.css. Anleitung: karte/schnittstelle-rahmen.md
 
-     HW.zollstock(el, o, beiAenderung)   gelber Zollstock mit Griff, Minus/Plus, Zahlenfeld und echtem input type=range
+     HW.zollstock(el, o, beiAenderung)   Zollstock (dunkles Band, heller Griff), Minus/Plus, Zahlenfeld und echtem input type=range
+     HW.wahlen(o), HW.wahlBinden(...)    Auswahl-Zeilen mit „Mein Vorschlag“ fest an der Option
      HW.fuehrung(stationEl, plan)        Schaustand, eine Frage nach der anderen, Zettel mit Wende
      HW.zahl(el)                         große Zahl auf der Maßlinie (zählt in 300 ms hoch)
      HW.buehne(el, optionen, aufbau)     verwaltet eine 3D-Bühne um HW3D (spät anlegen, entfernt abbauen, höchstens 3 gleichzeitig)
@@ -35,7 +36,7 @@
     return isFinite(x) ? x : NaN;
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  /* Maßlinie als HTML: HW.massLinie('7 Tage') -> Text über einer blauen Linie mit schrägen Endstrichen. o.klasse, o.breite ('12rem') */
+  /* Maßlinie als HTML: HW.massLinie('7 Tage') -> Text über einer feinen Maßlinie mit Endstrichen. o.klasse, o.breite ('12rem') */
   function massLinie(text, o) {
     o = o || {};
     return '<span class="hw-masslinie' + (o.klasse ? ' ' + esc(o.klasse) : '') + '"' + (o.breite ? ' style="width:' + esc(o.breite) + '"' : '') + '>' +
@@ -44,7 +45,8 @@
   function dezimalen(x) { var s = String(x); return s.indexOf('.') < 0 ? 0 : s.length - s.indexOf('.') - 1; }
 
   /* ================================================================== Zollstock
-     HW.zollstock(el, { name, min, max, schritt, wert, einheit, nachkomma, knopf, teilung, label }, beiAenderung)
+     HW.zollstock(el, { name, min, max, schritt, wert, einheit, nachkomma, knopf, teilung, label, marke }, beiAenderung)
+     marke: Wert, an dem eine feine Mennige-Kerbe „Mein Vorschlag“ oben am Band steht (setzt HW.fuehrung bei mass-Fragen mit vorschlag selbst).
      beiAenderung(wert, { fertig, quelle })  fertig = true beim Loslassen, bei Tasten, Knöpfen und im Zahlenfeld.
      Rückgabe: { setze(wert, still), wert(), el, ruck() } */
   var SCHRITTE = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
@@ -80,7 +82,9 @@
       (einheit ? '<span class="hw-zoll-einheit" aria-hidden="true">' + esc(einheit) + '</span>' : '') + '</span></div>' +
       '<button type="button" class="hw-zoll-schritt" data-hw-zoll="minus" aria-label="' + esc(name) + ' kleiner, minus ' + esc(text(knopf)) + '"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12"/></svg></button>' +
       '<input class="hw-zoll-range" type="range" min="' + min + '" max="' + max + '" step="' + schritt + '" aria-label="' + esc(name) + '" aria-describedby="' + id + '-bereich">' +
-      '<div class="hw-zoll-band" aria-hidden="true"><div class="hw-zoll-gelb"><svg class="hw-zoll-teilung" focusable="false">' + striche + zahlen + '</svg></div><div class="hw-zoll-griff"></div></div>' +
+      '<div class="hw-zoll-band" aria-hidden="true"><div class="hw-zoll-gelb"><svg class="hw-zoll-teilung" focusable="false">' + striche + zahlen + '</svg></div>' +
+      (o.marke != null && isFinite(+o.marke) ? '<span class="hw-zoll-marke" title="Mein Vorschlag" style="--hw-m:' + Math.min(1, Math.max(0, (+o.marke - min) / (max - min))).toFixed(5) + '"></span>' : '') +
+      '<div class="hw-zoll-griff"></div></div>' +
       '<button type="button" class="hw-zoll-schritt" data-hw-zoll="plus" aria-label="' + esc(name) + ' größer, plus ' + esc(text(knopf)) + '"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M9 3v12"/></svg></button>' +
       '<span class="hw-nurvorlesen" id="' + id + '-bereich">Von ' + esc(text(min)) + ' bis ' + esc(text(max)) + '.</span>';
     var feld = el.querySelector('.hw-zahlenfeld'), range = el.querySelector('.hw-zoll-range'), band = el.querySelector('.hw-zoll-band'),
@@ -219,14 +223,59 @@
     return { el: el, zeige: zeige, leer: function () { el.hidden = true; w.textContent = ''; e.textContent = ''; jetzt = null; } };
   }
 
+  /* ================================================================== Auswahl (auch frei nutzbar, z. B. in art:'frei' oder eigenen Pulten)
+     HW.wahlen({ optionen: [ { wert, text, info, grund, bild } ], wert, vorschlag, begruendung, kopf, zwei, name }) -> HTML
+       Jede Option ist eine ganze anklickbare Zeile (label mit unsichtbarem Radio über der ganzen Fläche).
+       „Mein Vorschlag“ steht GENAU EINMAL: fest in der Option, deren wert === vorschlag, dazu ihre positive Begründung
+       (o.grund, sonst begruendung). Wählt man eine andere Option, bleibt beides dort stehen und wandert nicht mit.
+       info: kurzer Satz unter jeder Option (optional). kopf: id der Überschrift (aria-labelledby). zwei: zwei Spalten (Ja/Nein).
+     HW.wahlBinden(el, optionen, beiWahl) -> { setze(wert) }  schaltet .hw-wahl-an um und ruft beiWahl(wert, option). Für Gruppen außerhalb von HW.fuehrung
+       (innerhalb einer Führungsfrage: Gruppe mit data-hw-eigen kennzeichnen, sonst hält die Führung sie für ihre eigene). */
+  function wahlen(o) {
+    o = o || {};
+    var nm = o.name || neueId('wahl'), liste = o.optionen || [];
+    var s = '<div class="hw-wahlen' + (o.zwei ? ' hw-wahlen-zwei' : '') + '" role="radiogroup"' + (o.kopf ? ' aria-labelledby="' + esc(o.kopf) + '"' : '') + (o.eigen ? ' data-hw-eigen' : '') + '>';
+    liste.forEach(function (op, k) {
+      var an = o.wert !== undefined && o.wert !== null && o.wert === op.wert, vor = o.vorschlag != null && o.vorschlag === op.wert;
+      var grund = vor ? (op.grund || o.begruendung || '') : '';
+      s += '<label class="hw-wahl' + (an ? ' hw-wahl-an' : '') + (vor ? ' hw-wahl-mitvorschlag' : '') + '"><input type="radio" name="' + esc(nm) + '" value="' + k + '"' + (an ? ' checked' : '') + '>' +
+        '<span class="hw-wahl-punkt" aria-hidden="true"></span>' +
+        (op.bild ? '<span class="hw-wahl-bild" aria-hidden="true">' + op.bild + '</span>' : '') +
+        '<span class="hw-wahl-text"><span class="hw-wahl-name">' + esc(op.text) + '</span>' +
+        (vor ? '<span class="hw-wahl-vorschlag">Mein Vorschlag</span>' : '') +
+        (op.info ? '<span class="hw-wahl-info">' + esc(op.info) + '</span>' : '') +
+        (grund ? '<span class="hw-wahl-grund">' + esc(grund) + '</span>' : '') +
+        '</span></label>';
+    });
+    return s + '</div>';
+  }
+  function wahlBinden(el, liste, beiWahl) {
+    function an(r) { Array.prototype.forEach.call(el.querySelectorAll('.hw-wahl'), function (l) { l.classList.toggle('hw-wahl-an', !!r && l.contains(r)); }); }
+    el.addEventListener('change', function (e) {
+      var r = e.target; if (r.type !== 'radio') return; e.stopPropagation();
+      var op = liste[+r.value]; if (!op) return;
+      an(r); if (beiWahl) beiWahl(op.wert, op);
+    });
+    el.addEventListener('focusin', function (e) { if (e.target.type === 'radio' && e.target.matches(':focus-visible')) { var l = e.target.closest('.hw-wahl'); if (l) l.classList.add('hw-wahl-fokus'); } });
+    el.addEventListener('focusout', function (e) { if (e.target.type === 'radio') { var l = e.target.closest('.hw-wahl'); if (l) l.classList.remove('hw-wahl-fokus'); } });
+    return {
+      setze: function (w) {
+        var r = null;
+        Array.prototype.forEach.call(el.querySelectorAll('.hw-wahl input[type="radio"]'), function (x) { var op = liste[+x.value]; x.checked = !!op && op.wert === w; if (x.checked) r = x; });
+        an(r);
+      }
+    };
+  }
+
   /* ================================================================== Führung
      Eingang der Anfrage je Station verschieden (zeigt: die Website arbeitet abends, früh und am Wochenende); z.eingang geht vor.
      HW.fuehrung(stationEl, plan). Der Schaustand (fertiges Beispiel, im Pult Knopf data-hw-los „Selbst planen“) kommt aus Python.
      plan = {
        fragen: [
          { id, art: 'mass', frage, zoll: {…} oder [ {key, …}, {key, …} ], vorschlag: 'Satz' (Begründung zum Startwert) oder hinweis: 'Satz' },
-         { id, art: 'wahl', frage, optionen: [ { wert, text, bild: '<svg …>' } ], vorschlag: wert, begruendung: 'Satz' },
+         { id, art: 'wahl', frage, optionen: [ { wert, text, info, grund, bild: '<svg …>' } ], vorschlag: wert, begruendung: 'Satz' },
          { id, art: 'janein', frage, vorschlag: true|false|null, begruendung },
+         (begruendung bzw. o.grund: POSITIVER Satz über die vorgeschlagene Option selbst; er steht fest in dieser Option, siehe wahlen()) 
          { id, art: 'frei', frage, start, baue: function (feldEl, wert, setze, alle) {} }
        ],
        beiStart(alle), beiFrage(id, alle), beiAntwort(id, wert, alle, { fest }), zettel(alle) -> { vorn: html, hinten: html }, beiZettel(seite, alle)
@@ -276,14 +325,7 @@
       return '<div class="hw-fortschritt"><p class="hw-fortschritt-text">Frage ' + (i + 1) + ' von ' + n + '</p><div class="hw-fortschritt-linie" aria-hidden="true">' + f + '</div></div>';
     }
     function wahlHTML(f, optionen, kopfId, zwei) {
-      var nm = neueId('wahl'), s = '<div class="hw-wahlen' + (zwei ? ' hw-wahlen-zwei' : '') + '" role="radiogroup" aria-labelledby="' + kopfId + '">';
-      optionen.forEach(function (o, k) {
-        var an = antworten[f.id] === o.wert, vor = f.vorschlag != null && f.vorschlag === o.wert;
-        s += '<label class="hw-wahl' + (an ? ' hw-wahl-an' : '') + '"><input type="radio" name="' + nm + '" value="' + k + '"' + (an ? ' checked' : '') + '>' +
-          (o.bild ? '<span class="hw-wahl-bild" aria-hidden="true">' + o.bild + '</span>' : '') +
-          '<span class="hw-wahl-text">' + esc(o.text) + '</span>' + (vor ? '<span class="hw-wahl-vorschlag">Mein Vorschlag</span>' : '') + '</label>';
-      });
-      return s + '</div>';
+      return wahlen({ optionen: optionen, wert: antworten[f.id], vorschlag: f.vorschlag, begruendung: f.begruendung, kopf: kopfId, zwei: zwei });
     }
     function vorschlagZeigen(f) {
       var p = pult.querySelector('[data-hw-vorschlag-weg]');
@@ -298,8 +340,8 @@
         var z = f.zoll, t = zahlText(z.wert, z.nachkomma != null ? z.nachkomma : dezimalen(z.schritt || 0.01)) + (z.einheit ? (z.einheit === '°' ? '' : NBSP) + z.einheit : '');
         vor = '<p class="hw-vorschlag"><b>Mein Vorschlag: ' + esc(t) + '.</b> <span>' + esc(f.vorschlag) + '</span> <button type="button" class="hw-knopf-still" data-hw-vorschlag-weg hidden>Zurück zu meinem Vorschlag</button></p>';
       } else if (f.art === 'mass' && f.vorschlag) vor = '<p class="hw-vorschlag"><b>Mein Vorschlag.</b> <span>' + esc(f.vorschlag) + '</span></p>';
-      else if ((f.art === 'wahl' || f.art === 'janein') && f.begruendung) vor = '<p class="hw-vorschlag"><b>Mein Vorschlag.</b> <span>' + esc(f.begruendung) + '</span></p>';
-      else if (f.hinweis) vor = '<p class="hw-vorschlag"><span>' + esc(f.hinweis) + '</span></p>';
+      // Auswahl und Ja/Nein: „Mein Vorschlag“ und die Begründung stehen fest in der vorgeschlagenen Option (wahlen()), nie als zweiter Satz darunter
+      else if (f.hinweis) vor = '<p class="hw-vorschlag hw-vorschlag-hinweis"><span>' + esc(f.hinweis) + '</span></p>';
       var feld = f.art === 'wahl' ? wahlHTML(f, f.optionen || [], kopfId, false) : (f.art === 'janein' ? wahlHTML(f, JA_NEIN, kopfId, true) : '');
       pult.innerHTML = fortschritt() + '<div class="hw-frage"><h3 id="' + kopfId + '" tabindex="-1">' + esc(f.frage) + '</h3>' +
         '<div class="hw-frage-feld">' + feld + '</div>' + vor +
@@ -312,7 +354,8 @@
         liste.forEach(function (z) {
           var d = document.createElement('div'); ort.appendChild(d);
           var start = Array.isArray(f.zoll) ? antworten[f.id][z.key] : antworten[f.id];
-          steuer[z.key || 'wert'] = zollstock(d, mische(mische({}, z), { wert: start }), function (w, info) {
+          var mitMarke = f.vorschlag && !Array.isArray(f.zoll) ? { marke: z.wert } : {};
+          steuer[z.key || 'wert'] = zollstock(d, mische(mische(mische({}, z), mitMarke), { wert: start }), function (w, info) {
             var neu = Array.isArray(f.zoll) ? mische(mische({}, antworten[f.id]), (function () { var o = {}; o[z.key] = w; return o; })()) : w;
             antworte(f, neu, false);
           });
@@ -369,8 +412,8 @@
       else if (k.hasAttribute('data-hw-vorschlag-weg')) { var g = fragen[i]; if (steuer.wert) { steuer.wert.setze(g.zoll.wert, false); } }
     });
     pult.addEventListener('change', function (e) {
-      var r = e.target; if (r.type !== 'radio') return;
-      var f = fragen[i]; if (!f) return;
+      var r = e.target; if (r.type !== 'radio' || r.closest('[data-hw-eigen]')) return;
+      var f = fragen[i]; if (!f || (f.art !== 'wahl' && f.art !== 'janein')) return;
       var liste = f.art === 'janein' ? JA_NEIN : f.optionen; if (!liste || !liste.length) return; var o = liste[+r.value]; if (!o) return;
       Array.prototype.forEach.call(pult.querySelectorAll('.hw-wahl'), function (l) { l.classList.toggle('hw-wahl-an', l.contains(r)); });
       antworte(f, o.wert, false);
@@ -492,7 +535,7 @@
   haus.text = function () { return zahlText(haus.breite, 2) + ' × ' + zahlText(haus.laenge, 2) + NBSP + 'm, ' + zahlText(haus.neigung, 0) + '°'; };
 
   mische(HW, {
-    zollstock: zollstock, fuehrung: fuehrung, zahl: zahl, buehne: buehne, haus: haus,
+    zollstock: zollstock, fuehrung: fuehrung, zahl: zahl, buehne: buehne, haus: haus, wahlen: wahlen, wahlBinden: wahlBinden,
     zahlText: zahlText, meter: meter, euro: euro, euroSpanne: euroSpanne, liesZahl: liesZahl, esc: esc, massLinie: massLinie,
     TEXT_OHNE3D: OHNE3D, TEXT_TIPP: TIPP
   });

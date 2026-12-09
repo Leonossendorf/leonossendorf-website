@@ -1,11 +1,12 @@
 /* handwerk-dz_dachrechner.js: Station 3 der Unterseite Dachdecker und Zimmerer, „Der Richtpreis steht, bevor du rechnest.“
    Ablauf: Schaustand (Haus aus HW.haus, mit Tonziegeln gedeckt und gedämmt, Zahl „141 m² Dachfläche“) -> „Selbst planen“ ->
-   Deckung und Dämmung werden blaue Risslinie -> Frage 1 Deckung (Reihen laufen beim Umschalten von der Traufe zum First neu hoch,
+   Deckung und Dämmung werden helle Risslinie -> Frage 1 Deckung (Reihen laufen beim Umschalten von der Traufe zum First neu hoch,
    Hinweis, ob die Deckung zur Neigung passt, mit Quelle; Zahl: erst Dachfläche, dann Stückzahl bzw. Menge) -> Frage 2 Dämmung ->
    Zettel mit Zeichnung, Materialliste, Richtpreis als Spanne (eigene runde Beispielpreise je m²) und Wende zur Anfrage.
    Bei „Weiß ich nicht“ zur Dämmung zwei Zeilen „ohne Dämmung“ und „mit Dämmung“ statt einer sehr weiten Spanne (08.12.).
    „Maße ändern“ ändert das gemeinsame Haus (HW.haus) für alle Dach-Stationen, immer nur ein Maß auf einmal.
-   Braucht: data-hw-braucht="holz" (three.js, HW3D, HWHolz für die Sparren); rahmen (HW.zollstock, HW.fuehrung, HW.zahl, HW.buehne, HW.haus) lädt der Kern. */
+   Neu 09.12. (N1): Haus aus handwerk-dz_haus.js auf Schauraum-Niveau (vorher heller Kasten mit flachen Fenstern).
+   Braucht: data-hw-braucht="holz dz_weg dz_haus" (three.js, HW3D, HWHolz für die Sparren, das gemeinsame Haus); rahmen (HW.zollstock, HW.fuehrung, HW.zahl, HW.buehne, HW.haus) lädt der Kern. */
 (function () {
   'use strict';
 
@@ -49,62 +50,9 @@
   ];
   function deckung(w) { for (var i = 0; i < DECKUNG.length; i++) if (DECKUNG[i].wert === w) return DECKUNG[i]; return DECKUNG[0]; }
 
-  /*MODELL-START*/
-  /* Das Haus mit gedecktem Satteldach als 3D-Modell (mm, Z oben, X entlang der Traufe, Y quer). Nutzt nur HW3D und HWHolz,
-     damit tools/handwerk/standbild.py dasselbe Modell als Standbild rendern kann. h: { breite, laenge, neigung, ueberstand } in m und Grad. */
-  function dachModell(h, stoff, muster) {
-    var B = h.breite * 1000, L = h.laenge * 1000, ue = h.ueberstand * 1000, a = h.neigung * Math.PI / 180;
-    var c = Math.cos(a), s = Math.sin(a), ta = Math.tan(a), Hw = 3300, t = 240, DICKE = 40;
-    var S = (B / 2 + ue) / c, Lr = L + 2 * ue, zE = Hw - ue * ta + t / c, zR = Hw + B / 2 * ta + t / c;
-    var N = Math.max(4, Math.round(S / 1000)), rl = S / N, teile = [];
-    function mat(X, Y, Z, O) { return [X[0], X[1], X[2], 0, Y[0], Y[1], Y[2], 0, Z[0], Z[1], Z[2], 0, O[0], O[1], O[2], 1]; }
-    function plus(p, v, f) { return [p[0] + v[0] * f, p[1] + v[1] * f, p[2] + v[2] * f]; }
-    // Hauskörper: Fünfeck (Giebel) entlang der Hauslänge
-    teile.push({ id: 'haus', name: 'Haus', gruppe: 'Haus', form: 'platte', stoff: 'hauskoerper', waehlbar: false, dicke: L,
-      punkte: [[-B / 2, 0], [B / 2, 0], [B / 2, Hw], [0, Hw + B / 2 * ta], [-B / 2, Hw]], m: mat([0, 1, 0], [0, 0, 1], [1, 0, 0], [-L / 2, 0, 0]) });
-    // Fenster und Tür (dunkle Glasflächen, knapp vor der Wand)
-    function fenster(id, x0, z0, b, hh, giebel) {
-      var r = 70, zr = z0 > 0 ? r : 0;
-      var f = giebel ? HW3D.quader([-L / 2 - 20, x0 - r, z0 - zr], [-L / 2 + 5, x0 + b + r, z0 + hh + r]) : HW3D.quader([x0 - r, -B / 2 - 20, z0 - zr], [x0 + b + r, -B / 2 + 5, z0 + hh + r]);
-      f.id = id + '-rahmen'; f.name = 'Rahmen'; f.gruppe = 'Haus'; f.stoff = 'rahmen'; f.waehlbar = false; teile.push(f);
-      var v = giebel ? HW3D.quader([-L / 2 - 32, x0, z0], [-L / 2 - 10, x0 + b, z0 + hh]) : HW3D.quader([x0, -B / 2 - 32, z0], [x0 + b, -B / 2 - 10, z0 + hh]);
-      v.id = id; v.name = 'Fenster'; v.gruppe = 'Haus'; v.stoff = 'bahn'; v.waehlbar = false; teile.push(v);
-    }
-    var fb = 1200, fh = 1350, fz = 950;
-    [-0.36, 0.1, 0.36].forEach(function (f, i) { fenster('fenster-' + i, f * L - fb / 2, fz, fb, fh, false); });
-    fenster('tuer', -0.12 * L - 550, 0, 1100, 2250, false);
-    fenster('giebel-0', -B / 4 - 600, fz, fb, fh, true); fenster('giebel-1', B / 4 - 600, fz, fb, fh, true);
-    if (Hw + B / 2 * ta > Hw + 2200) fenster('giebel-2', -500, Hw + 300, 1000, 1100, true);
-    // Zwei Dachseiten: Sparren, Dämmung, Deckung in Reihen (Traufe -> First)
-    [-1, 1].forEach(function (sg) {
-      var seite = sg < 0 ? 'l' : 'r';
-      var X = sg > 0 ? [-1, 0, 0] : [1, 0, 0], Y = [0, -sg * c, s], Z = [0, sg * s, c];
-      var E = [sg > 0 ? Lr / 2 : -Lr / 2, sg * (B / 2 + ue), zE];
-      for (var i = 0; i < N; i++) {
-        teile.push({ id: 'reihe-' + seite + '-' + i, name: 'Deckung', gruppe: 'Deckung', form: 'dach', mass: [Lr, rl + (i < N - 1 ? 2 : 0)], dicke: DICKE,
-          muster: muster, stoff: stoff, waehlbar: false, m: mat(X, Y, Z, plus(E, Y, i * rl)) });
-      }
-      // Dämmung nur über dem Haus (zwischen den Sparren)
-      var W = [sg > 0 ? L / 2 : -L / 2, sg * B / 2, 0]; W[2] = zE + (ue / c) * s;
-      teile.push({ id: 'daemmung-' + seite, name: 'Dämmung', gruppe: 'Dämmung', form: 'dach', mass: [L, (B / 2) / c], dicke: 190, muster: 'glatt',
-        stoff: 'daemmung', waehlbar: false, m: mat(X, Y, Z, plus(W, Z, -195)) });
-      // Sparren 80/200, höchstens 80 cm Abstand
-      if (window.HWHolz) {
-        var n = Math.max(2, Math.ceil((L - 120) / 800) + 1);
-        for (var k = 0; k < n; k++) {
-          var x = -L / 2 + 60 + k * (L - 120) / (n - 1);
-          var p0 = plus([x, sg * (B / 2 + ue), zE], Z, -100), p1 = plus([x, 0, zR], Z, -100);
-          var sp = HWHolz.balken('Sparren', p0, p1, 80, 200, { gruppe: 'Sparren', hoch: Z });
-          sp.id = 'sparren-' + seite + '-' + k; sp.waehlbar = false; teile.push(sp);
-        }
-      }
-    });
-    teile.push({ id: 'first', name: 'First', gruppe: 'Deckung', form: 'quader', mitte: true, mass: [Lr, 170, 170], pos: [0, 0, zR + 70], dreh: [45, 0, 0],
-      stoff: stoff, waehlbar: false });
-    return { name: 'Haus mit Satteldach', teile: teile, reihen: N,
-      punkte: { traufeL: [-Lr / 2, -(B / 2 + ue), zE + DICKE], traufeR: [Lr / 2, -(B / 2 + ue), zE + DICKE], firstL: [-Lr / 2, 0, zR + DICKE] } };
-  }
-  /*MODELL-ENDE*/
+  /* Das Haus mit gedecktem Satteldach kommt aus dem gemeinsamen Baustein handwerk-dz_haus.js (HW.dzHaus.dachrechner):
+     Putzwände, Fenster mit Rahmen, Flügeln und Glas, Haustür, Traufe mit Rinne und Fallrohr, Ortgang, Schornstein, Reihen der Deckung,
+     First, Dämmung und Sparren. Ids der Reihen ('reihe-l-0' …), 'first', 'ortgang-l/-r' (Name 'First'), Gruppen 'Deckung', 'Dämmung', 'Sparren'. */
 
   HW.station('dz_dachrechner', function (el, HW) {
     var haus = HW.haus, pult = el.querySelector('[data-hw-pult]'), zahl = HW.zahl(el.querySelector('[data-hw-zahl]'));
@@ -149,7 +97,7 @@
     }
 
     /* ---------- 3D ---------- */
-    function modell() { var d = deckung(z.deckung); return dachModell(haus, d.stoff, d.muster); }
+    function modell() { return HW.dzHaus.dachrechner(haus, deckung(z.deckung).wert); }
     function anwenden(b, dauer) {
       var o = { dauer: dauer };
       b.plan('Deckung', !!offen.deckung, o);
@@ -163,9 +111,9 @@
       b.masse([{ von: P.traufeL, bis: P.traufeR, versatz: [0, -700, -200] }, { von: P.traufeL, bis: P.firstL, versatz: [-700, 0, 0] }]);
     }
     var buehne = HW.buehne(el.querySelector('[data-hw-buehne]'), { label: 'Haus mit Satteldach als 3D-Modell' }, function (b) {
-      m = modell(); b.laden(m, { kamera: 'iso' }); anwenden(b, 0);
+      m = modell(); HW.dzHaus.laden(b, m, { kamera: 'iso' }); anwenden(b, 0);
     });
-    function neuLaden() { m = modell(); buehne.tu(function (b) { b.laden(m); anwenden(b, 0); }); }
+    function neuLaden() { m = modell(); buehne.tu(function (b) { HW.dzHaus.laden(b, m); anwenden(b, 0); }); }
     function stoppReihen() { timer.forEach(clearTimeout); timer = []; }
     // Die Reihen laufen von der Traufe zum First neu hoch (Bewegung aus: sofort fertig)
     function reihenLaufen() {
@@ -177,7 +125,7 @@
         timer.push(setTimeout(function () {
           buehne.tu(function (b) {
             if (offen.deckung) return;
-            if (i < n) { b.plan('reihe-l-' + i, false); b.plan('reihe-r-' + i, false); } else b.plan('first', false);
+            if (i < n) { b.plan('reihe-l-' + i, false); b.plan('reihe-r-' + i, false); } else b.plan({ name: 'First' }, false);
           });
         }, 40 + i * 110));
       })(i);
@@ -197,7 +145,7 @@
 
     /* ---------- Hauszeile „Dein Haus aus Station 2“ mit „Maße ändern“ ---------- */
     function hausZeile() {
-      return '<p class="hw-st-dz_dachrechner-haus">Dein Haus aus Station 2: <b data-hw-dr-haustext>' + HW.esc(haus.text()) + '</b>' +
+      return '<p class="hw-st-dz_dachrechner-haus">Dein Haus aus Schritt 2: <b data-hw-dr-haustext>' + HW.esc(haus.text()) + '</b>' +
         '<button type="button" class="hw-knopf-still" data-hw-dr-masse>Maße ändern</button></p>';
     }
     function hausZeileRein() { if (!pult.querySelector('.hw-st-dz_dachrechner-haus')) pult.insertAdjacentHTML('afterbegin', hausZeile()); }
@@ -339,7 +287,7 @@
     /* ---------- Zettel ---------- */
     function zeichnung(r) {
       // Giebelansicht: Hauskörper, Dach mit Überstand, Neigung, Hausbreite und Sparrenlänge als Maßlinien
-      var B = haus.breite, ue = haus.ueberstand, a = haus.neigung * Math.PI / 180, Hw = 3.3, dk = 0.35;
+      var B = haus.breite, ue = haus.ueberstand, a = haus.neigung * Math.PI / 180, Hw = 3.6, dk = 0.35;
       var W = B + 2 * ue, sc = 210 / W, ox = 40, top = 22, hoch = (Hw + B / 2 * Math.tan(a) + dk / Math.cos(a)) * sc, y0 = top + hoch;
       function X(x) { return (ox + (x + W / 2) * sc).toFixed(1); }
       function Y(zz) { return (y0 - zz * sc).toFixed(1); }

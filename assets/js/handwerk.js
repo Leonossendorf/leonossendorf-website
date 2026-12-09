@@ -192,6 +192,15 @@
     if (zuAnfrage(a.getAttribute('data-hw-wunsch'))) { e.preventDefault(); ereignis('Wunsch', a.getAttribute('data-hw-wunsch'), a); }
   });
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { beobachte(); });
-  else beobachte();
+  /* Schauraum (09.12.): Browserleiste am Handy dunkel wie die Seite; Stationsnummern zweistellig („01“ wie im Schauraum-Haus) */
+  function schauraum() {
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', '#101113');
+    Array.prototype.forEach.call(document.querySelectorAll('.hw .hw-st-nr'), function (n) {
+      var t = (n.textContent || '').trim();
+      if (/^\d$/.test(t)) n.textContent = '0' + t;
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { schauraum(); beobachte(); });
+  else { schauraum(); beobachte(); }
 })();

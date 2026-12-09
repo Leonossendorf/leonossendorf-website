@@ -1,4 +1,4 @@
-/* handwerk-dz_schichten.js: Station 5 der Unterseite Dachdecker und Zimmerer (08.12.2026).
+/* handwerk-dz_schichten.js: Schritt 5 der Unterseite Dachdecker und Zimmerer (08.12.2026).
    Teil 1: Hausecke mit gedämmtem Steildach in 3D. Der Schaustand steht halb aufgeschnitten (Stufe 4 von 7): Links liegen alle sieben
    Schichten als Treppe frei, rechts ist das Dach noch gedeckt, darunter Wand mit Fenster, Traufe, Rinne und Fallrohr.
    Der Zollstock „Aufschneiden“ (1 bis 7) schließt das Dach Stufe für Stufe (1 = zu) oder schneidet es weiter auf (7 = ganz offen).
@@ -261,7 +261,7 @@
     function ueberblick() {
       if (z.stufe <= 1) return '<p class="hw-st-dz_schichten-ename">Das Dach ist zu.</p><p>Zieh am Zollstock, dann geht es Schicht für Schicht auf.</p>';
       if (z.stufe < START) return '<p class="hw-st-dz_schichten-ename">Sieben Schichten.</p><p>Zieh weiter, dann siehst du alle. Oder tipp auf eine Schicht.</p>';
-      return '<p class="hw-st-dz_schichten-ename">Sieben Schichten.</p><p>Zieh am Zollstock oder tipp auf eine Schicht.</p>';
+      return '<p class="hw-st-dz_schichten-ename">Sieben Schichten, von außen nach innen.</p><p>Tipp auf eine Schicht, dann steht hier, wofür sie da ist.</p>';
     }
     function zeigeWahl() {
       var erkl = pult.querySelector('[data-hw-dz_schichten-erkl]');

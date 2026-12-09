@@ -1,9 +1,12 @@
-/* handwerk-dz_dachstuhl.js: Station 2 der Unterseite Dachdecker und Zimmerer, der Dachstuhl-Konfigurator.
+/* handwerk-dz_dachstuhl.js: Schritt 2 der Unterseite Dachdecker und Zimmerer, der Dachstuhl-Konfigurator (Schauraum: Helfer C, 09.12.2026).
+   Neu 09.12.: HW.dachstuhlPlaner.oeffne({ breite, laenge, neigung, quelle }) übernimmt die Maße aus Schritt 1 (Planungsdatei), zeigt das Band
+   „Aus Schritt 1 übernommen“ und startet den Planer mit diesen Maßen. Wartet schon ein Auftrag (HW.dachstuhlWartet), weil Schritt 1 schneller
+   war als dieses Skript, wird er beim Start ausgeführt. Im Zettel: „In Schritt 1 als Datei ansehen“ (statt „In Station 1 öffnen“).
    Ablauf: Schaustand (fertiger Dachstuhl in Holz auf dem grauen Hauskörper, Zahl „… Holzteile“) -> „Selbst planen“ -> alles Holz wird
    blaue Risslinie -> Frage 1 Breite, Frage 2 Länge, Frage 3 Dachneigung (je Zollstock). Jede Antwort macht ihr Teil zu Holz:
    Breite die Fußpfetten, Länge Pfosten, Pfetten, Kopfbänder und Zangen, Neigung die Sparren. „Ergebnis zeigen“: der Dachstuhl richtet
    sich einmal aus dem Grundriss auf (bei „Bewegung aus“ steht er sofort). Zettel mit Giebelzeichnung, Stückliste, Beispiel-Richtpreis,
-   Download als BTLx und „In Station 1 öffnen“.
+   Download als BTLx und „In Schritt 1 als Datei ansehen“.
    Die drei Maße teilt die Station über HW.haus mit Dachrechner, Dachfenster und Dachaufbau (Änderungen wirken in beide Richtungen).
    Braucht: data-hw-braucht="holz" (three.js, HW3D, HWHolz); den Rahmen (HW.fuehrung, HW.zollstock, HW.zahl, HW.buehne, HW.haus) lädt der Kern. */
 (function () {
@@ -52,7 +55,8 @@
   HW.station('dz_dachstuhl', function (el, HW) {
     var haus = HW.haus;
     var z = { breite: haus.breite, laenge: haus.laenge, neigung: haus.neigung };
-    var offen = {}, jetzt = null, gestartet = false, sync = false, hausTimer = 0, ctl = null;
+    var offen = {}, jetzt = null, gestartet = false, sync = false, hausTimer = 0, ctl = null, uebernahme = null;
+    var band = el.querySelector('[data-hw-dz-band]'), bandText = el.querySelector('[data-hw-dz-band-text]');
     var zahl = HW.zahl(el.querySelector('[data-hw-zahl]'));
     var m = baueModell(z);
 
@@ -103,7 +107,7 @@
       ],
       beiStart: function (a) {
         // „Neu planen“ beginnt mit den Startwerten; das erste „Selbst planen“ übernimmt das Haus, wie es gerade ist
-        if (gestartet) haus.setze({ breite: a.breite, laenge: a.laenge, neigung: a.neigung });
+        if (gestartet) { haus.setze({ breite: a.breite, laenge: a.laenge, neigung: a.neigung }); zeigeBand(null); }
         gestartet = true;
         z.breite = haus.breite; z.laenge = haus.laenge; z.neigung = haus.neigung;
         offen = { breite: true, laenge: true, neigung: true }; jetzt = null;
@@ -215,9 +219,10 @@
         '<p class="hw-preis"><span class="hw-preis-name">Richtpreis für Holz, Zuschnitt und Planung, netto</span><span class="hw-preis-wert">' + HW.euroSpanne(p.von, p.bis) + '</span></p>' +
         '<p class="hw-hinweis">Beispielpreise. Dein Betrieb hinterlegt die eigenen. Holzstärken sind Beispiele. Die Statik rechnet der Betrieb.</p>' +
         '<div class="hw-st-dz_dachstuhl-datei">' +
-        '<p class="hw-klein">Als Planungsdatei im Format BTLx. Das ist ein offenes Format, das Abbundmaschinen lesen. Die Datei enthält Maße und Lage jedes Holzes, die Bearbeitungen nur als Notiz.</p>' +
-        '<div class="hw-knoepfe"><button type="button" class="hw-knopf-still" data-hw-dz-btlx>Als Planungsdatei herunterladen (BTLx)</button>' +
-        '<button type="button" class="hw-knopf-still" data-hw-dz-station1>In Station 1 öffnen</button></div>' +
+        '<p class="hw-st-dz_dachstuhl-datei-titel">Dein Dachstuhl als Planungsdatei</p>' +
+        '<p class="hw-klein">Im offenen Format BTLx, das Abbund-Programme lesen: Maße und Lage jedes Holzes, die Bearbeitungen nur als Notiz. In Schritt 1 siehst du sie so, wie ein anderer Betrieb sie hochladen würde.</p>' +
+        '<div class="hw-knoepfe"><button type="button" class="hw-knopf" data-hw-dz-station1>In Schritt 1 als Datei ansehen</button>' +
+        '<button type="button" class="hw-knopf-still" data-hw-dz-btlx>Herunterladen (BTLx)</button></div>' +
         '<p class="hw-klein" data-hw-dz-meldung role="status"></p></div>';
     }
     function hintenHTML() {
@@ -244,7 +249,7 @@
     function inStation1() {
       var text = btlx(), ziel = document.getElementById('hw-dz_upload');
       function oeffne() { var p = window.HW && window.HW.planungsdatei; if (p && typeof p.oeffne === 'function') { p.oeffne(text, DATEI); return true; } return false; }
-      HW.ereignis('Dachstuhl: in Station 1', titel(), el);
+      HW.ereignis('Dachstuhl: in Schritt 1', titel(), el);
       if (ziel) {
         ziel.scrollIntoView({ block: 'start', behavior: HW.ruhig() ? 'auto' : 'smooth' });
         var h = ziel.querySelector('h2');
@@ -255,8 +260,39 @@
       var n = 0, t = setInterval(function () { if (oeffne() || ++n > 30) clearInterval(t); }, 200);
     }
     el.addEventListener('click', function (e) {
+      var zu1 = e.target.closest('[data-hw-dz-zu1]');
+      if (zu1) {
+        var st1 = document.getElementById('hw-dz_upload'); if (!st1) return;
+        e.preventDefault();
+        st1.scrollIntoView({ block: 'start', behavior: HW.ruhig() ? 'auto' : 'smooth' });
+        HW.ereignis('Dachstuhl: zu Schritt 1', '', el);
+        return;
+      }
       var k = e.target.closest('[data-hw-dz-btlx],[data-hw-dz-station1]'); if (!k || !el.contains(k)) return;
       if (k.hasAttribute('data-hw-dz-btlx')) herunterladen(); else inStation1();
     });
+
+    /* ---------- Schritt 1 -> Schritt 2: Maße aus der Planungsdatei übernehmen und weiterplanen ---------- */
+    function zeigeBand(o) {
+      uebernahme = o;
+      if (!band) return;
+      if (!o) { band.hidden = true; return; }
+      var t = (o.quelle ? o.quelle : 'Planungsdatei') + (o.breite ? ': Haus ' + HW.zahlText(o.breite, 2) + ' × ' + HW.meter(o.laenge) + ', ' + HW.zahlText(o.neigung, 0) + '°. Ändere, was du willst.' : '. Trag die Maße hier ein.');
+      bandText.textContent = t;
+      band.hidden = false;
+    }
+    function oeffne(o) {
+      o = o || {};
+      if (o.breite && o.laenge && o.neigung) haus.setze({ breite: o.breite, laenge: o.laenge, neigung: o.neigung });
+      zeigeBand(o);
+      gestartet = false;            // der Start übernimmt das Haus, wie es jetzt ist
+      if (ctl.schritt() === 'schau') { var los = el.querySelector('[data-hw-los]'); if (los) los.click(); }
+      else ctl.neu();
+      var ziel = band && !band.hidden ? band : el;
+      setTimeout(function () { ziel.scrollIntoView({ block: 'start', behavior: HW.ruhig() ? 'auto' : 'smooth' }); }, 30);
+      HW.ereignis('Dachstuhl: aus Schritt 1', o.quelle || '', el);
+    }
+    HW.dachstuhlPlaner = { oeffne: oeffne, el: el };
+    if (HW.dachstuhlWartet) { var w = HW.dachstuhlWartet; HW.dachstuhlWartet = null; setTimeout(function () { oeffne(w); }, 0); }
   });
 })();

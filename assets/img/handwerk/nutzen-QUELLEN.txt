@@ -1,0 +1,12 @@
+Fotos in den Beispiel-Anfragen der Station "nutzen" (tools/handwerk/st_nutzen.py, Daten in st_gewerke.py)
+Angelegt am 09.12.2026 (Helfer S). Es wurde NICHTS neu heruntergeladen.
+
+Die drei Dateien sind unveränderte Kopien der kleinen Fassungen (360 x 240 px) aus der Station "Anfrage mit Foto".
+Quelle, Fotograf, Lizenz und Prüfung stehen in foto-QUELLEN.txt im selben Ordner (Unsplash License, geholt am 08.12.2026).
+
+nutzen-foto-fliese.webp        = foto-fliese-klein.webp        (Fotograf: K Adams, Unsplash-ID qNaVpC0hnE8)        Beispiel Fliesenleger
+nutzen-foto-heizkoerper.webp   = foto-heizkoerper-klein.webp   (Fotograf: Julian Hochgesang, Unsplash-ID 5JLVX9pHjHY)  Beispiel Installateur
+nutzen-foto-riss.webp          = foto-riss-klein.webp          (Fotograf: Oleg Stepanov, Unsplash-ID 50QCy-3VsBk)   Beispiel Reparatur und Notdienst
+
+Eigene Kopien, damit die Station "nutzen" nicht bricht, wenn die Station "foto" ihre Bilder tauscht.
+Namensnennung freiwillig in der Zeile unter dem Blatt ("Foto: ..., Unsplash").

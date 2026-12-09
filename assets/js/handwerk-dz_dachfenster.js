@@ -1,4 +1,5 @@
-/* handwerk-dz_dachfenster.js: Station 4 der Unterseite Dachdecker und Zimmerer, „Frage für Frage zum passenden Dachfenster.“
+/* handwerk-dz_dachfenster.js: Schritt 4 der Unterseite Dachdecker und Zimmerer, „Dachfenster oder Gaube, Frage für Frage.“
+   09.12. (Helfer C): dritte Option „Dachgaube bauen“ öffnet den Gauben-Planer (handwerk-dz_gaube.js) an derselben Stelle.
    Grundlage: ein Dachfenster-Planer aus einem Kundenprojekt (mit Erlaubnis übernommen und umgebaut):
    Typenschild-Erkennung, Einbauhöhen, Vorschlag aus Raumgröße und Dach. Neu: Du-Form, Rahmen der Seite (HW.fuehrung, HW.zahl),
    Werkzeichnung als SVG in der Bühne (ohne three.js; Schnitt mit Schraffuren, Linienstärken wie im Bauplan, Maße blau),
@@ -498,7 +499,7 @@
       if (zeigeWand) {
         if (kn > 0.05) { var tk = HW.meter(kn); massSenk(B, 0.14, 0, kn, tk, miss(tk, 'hw-df-masszahl'), false, px); }
       } else {
-        /* Dachneigung aus Station 2: Bogen zwischen Waagerechter und Schräge */
+        /* Dachneigung aus Schritt 2: Bogen zwischen Waagerechter und Schräge */
         var R = Math.max(0.3, 26 * px), bog = [], i;
         for (i = 0; i <= 18; i++) bog.push([R * Math.cos(a * i / 18), kn + R * Math.sin(a * i / 18)]);
         B.zug([[3 * px, kn], [R + 8 * px, kn]], 'hw-df-hilfe');
@@ -783,7 +784,7 @@
       var tipp = [];
       if (l.hu > 1.35) tipp.push('Für Ausblick im Sitzen passt hier eine Gaube besser, also ein kleiner Dachaufbau mit senkrechtem Fenster.');
       if (neigung() < 30 || neigung() > 50) tipp.push('Bei dieser Dachneigung misst der Betrieb die Höhen genau nach.');
-      var woher = ['Die Dachneigung kommt aus Station 2: ' + HW.zahlText(neigung(), 0) + '°.',
+      var woher = ['Die Dachneigung kommt aus Schritt 2: ' + HW.zahlText(neigung(), 0) + '°.',
         'Höhe im Raum: Als Faustregel endet ein Dachfenster oben bei etwa 2,00 m und beginnt unten bei etwa 90 cm. So steht es in Einbauhilfen der Hersteller.'];
       if (g[1] >= WECHSEL_AB) woher.push('Ab etwa ' + WECHSEL_AB + ' cm Breite muss meist ein Sparren ausgewechselt werden: Ein Dachbalken wird ausgeschnitten und oben und unten mit Querbalken abgefangen (Faustregel). Das ist im Richtpreis schon drin.');
       return { saetze: w, tipps: tipp, woher: woher };
@@ -847,7 +848,7 @@
       if (neu) {
         zeilen.push(['Im Raum', 'unten ' + HW.meter(l.hu) + ', oben ' + HW.meter(l.ho)]);
         zeilen.push(['Raum', z.raum + ' m², Wand ' + finde(WAENDE, z.knie).klein]);
-        zeilen.push(['Dach', HW.zahlText(neigung(), 0) + '° aus Station 2']);
+        zeilen.push(['Dach', HW.zahlText(neigung(), 0) + '° aus Schritt 2']);
       } else {
         if (z.code) zeilen.push(['Typenschild', z.code + (z.zeit ? ', gebaut ' + z.zeit : '')]);
         if (z.ersatz) zeilen.push(['Ersatz', z.ersatz]);
@@ -881,9 +882,11 @@
     }
 
     /* ---------- Führung ---------- */
-    var VORHABEN = [{ wert: 'austausch', text: 'Altes Fenster austauschen', bild: B.austausch }, { wert: 'neu', text: 'Neues Fenster einbauen', bild: B.neu }];
+    var VORHABEN = [{ wert: 'austausch', text: 'Altes Fenster austauschen', bild: B.austausch }, { wert: 'neu', text: 'Neues Fenster einbauen', bild: B.neu },
+      { wert: 'gaube', text: 'Dachgaube bauen', bild: '<svg viewBox="0 0 48 36"><path d="M3 31 24 8l21 23"/><path d="M14 22v-7l15 3v4"/><path d="M17 17h7v4h-7z"/></svg>' }];
     var fuehrung = HW.fuehrung(el, {
       fragen: [{ id: 'vorhaben', art: 'wahl', frage: 'Was hast du vor?', optionen: VORHABEN, start: 'neu' }].concat(slots),
+      /* „Dachgaube bauen“ führt nicht zu Frage 2, sondern öffnet den Gauben-Planer (siehe unten) */
       beiStart: function (a) {
         var v = a.vorhaben || 'neu';
         z = neuerZustand({ vorhaben: v, raum: 16, knie: 0.3, deckung: 'pfannen', oeffnen: null, anzahl: 1 });
@@ -891,10 +894,12 @@
         offen = { raum: true, wand: true, fenster: true, deckung: v === 'austausch', oeffnen: true, dazu: true, anzahl: true };
         jetzt = 'vorhaben'; zeichne(); zahlZeigen();
       },
-      beiFrage: function (id) {
-        if (id === 'vorhaben') { jetzt = 'vorhaben'; zeichne(); zahlZeigen(); }
+      beiFrage: function (id, a) {
+        if (id === 'vorhaben') { jetzt = 'vorhaben'; zeichne(); zahlZeigen(); gaubeKnopf(a.vorhaben === 'gaube'); }
       },
       beiAntwort: function (id, wert, a, info) {
+        if (id === 'vorhaben') gaubeKnopf(wert === 'gaube');
+        if (id === 'vorhaben' && wert === 'gaube') return;
         if (id === 'vorhaben' && wert && wert !== z.vorhaben) {
           z = neuerZustand({ vorhaben: wert, raum: z.raum, knie: z.knie, deckung: z.deckung, oeffnen: null, anzahl: 1 });
           wegSetzen(wert);
@@ -916,12 +921,46 @@
       }
     });
 
-    /* „Neu planen“ und Neigung aus Station 2: Bühne nachziehen */
+    /* „Neu planen“ und Neigung aus Schritt 2: Bühne nachziehen */
     haus.beiAenderung(function () {
       zeichne(); zahlZeigen();
       var feld = el.querySelector('.hw-frage-feld'); if (!feld || !fuehrung) return;
       if (jetzt === 'vorschlag' || jetzt === 'wand' || jetzt === 'oeffnen') fuehrung.frage(slots.map(function (s) { return s.teil; }).indexOf(jetzt) + 1);
     });
+
+    /* ---------- Dachgaube: dritte Option öffnet den Gauben-Planer an derselben Stelle ---------- */
+    var dfWerk = el.querySelector('[data-hw-df-werk]'), gaubeEl = el.querySelector('[data-hw-gaube]'), gaube = null, dfPult = dfWerk.querySelector('.hw-pult');
+    function gaubeKnopf(an) {
+      var w = dfPult.querySelector('[data-hw-weiter]'); if (!w) return;
+      w.textContent = an ? 'Gauben-Planer öffnen' : 'Weiter';
+    }
+    function spiegeln() {   // Zustand des Gauben-Planers an die Station geben (basis.css steuert damit Bühne und festen Knopf am Handy)
+      if (gaubeEl.hidden) return;
+      ['data-hw-schritt', 'data-hw-frage'].forEach(function (a) { var v = gaubeEl.getAttribute(a); if (v == null) el.removeAttribute(a); else el.setAttribute(a, v); });
+    }
+    if (window.MutationObserver) new MutationObserver(spiegeln).observe(gaubeEl, { attributes: true, attributeFilter: ['data-hw-schritt', 'data-hw-frage'] });
+    function oeffneGaube() {
+      dfWerk.hidden = true; gaubeEl.hidden = false; el.setAttribute('data-hw-df-modus', 'gaube');
+      if (!gaube && HW.dzGaube) gaube = HW.dzGaube(gaubeEl, { station: el });
+      if (!gaube) return;
+      if (gaubeEl.getAttribute('data-hw-schritt') === 'schau') gaube.start();
+      spiegeln();
+      var h = gaubeEl.querySelector('.hw-st-dz_dachfenster-gaube-kopf');
+      h.scrollIntoView({ block: 'start', behavior: HW.ruhig() ? 'auto' : 'smooth' });
+      var t = gaubeEl.querySelector('.hw-st-dz_dachfenster-gaube-titel');
+      try { t.focus({ preventScroll: true }); } catch (e) {}
+      HW.ereignis('Dachfenster: Gaube geöffnet', '', el);
+    }
+    function schliesseGaube() {
+      gaubeEl.hidden = true; dfWerk.hidden = false; el.removeAttribute('data-hw-df-modus');
+      fuehrung.frage(0);
+      dfWerk.scrollIntoView({ block: 'start', behavior: HW.ruhig() ? 'auto' : 'smooth' });
+    }
+    dfPult.addEventListener('click', function (e) {
+      var k = e.target.closest('[data-hw-weiter]'); if (!k) return;
+      if (el.getAttribute('data-hw-frage') === 'vorhaben' && fuehrung.antworten().vorhaben === 'gaube') { e.stopImmediatePropagation(); e.preventDefault(); oeffneGaube(); }
+    }, true);
+    gaubeEl.querySelector('[data-hw-gaube-zu]').addEventListener('click', schliesseGaube);
 
     /* Schaustand: fertiges Beispiel in Material */
     jetzt = 'schau'; z = neuerZustand(SCHAU); offen = {}; zeichne(); zahlZeigen();

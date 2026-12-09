@@ -1,7 +1,7 @@
 /* handwerk-weitere.js: Station „Weitere Funktionen“ und Abschnitt „Industrie“ (allgemeine Seite). Stations-Bauer 08.12.2026.
    Beide Abschnitte tragen data-hw-station="weitere"; die Startfunktion erkennt am id, welcher es ist.
-   Weitere: drei Zeilen antworten sofort. Postleitzahl (Beispielregel: beginnt mit 48 = im Gebiet), Aufmaß (die nächsten drei
-   Werktage ab morgen, Mo bis Fr, ohne bundesweite Feiertage und ohne 24. und 31.12.), Bewerbung in drei Tipps (eine Frage nach der anderen).
+   Weitere (Neubau Schauraum, Helfer B, 09.12.): Bewerbung in einer Minute (Handy, vier Tipps, Uhr, Blatt füllt sich), Postleitzahl
+   (Beispielregel: beginnt mit 48 = im Gebiet), Termin buchen (fünf Werktage ab morgen ohne bundesweite Feiertage, vier Zeiten, manche belegt).
    Industrie: Schalter Deutsch / English / Nederlands übersetzt den ganzen Abschnitt und setzt lang am Abschnitt.
    Gesendet wird nichts. Kein 3D, keine Pakete. */
 (function () {
@@ -12,7 +12,6 @@
 
   /* ---------- Werktage ---------- */
   var TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
-  var SLOTS = ['8 bis 10 Uhr', '13 bis 15 Uhr', '10 bis 12 Uhr'];
   function ostern(j) {   // Gaußsche Osterformel (Gregorianisch), liefert Date
     var a = j % 19, b = Math.floor(j / 100), c = j % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
       h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
@@ -36,14 +35,17 @@
   }
   function datum(d) { return d.getDate() + '.' + (d.getMonth() + 1) + '.'; }
 
-  /* ---------- Bewerbung ---------- */
+  /* ---------- Bewerbung in einer Minute ---------- */
   var BEW = [
-    { frage: 'Was suchst du?', werte: function () { return ['Feste Stelle', 'Ausbildung', 'Aushilfe']; } },
+    { frage: 'Welche Stelle?', werte: function () { return ['Geselle oder Gesellin', 'Helfer oder Helferin', 'Ausbildung', 'Meister oder Meisterin']; } },
     { frage: 'Wie viel Erfahrung hast du?', werte: function (a) {
-      return a[0] === 'Ausbildung' ? ['Noch in der Schule', 'Schule ist fertig', 'Schon ein Praktikum gemacht'] : ['Unter 2 Jahre', '2 bis 5 Jahre', 'Über 5 Jahre'];
+      return a[0] === 'Ausbildung' ? ['Schule läuft noch', 'Schule ist fertig', 'Schon ein Praktikum gemacht'] : ['Unter 2 Jahre', '2 bis 5 Jahre', 'Über 5 Jahre'];
     } },
-    { frage: 'Wann dürfen wir anrufen?', werte: function () { return ['Vormittags', 'Nachmittags', 'Abends']; } }
+    { frage: 'Ab wann kannst du anfangen?', werte: function () { return ['Sofort', 'In einem Monat', 'Später']; } },
+    { frage: 'Wie sollen wir uns melden?', werte: function () { return ['Rückruf', 'WhatsApp']; } }
   ];
+  var KURZTAG = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  var ZEITEN = ['8:00', '10:00', '13:00', '15:30'];
 
   /* ---------- Übersetzungen Industrie ---------- */
   var SPRACHEN = {
@@ -86,7 +88,12 @@
   var NEIN = '<svg class="hw-wt-zeichen" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 
   function weitere(el, HW) {
-    /* Zeile 1: Postleitzahl */
+    function leuchte(x) {
+      if (!x || HW.ruhig()) return;
+      x.classList.remove('hw-b-neu'); void x.offsetWidth; x.classList.add('hw-b-neu');
+      setTimeout(function () { x.classList.remove('hw-b-neu'); }, 1100);
+    }
+    /* Postleitzahl */
     var feld = el.querySelector('[data-hw-wt-plz]'), plzAntwort = el.querySelector('[data-hw-wt-plz-antwort]'), plzGemeldet = '';
     function pruefePlz() {
       var roh = feld.value, plz = roh.replace(/\D/g, '').slice(0, 5);
@@ -98,60 +105,98 @@
       }
       var ja = imGebiet(plz);
       plzAntwort.setAttribute('data-hw-wt-stand', ja ? 'ja' : 'nein');
-      plzAntwort.innerHTML = (ja ? JA : NEIN) + '<span>' + (ja ? 'Ja, ' + HW.esc(plz) + ' liegt im Einsatzgebiet.' : 'Das ist leider zu weit.') + '</span>';
+      plzAntwort.innerHTML = (ja ? JA : NEIN) + '<span>' + (ja ? 'Ja, ' + HW.esc(plz) + ' liegt im Einsatzgebiet.' : 'Das ist leider außerhalb des Gebiets.') + '</span>';
       if (plzGemeldet !== plz) { plzGemeldet = plz; HW.ereignis('Weitere: Postleitzahl', ja ? 'im Gebiet' : 'zu weit', el); }
     }
     feld.addEventListener('input', pruefePlz);
     feld.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); pruefePlz(); } });
 
-    /* Zeile 2: Aufmaß */
-    var tage = naechsteWerktage(3), knoepfe = el.querySelectorAll('[data-hw-wt-tag]'), tagAntwort = el.querySelector('[data-hw-wt-tag-antwort]');
-    Array.prototype.forEach.call(knoepfe, function (k, i) {
-      var d = tage[i];
-      k.querySelector('[data-hw-wt-tagname]').textContent = TAGE[d.getDay()] + ', ' + datum(d);
-      k.addEventListener('click', function () {
-        Array.prototype.forEach.call(knoepfe, function (x) { var an = x === k; x.classList.toggle('hw-wahl-an', an); x.setAttribute('aria-pressed', an ? 'true' : 'false'); });
-        tagAntwort.setAttribute('data-hw-wt-stand', 'ja');
-        tagAntwort.innerHTML = JA + '<span>' + TAGE[d.getDay()] + ', ' + SLOTS[i] + ' ist vorgemerkt.</span>';
-        HW.ereignis('Weitere: Aufmaß', TAGE[d.getDay()], el);
-      });
+    /* Termin buchen: fünf Werktage, vier Zeiten, manche belegt (Beispiel) */
+    var tage = naechsteWerktage(5), tagBox = el.querySelector('[data-hw-wt-tage]'), zeitBox = el.querySelector('[data-hw-wt-zeiten]');
+    var buchen = el.querySelector('[data-hw-wt-buchen]'), terminAntwort = el.querySelector('[data-hw-wt-termin-antwort]'), t = { tag: null, zeit: null };
+    function belegt(i, j) { return (i * 2 + j) % 5 === 1; }
+    tagBox.innerHTML = tage.map(function (d, i) {
+      return '<button type="button" class="hw-b-chip hw-wt-tag" data-hw-wt-tag="' + i + '" aria-pressed="false" aria-label="' + TAGE[d.getDay()] + ', ' + datum(d) + '">' +
+        '<span>' + KURZTAG[d.getDay()] + '</span><b>' + datum(d) + '</b></button>';
+    }).join('');
+    function zeiten() {
+      zeitBox.innerHTML = ZEITEN.map(function (z, j) {
+        var weg = t.tag == null || belegt(t.tag, j);
+        return '<button type="button" class="hw-b-chip hw-wt-zeit" data-hw-wt-zeit="' + j + '" aria-pressed="' + (t.zeit === j) + '"' + (weg ? ' disabled' : '') + '>' +
+          z + (t.tag != null && belegt(t.tag, j) ? '<small>belegt</small>' : '') + '</button>';
+      }).join('');
+      buchen.disabled = t.tag == null || t.zeit == null;
+    }
+    zeiten();
+    el.querySelector('[data-hw-wt-termin]').addEventListener('click', function (e) {
+      var k = e.target.closest('[data-hw-wt-tag]'), z = e.target.closest('[data-hw-wt-zeit]');
+      if (k) {
+        t.tag = +k.getAttribute('data-hw-wt-tag'); if (t.zeit != null && belegt(t.tag, t.zeit)) t.zeit = null;
+        Array.prototype.forEach.call(tagBox.children, function (x) { x.setAttribute('aria-pressed', String(x === k)); });
+        zeiten(); terminAntwort.removeAttribute('data-hw-wt-stand');
+        terminAntwort.textContent = t.zeit == null ? 'Jetzt eine Uhrzeit.' : 'Bereit zum Buchen.';
+      } else if (z && !z.disabled) {
+        t.zeit = +z.getAttribute('data-hw-wt-zeit'); zeiten(); terminAntwort.removeAttribute('data-hw-wt-stand'); terminAntwort.textContent = 'Bereit zum Buchen.';
+        var neu = zeitBox.querySelector('[data-hw-wt-zeit="' + t.zeit + '"]'); if (neu) neu.focus({ preventScroll: true });
+      } else if (e.target.closest('[data-hw-wt-buchen]') && t.tag != null && t.zeit != null) {
+        var d = tage[t.tag];
+        terminAntwort.setAttribute('data-hw-wt-stand', 'ja');
+        terminAntwort.innerHTML = JA + '<span>Gebucht: ' + TAGE[d.getDay()] + ', ' + datum(d) + ', ' + ZEITEN[t.zeit] + '\u00a0Uhr.' +
+          '<small class="hw-wt-zusammen">Dein Kunde bekommt eine Bestätigung per E-Mail, du den Termin im Kalender. Vorführung: gebucht wurde nichts.</small></span>';
+        HW.ereignis('Weitere: Termin gebucht', TAGE[d.getDay()], el);
+      }
     });
 
-    /* Zeile 3: Bewerbung in drei Tipps */
-    var bew = el.querySelector('[data-hw-wt-bew]'), bewAntwort = el.querySelector('[data-hw-wt-bew-antwort]'), antw = [];
+    /* Bewerbung in einer Minute: Handy links, Blatt rechts, Uhr misst die Zeit */
+    var schirm = el.querySelector('[data-hw-wt-bew]'), uhr = el.querySelector('[data-hw-wt-uhr]'), bblatt = el.querySelector('[data-hw-wt-bblatt]');
+    var antw = [], t0 = 0, tEnde = 0, tick = null, startHtml = schirm.innerHTML;
+    function mmss(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+    function laufe() { clearTimeout(tick); if (!t0 || tEnde) return; uhr.textContent = mmss(Date.now() - t0); tick = setTimeout(laufe, 250); }
+    function blattZeile(i, text) {
+      var r = bblatt.querySelector('[data-hw-wt-bz="' + i + '"]'); if (!r) return;
+      r.classList.toggle('hw-b-offen', !text); r.querySelector('dd').textContent = text || 'noch offen';
+      if (text) leuchte(r);
+    }
+    function blattEingang(an) {
+      bblatt.classList.toggle('hw-b-eingang', an);
+      el.querySelector('[data-hw-wt-bart]').textContent = an ? 'Eingegangen' : 'Neue Bewerbung über deine Website';
+      el.querySelector('[data-hw-wt-bzeit]').innerHTML = an ? 'gerade eben' : 'Sonntag<br>19:42 Uhr';
+    }
     function zeigeBew() {
       var i = antw.length;
+      for (var j = 0; j < BEW.length; j++) blattZeile(j, antw[j] || '');
       if (i >= BEW.length) {
-        bew.innerHTML = '';
-        bew.hidden = true;
-        // eigener kurzer Text je Antwort (nicht einfach klein schreiben: „Schule ist fertig“ bliebe sonst falsch „schule“)
-        var KURZ = { 'Noch in der Schule': 'noch in der Schule', 'Schule ist fertig': 'Schule fertig', 'Schon ein Praktikum gemacht': 'schon ein Praktikum',
-          'Unter 2 Jahre': 'unter 2 Jahre Erfahrung', '2 bis 5 Jahre': '2 bis 5 Jahre Erfahrung', 'Über 5 Jahre': 'über 5 Jahre Erfahrung' };
-        var erf = KURZ[antw[1]] || antw[1];
-        bewAntwort.hidden = false;
-        bewAntwort.setAttribute('data-hw-wt-stand', 'ja');
-        bewAntwort.innerHTML = JA + '<span><b tabindex="-1" data-hw-wt-fertig>Fertig. Ganz ohne Anschreiben.</b>' +
-          '<small class="hw-wt-zusammen">' + HW.esc(antw[0] + ', ' + erf + ', Rückruf ' + antw[2].toLowerCase() + '.') + '</small>' +
-          '<button type="button" class="hw-knopf-still" data-hw-wt-bew-neu>Noch einmal</button></span>';
-        var f = bewAntwort.querySelector('[data-hw-wt-fertig]'); if (f) f.focus({ preventScroll: true });
+        tEnde = Date.now(); clearTimeout(tick); uhr.textContent = mmss(tEnde - t0);
+        blattEingang(true);
+        schirm.innerHTML = '<p class="hw-wt-handy-titel" tabindex="-1" data-hw-wt-fokus>Geschafft.</p>' +
+          '<p class="hw-wt-handy-satz">Deine Bewerbung ist da. Wir melden uns ' + (antw[3] === 'WhatsApp' ? 'per WhatsApp' : 'mit einem Rückruf') + '.</p>' +
+          '<p class="hw-wt-handy-zeit"><b>' + mmss(tEnde - t0) + '</b> Minuten</p>' +
+          '<p class="hw-wt-handy-klein">Auf der echten Seite kommen hier noch Vorname und Handynummer dazu.</p>' +
+          '<button type="button" class="hw-knopf-still" data-hw-wt-bew-neu>Noch einmal</button>';
         HW.ereignis('Weitere: Bewerbung', antw[0], el);
         return;
       }
-      bew.hidden = false; bewAntwort.hidden = true; bewAntwort.innerHTML = '';
       var s = BEW[i], werte = s.werte(antw);
-      bew.innerHTML = '<p class="hw-wt-schritt" tabindex="-1" data-hw-wt-bew-schritt>Tipp ' + (i + 1) + ' von 3: ' + HW.esc(s.frage) + '</p>' +
-        '<div class="hw-wt-bew-wahl" role="group" aria-label="' + HW.esc(s.frage) + '">' +
-        werte.map(function (w) { return '<button type="button" class="hw-wahl" data-hw-wt-bew-wert="' + HW.esc(w) + '"><span class="hw-wahl-text">' + HW.esc(w) + '</span></button>'; }).join('') +
-        '</div>' + (i > 0 ? '<button type="button" class="hw-knopf-still hw-wt-zurueck" data-hw-wt-bew-zurueck>Zurück</button>' : '');
+      schirm.innerHTML = '<p class="hw-wt-handy-schritt"><span>' + (i + 1) + ' von ' + BEW.length + '</span><i style="--w:' + ((i + 1) / BEW.length * 100) + '%"></i></p>' +
+        '<p class="hw-wt-handy-frage" tabindex="-1" data-hw-wt-fokus>' + HW.esc(s.frage) + '</p>' +
+        '<div class="hw-wt-handy-wahl" role="group" aria-label="' + HW.esc(s.frage) + '">' +
+        werte.map(function (w) { return '<button type="button" data-hw-wt-bew-wert="' + HW.esc(w) + '">' + HW.esc(w) + '</button>'; }).join('') + '</div>' +
+        '<button type="button" class="hw-wt-handy-zurueck" data-hw-wt-bew-zurueck>' + (i ? 'Zurück' : 'Abbrechen') + '</button>';
     }
-    function fokusSchritt() { var p = bew.querySelector('[data-hw-wt-bew-schritt]'); if (p) p.focus({ preventScroll: true }); }
-    el.addEventListener('click', function (e) {
+    function fokus() { var p = schirm.querySelector('[data-hw-wt-fokus]'); if (p) p.focus({ preventScroll: true }); }
+    function neuStart() {
+      antw = []; t0 = 0; tEnde = 0; clearTimeout(tick); uhr.textContent = '0:00'; blattEingang(false);
+      for (var j = 0; j < BEW.length; j++) blattZeile(j, '');
+      schirm.innerHTML = startHtml;
+      var k = schirm.querySelector('[data-hw-wt-bew-los]'); if (k) k.focus({ preventScroll: true });
+    }
+    schirm.addEventListener('click', function (e) {
+      if (e.target.closest('[data-hw-wt-bew-los]')) { antw = []; t0 = Date.now(); tEnde = 0; laufe(); zeigeBew(); fokus(); HW.ereignis('Weitere: Bewerbung gestartet', '', el); return; }
       var w = e.target.closest('[data-hw-wt-bew-wert]');
-      if (w && bew.contains(w)) { antw.push(w.getAttribute('data-hw-wt-bew-wert')); zeigeBew(); fokusSchritt(); return; }
-      if (e.target.closest('[data-hw-wt-bew-zurueck]')) { antw.pop(); zeigeBew(); fokusSchritt(); return; }
-      if (e.target.closest('[data-hw-wt-bew-neu]')) { antw = []; zeigeBew(); fokusSchritt(); }
+      if (w) { antw.push(w.getAttribute('data-hw-wt-bew-wert')); zeigeBew(); fokus(); return; }
+      if (e.target.closest('[data-hw-wt-bew-zurueck]')) { if (!antw.length) { neuStart(); return; } antw.pop(); zeigeBew(); fokus(); return; }
+      if (e.target.closest('[data-hw-wt-bew-neu]')) neuStart();
     });
-    zeigeBew();
   }
 
   function industrie(el, HW) {
