@@ -11,6 +11,7 @@
 .dk-mass span{display:block;margin-top:.45rem;font:500 .74rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#b9c0d2}
 /* die große Zahl im Schlussbild */
 html.lw-3d .lw-k-o .lw-k-zahl h2 em{font-variant-numeric:tabular-nums}
+html.lw-3d .lw-k-o .lw-k-zahl .lw-k-vor{margin:0 0 .8rem;letter-spacing:.06em}
 @media (max-width:860px){
   .dk-schild,.dk-hinweis{top:4.5rem;font-size:.62rem;letter-spacing:.12em;gap:.45rem}
   .dk-schild{left:1.1rem}
