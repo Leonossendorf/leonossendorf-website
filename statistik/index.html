@@ -64,8 +64,40 @@ td.treffer{color:var(--gut);font-weight:700}
 .fehler{color:#a82400;font-weight:600}
 .fuss{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;align-items:center;color:var(--muted);font-size:.9rem;margin-top:1.6rem}
 .fuss label{display:flex;gap:.5rem;align-items:center;cursor:pointer}
+/* Lichtwerk-Einladungen: Besuche einzeln, mit Verlauf */
+.lw-filter{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 .6rem}
+.lw-filter button{border:1.5px solid var(--line);background:#fff;border-radius:99rem;padding:.4rem .85rem;font-weight:600;font-size:.88rem;cursor:pointer}
+.lw-filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+#lw-besuche td small,#lw-besuche th small{display:block;color:var(--muted);font-weight:400;font-size:.8rem;white-space:normal}
+#lw-besuche td{vertical-align:top}
+.marke{display:inline-block;border-radius:99rem;padding:.1rem .55rem;font-size:.8rem;font-weight:700;white-space:nowrap;background:var(--soft);color:var(--ink)}
+.marke.gut{background:#dcf1e4;color:#125c37}
+.marke.warn{background:#fde4d9;color:#a82400}
+.lw-detail{position:sticky;left:0;max-width:min(100%,calc(100vw - 6.6rem));font-size:.92rem}
+.lw-detail h3{font-size:1rem;margin:1.5rem 0 .5rem}
+.lw-detail h3:first-child{margin-top:.2rem}
+.lw-fazit{display:grid;grid-template-columns:minmax(6.5rem,max-content) 1fr;gap:.4rem 1.1rem;margin:0}
+.lw-fazit dt{color:var(--muted)}
+.lw-fazit dd{margin:0;overflow-wrap:anywhere}
+.lw-kurve{display:block;width:100%;height:auto;max-width:60rem;background:#fff;border-radius:.6rem;box-shadow:0 0 0 1px rgba(16,33,58,.08)}
+.lw-kurve text{font:400 11px "Inter",system-ui,sans-serif;fill:var(--muted)}
+.lw-legende{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:.5rem 0 0;color:var(--muted);font-size:.85rem}
+.lw-legende span{display:inline-flex;align-items:center;gap:.4rem}
+.lw-legende i{display:inline-block;width:1.1rem;height:.7rem;border-radius:2px}
+.lw-zeig{min-height:1.4em;color:var(--ink);font-weight:600}
+.lw-leiste{list-style:none;margin:.6rem 0 0;padding:0;max-width:60rem}
+.lw-leiste li{display:grid;grid-template-columns:3.4rem 1fr;gap:.7rem;padding:.32rem .4rem;border-bottom:1px solid var(--soft)}
+.lw-leiste time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;font-weight:400}
+.lw-leiste li.wichtig{font-weight:600}
+.lw-leiste li.gut{background:#e9f6ee;font-weight:700}
+.lw-leiste li.warn{background:#fdefe8;font-weight:600}
+.lw-leiste li.leise{color:var(--muted)}
+.lw-leiste li.roh{display:none;color:#7d8aa1;font-size:.85rem}
+.lw-roh-an .lw-leiste li.roh{display:grid}
+.lw-schalter{display:flex;gap:.5rem;align-items:center;color:var(--muted);font-size:.88rem;cursor:pointer}
+.lw-detail .balken{max-width:60rem;grid-template-columns:minmax(8rem,22rem) 1fr auto}
 [hidden]{display:none!important}
-@media (max-width:760px){.balken{grid-template-columns:minmax(4.5rem,8rem) 1fr auto}.kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}.kachel:first-child{grid-column:1/-1}}
+@media (max-width:760px){.lw-detail .balken{grid-template-columns:minmax(5rem,9rem) 1fr auto}.lw-fazit{grid-template-columns:1fr}.lw-fazit dt{margin-top:.4rem}.balken{grid-template-columns:minmax(4.5rem,8rem) 1fr auto}.kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}.kachel:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -88,6 +120,10 @@ td.treffer{color:var(--gut);font-weight:700}
   </div>
   <div class="kacheln" id="kacheln"></div>
   <section class="feld"><h2>Besucher pro Tag</h2><p class="sub">Ein Besucher ist ein Gerät an einem Tag.</p><div class="tage" id="tage"></div><div class="tage-zeile" id="tage-zeile"></div></section>
+  <section class="feld" id="lw-feld"><h2>Lichtwerk-Einladungen</h2><p class="sub">Jeder einzelne Besuch auf einer persönlichen Einladungsseite (zum Beispiel /lichtwerk/duecker/), der neueste zuerst. Der Zeitraum oben gilt hier nicht: Es stehen immer alle Besuche da. Eine Zeile antippen: Dann steht darunter der ganze Besuch, Schritt für Schritt.</p>
+    <div class="lw-filter" id="lw-filter" role="group" aria-label="Einladungsseite"></div>
+    <div class="rollen"><table id="lw-besuche"></table></div>
+    <p class="klein" id="lw-hinweis">Ein Besuch = die Seite wurde einmal geladen. Netz und Ort kommen aus dem Internetanschluss und sind nur ungefähr (bei Handys oft die nächste Großstadt). Ob dieselbe Person an einem anderen Tag schon einmal da war, lässt sich nicht sagen: Auf dem Gerät wird nichts gespeichert. Vom Formular wird nur die Zahl der Zeichen gezählt, nie der Text.</p></section>
   <section class="feld"><h2>Seiten</h2><p class="sub">Eine Zeile antippen: Dann steht darunter, woher die Besucher kamen, mit welchem Gerät, wie weit sie gelesen haben, wo sie aufgehört haben, wie lange sie in welchem Abschnitt waren und was sie angeklickt haben.</p>
     <div class="rollen"><table id="seiten"></table></div></section>
   <section class="feld"><h2>Herkunft genau</h2><p class="sub">Woher die Besucher kamen, mit Kampagne, wenn eine mitgeschickt wurde.</p><div class="rollen"><table id="herkunft"></table></div></section>
@@ -134,8 +170,272 @@ td.treffer{color:var(--gut);font-weight:700}
     return '<div class="rollen"><table><thead><tr><th>' + name + '</th><th>Aufrufe</th><th>bis zur Hälfte gelesen</th><th>Formular begonnen</th><th>Anfrage</th><th>Kontaktklick</th></tr></thead><tbody>'
       + zeilen.map(function (z) { return '<tr><td>' + esc(z.name) + '</td>' + zelle(z.aufrufe) + '<td>' + proz(z.t50, z.aufrufe) + '</td>' + zelle(z.form_start) + zelle(z.form_ab, true) + zelle(z.kontakt, true) + '</tr>'; }).join('') + '</tbody></table></div>';
   }
+  /* LW-ANFANG ---------- Lichtwerk-Einladungen: aus den Schritten eines Besuchs werden lesbare Sätze und eine Kurve ----------
+     Daten: Worker /lichtwerk (tools/worker/zaehler.js), gesammelt von repo/assets/js/lichtwerk-spur.js. Ein Schritt = [Nummer, Millisekunden seit Start, Art, a, b, c]. */
+  var LW_B = 760, LW_H = 250, LW_L = 58, LW_R = 172, LW_O = 16, LW_U = 30;
+  function lwUhr(ms) { var s = Math.max(0, Math.round(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = s % 60; return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (r < 10 ? '0' : '') + r; }
+  function lwDauer(ms) { var s = Math.max(0, Math.round((Number(ms) || 0) / 1000)); if (s < 60) return s + ' s'; if (s < 3600) return Math.floor(s / 60) + ' min ' + (s % 60 < 10 ? '0' : '') + s % 60 + ' s'; return Math.floor(s / 3600) + ' h ' + Math.floor(s % 3600 / 60) + ' min'; }
+  function lwProz(x) { return Math.round((Number(x) || 0) * 100) + ' %'; }
+  function lwWann(sek, nurUhr) {
+    var o = nurUhr ? { hour: '2-digit', minute: '2-digit' } : { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+    o.timeZone = 'Europe/Berlin';
+    return new Date(sek * 1000).toLocaleString('de-DE', o) + ' Uhr';
+  }
+  function lwSort(S) { return S.slice().sort(function (x, y) { return x[1] - y[1] || x[0] - y[0]; }); }
+  function lwNamen(S) { var n = {}; S.forEach(function (s) { if (s[2] === 'station' && s[5]) n[s[3]] = s[5]; }); return n; }
+  function lwOrt(ort, namen) { return ort ? '„' + (namen[ort] || ort) + '“' : 'zwischen zwei Stationen'; }
+  /* Formular in einem Satz: [Satz, Farbe der Marke, Kurzwort für die Liste] */
+  function lwForm(su) {
+    var z = su.fZ || 0, m = su.fMax || 0;
+    if (su.fErg === 'ok') return ['Nachricht abgeschickt (' + z + ' Zeichen)', 'gut', 'abgeschickt'];
+    if (su.fErg === 'fehler') return ['Abschicken versucht, aber das Senden ist fehlgeschlagen (' + z + ' Zeichen im Feld)', 'warn', 'Senden fehlgeschlagen'];
+    if (su.fAb) return ['Auf Abschicken geklickt, aber es wurde nichts gesendet (' + z + ' Zeichen im Feld)', 'warn', 'geklickt, nichts gesendet'];
+    if (m > 0) return [m + ' Zeichen getippt' + (z < m ? ', am Ende standen noch ' + z + ' im Feld' : '') + ', nicht abgeschickt', 'warn', 'getippt, nicht abgeschickt'];
+    if (su.fFokus) return ['Ins Textfeld geklickt, aber nichts getippt', '', 'Feld angeklickt'];
+    if (su.fSicht >= 0) return ['Formular gesehen, nicht berührt', '', 'nur gesehen'];
+    return ['Nicht bis zum Formular gekommen', '', 'nicht erreicht'];
+  }
+  function lwHerkunft(b) {
+    var k = b.kopf || {}, q = k.q || {}, t = [];
+    if (b.kuerzel) t.push('Link mit dem Kürzel „' + b.kuerzel + '“');
+    if (q.utm_source || q.utm_campaign) t.push('Kennzeichnung im Link: ' + [q.utm_source, q.utm_medium, q.utm_campaign].filter(Boolean).join(', '));
+    t.push(b.referrer ? 'kam von ' + b.referrer : 'keine Herkunftsadresse mitgeschickt (so ist es bei einem Link aus Mail, WhatsApp oder Brief und beim Eintippen)');
+    if (k.app) t.push('geöffnet in: ' + k.app);
+    if (k.nav === 'reload') t.push('die Seite wurde neu geladen');
+    if (k.nav === 'back_forward') t.push('über Vor oder Zurück im Browser gekommen');
+    return t.join(' · ');
+  }
+  function lwGeraet(b) {
+    var k = b.kopf || {}, t = [GERAET[b.geraet] || b.geraet || 'Gerät unbekannt'];
+    if (k.br) t.push(k.br + (k.os ? ' unter ' + k.os : ''));
+    if (k.fw) t.push('Fenster ' + k.fw + '×' + k.fh + (k.sw ? ' (Bildschirm ' + k.sw + '×' + k.sh + ')' : ''));
+    if (k.ge) t.push(k.grob ? 'bedient mit dem Finger' : 'bedient mit Maus oder Touchpad');
+    if (k.sp) t.push('Sprache ' + k.sp);
+    if (k.tz && k.tz !== 'Europe/Berlin') t.push('Zeitzone ' + k.tz);
+    return t.join(' · ');
+  }
+  function lwEnde(b) {
+    var su = b.summe || {}, frisch = Date.now() / 1000 - b.letzte < 90;
+    if (su.ende === 'link') return 'Über einen Link weitergegangen nach ' + (su.endeZiel || 'einer anderen Seite');
+    if (su.ende === 'gesendet') return 'Seite geschlossen, nachdem die Nachricht abgeschickt war';
+    if (su.ende === 'zu') return 'Seite geschlossen, neu geladen oder eine andere Adresse aufgerufen (wohin, lässt sich nicht sehen)';
+    if (su.ende === 'tab') return frisch ? 'Der Tab liegt gerade im Hintergrund' : 'Tab verlassen oder Bildschirm ausgeschaltet und nicht zurückgekommen';
+    return frisch ? 'Der Besuch läuft vermutlich noch' : 'Kein Ende gemeldet (Verbindung weg, Browser beendet oder der Tab blieb einfach offen)';
+  }
+  /* Kurzfassung: Zeilen [Überschrift, Satz, Farbe der Marke, Wort in der Marke] */
+  function lwFazit(d) {
+    var b = d.besuch, su = b.summe || {}, k = b.kopf || {}, S = lwSort(d.schritte || []), namen = lwNamen(S), so = su.so || {}, orte = Object.keys(so), R = [], f = lwForm(su);
+    var mx = Number(b.stand_max) || 0, hoch = S.filter(function (s) { return s[2] === 'wende' && s[3] === 'hoch'; }).length;
+    R.push(['Wann', lwWann(b.zeit)]);
+    R.push(['Woher', lwHerkunft(b)]);
+    R.push(['Netz und Ort', (b.netz || 'Netz unbekannt') + ' · ' + ([b.stadt, b.region, b.land].filter(Boolean).join(', ') || 'Ort unbekannt') + ' (der Ort ist nur ungefähr)']);
+    R.push(['Gerät', lwGeraet(b)]);
+    R.push(['Dauer', lwDauer(su.d || b.dauer * 1000) + ' auf der Seite, davon ' + lwDauer(su.ak || b.aktiv * 1000) + ' mit sichtbarem Tab' + (su.tabWeg ? ' (' + su.tabWeg + '× den Tab verlassen, zusammen ' + lwDauer(su.tabMs) + ' weg)' : '')]);
+    if (su.deck) R.push(['Deckblatt', 'Nach ' + lwDauer(su.deckT) + (su.deck === 'musik' ? ' „Mit Musik“ gewählt' : ' „Ohne Ton“ gewählt')]);
+    R.push(['Wie weit', lwProz(mx) + ' der Seite' + (su.ort ? ', zuletzt bei ' + lwOrt(su.ort, namen) : ''), mx >= .93 ? 'gut' : mx < .3 ? 'warn' : '', mx >= .93 ? 'bis zum Schluss' : mx < .3 ? 'früh aufgehört' : '']);
+    if (orte.length) {
+      var summe = orte.reduce(function (m, o) { return m + (so[o][1] || 0); }, 0), je = summe / orte.length;
+      var lang = orte.slice().sort(function (x, y) { return so[y][1] - so[x][1]; })[0];
+      R.push(['Tempo', orte.length + ' Stationen gesehen, im Schnitt ' + lwDauer(je) + ' je Station (' + (je >= 6000 ? 'in Ruhe angesehen' : je >= 2500 ? 'zügig durchgegangen' : 'schnell durchgescrollt') + ') · am längsten bei ' + lwOrt(lang, namen) + ': ' + lwDauer(so[lang][1])
+        + (hoch ? ' · ' + hoch + '× wieder nach oben gescrollt' : '') + (su.pausen ? ' · längste Pause ohne Scrollen: ' + lwDauer(su.pauseMax) : '')]);
+    }
+    R.push(['Referenzen', su.refs ? su.refs + '× eine Referenz geöffnet, zusammen ' + lwDauer(su.refMs) + ' darin' + (su.refNeu ? ' · ' + su.refNeu + '× in neuem Tab geöffnet' : '') : 'Keine Referenz geöffnet', su.refs ? 'gut' : '', su.refs ? 'angesehen' : '']);
+    R.push(['Formular', f[0], f[1], f[1] ? f[2] : '']);
+    var kon = [];
+    if (su.tel) kon.push('Telefonnummer angeklickt'); if (su.wa) kon.push('WhatsApp angeklickt'); if (su.mail) kon.push('E-Mail angeklickt'); if (su.kopie) kon.push(su.kopie + '× etwas kopiert');
+    R.push(['Kontakt', kon.join(' · ') || 'Weder Telefon noch WhatsApp angeklickt', su.tel || su.wa || su.mail ? 'gut' : '', su.tel || su.wa || su.mail ? 'Kontakt' : '']);
+    R.push(['Ende', lwEnde(b)]);
+    var te = [k.d3 ? 'die 3D-Fassung lief' : 'ohne 3D (einfache Fassung der Seite)'];
+    if (su.laden) te.push('ganz geladen nach ' + (su.laden / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' s');
+    if (su.bereit) te.push('3D-Bühne bereit nach ' + (su.bereit / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' s');
+    if (su.fps) te.push('im Schnitt ' + su.fps + ' Bilder je Sekunde, schwächste Messung ' + su.fpsMin + (su.hg ? ', ' + su.hg + ' Hänger' : ''));
+    if (su.fehler) te.push(su.fehler + ' Fehler im Skript');
+    var schlecht = su.fehler || (su.fpsMin && su.fpsMin < 25) || !k.d3 || su.laden > 6000;
+    R.push(['Technik', te.join(' · '), schlecht ? 'warn' : '', su.fehler ? 'Fehler' : su.fpsMin && su.fpsMin < 25 ? 'hat geruckelt' : !k.d3 ? 'ohne 3D' : su.laden > 6000 ? 'lud langsam' : '']);
+    return R;
+  }
+  /* Verlauf: Zeilen { t: Millisekunden seit Start, art: wichtig | gut | warn | leise | roh | '', text } */
+  function lwZeitleiste(d) {
+    var b = d.besuch, su = b.summe || {}, S = lwSort(d.schritte || []), namen = lwNamen(S), Z = [], belegt = [];
+    function z(t, art, text) { Z.push({ t: t, art: art, text: text }); }
+    function danach(i, test) { for (var n = i + 1; n < S.length; n++) if (test(S[n])) return S[n]; return null; }
+    /* Zeiten, in denen „nicht gescrollt“ nichts Besonderes ist: eine Referenz ist offen oder es wird im Formular getippt */
+    S.forEach(function (s, i) {
+      if (s[2] === 'ref' && s[3] === 'auf') { var zu = danach(i, function (x) { return x[2] === 'ref' && x[3] === 'zu'; }); belegt.push([s[1], zu ? zu[1] : Infinity]); }
+      if (s[2] === 'form' && /^(fokus|tippt|stand|einfuegen|kuerzer|leer|pause)$/.test(s[3])) belegt.push([s[1] - 2000, s[1] + 8000]);
+    });
+    S.forEach(function (s, i) {
+      var t = s[1], art = s[2], a = String(s[3]), w = s[4], c = String(s[5] == null ? '' : s[5]), n = Number(w) || 0, x;
+      if (art === 'start') z(t, '', 'Seite geöffnet');
+      else if (art === 'lade') z(t, 'leise', 'Seite ganz geladen (nach ' + (Number(c) / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' s)');
+      else if (art === 'bereit') z(t, 'leise', '3D-Bühne zeigt ihr erstes Bild');
+      else if (art === 'deck') z(t, 'wichtig', (w === 'auftakt' ? 'Auf der Seite ' : 'Auf dem Deckblatt ') + (a === 'musik' ? '„Mit Musik“' : '„Ohne Ton“') + ' gewählt');
+      else if (art === 'ton') { x = i ? S[i - 1] : null; if (!(x && x[2] === 'deck' && t - x[1] < 2000)) z(t, '', a === 'an' ? 'Ton eingeschaltet' : 'Ton ausgeschaltet'); }
+      else if (art === 'scroll') z(t, 'roh', 'Stand ' + lwProz(a) + (w ? ', bei ' + lwOrt(String(w), namen) : ''));
+      else if (art === 'station') {
+        x = danach(i, function (y) { return (y[2] === 'bleib' || y[2] === 'station') && y[3] === a; });
+        var ms = x && x[2] === 'bleib' ? Number(x[4]) || 0 : -1;
+        if (ms >= 0 && ms < 1500) z(t, 'leise', 'an ' + lwOrt(a, namen) + ' vorbeigescrollt');
+        else z(t, n > 1 ? 'wichtig' : '', (n > 1 ? 'zurück bei ' + lwOrt(a, namen) + ' (zum ' + n + '. Mal)' : 'bei ' + lwOrt(a, namen) + ' angekommen') + (ms >= 0 ? ', ' + lwDauer(ms) + ' geblieben' : ''));
+      }
+      else if (art === 'pause') {
+        if (t < 500) z(t, 'leise', 'die ersten ' + lwDauer(n) + ' nicht gescrollt');
+        else if (!belegt.some(function (y) { return t < y[1] && t + n > y[0]; })) z(t, n >= 20000 ? 'wichtig' : '', lwDauer(n) + ' stehen geblieben, ohne zu scrollen (Stand ' + lwProz(c) + (a ? ', bei ' + lwOrt(a, namen) : '') + ')');
+      }
+      else if (art === 'wende') z(t, a === 'hoch' ? 'wichtig' : '', a === 'hoch' ? 'scrollt wieder nach oben (ab Stand ' + lwProz(w) + ')' : 'scrollt wieder nach unten (ab Stand ' + lwProz(w) + ')');
+      else if (art === 'ref') {
+        if (a === 'auf') z(t, 'gut', 'Referenz ' + lwOrt(String(w), {}) + ' geöffnet (die echte Website im Fenster)');
+        else if (a === 'drin') z(t, '', 'in die Website von ' + lwOrt(String(w), {}) + ' hineingeklickt');
+        else if (a === 'neu') z(t, 'gut', lwOrt(String(w), {}) + ' in einem neuen Tab geöffnet');
+        else z(t, '', 'zurück im Lichtwerk, ' + lwDauer(c) + ' in der Website von ' + lwOrt(String(w), {}) + ' gewesen');
+      }
+      else if (art === 'tab') {
+        if (a === 'da') return;
+        var ende = danach(i, function (y) { return y[2] === 'ende'; }), da = danach(i, function (y) { return y[2] === 'tab' && y[3] === 'da'; });
+        if (ende && ende[1] - t < 1500 && (!da || da[1] > ende[1])) return;
+        z(t, da ? '' : 'warn', da ? 'Tab verlassen oder Bildschirm aus, nach ' + lwDauer(da[4]) + ' wieder da' : 'Tab verlassen oder Bildschirm aus, nicht mehr zurückgekommen');
+      }
+      else if (art === 'fokus') z(t, '', 'ein anderes Fenster lag ' + lwDauer(n) + ' lang davor');
+      else if (art === 'fenster') z(t, '', w === 'dreh' ? 'Handy gedreht (jetzt ' + a + ')' : 'Fenstergröße geändert auf ' + a);
+      else if (art === 'form') {
+        if (a === 'sicht') z(t, 'wichtig', 'Formular zum ersten Mal zu sehen');
+        else if (a === 'fokus') z(t, 'wichtig', 'ins Textfeld geklickt' + (n ? ' (' + n + ' Zeichen stehen schon drin)' : ''));
+        else if (a === 'tippt') z(t, 'wichtig', 'fängt an zu tippen');
+        else if (a === 'stand') z(t, 'roh', n + ' Zeichen im Feld');
+        else if (a === 'pause') z(t, '', lwDauer(n) + ' Pause beim Tippen (bei ' + (Number(c) || 0) + ' Zeichen)');
+        else if (a === 'einfuegen') z(t, '', 'Text eingefügt (jetzt ' + n + ' Zeichen)');
+        else if (a === 'kuerzer') z(t, 'wichtig', 'Text gekürzt: von ' + n + ' auf ' + (Number(c) || 0) + ' Zeichen');
+        else if (a === 'leer') z(t, 'warn', 'alles wieder gelöscht (vorher ' + n + ' Zeichen)');
+        else if (a === 'blur') z(t, '', 'Textfeld verlassen, ' + n + ' Zeichen stehen drin');
+        else if (a === 'klick') z(t, 'wichtig', 'auf den Knopf zum Abschicken geklickt (' + n + ' Zeichen)');
+        else if (a === 'ab') { x = i ? S[i - 1] : null; if (!(x && x[2] === 'form' && x[3] === 'klick' && t - x[1] < 800)) z(t, 'wichtig', 'Formular abgeschickt (' + n + ' Zeichen)'); }
+        else if (a === 'ok') z(t, 'gut', 'Nachricht ist angekommen (' + n + ' Zeichen)');
+        else if (a === 'fehler') z(t, 'warn', 'Senden fehlgeschlagen: Die Fehlermeldung wurde angezeigt');
+        else if (a === 'hinweis') z(t, '', 'am Formular erschien ein Hinweis');
+        else if (a === 'ungueltig') z(t, 'warn', 'Feld „' + c + '“ wurde als ungültig gemeldet');
+      }
+      else if (art === 'klick') {
+        var k = c.split(' '), wo = k.indexOf('menue') > -1 ? ' (im Menü)' : '', tab = k.indexOf('neu') > -1 ? ', öffnet in neuem Tab' : '';
+        if (k[0] === 'tel') z(t, 'gut', 'Telefonnummer angeklickt' + wo);
+        else if (k[0] === 'wa') z(t, 'gut', 'WhatsApp angeklickt' + wo);
+        else if (k[0] === 'mail') z(t, 'gut', 'E-Mail-Adresse angeklickt' + wo);
+        else if (k[0] === 'extern') z(t, 'wichtig', 'Link „' + a + '“ angeklickt' + wo + ': führt nach außen zu ' + w + tab);
+        else if (k[0] === 'intern') z(t, 'wichtig', 'Link „' + a + '“ angeklickt' + wo + ': führt zu ' + w + tab);
+        else if (k[0] === 'anker') z(t, '', 'Link „' + a + '“ angeklickt' + wo + ' (springt auf der Seite)');
+        else z(t, '', 'Knopf „' + a + '“ angeklickt' + wo + (w === 'auf' ? ' (klappt auf)' : w === 'zu' ? ' (klappt zu)' : ''));
+      }
+      else if (art === 'tipp') z(t, 'leise', 'Klick auf eine Stelle ohne Knopf' + (/^canvas/.test(a) ? ' (in die 3D-Bühne)' : ''));
+      else if (art === 'lang') z(t, '', 'Rechtsklick oder langes Drücken auf ' + (a === 'tel' ? 'die Telefonnummer' : a === 'wa' ? 'den WhatsApp-Link' : 'den Link „' + w + '“'));
+      else if (art === 'kopie') z(t, 'gut', a + ' kopiert');
+      else if (art === 'fehler') z(t, 'warn', 'Fehler im Skript: ' + a + (w ? ' (' + w + ')' : ''));
+      else if (art === 'bild') z(t, 'warn', 'Bild ruckelt: nur ' + a + ' Bilder je Sekunde');
+      else if (art === 'wieder') z(t, 'wichtig', 'über den Zurück-Knopf wieder auf die Seite gekommen');
+      else if (art === 'druck') z(t, 'gut', 'Seite gedruckt');
+      else if (art === 'ende') z(t, 'wichtig', a === 'link' ? 'Seite verlassen über den Link nach ' + w : a === 'gesendet' ? 'Seite geschlossen (die Nachricht war abgeschickt)' : 'Seite geschlossen, neu geladen oder eine andere Adresse aufgerufen (Stand ' + lwProz(c) + ')');
+    });
+    if (!S.some(function (s) { return s[2] === 'ende'; }) && su.ende !== 'tab') z(Math.max(su.d || 0, S.length ? S[S.length - 1][1] : 0), 'leise', 'Danach kam keine Meldung mehr: ' + lwEnde(b));
+    return Z;
+  }
+  /* Kurve „Stand über Zeit“: Punkte [Millisekunden, Stand 0..1]. Zwischen einem Ruhepunkt und der nächsten Bewegung bleibt die Linie waagerecht. */
+  function lwLinie(S, bis) {
+    var roh = [[0, 0]], p = [];
+    S.forEach(function (s) { if (s[2] === 'scroll') roh.push([s[1], Math.max(0, Math.min(1, Number(s[3]) || 0))]); });
+    roh.forEach(function (x, i) { if (i && x[0] - roh[i - 1][0] > 2500) p.push([x[0] - 600, roh[i - 1][1]]); p.push(x); });
+    p.push([Math.max(bis, p[p.length - 1][0]), p[p.length - 1][1]]);
+    return p;
+  }
+  function lwStandBei(p, t) {
+    for (var i = 1; i < p.length; i++) if (t <= p[i][0]) { var d = p[i][0] - p[i - 1][0]; return d > 0 ? p[i - 1][1] + (p[i][1] - p[i - 1][1]) * (t - p[i - 1][0]) / d : p[i][1]; }
+    return p[p.length - 1][1];
+  }
+  function lwSpannen(S, art, auf, zu, bis) {
+    var r = [], offen = null;
+    S.forEach(function (s) {
+      if (s[2] !== art) return;
+      if (s[3] === auf && !offen) offen = s; else if (s[3] === zu && offen) { r.push([offen[1], s[1], String(offen[4] || '')]); offen = null; }
+    });
+    if (offen) r.push([offen[1], bis, String(offen[4] || '')]);
+    return r;
+  }
+  function lwOrtBei(S, t) { var ort = ''; for (var i = 0; i < S.length && S[i][1] <= t; i++) { if (S[i][2] === 'station') ort = S[i][3]; else if (S[i][2] === 'bleib' && S[i][3] === ort) ort = ''; } return ort; }
+  function lwBis(d) { var S = d.schritte || [], m = (d.besuch.summe || {}).d || 0; S.forEach(function (s) { if (s[1] > m) m = s[1]; }); return Math.max(m, 1000); }
+  function lwKurve(d) {
+    var S = lwSort(d.schritte || []), namen = lwNamen(S), bis = lwBis(d), p = lwLinie(S, bis), bw = LW_B - LW_L - LW_R, bh = LW_H - LW_O - LW_U, i;
+    function X(t) { return Math.round((LW_L + Math.min(1, t / bis) * bw) * 10) / 10; }
+    function Y(v) { return Math.round((LW_O + v * bh) * 10) / 10; }
+    var h = '<svg class="lw-kurve" viewBox="0 0 ' + LW_B + ' ' + LW_H + '" role="img" aria-label="Kurve: an welcher Stelle der Seite der Besucher zu welcher Zeit war. Dieselben Angaben stehen unten im Verlauf.">'
+      + '<defs><pattern id="lw-schraffur" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#eef1f6"/><line x1="0" y1="0" x2="0" y2="6" stroke="#aab4c6" stroke-width="2"/></pattern></defs>';
+    [[0, 'Anfang'], [.25, ''], [.5, 'Mitte'], [.75, ''], [1, 'Ende']].forEach(function (g) {
+      h += '<line x1="' + LW_L + '" x2="' + (LW_L + bw) + '" y1="' + Y(g[0]) + '" y2="' + Y(g[0]) + '" stroke="#e5eaf2" stroke-width="1"/>' + (g[1] ? '<text x="' + (LW_L - 8) + '" y="' + (Y(g[0]) + 4) + '" text-anchor="end">' + g[1] + '</text>' : '');
+    });
+    var stufen = [5, 10, 30, 60, 120, 300, 600, 1800, 3600, 7200, 21600], st = stufen[stufen.length - 1] * 1000;
+    for (i = 0; i < stufen.length; i++) if (bis / (stufen[i] * 1000) <= 8) { st = stufen[i] * 1000; break; }
+    for (var t = 0; t <= bis; t += st) h += '<line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + (LW_O + bh) + '" y2="' + (LW_O + bh + 4) + '" stroke="#aab4c6" stroke-width="1"/><text x="' + X(t) + '" y="' + (LW_H - 9) + '" text-anchor="middle">' + lwUhr(t) + '</text>';
+    function breit(s) { return Math.max(1.5, Math.round((X(s[1]) - X(s[0])) * 10) / 10); }
+    lwSpannen(S, 'tab', 'weg', 'da', bis).forEach(function (s) { h += '<rect x="' + X(s[0]) + '" y="' + LW_O + '" width="' + breit(s) + '" height="' + bh + '" fill="url(#lw-schraffur)"><title>Tab verlassen: ' + lwUhr(s[0]) + ' bis ' + lwUhr(s[1]) + '</title></rect>'; });
+    lwSpannen(S, 'ref', 'auf', 'zu', bis).forEach(function (s) { h += '<rect x="' + X(s[0]) + '" y="' + LW_O + '" width="' + breit(s) + '" height="' + bh + '" fill="#cfe0f5"><title>Referenz ' + esc(s[2]) + ' offen: ' + lwUhr(s[0]) + ' bis ' + lwUhr(s[1]) + '</title></rect>'; });
+    h += '<path d="' + p.map(function (x, n) { return (n ? 'L' : 'M') + X(x[0]) + ' ' + Y(x[1]); }).join('') + '" fill="none" stroke="#142d49" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    /* Stationen: Name rechts auf der Höhe, auf der die Station zum ersten Mal erreicht wurde (nur wo Platz ist) */
+    var letzteY = -99;
+    S.filter(function (s) { return s[2] === 'station' && Number(s[4]) === 1; }).map(function (s) { return [Y(lwStandBei(p, s[1])), s[3]]; }).sort(function (x, y) { return x[0] - y[0]; }).forEach(function (s) {
+      if (s[0] - letzteY < 13) return; letzteY = s[0];
+      var name = String(namen[s[1]] || s[1]); if (name.length > 27) name = name.slice(0, 26) + '…';
+      h += '<line x1="' + (LW_L + bw) + '" x2="' + (LW_L + bw + 6) + '" y1="' + s[0] + '" y2="' + s[0] + '" stroke="#aab4c6" stroke-width="1"/><text x="' + (LW_L + bw + 10) + '" y="' + (s[0] + 4) + '">' + esc(name) + '</text>';
+    });
+    /* Marken: Form und Farbe zusammen, dazu die Legende darunter */
+    S.forEach(function (s) {
+      var x = X(s[1]), y = Y(lwStandBei(p, s[1]));
+      if (s[2] === 'form' && s[3] === 'fokus') h += '<circle cx="' + x + '" cy="' + y + '" r="5" fill="#d4380d" stroke="#fff" stroke-width="2"><title>' + lwUhr(s[1]) + ' ins Textfeld geklickt</title></circle>';
+      else if (s[2] === 'form' && s[3] === 'ok') h += '<rect x="' + (x - 5) + '" y="' + (y - 5) + '" width="10" height="10" transform="rotate(45 ' + x + ' ' + y + ')" fill="#1c7a4a" stroke="#fff" stroke-width="2"><title>' + lwUhr(s[1]) + ' Nachricht abgeschickt</title></rect>';
+      else if (s[2] === 'klick' && /^(tel|wa|mail)/.test(String(s[5]))) h += '<rect x="' + (x - 5) + '" y="' + (y - 5) + '" width="10" height="10" fill="#1c7a4a" stroke="#fff" stroke-width="2"><title>' + lwUhr(s[1]) + ' Telefon, WhatsApp oder E-Mail angeklickt</title></rect>';
+    });
+    return h + '<line class="lw-faden" x1="0" x2="0" y1="' + LW_O + '" y2="' + (LW_O + bh) + '" stroke="#4f5e78" stroke-width="1" visibility="hidden"/></svg>';
+  }
+  function lwZeigText(d, t) {
+    var S = lwSort(d.schritte || []), ort = lwOrtBei(S, t);
+    return lwUhr(t) + ' nach dem Öffnen · Stand ' + lwProz(lwStandBei(lwLinie(S, lwBis(d)), t)) + ' · ' + (ort ? 'bei ' + lwOrt(ort, lwNamen(S)) : 'zwischen zwei Stationen');
+  }
+  function lwDetail(d, rohAn) {
+    var b = d.besuch, su = b.summe || {}, S = lwSort(d.schritte || []), namen = lwNamen(S), so = su.so || {};
+    var orte = Object.keys(so).sort(function (x, y) { return so[x][0] - so[y][0]; }), max = orte.reduce(function (m, o) { return Math.max(m, so[o][1]); }, 0);
+    var h = '<div class="lw-detail' + (rohAn ? ' lw-roh-an' : '') + '" data-lw-id="' + esc(b.id) + '"><h3>Kurz gesagt</h3><dl class="lw-fazit">'
+      + lwFazit(d).map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + (x[3] ? '<span class="marke ' + x[2] + '">' + esc(x[3]) + '</span> ' : '') + esc(x[1]) + '</dd>'; }).join('') + '</dl>';
+    h += '<h3>An welcher Stelle der Seite war der Besucher zu welcher Zeit?</h3>' + lwKurve(d)
+      + '<p class="lw-legende"><span><i style="height:2px;background:#142d49"></i>Stand auf der Seite (oben Anfang, unten Ende)</span><span><i style="background:repeating-linear-gradient(45deg,#aab4c6 0 2px,#eef1f6 2px 5px)"></i>Tab verlassen</span><span><i style="background:#cfe0f5"></i>Referenz offen</span>'
+      + '<span><i style="width:.7rem;border-radius:50%;background:#d4380d"></i>ins Textfeld geklickt</span><span><i style="width:.6rem;height:.6rem;transform:rotate(45deg);background:#1c7a4a"></i>Nachricht abgeschickt</span><span><i style="width:.7rem;background:#1c7a4a"></i>Telefon, WhatsApp oder E-Mail angeklickt</span></p>'
+      + '<p class="klein lw-zeig">Mit der Maus über die Kurve fahren: Dann steht hier, wo der Besucher in diesem Moment war. Eine Linie, die lange waagerecht läuft, heißt: An dieser Stelle wurde gelesen oder gewartet.</p>';
+    h += '<h3>Stationen: wie lange war jede zu sehen?</h3>' + (orte.length ? '<div class="balken">' + balken(orte.map(function (o) {
+      return [namen[o] || o, so[o][1], lwDauer(so[o][1]) + ' · zuerst nach ' + lwUhr(so[o][0]) + (so[o][2] > 1 ? ' · ' + so[o][2] + '× dort' : '')]; }), max, true) + '</div><p class="klein">Gezählt wird nur die Zeit, in der der Tab sichtbar war. Eine Station mit 0 bis 1 s wurde überflogen.</p>' : '<p class="klein">Keine Station gemeldet.</p>');
+    h += '<h3>Verlauf Schritt für Schritt</h3><label class="lw-schalter"><input type="checkbox" data-lw-roh' + (rohAn ? ' checked' : '') + '> auch jeden Messpunkt zeigen (Scrollstand alle 1 bis 2 Sekunden, Zeichenzahl beim Tippen)</label><ol class="lw-leiste">'
+      + lwZeitleiste(d).map(function (x) { return '<li class="' + x.art + '"><time>' + lwUhr(x.t) + '</time><span>' + esc(x.text) + '</span></li>'; }).join('') + '</ol>'
+      + '<p class="klein">Die Zeit links zählt ab dem Öffnen der Seite (Minuten:Sekunden). Fett = bemerkenswert, grün = gut für dich, rot = hier hakte etwas.</p>';
+    var um = (d.umfeld || []).filter(function (x) { return !(x.pfad === b.pfad && Math.abs(x.zeit - b.zeit) < 20); }), we = d.weitere || [];
+    h += '<h3>Davor und danach auf leonossendorf.de</h3>';
+    if (um.length || we.length) h += '<ol class="lw-leiste">' + um.map(function (x) { return { zeit: x.zeit, text: (x.zeit < b.zeit ? 'davor: ' : 'danach: ') + 'Seite ' + x.pfad + ' aufgerufen' + (x.dauer ? ', ' + lwDauer(x.dauer * 1000) + ' dort' : '') + (x.form_ab ? ', Anfrage abgeschickt' : '') + (x.kontakt ? ', angeklickt: ' + x.kontakt : '') }; })
+      .concat(we.map(function (x) { return { zeit: x.zeit, text: (x.zeit < b.zeit ? 'davor: ' : 'danach: ') + 'diese Einladung noch einmal geöffnet (' + x.pfad + ', ' + lwDauer(x.dauer * 1000) + ', bis ' + lwProz(x.stand_max) + ')' }; }))
+      .sort(function (x, y) { return x.zeit - y.zeit; }).map(function (x) { return '<li class="wichtig"><time>' + lwWann(x.zeit, true).replace(' Uhr', '') + '</time><span>' + esc(x.text) + '</span></li>'; }).join('') + '</ol>';
+    else h += '<p class="klein">Vom selben Gerät wurde an diesem Tag keine weitere Seite von leonossendorf.de gezählt.</p>';
+    h += '<p class="klein">Das gilt nur für denselben Tag und dasselbe Gerät (anonyme Tageskennung der Besucherzählung). Wohin jemand geht, der den Tab schließt oder eine fremde Adresse eintippt, lässt sich technisch nicht sehen.</p>';
+    return h + '</div>';
+  }
+  function lwZeile(b, alle, auf) {
+    var su = b.summe || {}, k = b.kopf || {}, f = lwForm(su), kon = [];
+    var gleiche = alle.filter(function (x) { return x.tag === b.tag && x.besucher && x.besucher === b.besucher; }).sort(function (x, y) { return x.zeit - y.zeit; });
+    var laeuft = Date.now() / 1000 - b.letzte < 90 && !/^(zu|link|gesendet)$/.test(su.ende || '');
+    if (su.tel) kon.push('<span class="marke gut">Telefon</span>'); if (su.wa) kon.push('<span class="marke gut">WhatsApp</span>'); if (su.mail) kon.push('<span class="marke gut">E-Mail</span>'); if (su.kopie) kon.push('<span class="marke">kopiert</span>');
+    return '<tr class="zeile' + (auf ? ' auf' : '') + '" tabindex="0" data-id="' + esc(b.id) + '" aria-expanded="' + !!auf + '">'
+      + '<td class="pfad">' + esc(lwWann(b.zeit)) + (laeuft ? ' <span class="marke gut">läuft gerade</span>' : '')
+      + '<small>' + esc(b.pfad.replace(/^\/lichtwerk\//, '').replace(/\/$/, '')) + (b.kuerzel ? ' · Kürzel „' + esc(b.kuerzel) + '“' : '') + (gleiche.length > 1 ? ' · ' + (gleiche.indexOf(b) + 1) + '. Besuch dieses Geräts an dem Tag' : '') + '</small></td>'
+      + '<td style="text-align:left;white-space:normal">' + esc(b.netz || '–') + '<small>' + esc([b.stadt, b.land].filter(Boolean).join(', ') || 'Ort unbekannt') + (b.referrer ? ' · kam von ' + esc(b.referrer.replace(/^https?:\/\//, '').split('/')[0]) : '') + '</small></td>'
+      + '<td>' + esc(GERAET[b.geraet] || b.geraet || '–') + '<small>' + esc([k.br, k.os].filter(Boolean).join(', ')) + '</small></td>'
+      + '<td>' + lwDauer(su.d || b.dauer * 1000) + '<small>sichtbar ' + lwDauer(su.ak || b.aktiv * 1000) + '</small></td>'
+      + '<td' + (b.stand_max >= .93 ? ' class="treffer"' : '') + '>' + lwProz(b.stand_max) + '<small>' + Object.keys(su.so || {}).length + ' Stationen</small></td>'
+      + '<td><span class="marke ' + f[1] + '">' + esc(f[2]) + '</span></td>'
+      + '<td>' + (kon.join(' ') || '–') + '</td></tr>';
+  }
+  /* LW-ENDE */
   function detail(s) {
-    var her = daten.herkunft.filter(function (x) { return x.pfad === s.pfad; }).map(function (x) { x.name = QUELLE[x.quelle] || x.quelle; return x; });
+    var her =daten.herkunft.filter(function (x) { return x.pfad === s.pfad; }).map(function (x) { x.name = QUELLE[x.quelle] || x.quelle; return x; });
     var ger = daten.geraete.filter(function (x) { return x.pfad === s.pfad; }).map(function (x) { x.name = GERAET[x.geraet] || x.geraet; return x; });
     var ab = daten.abschnitte.filter(function (x) { return x.pfad === s.pfad; });
     var abMax = ab.reduce(function (m, x) { return Math.max(m, x.aufrufe); }, 0);
@@ -191,9 +491,60 @@ td.treffer{color:var(--gut);font-weight:700}
     fetch(Z + '?von=' + g[0] + '&bis=' + g[1], { headers: { Authorization: 'Bearer ' + k }, cache: 'no-store' }).then(function (r) {
       if (r.status === 401) { try { localStorage.removeItem('stat-key'); } catch (e) {} $('#anmelde-fehler').textContent = 'Der Zugangsschlüssel stimmt nicht.'; $('#anmeldung').hidden = false; $('#inhalt').hidden = true; return null; }
       return r.json();
-    }).then(function (d) { if (!d) return; daten = d; $('#anmeldung').hidden = true; $('#inhalt').hidden = false; zeichne(); })
+    }).then(function (d) { if (!d) return; daten = d; $('#anmeldung').hidden = true; $('#inhalt').hidden = false; zeichne(); ladeLw(); })
       .catch(function () { $('#stand').textContent = 'Die Zahlen konnten gerade nicht geladen werden. Bitte gleich noch einmal versuchen.'; $('#inhalt').hidden = false; });
   }
+  /* ---------- Lichtwerk-Einladungen: Liste laden, Besuch aufklappen ---------- */
+  var LWZ = Z.replace(/bericht$/, 'lichtwerk'), lw = null, lwOffen = '', lwPfad = '', lwVoll = {}, lwRoh = false;
+  function zeichneLw() {
+    var alle = (lw && lw.besuche) || [], seiten = (lw && lw.seiten) || [];
+    $('#lw-filter').innerHTML = seiten.length > 1 || lwPfad ? '<button type="button" data-lw-pfad="" aria-pressed="' + !lwPfad + '">Alle</button>' + seiten.map(function (s) {
+      return '<button type="button" data-lw-pfad="' + esc(s.pfad) + '" aria-pressed="' + (lwPfad === s.pfad) + '">' + esc(s.pfad.replace(/^\/lichtwerk\//, '').replace(/\/$/, '')) + ' (' + zahl(s.besuche) + ')</button>'; }).join('') : '';
+    $('#lw-besuche').innerHTML = '<thead><tr><th>Wann<small>Seite</small></th><th style="text-align:left">Netz<small>Ort</small></th><th>Gerät</th><th>Dauer</th><th>Wie weit<br>gescrollt</th><th>Formular</th><th>Kontakt<br>angeklickt</th></tr></thead><tbody>'
+      + (alle.length ? alle.map(function (b) {
+        var auf = lwOffen === b.id, v = lwVoll[b.id];
+        return lwZeile(b, alle, auf) + (auf ? '<tr class="detail"><td colspan="7">' + (v ? (v.fehler ? '<p class="fehler">' + esc(v.fehler) + '</p>' : lwDetail(v, lwRoh)) : '<p class="klein">Der Verlauf wird geladen …</p>') + '</td></tr>' : '');
+      }).join('') : '<tr><td colspan="7">' + esc((lw && lw.fehler) || 'Noch kein Besuch auf einer Einladungsseite gezählt.') + '</td></tr>') + '</tbody>';
+  }
+  function ladeLw() {
+    var k = schluessel(); if (!k) return;
+    fetch(LWZ + (lwPfad ? '?pfad=' + encodeURIComponent(lwPfad) : ''), { headers: { Authorization: 'Bearer ' + k }, cache: 'no-store' })
+      .then(function (r) { return r.json(); }).then(function (d) { lw = d; zeichneLw(); })
+      .catch(function () { lw = { fehler: 'Die Besuche der Einladungsseiten konnten nicht geladen werden. Entweder ist der Dienst gerade nicht erreichbar, oder die Erweiterung für das Lichtwerk ist dort noch nicht eingerichtet.' }; zeichneLw(); });
+  }
+  function ladeBesuch(id) {
+    fetch(LWZ + '?besuch=' + encodeURIComponent(id), { headers: { Authorization: 'Bearer ' + schluessel() }, cache: 'no-store' })
+      .then(function (r) { return r.json(); }).then(function (d) { lwVoll[id] = d; zeichneLw(); })
+      .catch(function () { lwVoll[id] = { fehler: 'Der Verlauf konnte nicht geladen werden. Bitte die Zeile noch einmal antippen.' }; zeichneLw(); delete lwVoll[id]; });
+  }
+  function aufLw(e) {
+    var z = e.target.closest ? e.target.closest('tr.zeile') : null; if (!z) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    var id = z.getAttribute('data-id');
+    lwOffen = lwOffen === id ? '' : id;
+    zeichneLw();
+    if (lwOffen) ladeBesuch(id);   /* jedes Aufklappen holt den neuesten Stand: Ein laufender Besuch wächst weiter */
+  }
+  $('#lw-besuche').addEventListener('click', aufLw); $('#lw-besuche').addEventListener('keydown', aufLw);
+  $('#lw-besuche').addEventListener('change', function (e) {
+    if (!e.target.hasAttribute || !e.target.hasAttribute('data-lw-roh')) return;
+    lwRoh = e.target.checked; var kasten = e.target.closest('.lw-detail'); if (kasten) kasten.classList.toggle('lw-roh-an', lwRoh);
+  });
+  /* Kurve: Maus oder Finger zeigt den Moment */
+  function zeig(e) {
+    var svg = e.target.closest ? e.target.closest('svg.lw-kurve') : null; if (!svg) return;
+    var kasten = svg.closest('.lw-detail'), d = lwVoll[kasten.getAttribute('data-lw-id')], r = svg.getBoundingClientRect(); if (!d || !r.width) return;
+    var x = (e.clientX - r.left) / r.width * LW_B, bw = LW_B - LW_L - LW_R, anteil = Math.max(0, Math.min(1, (x - LW_L) / bw)), t = anteil * lwBis(d);
+    var faden = svg.querySelector('.lw-faden'), xf = LW_L + anteil * bw;
+    faden.setAttribute('x1', xf); faden.setAttribute('x2', xf); faden.setAttribute('visibility', 'visible');
+    kasten.querySelector('.lw-zeig').textContent = lwZeigText(d, t);
+  }
+  $('#lw-besuche').addEventListener('pointermove', zeig); $('#lw-besuche').addEventListener('pointerdown', zeig);
+  $('#lw-filter').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-lw-pfad]') : null; if (!b) return;
+    lwPfad = b.getAttribute('data-lw-pfad'); lwOffen = ''; ladeLw();
+  });
   $('#schluessel-form').addEventListener('submit', function (e) { e.preventDefault(); try { localStorage.setItem('stat-key', $('#schluessel').value.trim()); } catch (e2) {} $('#schluessel').value = ''; $('#anmelde-fehler').textContent = ''; laden(); });
   document.querySelectorAll('[data-z]').forEach(function (b) { b.addEventListener('click', function () {
     zeitraum = b.getAttribute('data-z'); document.querySelectorAll('[data-z]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); laden(); }); });

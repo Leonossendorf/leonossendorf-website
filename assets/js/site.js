@@ -411,7 +411,9 @@
       zeilen.push('', zusammenhang());
       var text = zeilen.join('\n').slice(0, 3900), danke = form.getAttribute('data-danke') || '/danke/';
       try { sessionStorage.setItem('letzte-anfrage', text); } catch (e2) {}
-      if (!LIVE) { location.href = danke; return; }
+      /* data-danke-hier: nicht weiterleiten, sondern auf der Seite bestätigen (Lichtwerk-Einladungen: Die Klasse „gesendet“ zeigt den Dank an Stelle des Felds) */
+      var hier = form.hasAttribute('data-danke-hier'), fertig = function () { laeuft = true; status.textContent = ''; form.classList.add('gesendet'); };
+      if (!LIVE) { if (hier) fertig(); else location.href = danke; return; }
       laeuft = true; status.textContent = form.getAttribute('data-f-senden');
       fetch(MAIL, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -421,7 +423,7 @@
           if (!x.ok || x.b.state !== 'accepted') throw new Error('nicht bestätigt');
           /* Gezählt wird die Anfrage über den Aufruf der Danke-Seite (siehe Messung unten). */
           if (window.lzZaehl) window.lzZaehl('ab');
-          location.href = danke;
+          if (hier) fertig(); else location.href = danke;
         }).catch(function () { laeuft = false; status.textContent = form.getAttribute('data-f-fehler'); });
     });
   });
