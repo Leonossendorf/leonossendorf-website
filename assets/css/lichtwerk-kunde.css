@@ -5,35 +5,60 @@
 .lwi-k-zusatz{margin:0 0 clamp(1.8rem,4.5vh,2.8rem)!important;font:400 clamp(.95rem,1.15vw,1.08rem)/1.4 var(--sans);color:#aeb6cc;letter-spacing:.01em;animation:lwi-auf 1.2s 1.05s cubic-bezier(.2,.7,.2,1) both}
 /* Die sieben Pfeiler in den Worten des Betriebs: zweizeilig, damit Nachbarn sich nicht berühren */
 .lw-k-o .lw-farbe.lw-konz i{white-space:normal;width:6.7em;text-align:center;line-height:1.22}
-/* Formular: feste Zeile statt „Unternehmen oder Marke“ */
-.lw-form-k .lw-k-fest{display:flex;flex-direction:column;justify-content:flex-end}
-.lw-form-k .lw-k-fest-o{font:500 .95rem/1.3 var(--sans);color:#e4e8f1;margin:0 0 .45rem}
-.lw-form-k .lw-k-fest b{display:flex;align-items:center;height:3.1rem;padding:0 .2rem;font:400 1.5rem/1 var(--serif);color:#fff;border-bottom:1px solid rgba(255,255,255,.28)}
-/* Formular: Auswahl-Knöpfe */
+/* Referenzen: „Referenz 01“ und Name in einer Zeile, darunter der Satz (für wen gebaut, was die Seite trägt) */
+html.lw-3d .lw-kunde .lw-werk .lw-art{flex:1 0 100%}
+/* Leitsatz mit dem Namen der Referenz („bei Engelshove Bau: …“): zweizeilig und etwas höher, damit er den Satz darunter nicht berührt */
+@media (min-width:861px){.lw-kunde .lw-farbe.lw-leit i{white-space:normal;width:15rem;text-align:center;line-height:1.3}.lw-kunde .lw-farbe.lw-leit b{position:relative;top:-3.2rem}.lw-kunde .lw-farbe.lw-leit i{top:calc(100% - 2.9rem)}}
+html.lw-3d .lw-kunde .lw-werk p.lw-nr{color:#e3e7f2;letter-spacing:.2em}
+/* Der Schluss: eine leichte Antwort statt eines Kontaktformulars (WhatsApp, Telefon, ein Klick). Aufbau: seite.py, formular() */
+.lw-rueck .lw-links h2{font-size:clamp(2.1rem,3.3vw,3.2rem);line-height:1.08}
+.lw-rueck .lw-links .lw-art{max-width:27rem;font-size:1.08rem;line-height:1.55;color:#d6dbe7}
+.lw-rueck .lw-rechts{gap:.9rem}
+.lw-rueck .lw-links .lw-art+.lw-art{margin-top:-.2rem;color:#aeb6cc}
+.lw-rueck .lw-a-fuer{margin:0;font:400 .78rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#8d96ad;display:flex;align-items:baseline;gap:.7rem}
+.lw-rueck .lw-a-fuer b{font:400 1.45rem/1.1 var(--serif);letter-spacing:0;text-transform:none;color:#fff}
+.lw-rueck .lw-a-frage{margin:.15rem 0 0;font:500 1.12rem/1.35 var(--sans);color:#fff}
+.lw-rueck .lw-a-wege{display:grid;grid-template-columns:1.2fr 1fr;gap:.6rem}
+.lw-rueck .lw-a-wege a{min-width:0;display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.5rem;padding:.6rem 1rem;border-radius:1rem;text-decoration:none;font:600 1.05rem/1.2 var(--sans);white-space:nowrap;transition:transform .2s,box-shadow .3s,background-color .2s,border-color .2s}
+.lw-rueck .lw-a-wa{background:#25d366;color:#04210f;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 2.4rem -.5rem rgba(37,211,102,.75)}
+.lw-rueck .lw-a-wa:hover{background:#3be37b;transform:translateY(-1px);box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 3rem -.4rem rgba(37,211,102,.95)}
+.lw-rueck .lw-a-tel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);color:#fff;font-variant-numeric:tabular-nums}
+.lw-rueck .lw-a-tel:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.6);transform:translateY(-1px)}
+.lw-rueck .lw-a-wege a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.lw-rueck .lw-a-oder{margin:.25rem 0 0;display:flex;align-items:center;gap:.9rem;font:400 .78rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#8d96ad}
+.lw-rueck .lw-a-oder:before,.lw-rueck .lw-a-oder:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
+.lw-rueck label .lw-hilfe{font-weight:400;color:#8d96ad;font-size:.85em}
+.lw-rueck textarea{min-height:3.4rem}
+.lw-rueck .lw-absenden{margin-top:.1rem}
+.lw-rueck .lw-absenden .lw-klein{flex:1 1 12rem}
+/* Auswahl-Knöpfe */
 .lw-form-k .lw-k-frage{font:500 .95rem/1.3 var(--sans);color:#e4e8f1;margin:0 0 .5rem}
-.lw-form-k .lw-k-frage .lw-hilfe{font-weight:400;color:#8d96ad;font-size:.85em}
 .lw-form-k .lw-k-chips{display:flex;flex-wrap:wrap;gap:.45rem .5rem}
-.lw-form-k .lw-k-chip{appearance:none;cursor:pointer;padding:.5rem .9rem;border-radius:2rem;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.055);color:#e9ecf4;font:500 .92rem/1.2 var(--sans);transition:background-color .2s,border-color .2s,color .2s,box-shadow .3s}
+.lw-form-k .lw-k-chip{appearance:none;cursor:pointer;padding:.55rem .95rem;border-radius:2rem;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.055);color:#e9ecf4;font:500 .95rem/1.2 var(--sans);transition:background-color .2s,border-color .2s,color .2s,box-shadow .3s}
 .lw-form-k .lw-k-chip:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.4)}
 .lw-form-k .lw-k-chip[aria-pressed=true]{background:#fff;border-color:#fff;color:#0a0c12;box-shadow:0 0 1.4rem -.3rem rgba(255,255,255,.7)}
 .lw-form-k .lw-k-chip:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.lw-form-k .lw-rechts{gap:1rem}
-.lw-form-k .lw-links .lw-k-wahl{margin-top:1.15rem}
-.lw-form-k .lw-links .lw-gruss{margin-bottom:.5rem}
-.lw-form-k textarea{min-height:4.4rem}
 @media (max-width:860px){
-  .lw-form-k .lw-k-fest-o,.lw-form-k .lw-k-frage{font-size:.86rem;margin-bottom:.3rem;color:#d4d9e5}
-  .lw-form-k .lw-k-fest b{height:2.75rem;font-size:1.3rem}
-  .lw-form-k .lw-k-frage .lw-hilfe{display:none}
-  /* Auswahl in EINER Zeile zum Wischen: So passt das Formular auf einen Handy-Bildschirm */
-  .lw-form-k .lw-k-chips{flex-wrap:nowrap;overflow-x:auto;gap:.4rem;margin:0 -1.1rem;padding:0 1.1rem .1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 1rem,#000 calc(100% - 2.2rem),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 1rem,#000 calc(100% - 2.2rem),transparent 100%)}
-  .lw-form-k .lw-k-chips::-webkit-scrollbar{display:none}
-  .lw-form-k .lw-k-chip{flex:0 0 auto;padding:.45rem .75rem;font-size:.84rem;white-space:nowrap}
-  .lw-form-k textarea{min-height:2.9rem;height:2.9rem}
-  .lw-form-k .lw-rechts{gap:.62rem}
-  .lw-form-k .lw-links .lw-k-wahl{margin-top:.6rem}
-  .lw-form-k .lw-links .lw-art{font-size:.9rem;line-height:1.4}
-  /* Reicht die Höhe trotzdem nicht (kleines Handy), lässt sich das Formular in sich schieben: Der Knopf bleibt erreichbar */
-  html.lw-3d .lw-form-k{max-height:calc(100svh - 5.4rem);overflow-y:auto;scrollbar-width:none}
+  html.lw-3d .lw-kunde .lw-werk p.lw-nr{font-size:.7rem;letter-spacing:.14em;text-align:center;line-height:1.4}
+  .lw-rueck .lw-links h2{font-size:clamp(1.55rem,6.6vw,2.1rem)}
+  .lw-rueck .lw-links .lw-art{font-size:.92rem;line-height:1.42}
+  .lw-rueck .lw-rechts{gap:.6rem}
+  .lw-rueck .lw-a-fuer{font-size:.68rem;gap:.55rem}
+  .lw-rueck .lw-a-fuer b{font-size:1.2rem}
+  .lw-rueck .lw-a-frage{display:none}
+  .lw-rueck label[for$=nachricht]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .lw-rueck .lw-links .lw-art+.lw-art{display:none}
+  .lw-rueck .lw-a-wege{grid-template-columns:1fr;gap:.45rem}
+  .lw-rueck .lw-a-wege a{min-height:2.85rem;font-size:1rem;border-radius:.9rem}
+  /* Leitsatz der Referenz am Handy etwas höher: Er steht sonst im Satz darunter */
+  .lw-kunde .lw-farbe.lw-leit b{position:relative;top:-1.7rem}.lw-kunde .lw-farbe.lw-leit i{top:calc(100% - 1.4rem)}
+  .lw-rueck .lw-a-oder{font-size:.68rem;margin:.1rem 0 0}
+  .lw-form-k .lw-k-frage{font-size:.86rem;margin-bottom:.3rem;color:#d4d9e5}
+  .lw-form-k .lw-k-chips{gap:.38rem}
+  .lw-form-k .lw-k-chip{padding:.45rem .75rem;font-size:.86rem}
+  .lw-rueck textarea{min-height:2.9rem;height:2.9rem}
+  .lw-rueck label .lw-hilfe{display:none}
+  /* Reicht die Höhe nicht (kleines Handy), lässt sich der Schluss in sich schieben: Der Knopf bleibt erreichbar */
+  html.lw-3d .lw-form-k{max-height:calc(100svh - 12.2rem);overflow-y:auto;scrollbar-width:none}
   html.lw-3d .lw-form-k::-webkit-scrollbar{display:none}
 }

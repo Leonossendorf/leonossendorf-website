@@ -1,26 +1,20 @@
 /* Lichtwerk für Dücker: was nur diese Fassung braucht (wird nach repo/assets/css/lw-duecker.css kopiert). Die Elemente legt station.js an. */
-/* Ihre Seite als Rahmen über der Szene: nur Text, kein Logo */
-.dk-seite{position:fixed;inset:5.1rem clamp(.8rem,2.2vw,2.2rem) 1rem;z-index:1;pointer-events:none;opacity:0;border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 0 0 100vmax rgba(1,1,2,.42),inset 0 0 5rem rgba(0,0,0,.25)}
-.dk-leiste{display:flex;align-items:center;gap:1.6rem;height:3.4rem;padding:0 .7rem 0 1.3rem;border-bottom:1px solid rgba(255,255,255,.1);background:linear-gradient(rgba(6,8,12,.55),rgba(6,8,12,.18));border-radius:15px 15px 0 0}
-.dk-leiste b{font:800 1.28rem/1 var(--sans);letter-spacing:.01em;color:#fff}
-.dk-nav{display:flex;gap:1.5rem;margin-left:auto;font:500 .9rem/1 var(--sans);color:#c9cfdc}
-.dk-nav i{font-style:normal}
-.dk-knopf{display:inline-flex;align-items:center;height:2.2rem;padding:0 1.05rem;border-radius:99rem;background:#c92a15;color:#fff;font:600 .88rem/1 var(--sans);box-shadow:0 0 1.6rem -.3rem rgba(201,42,21,.9)}
-.dk-hinweis{position:absolute;right:1.1rem;top:4.3rem;margin:0;display:flex;align-items:center;gap:.6rem;font:600 .74rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e7eaf2;opacity:0;text-shadow:0 0 .8rem #000}
+/* Kein Rahmen, keine nachgebaute Website (Leon 10.12.: Das tat so, als wäre es schon ihre Seite). Nur ein kleines ruhiges Schild oben links unter Leons Kopfzeile. */
+.dk-schild,.dk-hinweis{position:fixed;top:5.2rem;z-index:2;margin:0;display:flex;align-items:center;gap:.6rem;pointer-events:none;opacity:0;font:600 .74rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e7eaf2;text-shadow:0 0 .8rem #000,0 0 .3rem rgba(0,0,0,.9)}
+.dk-schild{left:clamp(1.2rem,2.6vw,2.6rem);color:#c9cfdc}
+.dk-schild i{width:.55rem;height:.55rem;border-radius:50%;background:#c92a15;box-shadow:0 0 .8rem #c92a15}
+.dk-hinweis{right:clamp(1.2rem,2.6vw,2.6rem)}
 .dk-hinweis i{width:.55rem;height:.55rem;border-radius:50%;background:#6ab023;box-shadow:0 0 .8rem #6ab023}
-/* Maßzahl: fester Platz unten links im Rahmen (die helle Linie am Boden zeigt, was gemessen wird) */
+/* Maßzahl: fester Platz unten links (die helle Linie am Boden zeigt, was gemessen wird) */
 .dk-mass{position:fixed;left:clamp(1.8rem,4.6vw,5rem);bottom:clamp(4.2rem,10.5vh,6.4rem);z-index:2;margin:0;pointer-events:none;opacity:0;white-space:nowrap;text-shadow:0 0 .9rem rgba(1,1,2,.95),0 0 .3rem rgba(1,1,2,.9)}
 .dk-mass b{display:block;font:400 clamp(1.9rem,3vw,3rem)/1 var(--serif);color:#fff;font-variant-numeric:tabular-nums}
 .dk-mass span{display:block;margin-top:.45rem;font:500 .74rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#b9c0d2}
 /* die große Zahl im Schlussbild */
 html.lw-3d .lw-k-o .lw-k-zahl h2 em{font-variant-numeric:tabular-nums}
 @media (max-width:860px){
-  .dk-seite{inset:4.4rem .5rem .6rem;border-radius:12px}
-  .dk-leiste{height:2.9rem;padding:0 .45rem 0 .9rem;gap:.6rem;border-radius:11px 11px 0 0}
-  .dk-leiste b{font-size:1.1rem}
-  .dk-nav{display:none}
-  .dk-knopf{margin-left:auto;height:1.95rem;padding:0 .8rem;font-size:.78rem}
-  .dk-hinweis{right:.7rem;top:3.6rem;font-size:.64rem;letter-spacing:.12em}
+  .dk-schild,.dk-hinweis{top:4.5rem;font-size:.62rem;letter-spacing:.12em;gap:.45rem}
+  .dk-schild{left:1.1rem}
+  .dk-hinweis{right:auto;left:1.1rem;top:6rem}
   .dk-mass{left:1.2rem;top:8.3rem;bottom:auto}
   .dk-mass b{font-size:1.7rem}
   .dk-mass span{font-size:.6rem;margin-top:.3rem}
