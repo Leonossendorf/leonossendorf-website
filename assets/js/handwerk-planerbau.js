@@ -17,7 +17,12 @@
   HW.station('planerbau', function (el, HW) {
     var esc = HW.esc;
     var liste = JSON.parse(el.querySelector('[data-hw-pb-daten]').textContent), nach = {};
-    liste.forEach(function (g) { nach[g.id] = g; });
+    liste.forEach(function (g) {
+      nach[g.id] = g;
+      // P7, 11.12. (Leon S3): Termine und Eingang passend zum heutigen Tag ({termin:2}, {eingang:0} aus st_gewerke.py)
+      g.zeit = g.zeit.map(HW.datumText);
+      g.felder.forEach(function (f) { if (typeof f.wert === 'string') f.wert = HW.datumText(f.wert); });
+    });
     var planerEl = el.querySelector('[data-hw-pb-planer]'), blattEl = el.querySelector('[data-hw-pb-blatt]');
     var wahl = el.querySelector('[data-hw-pb-wahl]');
     var g = nach[el.getAttribute('data-hw-pb-start')] || liste[0];

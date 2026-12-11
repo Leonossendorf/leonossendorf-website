@@ -116,7 +116,7 @@
       var P = m.punkte;
       b.masse([{ von: P.traufeL, bis: P.traufeR, versatz: [0, -700, -200] }, { von: P.traufeL, bis: P.firstL, versatz: [-700, 0, 0] }]);
     }
-    var buehne = HW.buehne(el.querySelector('[data-hw-buehne]'), { label: 'Haus mit Satteldach als 3D-Modell', ansicht: 'schraeg' }, function (b) {
+    var buehne = HW.buehne(el.querySelector('[data-hw-buehne]'), { label: 'Haus mit Satteldach als 3D-Modell', ansicht: 'schraeg', umgebung: function () { return HW.dzHaus.grundstueck(haus); } }, function (b) {
       // Kamera einmal auf ein großes Haus (11 × 13 m, 45°) ausrichten, dann das echte Modell: beim Schieben bleibt sie stehen
       HW.dzHaus.laden(b, HW.dzHaus.dachrechner(HW.dzHaus.hausNeu({ breite: 11, laenge: 13, neigung: 45, ueberstand: 0.3 }), 'ton'), { kamera: 'schraeg' });
       m = modell(); var bl = b.blick(); HW.dzHaus.laden(b, m, { fahrt: false }); if (bl) b.blick(bl); anwenden(b, 0);
@@ -146,7 +146,7 @@
       var r = werte();
       // Die große Zahl ist der Richtpreis; nur beim Ändern der Hausmaße zeigt sie die Dachfläche
       if (jetzt === 'haus') zahl.zeige(r.A, 'm² Dachfläche', 0);
-      else zahl.zeige(r.von, 'bis ' + HW.zahlText(r.bis, 0) + ' € ' + (r.zwei ? 'ohne Dämmung, netto' : 'Richtpreis, netto'), 0);
+      else zahl.zeige(HW.brutto(r.zwei ? r.ohne : [r.von, r.bis]), '€ inkl. MwSt.' + (r.zwei ? ', ohne Dämmung' : ''), 0, 'ca.');   // P7, 11.12. (Leon S5)
     }
 
     /* ---------- Hinweis zur Neigung unter den Deckungen (wird bei jeder Änderung neu geschrieben) ---------- */
@@ -257,13 +257,9 @@
         HW.meter(B) + ' breit, Dach ' + HW.zahlText(haus.neigung, 0) + ' Grad steil, Sparrenlänge ' + HW.meter(r.s) + '">' + g + '</svg>';
     }
     /* Richtpreis auf dem Zettel. Bei „Weiß ich nicht“ zwei Zeilen (ohne und mit Dämmung) statt einer sehr weiten Spanne. */
-    function preisBlock(r) {
-      var name = '<span class="hw-preis-name">Richtpreis für dein neues Dach, netto, automatisch gerechnet</span>';
-      if (!r.zwei) return '<p class="hw-preis">' + name + '<span class="hw-preis-wert">' + HW.euroSpanne(r.von, r.bis) + '</span></p>';
-      function zeile(t, sp) {
-        return '<span class="hw-st-dz_dachrechner-pz"><span class="hw-st-dz_dachrechner-pz-name">' + t + ':</span> <span class="hw-preis-wert">' + HW.euroSpanne(sp[0], sp[1]) + '</span></span>';
-      }
-      return '<p class="hw-preis hw-st-dz_dachrechner-zwei">' + name + zeile('ohne Dämmung', r.ohne) + zeile('mit Dämmung', r.mit) + '</p>';
+    function preisBlock(r) {   // P7, 11.12. (Leon S5): „Ungefährer Kostenvoranschlag“, ca., inkl. MwSt.
+      if (!r.zwei) return HW.kva([r.von, r.bis]);
+      return HW.kva(r.ohne, { name: HW.KVA + ' ohne Dämmung' }) + HW.kva(r.mit, { name: HW.KVA + ' mit Dämmung' });
     }
     /* Die Fragen des Planers in seiner Reihenfolge und mit seinen Wörtern (Leon R1, Regel 5) */
     function felder(dText) {
@@ -288,11 +284,12 @@
       var liste = '<table class="hw-liste"><thead><tr><th>Material</th><th class="hw-zahlspalte">Menge</th></tr></thead><tbody>' +
         zeilen.map(function (x) { return '<tr><td>' + HW.esc(x[0]) + '</td><td class="hw-zahlspalte">' + x[1] + '</td></tr>'; }).join('') + '</tbody></table>';
       var p = PREISE[d.wert], q = PREISE.daemmung;
-      var posten = '<dl class="hw-zeilen"><div><dt>Deckung: ' + HW.zahlText(r.A, 0) + ' m² zu ' + p[0] + ' bis ' + p[1] + euro + ' je m²</dt><dd>' +
-        HW.euroSpanne(Math.round(r.A * p[0] / 10) * 10, Math.round(r.A * p[1] / 10) * 10) + '</dd></div>';
-      if (z.rinne) posten += '<div><dt>Rinnen ' + HW.meter(r.rinneM) + ' und 2 Fallrohre</dt><dd>' + HW.euroSpanne(Math.round(r.rin[0] / 10) * 10, Math.round(r.rin[1] / 10) * 10) + '</dd></div>';
-      if (dm !== 'nein') posten += '<div><dt>Dämmung: ' + HW.zahlText(r.Ad, 0) + ' m² zu ' + q[0] + ' bis ' + q[1] + euro + ' je m²' + (dm === 'offen' ? ', falls gewünscht' : '') + '</dt><dd>' +
-        HW.euroSpanne(Math.round(r.daem[0] / 10) * 10, Math.round(r.daem[1] / 10) * 10) + '</dd></div>';
+      // P7, 11.12. (Leon S5): Beträge brutto mit „ca.“ (Sätze je m² als Mitte der Spanne)
+      var posten = '<dl class="hw-zeilen"><div><dt>Deckung: ' + HW.zahlText(r.A, 0) + '\u00a0m² zu ca. ' + HW.brutto(p) + euro + ' je m²</dt><dd>' +
+        HW.kvaText([r.A * p[0], r.A * p[1]]) + '</dd></div>';
+      if (z.rinne) posten += '<div><dt>Rinnen ' + HW.meter(r.rinneM) + ' und 2 Fallrohre</dt><dd>' + HW.kvaText(r.rin) + '</dd></div>';
+      if (dm !== 'nein') posten += '<div><dt>Dämmung: ' + HW.zahlText(r.Ad, 0) + '\u00a0m² zu ca. ' + HW.brutto(q) + euro + ' je m²' + (dm === 'offen' ? ', falls gewünscht' : '') + '</dt><dd>' +
+        HW.kvaText(r.daem) + '</dd></div>';
       posten += '</dl>';
       var vorn =
         '<div><p class="hw-zettel-marke">Dein Ergebnis</p><h3>' + HW.esc(titel) + '</h3></div>' +
@@ -301,7 +298,7 @@
         (ps.st !== 'gut' ? '<p class="hw-st-dz_dachrechner-passt" data-hw-dr-stufe="' + ps.st + '">' + ps.html + '</p>' : '') +
         liste + posten +
         preisBlock(r) +
-        '<p class="hw-hinweis">Beispielpreise. Dein Betrieb hinterlegt die eigenen.</p>' +
+        '<p class="hw-hinweis">Alle Beträge inkl. MwSt., gerechnet mit frei gewählten Sätzen. Dein Betrieb hinterlegt die eigenen.</p>' +
         '<details class="hw-alle hw-dz-mehr"><summary>Mehr dazu</summary>' +
         '<p>So rechnet die Seite: 2 Dachseiten × ' + HW.meter(r.s) + ' vom Dachrand bis zum First × ' + HW.meter(r.traufe) +
         ' Länge, mit 30 cm Überstand. Dazu 5 % Verschnitt. Gauben und Kehlen sind nicht eingerechnet.</p>' +
@@ -314,9 +311,9 @@
         '<dl class="hw-zeilen"><div><dt>Von</dt><dd>Lars Beispiel, 48431 Rheine</dd></div>' +
         felder(dText) +
         '<div><dt>Dachfläche</dt><dd>' + HW.zahlText(r.A, 0) + ' m²</dd></div>' +
-        (r.zwei ? '<div><dt>Richtpreis ohne Dämmung</dt><dd>' + HW.euroSpanne(r.ohne[0], r.ohne[1]) + ' netto</dd></div>' +
-          '<div><dt>Richtpreis mit Dämmung</dt><dd>' + HW.euroSpanne(r.mit[0], r.mit[1]) + ' netto</dd></div>'
-          : '<div><dt>Richtpreis</dt><dd>' + HW.euroSpanne(r.von, r.bis) + ' netto</dd></div>') +
+        (r.zwei ? '<div><dt>' + HW.KVA + ' ohne Dämmung</dt><dd>' + HW.kvaText(r.ohne) + ' inkl. MwSt.</dd></div>' +
+          '<div><dt>' + HW.KVA + ' mit Dämmung</dt><dd>' + HW.kvaText(r.mit) + ' inkl. MwSt.</dd></div>'
+          : '<div><dt>' + HW.KVA + '</dt><dd>' + HW.kvaText([r.von, r.bis]) + ' inkl. MwSt.</dd></div>') +
         '</dl>' +
         '<ul class="hw-anhaenge"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5 10a1.8 1.8 0 0 0 2.5 2.5l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.6 4.6 0 0 0 6.5 6.5L14 10"/></svg>dachrechner-ergebnis.pdf</li>' +
         '<li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5 10a1.8 1.8 0 0 0 2.5 2.5l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.6 4.6 0 0 0 6.5 6.5L14 10"/></svg>materialliste.csv</li></ul>';

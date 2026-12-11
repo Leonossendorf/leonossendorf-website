@@ -3,7 +3,7 @@
    Weitere: „Bewerbung in unter einer Minute“ am Handy. Ein Tipp je Frage, die nächste kommt von selbst (kein „Weiter“):
      Stelle, Erfahrung, Ab wann (sofort / ab Monat / nach Kündigungsfrist), Führerschein, dann Kontakt (Name, Telefon oder E-Mail, wann erreichbar).
      Das helle Blatt füllt sich mit jedem Tipp, die Uhr misst ehrlich von „Jetzt bewerben“ bis „Absenden“.
-   Termin buchen (fünf Werktage ab morgen ohne bundesweite Feiertage, vier Zeiten, manche belegt).
+   Termin buchen (fünf Werktage ab übermorgen ohne bundesweite Feiertage über HW.termine, P7 11.12.; vier Zeiten, manche belegt).
    Industrie: Schalter Deutsch / English / Nederlands übersetzt den ganzen Abschnitt und setzt lang am Abschnitt.
    Verschickt und gebucht wird nichts. Kein 3D, keine Pakete. */
 (function () {
@@ -104,7 +104,7 @@
     }
 
     /* Termin buchen: fünf Werktage, vier Zeiten, manche belegt (Beispiel) */
-    var tage = naechsteWerktage(5), tagBox = el.querySelector('[data-hw-wt-tage]'), zeitBox = el.querySelector('[data-hw-wt-zeiten]');
+    var tage = HW.termine ? HW.termine(5) : naechsteWerktage(5), tagBox = el.querySelector('[data-hw-wt-tage]'), zeitBox = el.querySelector('[data-hw-wt-zeiten]');
     var buchen = el.querySelector('[data-hw-wt-buchen]'), terminAntwort = el.querySelector('[data-hw-wt-termin-antwort]'), t = { tag: null, zeit: null };
     function belegt(i, j) { return (i * 2 + j) % 5 === 1; }
     tagBox.innerHTML = tage.map(function (d, i) {

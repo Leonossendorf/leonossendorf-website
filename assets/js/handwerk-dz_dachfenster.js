@@ -599,7 +599,7 @@
       if (jetzt === 'dazu') { var n = Object.keys(z.extras).filter(function (x) { return z.extras[x]; }).length; return n ? zahl.zeige(n, n === 1 ? 'Zubehörteil gewählt' : 'Zubehörteile gewählt') : zahl.leer(); }
       if (!jetzt || jetzt === 'zettel') {
         var p = preis();
-        return p ? zahl.zeige(p.von, 'bis ' + HW.zahlText(p.bis, 0) + ' € Richtpreis, netto', 0) : zahl.leer();
+        return p ? zahl.preis([p.von, p.bis]) : zahl.leer();   // P7, 11.12. (Leon S5): ca. … € inkl. MwSt.
       }
     }
 
@@ -692,7 +692,7 @@
       if (neigung() < 30 || neigung() > 50) tipp.push('Bei dieser Dachneigung misst der Betrieb die Höhen genau nach.');
       var woher = ['Dachneigung: ' + HW.zahlText(neigung(), 0) + '°.',
         'Höhe im Raum: Als Faustregel endet ein Dachfenster oben bei etwa 2,00 m und beginnt unten bei etwa 90 cm. So steht es in Einbauhilfen der Hersteller.'];
-      if (g[1] >= WECHSEL_AB) woher.push('Ab etwa ' + WECHSEL_AB + ' cm Breite muss meist ein Sparren ausgewechselt werden: Ein Dachbalken wird ausgeschnitten und oben und unten mit Querbalken abgefangen (Faustregel). Das ist im Richtpreis schon drin.');
+      if (g[1] >= WECHSEL_AB) woher.push('Ab etwa ' + WECHSEL_AB + ' cm Breite muss meist ein Sparren ausgewechselt werden: Ein Dachbalken wird ausgeschnitten und oben und unten mit Querbalken abgefangen (Faustregel). Das ist im Kostenvoranschlag schon drin.');
       return { saetze: w, tipps: tipp, woher: woher, gaube: l.hu > 1.35 };
     }
     function baueVorschlag(feld, setze) {
@@ -773,12 +773,12 @@
       var dl = '<dl class="hw-zeilen">' + zeilen.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>';
       var pr;
       if (p) {
-        pr = '<table class="hw-liste"><thead><tr><th>Posten</th><th class="hw-zahlspalte">Beispiel</th></tr></thead><tbody>' +
-          p.zeilen.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td class="hw-zahlspalte">' + HW.euro(x[1]) + '</td></tr>'; }).join('') + '</tbody></table>' +
-          '<p class="hw-preis"><span class="hw-preis-name">Richtpreis mit Einbau, netto</span><span class="hw-preis-wert">' + HW.euroSpanne(p.von, p.bis) + '</span></p>' +
-          '<p class="hw-hinweis">Beispielpreise. Dein Betrieb hinterlegt die eigenen. Den festen Preis nennt er nach dem Aufmaß.</p>';
+        pr = '<table class="hw-liste"><thead><tr><th>Posten</th><th class="hw-zahlspalte">ca.</th></tr></thead><tbody>' +
+          p.zeilen.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td class="hw-zahlspalte">' + HW.euro(HW.brutto(x[1])) + '</td></tr>'; }).join('') + '</tbody></table>' +
+          HW.kva([p.von, p.bis]) +
+          '<p class="hw-hinweis">Mit Einbau, alle Beträge inkl. MwSt., gerechnet mit frei gewählten Sätzen. Dein Betrieb hinterlegt die eigenen. Den festen Preis nennt er nach dem Aufmaß.</p>';
       } else {
-        pr = '<p class="hw-preis"><span class="hw-preis-name">Richtpreis</span><span class="hw-preis-wert hw-df-ohnepreis">nach dem Aufmaß</span></p>' +
+        pr = '<p class="hw-preis"><span class="hw-preis-name">' + HW.KVA + '</span><span class="hw-preis-wert hw-df-ohnepreis">nach dem Aufmaß</span></p>' +
           '<p class="hw-hinweis">Ohne Größe rechnet die Website keinen Preis. Mit Typenschild oder gewählter Größe steht er hier sofort.</p>';
       }
       var zm = zettelMessen(), zeich = neu ? schnitt(zm.w, zm.h, { klein: true }) : ansicht(zm.w, zm.h, { klein: true });
@@ -787,7 +787,7 @@
       var clip = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5 10a1.8 1.8 0 0 0 2.5 2.5l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.6 4.6 0 0 0 6.5 6.5L14 10"/></svg>';
       var hinten = '<dl class="hw-zeilen"><div><dt>Von</dt><dd>Nina Beispiel, 48429 Rheine</dd></div>' +
         felder().map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') +
-        '<div><dt>Richtpreis</dt><dd>' + (p ? HW.euroSpanne(p.von, p.bis) : 'nach dem Aufmaß') + '</dd></div>' +
+        '<div><dt>' + HW.KVA + '</dt><dd>' + (p ? HW.kvaText([p.von, p.bis]) + ' inkl. MwSt.' : 'nach dem Aufmaß') + '</dd></div>' +
         '</dl>' +
         '<ul class="hw-anhaenge"><li>' + clip + (neu ? 'dachfenster-schnitt.pdf' : 'dachfenster-ansicht.pdf') + '</li><li>' + clip + (neu ? 'foto-dachzimmer.jpg' : 'foto-typenschild.jpg') + '</li></ul>';
       return { vorn: vorn, hinten: hinten };

@@ -197,7 +197,7 @@
     function farben(b) {
       Object.keys(TEILE).forEach(function (id) { TEILE[id].forEach(function (gr) { b.plan(gr, !!offen[id], { dauer: 0 }); }); });
     }
-    var buehne = HW.buehne(wurzel.querySelector('[data-hw-buehne]'), { label: 'Haus mit Dachgaube als 3D-Modell', grundriss: false, ansicht: 'iso' }, function (b) {
+    var buehne = HW.buehne(wurzel.querySelector('[data-hw-buehne]'), { label: 'Haus mit Dachgaube als 3D-Modell', grundriss: false, ansicht: 'iso', umgebung: function () { return HW.dzHaus.grundstueck(haus); } }, function (b) {
       HW.dzHaus.laden(b, m, { kamera: { richtung: [-0.55, -1, 0.5] } }); farben(b);
     });
     /* Neu bauen, ohne dass sich die Kamera bewegt (Leon R15). Beim Schieben höchstens alle 90 ms, beim Loslassen sofort. */
@@ -211,7 +211,7 @@
     function zahlFrage() {
       if (jetzt === 'breite') return zahl.zeige(g.breite, 'm Breite', 2);
       if (jetzt === 'neigung') return zahl.zeige(haus.neigung, '° Dachneigung', 0);
-      var p = preis(g, m); zahl.zeige(p.von, 'bis ' + HW.zahlText(p.bis, 0) + ' € Richtpreis, netto', 0);
+      var p = preis(g, m); zahl.preis([p.von, p.bis]);   // P7, 11.12. (Leon S5): ca. … € inkl. MwSt.
     }
     function maxBreite() { return Math.max(2, Math.min(4.5, Math.floor((haus.laenge - 2.4) * 10) / 10)); }
 
@@ -279,10 +279,10 @@
         '<div><dt>Verkleidung</dt><dd>' + HW.esc(finde(VERKLEIDUNG, g.verkleidung).text) + '</dd></div>' +
         '<div><dt>Dachneigung</dt><dd>' + HW.zahlText(haus.neigung, 0) + '°</dd></div></dl>' +
         '<dl class="hw-zeilen hw-st-dz_gaube-posten">' + p.zeilen.map(function (z) {
-          return '<div><dt><b>' + HW.esc(z[0]) + '</b><span>' + HW.esc(z[1]) + '</span></dt><dd>' + HW.euro(Math.round(z[2] / 10) * 10) + '</dd></div>';
+          return '<div><dt><b>' + HW.esc(z[0]) + '</b><span>' + HW.esc(z[1]) + '</span></dt><dd>' + HW.euro(HW.brutto(z[2])) + '</dd></div>';
         }).join('') + '</dl>' +
-        '<p class="hw-preis"><span class="hw-preis-name">Richtpreis, netto</span><span class="hw-preis-wert">' + HW.euroSpanne(p.von, p.bis) + '</span></p>' +
-        '<p class="hw-hinweis">Beispielpreise, frei gewählt. Dein Betrieb hinterlegt die eigenen. Eine Gaube braucht meist eine Baugenehmigung und eine Statik. Beides klärt der Betrieb.</p>';
+        HW.kva([p.von, p.bis]) +
+        '<p class="hw-hinweis">Alle Beträge inkl. MwSt., gerechnet mit frei gewählten Sätzen. Dein Betrieb hinterlegt die eigenen. Eine Gaube braucht meist eine Baugenehmigung und eine Statik. Beides klärt der Betrieb.</p>';
     }
     function hinten(p) {
       return '<dl class="hw-zeilen"><div><dt>Von</dt><dd>Lea Beispiel, 48429 Rheine</dd></div>' +
@@ -292,7 +292,7 @@
         '<div><dt>Fenster</dt><dd>' + HW.esc(finde(FENSTER, g.fenster).text) + '</dd></div>' +
         '<div><dt>Verkleidung</dt><dd>' + HW.esc(finde(VERKLEIDUNG, g.verkleidung).text) + '</dd></div>' +
         '<div><dt>Dachneigung</dt><dd>' + HW.zahlText(haus.neigung, 0) + '°</dd></div>' +
-        '<div><dt>Richtpreis</dt><dd>' + HW.euroSpanne(p.von, p.bis) + '</dd></div>' +
+        '<div><dt>' + HW.KVA + '</dt><dd>' + HW.kvaText([p.von, p.bis]) + ' inkl. MwSt.</dd></div>' +
         '</dl>' +
         '<ul class="hw-anhaenge"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5 10a1.8 1.8 0 0 0 2.5 2.5l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.6 4.6 0 0 0 6.5 6.5L14 10"/></svg>gaube-ansicht.pdf</li>' +
         '<li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5 10a1.8 1.8 0 0 0 2.5 2.5l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.6 4.6 0 0 0 6.5 6.5L14 10"/></svg>foto-dach.jpg</li></ul>';

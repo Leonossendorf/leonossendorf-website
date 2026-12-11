@@ -26,12 +26,12 @@
   var STURZ = 2300;           // Oberkante der Öffnung über dem Boden (Faustregel); die Brüstung ergibt sich daraus
   var SCHAU = { b: 1.2, h: 1.4, teilung: 'zwei', art: 'dk', material: 'kunststoff' };
   var START = 'zu';           // P3, 10.12. abends: das Fenster steht zu und kippt einmal von selbst, sobald es ins Bild kommt (zeigt ohne Text, dass es echt aufgeht)
-  var BLICK = { richtung: [-0.5, -1, 0.32] };
+  var BLICK = { richtung: [0.5, 1, 0.3] };      // H6, 11.12.: von außen auf die Fassade
   var NAH = 0.95;
   var OBEN_SCHMAL = 330;      // mm Luft über der Wand auf schmalen Bühnen (Handy); dort rückt das Bild auch etwas weiter nach rechts             // Kamera näher als Standard (1,08): das Fenster ist das Hauptmotiv
   /* Umgebung: Wandausschnitt von innen. Farben bewusst warm und hell, Schnittflächen etwas dunkler (wie im Architektenmodell). */
-  var WAND = { innen: -215, aussen: 150, putz: 15, ueber: 130, links: 480, rechts: 960, boden: 470, platz: 820, estrich: 70, diele: 16 };
-  var FARBE = { putz: '#ddd8d0', schnitt: '#c9bfb0', bank: '#d6d1c8', diele: '#c7b090', estrich: '#c4c1bb', leiste: '#f3f2ee', figur: '#50545a', blech: '#b7bdc1' };
+  var WAND = { innen: -215, aussen: 150, putz: 15, ueber: 130, links: 2600, rechts: 1900, boden: 470, platz: 820, estrich: 70, diele: 16 };
+  var FARBE = { putz: '#ddd8d0', schnitt: '#c9bfb0', bank: '#d6d1c8', diele: '#c7b090', estrich: '#c4c1bb', leiste: '#f3f2ee', figur: '#50545a', blech: '#b7bdc1', sockel: '#7a766f' };
   var FIGUR = { hoehe: 1750, dicke: 16, abstand: 470, vorWand: 340 };   // Figur rechts neben der Öffnung, 34 cm vor der Wand
   var TEILE = { groesse: ['Rahmen'], teilung: ['Teilung'], art: ['Flügel'], material: ['Glas'], rollladen: ['Rollladen'] };
 
@@ -120,38 +120,47 @@
       gruppe: 'Umgebung', waehlbar: false, m: [1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, x, y + d / 2, 0, 1] };
   }
 
-  /* ---------------------------------------------------------------- Wandausschnitt, Fensterbänke, Boden mit Sockelleiste */
+  /* ---------------------------------------------------------------- Stück Hausfassade (H6, 11.12., Leon R16 „9“: „Man soll sich das gut vorstellen können“)
+     Blick von außen auf ein Stück echter Fassade: Putz bis zur Traufe, dunkler Sockel, Fensterbank außen, Traufkasten, Rinne und Ziegel,
+     davor Kiesstreifen und Pflaster (baut das Umfeld der Bühne, siehe umgebung unten). Innen Laibung, Fensterbank, Dielen (durchs Glas zu sehen).
+     Die Fassade läuft über den Bildausschnitt hinaus (ohneRahmen): das Fenster bleibt groß im Bild, die Wand wirkt nicht wie eine Scheibe. */
   function umgebung(a, T, schmal) {
     var P = a.P, B = a.B, H = a.H, x0 = a.x0, z0 = a.z0, W = WAND, yi = W.innen, ya = W.aussen, pz = W.putz, k = [];
     var oben = schmal ? OBEN_SCHMAL : 0, platz = W.platz + (schmal ? 300 : 0);
     var wl = x0 - W.links, wr = x0 + B + W.rechts, Hw = Math.max(STURZ, z0 + H) + W.ueber, D = W.diele, E = W.estrich, yv = yi - W.boden;
-    function kq(id, von, bis, extra) { var o = { id: id, gruppe: 'Umgebung', waehlbar: false }; for (var key in extra) o[key] = extra[key]; return HW3D.quader(von, bis, o); }
-    // Wand: eine Platte mit Öffnung; die Laibung (Innenseite der Öffnung) ist verputzt
-    var umriss = z0 > 0 ? [[wl, 0], [wr, 0], [wr, Hw], [wl, Hw]] : [[wl, 0], [x0, 0], [x0, H], [x0 + B, H], [x0 + B, 0], [wr, 0], [wr, Hw], [wl, Hw]];
+    var HT = Math.max(Hw + 250, 2750);   // Traufe über dem Boden
+    function kq(id, von, bis, extra) { var o = { id: id, gruppe: 'Umgebung', waehlbar: false, ohneRahmen: true }; for (var key in extra) o[key] = extra[key]; return HW3D.quader(von, bis, o); }
+    // Fassade: eine Platte mit Öffnung bis unter die Traufe; die Laibung (Innenseite der Öffnung) ist verputzt
+    var umriss = z0 > 0 ? [[wl, -40], [wr, -40], [wr, HT], [wl, HT]] : [[wl, -40], [x0, -40], [x0, H], [x0 + B, H], [x0 + B, -40], [wr, -40], [wr, HT], [wl, HT]];
     k.push({ id: 'wand', name: 'Wand', form: 'platte', punkte: umriss, loecher: z0 > 0 ? [[[x0, z0], [x0, z0 + H], [x0 + B, z0 + H], [x0 + B, z0]]] : [],
-      dicke: ya - yi, stoff: 'putz', farbe: FARBE.putz, gruppe: 'Umgebung', waehlbar: false, m: [1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, ya, 0, 1] });
-    // Schnittflächen oben und an den Seiten: Mauerwerk etwas dunkler, innen und außen bleibt der Putz stehen
-    k.push(kq('schnitt-oben', [wl, yi + pz, Hw], [wr, ya - pz, Hw + 2], { stoff: 'putz', farbe: FARBE.schnitt, kanten: false }));
-    k.push(kq('schnitt-links', [wl - 2, yi + pz, 0], [wl, ya - pz, Hw], { stoff: 'putz', farbe: FARBE.schnitt, kanten: false }));
-    k.push(kq('schnitt-rechts', [wr, yi + pz, 0], [wr + 2, ya - pz, Hw], { stoff: 'putz', farbe: FARBE.schnitt, kanten: false }));
+      dicke: ya - yi, stoff: 'putz', farbe: FARBE.putz, gruppe: 'Umgebung', waehlbar: false, ohneRahmen: true, m: [1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, ya, 0, 1] });
+    // Schnittflächen an den Seiten (Mauerwerk etwas dunkler); oben deckt der Traufkasten
+    k.push(kq('schnitt-links', [wl - 2, yi + pz, -40], [wl, ya - pz, HT], { stoff: 'putz', farbe: FARBE.schnitt, kanten: false }));
+    k.push(kq('schnitt-rechts', [wr, yi + pz, -40], [wr + 2, ya - pz, HT], { stoff: 'putz', farbe: FARBE.schnitt, kanten: false }));
+    // Sockel außen (dunkler Putz, steht 2 cm vor), Traufkasten, Rinne und die erste Ziegelfläche
+    if (z0 > 0) k.push(kq('sockel', [wl, ya, -40], [wr, ya + 20, Math.min(330, z0 - 120)], { name: 'Sockel', stoff: 'putz', farbe: FARBE.sockel, kanten: false }));
+    k.push(kq('traufkasten', [wl, yi, HT], [wr, ya + 450, HT + 190], { name: 'Traufkasten', stoff: 'putz', farbe: FARBE.leiste }));
+    k.push(kq('rinne', [wl, ya + 450, HT + 50], [wr, ya + 560, HT + 165], { name: 'Dachrinne', stoff: 'zink', farbe: FARBE.blech }));
+    k.push({ id: 'dach', name: 'Dach', form: 'dach', mass: [wr - wl, 1500], muster: 'ziegel', dicke: 40, stoff: 'dachstein', farbe: '#56575a', gruppe: 'Umgebung', waehlbar: false, ohneRahmen: true,
+      pos: [wr, ya + 450, HT + 190], dreh: [38, 0, 180] });
     if (z0 > 0) {
-      // Fensterbank innen (Naturstein, steht 3,5 cm vor), außen ein Aluminiumblech
+      // Fensterbank innen (Naturstein, steht 3,5 cm vor), außen ein Aluminiumblech
       k.push(kq('bank-innen', [x0 - 40, yi - 35, z0 - 26], [x0 + B + 40, 0, z0 + 4], { name: 'Fensterbank innen', stoff: 'stein', farbe: FARBE.bank }));
       k.push(kq('bank-aussen', [x0 - 25, T + (P.alu ? 12 : 0), z0 - 22], [x0 + B + 25, ya + 45, z0 + 2], { name: 'Fensterbank außen', stoff: 'aluminium', farbe: FARBE.blech }));
     }
-    // Boden: Estrich und Dielen (laufen zum Fenster hin), Sockelleiste an der Wand
-    k.push(kq('estrich', [wl, yv, -D - E], [wr, ya, -D], { name: 'Estrich', stoff: 'beton', farbe: FARBE.estrich }));
+    // Innen: Estrich und Dielen bis zur Wand, Sockelleiste (durchs Glas zu sehen)
+    k.push(kq('estrich', [wl, yv, -D - E], [wr, yi, -D], { name: 'Estrich', stoff: 'beton', farbe: FARBE.estrich }));
     var db = 186, n = Math.ceil((wr - wl) / db);
-    for (var i = 0; i < n; i++) k.push(kq('diele' + i, [wl + i * db, yv, -D], [Math.min(wr, wl + (i + 1) * db), ya, 0], { name: 'Diele', stoff: 'holz', farbe: FARBE.diele }));
+    for (var i = 0; i < n; i++) k.push(kq('diele' + i, [wl + i * db, yv, -D], [Math.min(wr, wl + (i + 1) * db), yi, 0], { name: 'Diele', stoff: 'holz', farbe: FARBE.diele }));
     var leiste = { name: 'Sockelleiste', stoff: 'rahmen', farbe: FARBE.leiste };
     if (z0 > 0) k.push(kq('leiste', [wl, yi - 14, 0], [wr, yi, 62], leiste));
     else { k.push(kq('leiste', [wl, yi - 14, 0], [x0, yi, 62], leiste)); k.push(kq('leiste-r', [x0 + B, yi - 14, 0], [wr, yi, 62], leiste)); }   // bodentief: Leiste endet an der Öffnung
-    k.push(figur(x0 + B + FIGUR.abstand, yi - FIGUR.vorWand));
-    // Unsichtbare Platzhalter für den Bildausschnitt: links vorn rückt das Bild nach rechts (unten links steht die große Zahl frei);
-    // auf schmalen Bühnen oben etwas Luft für „Kippen, Öffnen, Schließen“
-    k.push(kq('platz', [wl - platz, yv, 0], [wl - platz + 10, yv + 10, 10], { sichtbar: false, schatten: false, kanten: false }));
-    if (oben > 0) k.push(kq('platz-oben', [wl, ya - 10, Hw + oben - 10], [wl + 10, ya, Hw + oben], { sichtbar: false, schatten: false, kanten: false }));
-    return { kontext: k, boden: -D - E };
+    // Figur draußen vor der Fassade, im Bild rechts neben dem Fenster
+    k.push(figur(x0 - FIGUR.abstand, ya + FIGUR.vorWand));
+    // Unsichtbare Platzhalter für den Bildausschnitt (zählen mit): im Bild links Luft für die große Zahl, oben die Traufe
+    k.push(kq('platz', [x0 + B + platz + 480, ya + 600, 0], [x0 + B + platz + 490, ya + 610, 10], { sichtbar: false, schatten: false, kanten: false, ohneRahmen: false }));
+    k.push(kq('platz-oben', [x0, ya, HT + 200 + oben - 10], [x0 + 10, ya + 10, HT + 200 + oben], { sichtbar: false, schatten: false, kanten: false, ohneRahmen: false }));
+    return { kontext: k, boden: 0 };
   }
 
   /* ---------------------------------------------------------------- Das Modell */
@@ -303,7 +312,7 @@
     var zahl = HW.zahl(el.querySelector('[data-hw-zahl]'));
     var griffe = el.querySelector('[data-hw-fenster-griffe]');
     var schmal = window.matchMedia && window.matchMedia('(max-width: 860px)').matches;
-    var tage = werktage(5);
+    var tage = HW.termine(5);   // P7, 11.12. (Leon S3): ab übermorgen, nie in der Vergangenheit
     var mod = fensterModell(z, schmal);
 
     function farben(b) {   // P2, 10.12.: alles ist gleich in Material (Empfehlung vorausgewählt), nichts mehr „offen“
@@ -311,11 +320,11 @@
     }
     /* Maßlinien (fein, Kalkweiß): Breite und Höhe der Öffnung, daneben die Größe der Figur. Nur im Schaustand, bei der Größe und am Ende. */
     function masse(b) {
-      var a = mod.aufteilung, x0 = a.x0, x1 = a.x0 + a.B, z0 = a.z0, z1 = a.z0 + a.H, y = WAND.innen, fx = x1 + FIGUR.abstand, fy = WAND.innen - FIGUR.vorWand;
+      var a = mod.aufteilung, x0 = a.x0, x1 = a.x0 + a.B, z0 = a.z0, z1 = a.z0 + a.H, y = WAND.aussen + 25, fx = x0 - FIGUR.abstand, fy = WAND.aussen + FIGUR.vorWand;
       if (jetzt === null || jetzt === 'groesse') b.masse([
         { von: [x0, y, z0], bis: [x1, y, z0], versatz: [0, 0, z0 > 300 ? -190 : 150 + a.H] },
-        { von: [x0, y, z0], bis: [x0, y, z1], versatz: [-230, 0, 0] },
-        { von: [fx, fy, 0], bis: [fx, fy, FIGUR.hoehe], text: '1,75 m', versatz: [300, 0, 0] }
+        { von: [x1, y, z0], bis: [x1, y, z1], versatz: [230, 0, 0] },
+        { von: [fx, fy, 0], bis: [fx, fy, FIGUR.hoehe], text: '1,75 m', versatz: [-300, 0, 0] }
       ]);
       else b.masse([]);
     }
@@ -327,6 +336,12 @@
     }
     var buehne = HW.buehne(el.querySelector('[data-hw-buehne]'), {
       label: 'Fenster als 3D-Modell in einer Wand, daneben eine Figur mit 1,75 m. Ein Klick aufs Fenster öffnet es.', grundriss: false, sichtfeld: 26, rand: NAH,
+      /* Umfeld (H6): die Fassade steht auf der Modellplatte, davor Kiesstreifen, Pflaster und Rasen */
+      umgebung: function (k, m) {
+        var x0 = mod.aufteilung.x0 - WAND.links, x1 = mod.aufteilung.x0 + mod.aufteilung.B + WAND.rechts, y0 = WAND.innen - WAND.boden, ya = WAND.aussen;
+        return { boden: 0, platte: [x0, y0, x1, ya + 2700], dicke: 200, blick: [k.x0, k.y0, -40, k.x1, ya + 1100, k.z1],
+          flaechen: [{ art: 'kies', r: [x0, ya, x1, ya + 380] }, { art: 'pflaster', r: [x0, ya + 380, x1, ya + 1500], kante: [0, 0, 1, 0] }] };
+      },
       onWahl: function (info, b) { if (!info) return; b.waehle(null, { still: true }); naechsteStellung(); }
     }, function (b) {
       b.laden(mod, { kamera: BLICK }); farben(b, 0); masse(b); stellungSofort(b, mod, stellung);
@@ -419,7 +434,7 @@
     function flaeche() { zahl.zeige(z.b * z.h, 'm² Fenster', 2); }
     function zahlZu(id) {   // große Zahl: der Beispielpreis; nur bei der Größe die Fensterfläche
       if (id === 'groesse') { if (z.unbekannt) zahl.zeige('?', 'Maße beim Termin'); else flaeche(); }
-      else zahl.zeige(preis().gesamt, '€ Beispielpreis, netto');
+      else zahl.preis(preis().gesamt);   // P7 (Leon S5): ca. … € inkl. MwSt.
     }
     function flaecheOderPreis() { zahlZu(jetzt); }
 
@@ -595,12 +610,12 @@
         '<div class="hw-zettel-zeichnung">' + zeichnung() + '</div>' +
         '<p class="hw-hinweis">Ansicht von innen.</p>' +
         auswahl +
-        '<p class="hw-preis"><span class="hw-preis-name">Beispielpreis für ' + z.anzahl + ' Fenster, netto</span><span class="hw-preis-wert">' + HW.euro(p.gesamt) + '</span></p>' +
-        (z.anzahl > 1 ? '<p class="hw-hinweis">Je Fenster ' + HW.euro(p.je) + '.</p>' : '') +
+        HW.kva(p.gesamt) +
+        (z.anzahl > 1 ? '<p class="hw-hinweis">' + z.anzahl + ' Fenster, je Fenster ' + HW.kvaText(p.je) + '.</p>' : '') +
         (z.teilung === 'eins' && z.art !== 'fest' && z.b > 1.6 ? '<p class="hw-hinweis"><b>Hinweis:</b> So breit geht ein einzelner Flügel kaum auf. Der Betrieb teilt ihn in zwei Flügel.</p>' : '') +
         '<details class="hw-alle"><summary>Mehr dazu</summary>' +
         '<p class="hw-hinweis">Die Spitze des Dreiecks zeigt zum Griff.' + (a.stulp ? ' Gestrichelt: Hier treffen sich die beiden Flügel ohne Pfosten.' : '') + '</p>' +
-        '<p class="hw-hinweis">Beispielpreise mit frei gewählten Sätzen, dein Betrieb hinterlegt die eigenen. Rahmen von innen etwa ' + sicht + ' mm breit, je nach Profil. Übliche Beschläge tragen Flügel bis etwa 1,60 m Breite.</p>' +
+        '<p class="hw-hinweis">Gerechnet mit frei gewählten Sätzen, dein Betrieb hinterlegt die eigenen. Rahmen von innen etwa ' + sicht + ' mm breit, je nach Profil. Übliche Beschläge tragen Flügel bis etwa 1,60 m Breite.</p>' +
         '<p class="hw-hinweis hw-st-fenster-gesetz"><b>Gut zu wissen:</b> Wird bei einem Wohnhaus ein altes Fenster getauscht, darf das neue meist höchstens einen Uw-Wert von 1,3 W/(m²·K) haben. ' +
         'Der Uw-Wert sagt, wie viel Wärme durch das ganze Fenster verloren geht. Kleiner ist besser. ' +
         'Quelle: <a href="https://www.gesetze-im-internet.de/geg/anlage_7.html" target="_blank" rel="noopener">Gebäudeenergiegesetz (GEG), § 48 und Anlage 7<span class="hw-nurvorlesen"> (öffnet in neuem Tab)</span></a>.</p></details>';
@@ -608,7 +623,7 @@
       var hinten =
         '<dl class="hw-zeilen"><div><dt>Von</dt><dd>Mia Beispiel, 48485 Neuenkirchen</dd></div>' +
         '<div><dt>Wunsch</dt><dd>' + HW.esc(titel) + '</dd></div></dl>' + auswahl.replace('<dl class="hw-zeilen">', '<dl class="hw-zeilen">') +
-        '<dl class="hw-zeilen"><div><dt>Beispielpreis</dt><dd>' + HW.euro(p.gesamt) + ' netto</dd></div></dl>' +
+        '<dl class="hw-zeilen"><div><dt>' + HW.KVA + '</dt><dd>' + HW.kvaText(p.gesamt) + ' inkl. MwSt.</dd></div></dl>' +
         '<ul class="hw-anhaenge"><li>' + clip + 'fenster-ansicht.pdf</li><li>' + clip + 'altes-fenster.jpg</li></ul>';
       return { vorn: vorn, hinten: hinten, eingang: 'Mittwoch, 22:05 Uhr' };
     }

@@ -760,8 +760,18 @@
     return h.setze(o || {});
   }
 
+  /* Grundstück um das Haus (H6, 10.12. spät, Leon R16 „9“): Rasen auf der Modellplatte, der Weg zur Haustür läuft bis zur Straße,
+     hinten eine Terrasse vor der Terrassentür, Hecken an der Grenze. h = Haus der Station (Meter). Für die Option umgebung der Bühne. */
+  function grundstueck(h) {
+    var L = h.laenge * 1000, B = h.breite * 1000, ud = Math.max(-L / 2 + 1300, -0.1 * L), ut = Math.min(L / 2 - 1600, 0.08 * L), vy = -B / 2 - 1250 - 2600;
+    var x0 = -L / 2 - 4200, x1 = L / 2 + 3400, y1 = B / 2 + 5200;
+    return { boden: 0, platte: [x0, vy - 300, x1, y1],
+      flaechen: [{ art: 'pflaster', r: [ud - 750, vy - 300, ud + 750, vy + 60], kante: [0, 1, 0, 1] },
+        { art: 'platten', r: [-ut - 2300, B / 2 + 20, -ut + 2300, B / 2 + 3300], kante: [0, 1, 1, 1] }],
+      hecke: [{ r: [x0 + 300, y1 - 1000, x1 - 300, y1 - 300], hoehe: 1300 }] };
+  }
   HW.dzHaus = {
-    masse: masse, huelle: huelle, deckung: deckung, dachrechner: dachrechner,
+    grundstueck: grundstueck, masse: masse, huelle: huelle, deckung: deckung, dachrechner: dachrechner,
     dachfenster: function (G, sg, x, y, bw, bh) { var S = new Sammlung({ gruppe: 'Haus', waehlbar: false }); dachfenster(S, G, sg, x, y, bw, bh); return S.liste(); },
     fenster: fenster, wand: wand, Netz: Netz, Sammlung: Sammlung, R: R, P: P, WELT: WELT, ankerVon: ankerVon,
     registriere: registriere, veredle: veredle, laden: laden, hausNeu: hausNeu, texturen: texturen, DECK: DECK, STOFFE: STOFFE, handy: HANDY

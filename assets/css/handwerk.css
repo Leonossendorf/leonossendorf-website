@@ -199,18 +199,32 @@ html[data-stil="handwerk"] .knopf.leer:hover{border-color:#f1ede4;background:rgb
 .hw [data-hw-buehne]{position:relative;aspect-ratio:var(--hw-seite,16/10);width:100%;
   --hw3d-plan:var(--hw-f-plan);--hw3d-plan-grund:var(--hw-f-grund);--hw3d-schatten:.5;--hw3d-mass:var(--hw-f-plan);--hw3d-fokus:var(--hw-f-fokus);
   --hw3d-etikett-bg:rgba(14,15,17,.86);--hw3d-etikett-fg:var(--hw-kalk);--hw-innen:0px}
-.hw .hw-buehne::before{content:"";position:absolute;inset:4% 6% 0;background:radial-gradient(ellipse 55% 48% at 50% 46%,rgba(241,237,228,.07),rgba(241,237,228,.02) 55%,transparent 72%);pointer-events:none}
-html.kontrast .hw .hw-buehne::before{display:none}
 @media (max-width:860px){.hw [data-hw-buehne]{aspect-ratio:var(--hw-seite-handy,var(--hw-seite,4/5))}}
 .hw [data-hw-buehne]>.hw-standbild{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .hw [data-hw-buehne]>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .hw [data-hw-buehne].hw3d{overflow:visible}
+/* Halle der Modelle (H6, 10.12. spät, Leon R16 „9“): warmgraue Betonhalle mit feinem Korn und leichter Wolkung, keine Grundrisslinie.
+   Die Bühne ist ein heller Kasten: darin gelten die Farben eines hellen Grunds (dunkle Schrift für große Zahl, Hinweise, Knöpfe der Stationen).
+   Das Modell steht im Zusammenhang (Haus, Pflaster, Rasen auf einer Modellplatte), das baut HW3D aus den Angaben der Station (Option umgebung). */
+.hw [data-hw-buehne]{--hw-beton:#a39e94;--hw-f-grund:var(--hw-beton);--hw-f-flaeche:#b3aea4;--hw-f-text:#121315;--hw-f-text2:#2e2d2a;--hw-f-linie:rgba(18,19,21,.22);
+  --hw-f-plan:#121315;--hw-f-feld:rgba(18,19,21,.55);--hw-f-knopf:#121315;--hw-f-knopf-text:#f1ede4;--hw-f-knopf-hover:#000;
+  --hw-f-signal:#b8401a;--hw-f-signal-text:#962f0f;--hw-f-vorschlag-an:#962f0f;--hw-f-fokus:#962f0f;--hw-rot-text:#962f0f;
+  --hw3d-plan:#121315;--hw3d-plan-grund:var(--hw-beton);--hw3d-mass:#121315;--hw3d-schatten:.32;--hw3d-fokus:#962f0f;
+  color:#121315;border-radius:3px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse 85% 70% at 46% 36%,#b6b1a7 0%,#a6a197 42%,#958f85 78%,#8a857b 100%)}
+.hw .hw-buehne::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .15 0 0 0 .9 -.28'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .23 0 0 0 0 .2 0 0 0 1.1 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");background-size:240px 240px,900px 900px;mix-blend-mode:multiply;opacity:.75}
+.hw [data-hw-buehne].hw3d{overflow:hidden}
+html.kontrast .hw [data-hw-buehne]{--hw-beton:#d4d0c7;--hw-f-text:#000;--hw-f-text2:#000;--hw-f-plan:#000;--hw3d-plan:#000;--hw3d-mass:#000;background:#d4d0c7}
+html.kontrast .hw .hw-buehne::before{display:none}
+/* Knöpfe der Stationen, die auf der Halle liegen (Zerlegen, Bearbeitungen, Zu/Gekippt/Ganz auf): dunkel mit heller Schrift wie „Ganze Ansicht“ */
+.hw [data-hw-buehne] :is(.hw-knopf:not(.hw-knopf-still):not(.hw-knopf-haupt),.hw-b-chip){--hw-f-text:#f1ede4;--hw-f-feld:rgba(241,237,228,.34);background:rgba(16,17,19,.82)}
+.hw [data-hw-buehne] .hw-knopf:not(.hw-knopf-still):not(.hw-knopf-haupt):hover{background:#000}
 /* Computer: die Bühne läuft neben dem Pult und neben langen Blättern (Stückliste, Preis) mit und bleibt mit großer Zahl und Knöpfen im Bild.
    Der Kopf der Website liegt nur oben auf der Seite (nicht fest), darum reicht ein kleiner Abstand. Höhe nie größer als das Fenster. */
 .hw .hw-buehne{position:sticky;top:1.5rem;height:min(72vh,44rem,calc(100vh - 3rem));aspect-ratio:auto}
 @media (max-width:860px){
   .hw .hw-st-werk{display:block}
-  .hw .hw-buehne{top:0;z-index:5;width:auto;margin-inline:calc(-1 * var(--rand));height:clamp(15rem,42vh,24rem);height:clamp(15rem,42dvh,24rem);background:var(--hw-f-grund);--hw-innen:var(--rand)}
+  .hw .hw-buehne{top:0;z-index:5;width:auto;margin-inline:calc(-1 * var(--rand));height:clamp(15rem,42vh,24rem);height:clamp(15rem,42dvh,24rem);border-radius:0;--hw-innen:var(--rand)}
   .hw .hw-pult{min-height:0;display:block;padding:var(--hw-a3) 0 0}
   .hw .hw-station[data-hw-schritt="zettel"] .hw-buehne{position:relative}
   .hw .hw-station[data-hw-schritt="schau"] .hw-buehne{position:relative}
@@ -348,6 +362,58 @@ html:not(.ruhig) .hw .hw-fragen[data-hw-ganz] .hw-frage-offen>.hw-frage-auf{anim
 .hw .hw-fragen[data-hw-ganz] .hw-gruppe:first-child{padding-top:0;border-top:0}
 .hw .hw-fragen[data-hw-ganz] .hw-frage-aktiv{background:none}
 .hw .hw-fragen[data-hw-ganz]+.hw-planer-ergebnis{padding-top:var(--hw-a3);border-top:1px solid var(--hw-f-linie)}
+/* P7, 11.12. (Leon S4, brief-runde4.md): drei Zustände am Pult (data-hw-modus, HW.fuehrung).
+   start   Beispiel-Auswahl als ruhige Zusammenfassung (Zeile „Name  Antwort“, nicht bedienbar), Preis, großer Knopf „Jetzt selbst planen“
+   schritt eine Frage: Leiste „Frage 3 von 9“ + Abbrechen + Balken, Frage als Überschrift, Bedienteil, Zurück/Weiter, Preis klein
+   ende    Zusammenfassung (Zeile führt zur Frage zurück), Preis, „So kommt die Anfrage bei dir an“, „Nochmal von vorn“ */
+.hw .hw-planer-knoepfe[hidden],.hw .hw-planer-leiste[hidden],.hw .hw-planer-schritt[hidden]{display:none}
+.hw .hw-pult-planer .hw-gruppe{display:none}
+.hw .hw-frage-titel,.hw .hw-frage-aendern{display:none}
+.hw .hw-pult-planer:is([data-hw-modus="start"],[data-hw-modus="ende"]) .hw-fragen{margin:0 0 var(--hw-a2);border-bottom:1px solid var(--hw-f-linie)}
+.hw .hw-pult-planer:is([data-hw-modus="start"],[data-hw-modus="ende"]) .hw-frage{padding:0;border-top:1px solid var(--hw-f-linie);background:none}
+.hw .hw-pult-planer:is([data-hw-modus="start"],[data-hw-modus="ende"]) .hw-frage>.hw-frage-auf{display:none}
+.hw .hw-pult-planer:is([data-hw-modus="start"],[data-hw-modus="ende"]) .hw-frage-zeile{min-height:2.75rem;padding:.5rem 0;gap:.25rem 1rem;font:500 1rem/1.3 var(--hw-kopf)}
+.hw .hw-pult-planer[data-hw-modus="start"] .hw-frage-zeile{cursor:default;pointer-events:none}
+.hw .hw-pult-planer[data-hw-modus="start"] .hw-frage-zeile:hover{background:none}
+.hw .hw-pult-planer:is([data-hw-modus="start"],[data-hw-modus="ende"]) .hw-frage-name{color:var(--hw-f-text2)}
+.hw .hw-pult-planer:is([data-hw-modus="start"],[data-hw-modus="ende"]) .hw-frage-wert{max-width:66%;font-weight:600;color:var(--hw-f-text)}
+.hw .hw-pult-planer[data-hw-modus="ende"] .hw-frage-zeile{padding-inline:.5rem 0}
+.hw .hw-pult-planer[data-hw-modus="ende"] .hw-frage-aendern{display:inline-flex;align-items:center;gap:.3rem;flex:none;margin-left:.25rem;font:500 .8125rem/1 var(--hw-kopf);color:var(--hw-f-text2);text-decoration:underline;text-decoration-color:var(--hw-f-feld);text-underline-offset:.3em}
+.hw .hw-frage-aendern svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+.hw .hw-pult-planer[data-hw-modus="ende"] .hw-frage-zeile:hover .hw-frage-aendern{color:var(--hw-f-text);text-decoration-color:var(--hw-f-signal)}
+/* Schritt: genau eine Frage */
+.hw .hw-planer-leiste{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.2rem 1rem;margin:0 0 var(--hw-a3)}
+.hw .hw-planer-stand{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .9rem;margin:0;font:500 .9375rem/1.25 var(--hw-kopf);font-stretch:var(--hw-schmal);letter-spacing:.03em;font-variant-numeric:tabular-nums;color:var(--hw-f-text2)}
+.hw .hw-planer-zahl{font-weight:600;color:var(--hw-f-text)}
+.hw .hw-planer-gruppe:empty{display:none}
+.hw .hw-planer-abbrechen{min-height:44px;font-size:.9375rem}
+.hw .hw-planer-balken{grid-column:1 / -1;display:block;height:3px;margin-top:.35rem;background:var(--hw-schieferlinie);border-radius:2px;overflow:hidden}
+.hw .hw-planer-balken i{display:block;width:calc(var(--hw-anteil,0) * 100%);height:100%;background:var(--hw-f-signal);transition:width .35s var(--hw-kurve)}
+html.ruhig .hw .hw-planer-balken i{transition:none}
+.hw .hw-pult-planer[data-hw-modus="schritt"] .hw-fragen{margin:0 0 var(--hw-a2);border:0}
+.hw .hw-pult-planer[data-hw-modus="schritt"] .hw-frage{padding:0;border:0;background:none}
+.hw .hw-pult-planer[data-hw-modus="schritt"] .hw-frage:not(.hw-frage-offen){display:none}
+.hw .hw-pult-planer[data-hw-modus="schritt"] .hw-frage-zeile{display:none}
+.hw .hw-pult-planer[data-hw-modus="schritt"] .hw-frage-titel{display:block;margin:0 0 1.1rem;font:600 clamp(1.3125rem,1.9vw,1.5625rem)/1.2 var(--hw-kopf);font-stretch:108%;letter-spacing:-.006em;color:var(--hw-f-text);text-wrap:balance;outline:0}
+.hw .hw-pult-planer[data-hw-modus="schritt"] .hw-frage-auf{padding:0;gap:.85rem}
+html:not(.ruhig) .hw .hw-pult-planer[data-hw-modus="schritt"] .hw-frage-offen{animation:hw-schritt-rein .28s var(--hw-kurve)}
+@keyframes hw-schritt-rein{from{opacity:0;transform:translateX(14px)}}
+.hw .hw-planer-schritt{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin:0 0 var(--hw-a3)}
+.hw .hw-planer-schritt svg,.hw .hw-planer-los svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hw .hw-planer-zurueck{padding-inline:1.1rem 1.4rem}
+.hw .hw-planer-weiter{padding-inline:1.6rem 1.2rem;margin-left:auto}
+.hw .hw-pult-planer[data-hw-modus="schritt"] .hw-planer-ergebnis{padding-top:var(--hw-a2);border-top:1px solid var(--hw-f-linie)}
+.hw .hw-pult-planer[data-hw-modus="schritt"] .hw-planer-kurz .hw-preis-wert{font-size:1.5rem}
+/* Start und Ende: großer Knopf */
+.hw .hw-planer-los{width:100%;min-height:64px;font-size:1.125rem}
+.hw .hw-pult-planer[data-hw-modus="ende"] .hw-planer-knoepfe{gap:.5rem 1.5rem}
+/* Preis für den Endkunden: „Ungefährer Kostenvoranschlag“, ca., klein „inkl. MwSt.“ unter dem Betrag */
+.hw .hw-preis-mwst{font:400 .8125rem/1.2 var(--hw-kopf);color:var(--hw-f-text2)}
+.hw :is(.hw-planer-kurz,.hw-zettel-seite) .hw-preis-mwst{grid-column:2;justify-self:end;margin-top:-.1rem}
+.hw .hw-zettel-seite .hw-preis-mwst{color:var(--hw-stein)}
+@media (max-width:480px){.hw .hw-zettel-seite .hw-preis-mwst{grid-column:1;justify-self:start}}
+.hw .hw-zahl-vor{font:500 clamp(1.125rem,1.8vw,1.5rem)/1 var(--hw-kopf);font-stretch:var(--hw-schmal);color:var(--hw-f-text2)}
+.hw .hw-zahl-vor[hidden]{display:none}
 /* „Meine Empfehlung“ bei Maßen: der Satz gehört zur Empfehlung; ist etwas anderes eingestellt, bleibt nur der Weg zurück */
 .hw .hw-vorschlag-zurueck{margin:0}
 .hw .hw-vorschlag-zurueck .hw-knopf-still{min-height:44px;padding:0;font-size:var(--hw-klein)}
@@ -722,8 +788,6 @@ html.js .hw .hw-pult-schau{min-height:24rem}
   .hw .hw-zahl{background:color-mix(in srgb,var(--hw-f-grund) 86%,transparent);padding:.3rem .6rem .1rem 0;border-radius:0 2px 0 0}
   .hw .hw-station[data-hw-frage] .hw-buehne-tipp{display:none}
 }
-/* 10. Schatten laufen an der Bühnenkante weich aus */
-.hw :is(#hw-bausatz,#hw-dz_schichten) [data-hw-buehne]>canvas{-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
 /* 11. Stempel am Handy: kurz, einzeilig, nur so breit wie sein Inhalt */
 @media (max-width:860px){
   .hw .hw-sh-stempel{width:auto;max-width:max-content;white-space:nowrap;padding:.45rem .75rem}
@@ -1180,7 +1244,11 @@ html.kontrast #hw-gewerke .hw-gw-wort::after{height:4px}
 #hw-nutzen .hw-nz-hf{display:grid;gap:.5rem}
 #hw-nutzen .hw-nz-hf p{margin:0;font:600 1.0625rem/1.2 var(--hw-kopf);font-stretch:108%;color:var(--hw-f-text)}
 #hw-nutzen .hw-nz-hws{display:flex;flex-wrap:wrap;gap:.35rem}
-#hw-nutzen .hw-nz-hw{display:flex;flex:1 1 auto;align-items:center;gap:.45rem;min-height:38px;padding:.35rem .65rem;border:1px solid rgba(241,237,228,.2);border-radius:2px;font-size:.9375rem;line-height:1.2;color:var(--hw-kalk-a72)}
+#hw-nutzen .hw-nz-hw{display:flex;flex:1 1 auto;align-items:center;gap:.45rem;min-height:40px;margin:0;padding:.35rem .65rem;border:1px solid rgba(241,237,228,.2);border-radius:2px;background:none;font:inherit;font-size:.9375rem;line-height:1.2;text-align:left;color:var(--hw-kalk-a72);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color var(--hw-schnell),background-color var(--hw-schnell)}
+#hw-nutzen .hw-nz-hw:hover{border-color:rgba(241,237,228,.45);background:var(--hw-kalk-a08)}
+#hw-nutzen .hw-nz-hw:focus-visible{outline:2px solid var(--hw-f-fokus);outline-offset:2px}
+#hw-nutzen .hw-nz-hw svg{display:none}
+#hw-nutzen .hw-nz-hw-an svg{display:block}
 #hw-nutzen .hw-nz-hw-an{border-color:var(--hw-f-signal);box-shadow:inset 0 0 0 1px var(--hw-f-signal);color:var(--hw-f-text);font-weight:600}
 #hw-nutzen .hw-nz-hw svg{flex:none;width:13px;height:13px;fill:none;stroke:var(--hw-f-signal-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #hw-nutzen .hw-nz-handy-preis{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;padding:.8rem .85rem;background:var(--hw-kalk);color:var(--hw-papier-text);border-radius:2px}
@@ -1309,6 +1377,53 @@ html.kontrast #hw-nutzen :is(.hw-nz-sb-du,.hw-nz-hw){box-shadow:inset 0 0 0 1px 
 #hw-nutzen .hw-nz-hz i{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(241,237,228,.2);border-radius:2px;font-style:normal;font-size:1.125rem;color:var(--hw-f-text)}
 #hw-nutzen .hw-nz-hz b{font:500 1.75rem/1 var(--hw-kopf);font-stretch:var(--hw-schmal);color:var(--hw-f-text)}
 #hw-nutzen .hw-nz-hz span{flex:1;font-size:.9375rem;color:var(--hw-kalk-a72)}
+
+/* ---------- P7, 11.12. (Leon S1, S2): das Handy ist bedienbar; unter dem Telefonat der Satz zum Problem */
+/* S2: ein Satz, groß, unter dem Gespräch. Ehrlich: Nachfragen geht, aber die Zeit ist weg, wenn der Preis am Ende nicht passt. */
+#hw-nutzen .hw-nz-leer{margin:1.35rem 0 0;padding-left:.9rem;border-left:3px solid var(--hw-f-signal);font:640 clamp(1.375rem,2.1vw,1.75rem)/1.2 var(--hw-kopf);font-stretch:108%;letter-spacing:-.01em;color:var(--hw-f-text);text-wrap:balance}
+/* S1: Schieber im Handy: das echte input type=range liegt unsichtbar über dem Band, der helle Griff folgt */
+#hw-nutzen .hw-nz-hs{cursor:pointer}
+#hw-nutzen .hw-nz-hs-band input{position:absolute;left:0;top:-9px;width:100%;height:40px;margin:0;padding:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:none;touch-action:pan-y}
+#hw-nutzen .hw-nz-hs-band input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:40px}
+#hw-nutzen .hw-nz-hs-band input::-moz-range-thumb{width:16px;height:40px;border:0}
+#hw-nutzen .hw-nz-hs-band:has(input:focus-visible){outline:2px solid var(--hw-f-fokus);outline-offset:3px}
+#hw-nutzen .hw-nz-hs-band:hover i{box-shadow:0 0 0 3px rgba(241,237,228,.18)}
+/* Zähler im Handy: echte Knöpfe */
+#hw-nutzen .hw-nz-hz button{display:grid;place-items:center;flex:none;width:40px;height:40px;margin:0;padding:0;border:1px solid rgba(241,237,228,.2);border-radius:2px;background:none;color:var(--hw-f-text);font:500 1.125rem/1 var(--hw-kopf);cursor:pointer}
+#hw-nutzen .hw-nz-hz button:hover{border-color:rgba(241,237,228,.5);background:var(--hw-kalk-a08)}
+#hw-nutzen .hw-nz-hz button:disabled{opacity:.35;cursor:not-allowed}
+#hw-nutzen .hw-nz-hz button:focus-visible{outline:2px solid var(--hw-f-fokus);outline-offset:2px}
+/* Preis im Handy: „Ungefährer Kostenvoranschlag“, klein „inkl. MwSt.“ */
+#hw-nutzen .hw-nz-handy-schirm{grid-template-columns:minmax(0,1fr)}
+#hw-nutzen .hw-nz-handy-preis{flex-wrap:wrap;row-gap:.35rem}
+#hw-nutzen .hw-nz-handy-preis span{display:grid;gap:.1rem;min-width:0}
+#hw-nutzen .hw-nz-handy-preis b{margin-left:auto}
+#hw-nutzen .hw-nz-handy-preis small{font-size:.75rem;color:var(--hw-papier-grau)}
+/* „Anfrage senden“: echter Knopf; nach dem Senden „Gesendet“ mit Haken, bis wieder etwas geändert wird */
+#hw-nutzen .hw-nz-handy-knopf{width:100%;margin:0;padding:0 1rem;border:0;cursor:pointer;transition:background-color var(--hw-schnell)}
+#hw-nutzen .hw-nz-handy-knopf:hover{background:var(--hw-mennige-hell)}
+#hw-nutzen .hw-nz-handy-knopf:focus-visible{outline:2px solid var(--hw-f-fokus);outline-offset:3px}
+#hw-nutzen .hw-nz-handy-knopf>span{display:inline-flex;align-items:center;gap:.45rem}
+#hw-nutzen .hw-nz-handy-knopf svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#hw-nutzen .hw-nz-handy-knopf.hw-nz-gesendet{background:var(--hw-anthrazit-2);color:var(--hw-f-text);box-shadow:inset 0 0 0 1px var(--hw-f-signal)}
+#hw-nutzen .hw-nz-handy-knopf .hw-nz-nurhandy{display:none}
+/* Senden: ein Punkt fliegt den Pfeil entlang zum Blatt, das Blatt hebt sich kurz, geänderte Zeilen leuchten */
+#hw-nutzen .hw-nz-pfeil::before{content:"";position:absolute;left:0;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--hw-mennige);opacity:0;pointer-events:none}
+html:not(.ruhig) #hw-nutzen .hw-nz-fliegt .hw-nz-pfeil::before{animation:hw-nz-flug .5s cubic-bezier(.5,0,.3,1) both}
+@keyframes hw-nz-flug{0%{opacity:0;left:0}15%{opacity:1}85%{opacity:1}100%{opacity:0;left:calc(100% - 10px)}}
+html:not(.ruhig) #hw-nutzen .hw-nz-fliegt .hw-nz-blatt{animation:hw-nz-heben .7s var(--hw-kurve) .38s both}
+@keyframes hw-nz-heben{0%{transform:none}35%{transform:translateY(-6px);box-shadow:var(--hw-schatten-zettel),0 18px 40px -20px rgba(0,0,0,.6)}100%{transform:none}}
+#hw-nutzen .hw-nz-frisch{animation:hw-nz-frisch 1.6s ease-out both}
+#hw-nutzen .hw-nz-fuss.hw-nz-frisch{animation-name:hw-nz-frisch-dunkel}
+@keyframes hw-nz-frisch{0%,30%{background-color:rgba(233,86,45,.16)}100%{background-color:transparent}}
+@keyframes hw-nz-frisch-dunkel{0%,30%{box-shadow:inset 4px 0 0 var(--hw-mennige)}100%{box-shadow:inset 4px 0 0 transparent}}
+#hw-nutzen .hw-nz-vorteile li.hw-nz-frisch{animation-name:hw-nz-frisch-text}
+@keyframes hw-nz-frisch-text{0%,30%{color:var(--hw-f-signal-text)}100%{color:inherit}}
+@media (max-width:860px){
+  #hw-nutzen .hw-nz-handy-knopf .hw-nz-nurhandy{display:inline}
+  #hw-nutzen .hw-nz-pfeil::before{left:-4px;top:0}
+  @keyframes hw-nz-flug{0%{opacity:0;top:0}15%{opacity:1}85%{opacity:1}100%{opacity:0;top:calc(100% - 10px)}}
+}
 /* ---------- planerbau.css ---------- */
 /* Station „planerbau“ (#hw-planerbau): so baue ich dir den Planer. Helfer S, Neubau Schauraum 09.12.2026, aufgeräumt 10.12. (S2).
    Zwei Spalten: links „Deine Website fragt“ (Planer-Kasten .hw-kasten aus basis.css, alle Fragen untereinander),

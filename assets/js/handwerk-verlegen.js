@@ -116,7 +116,7 @@
     /* ---------- Farben aus dem CSS (stimmen hell, dunkel, Kontrast) */
     var farbe = {};
     function farbenLesen() {
-      var cs = getComputedStyle(el);
+      var cs = getComputedStyle(bue);   // H6: Farben der Bühne (helle Halle, dunkle Linien)
       function v(n, s) { var x = cs.getPropertyValue(n).trim(); return x || s; }
       farbe = { plan: v('--hw-f-plan', '#f1ede4'), text: v('--hw-f-text', '#f1ede4'), text2: v('--hw-f-text2', '#a5a199'), grund: v('--hw-f-grund', '#101113'), rot: v('--hw-f-signal', '#e9562d') };
     }
@@ -132,7 +132,36 @@
       }
     }
     function randstein(s) { return Math.max(4, Math.min(10, 100 * (s || 0.1))); }
-    function abstand() { return z.material === 'pflaster' && !offen.flaeche ? randstein(lage && lage.s) + 12 : 14; }
+    function abstand() { return (z.material === 'pflaster' && !offen.flaeche ? randstein(lage && lage.s) + 12 : 14) + wandPx(lage && lage.s); }
+    /* Umfeld im Grundriss (H6, 10.12. spät, Leon R16 „9“): Fliesen liegen in einem Raum (Wände im Schnitt, Fenster oben, Tür unten),
+       Pflaster liegt als Terrasse am Haus (oben die Hauswand mit Terrassentür, ringsum Rasen). Ruhig und blass, der Belag bleibt der Held. */
+    function wandPx(s) { return Math.max(7, Math.min(15, 240 * (s || 0.08))); }
+    var WAND = '#3f3d39', RASEN = 'rgba(98,108,78,.38)', INNEN = 'rgba(214,209,199,.75)';
+    function umfeld(c, ox, oy, fw, fh, s, oben) {
+      var w = wandPx(s), innen = z.material === 'fliesen';
+      c.save();
+      if (innen) {
+        var tb = Math.min(fw * 0.32, 900 * s), tx = ox + fw - tb - Math.min(fw * 0.1, 250 * s), fb = Math.min(fw * 0.45, 1500 * s), fx = ox + fw * 0.42 - fb / 2;
+        if (!oben) {
+          c.fillStyle = WAND;
+          c.fillRect(ox - w, oy - w, fw + 2 * w, w); c.fillRect(ox - w, oy + fh, fw + 2 * w, w); c.fillRect(ox - w, oy, w, fh); c.fillRect(ox + fw, oy, w, fh);
+          c.clearRect(fx, oy - w, fb, w); c.fillStyle = 'rgba(226,222,214,.9)'; c.fillRect(fx, oy - w, fb, w);
+          c.strokeStyle = WAND; c.lineWidth = 1; c.beginPath(); c.moveTo(fx, oy - w * 0.62); c.lineTo(fx + fb, oy - w * 0.62); c.moveTo(fx, oy - w * 0.38); c.lineTo(fx + fb, oy - w * 0.38); c.stroke();
+          c.clearRect(tx, oy + fh, tb, w);
+        } else {   // Türblatt und Aufschlag über dem Belag
+          c.strokeStyle = WAND; c.lineWidth = 1.5; c.beginPath(); c.moveTo(tx, oy + fh); c.lineTo(tx, oy + fh - tb); c.stroke();
+          c.lineWidth = 1; c.setLineDash([3, 3]); c.beginPath(); c.arc(tx, oy + fh, tb, -Math.PI / 2, 0); c.stroke(); c.setLineDash([]);
+        }
+      } else if (!oben) {
+        var ra = Math.max(12, 800 * s), hx0 = ox - Math.max(24, 1800 * s), hx1 = ox + fw + Math.max(24, 1800 * s), td = Math.min(fw * 0.5, 2000 * s), tdx = ox + fw / 2 - td / 2;
+        c.fillStyle = RASEN; c.fillRect(ox - ra, oy - w, fw + 2 * ra, fh + w + ra);
+        c.fillStyle = INNEN; c.fillRect(hx0, 0, hx1 - hx0, oy - w);
+        c.fillStyle = WAND; c.fillRect(hx0, oy - w, hx1 - hx0, w);
+        c.clearRect(tdx, oy - w, td, w); c.fillStyle = 'rgba(226,222,214,.9)'; c.fillRect(tdx, oy - w, td, w);
+        c.strokeStyle = WAND; c.lineWidth = 1; c.beginPath(); c.moveTo(tdx, oy - w * 0.5); c.lineTo(tdx + td, oy - w * 0.5); c.stroke();
+      }
+      c.restore();
+    }
     function rand() {
       var zEl = bue.querySelector('.hw-zahl'), zh = zEl && !zEl.hidden ? zEl.offsetHeight : 0;
       var innen = zEl ? parseFloat(getComputedStyle(zEl).left) || 0 : 0;   // --hw-innen, als Pixel gerechnet
@@ -159,6 +188,7 @@
       var b = belag(), plan = offen.format, fugeFest = !offen.material, kanteFest = !offen.flaeche, randFest = !offen.muster;
       var px = 1 / gross.dpr, zug = Math.max(0, (1 - b.fuge * s) / 2);   // Fuge mindestens 1 px breit sichtbar
 
+      umfeld(c, ox, oy, fw, fh, s, false);
       // Einfassung (Pflaster: Randstein) und Schatten unter der Fläche
       if (kanteFest && z.material === 'pflaster') {
         var rs = randstein(s);
@@ -210,6 +240,7 @@
         var gx = ox + gewaehlt.cx * s, gy = oy + gewaehlt.cy * s, gw = gewaehlt.cw * s, gh = gewaehlt.ch * s;
         c.lineWidth = 2; c.strokeStyle = farbe.rot; c.strokeRect(gx, gy, gw, gh);
       }
+      umfeld(c, ox, oy, fw, fh, s, true);
       masslinien(c, ox, oy, fw, fh, s);
       etikett();
       cv.setAttribute('aria-label', beschreibung());
@@ -246,7 +277,10 @@
       schild.textContent = txt; schild.hidden = false;
       var x = lage.ox + (p.cx + p.cw / 2) * lage.s, y = lage.oy + p.cy * lage.s;
       schild.style.left = Math.round(Math.max(8, Math.min(gross.w - 8, x))) + 'px';
-      schild.style.top = Math.round(Math.max(4, y - 8)) + 'px';
+      // Die Halle ist ein Kasten (H6): passt das Schild nicht über die Platte, steht es darunter
+      var unten = y - 8 - schild.offsetHeight < 4;
+      schild.style.transform = unten ? 'translate(-50%,0)' : '';
+      schild.style.top = Math.round(unten ? y + p.ch * lage.s + 8 : Math.max(4, y - 8)) + 'px';
     }
     function ganzText() { var e = stueckName(1); return (e === 'Stein' ? 'Ganzer ' : 'Ganze ') + e; }
     function beschreibung() {
@@ -304,7 +338,7 @@
     /* ---------- Große Zahl: der Beispielpreis; nur bei der Fläche kurz die Quadratmeter */
     function zeigeZahl(id) {
       if (id === 'flaeche') zahl.zeige(z.b * z.l, 'm² Fläche', 2);
-      else zahl.zeige(preis().rund, '€ Beispielpreis, netto');
+      else zahl.preis(preis().rund);   // P7, 11.12. (Leon S5): ca. … € inkl. MwSt.
     }
 
     neuRechnen(); zeigeZahl(null); zeichne(null);
@@ -375,7 +409,7 @@
       return { posten: po, summe: summe, rund: Math.round(summe / 50) * 50 };
     }
     function postenHTML(p) {
-      return '<table><tbody>' + p.posten.map(function (x) { return '<tr><td>' + HW.esc(x.name) + '<small>' + HW.esc(x.text) + '</small></td><td>' + HW.euro(x.betrag) + '</td></tr>'; }).join('') + '</tbody></table>';
+      return '<table><tbody>' + p.posten.map(function (x) { return '<tr><td>' + HW.esc(x.name) + '<small>' + HW.esc(x.text) + '</small></td><td>' + HW.euro(HW.brutto(x.betrag)) + '</td></tr>'; }).join('') + '</tbody></table>';
     }
     /* ---------- Zettel */
     function planBild() {
@@ -422,12 +456,12 @@
         '<tr><td class="hw-zahlspalte">' + n.rand + '</td><td>Randstücke, schraffiert</td></tr>' +
         '<tr><td class="hw-zahlspalte">' + n.reserve + '</td><td>5 % Reserve</td></tr>' +
         '<tr class="hw-st-verlegen-summe"><td class="hw-zahlspalte">' + n.bestellen + '</td><td>' + nm + ' bestellen</td></tr></tbody></table>' +
-        '<p class="hw-preis"><span class="hw-preis-name">Beispielpreis mit Material, netto</span><span class="hw-preis-wert">' + HW.euro(p.rund) + '</span></p>' +
+        HW.kva(p.rund) +
         '<details class="hw-alle hw-st-verlegen-posten" open><summary>Was im Preis steckt</summary>' + postenHTML(p) + '</details>' +
         '<details class="hw-alle"><summary>Mehr dazu</summary>' +
         (z.material === 'pflaster' ? '<p class="hw-hinweis">Pflaster bestellt man nach Fläche: etwa ' + HW.zahlText(Math.ceil(flaeche * 1.05 * 10) / 10, 1) + NB + 'm² mit 5 % Zuschlag. Verlegt wird meist von der Randeinfassung aus, am Gegenrand kommen Passsteine.</p>' : '') +
         fischSatz +
-        '<p class="hw-hinweis">Jedes Randstück zählt als ganze Platte, dazu 5 % Reserve für Bruch und spätere Reparaturen. Beispielpreise mit frei gewählten Sätzen. Dein Betrieb hinterlegt die eigenen. Den Untergrund prüft der Betrieb vor Ort.</p></details>';
+        '<p class="hw-hinweis">Jedes Randstück zählt als ganze Platte, dazu 5 % Reserve für Bruch und spätere Reparaturen. Beträge inkl. MwSt., gerechnet mit frei gewählten Sätzen. Dein Betrieb hinterlegt die eigenen. Den Untergrund prüft der Betrieb vor Ort.</p></details>';
       var hinten =
         '<dl class="hw-zeilen"><div><dt>Von</dt><dd>Paul Beispiel, 48432 Rheine</dd></div>' +
         '<div><dt>Wunsch</dt><dd>' + HW.esc(b.name) + ', ' + HW.zahlText(flaeche, 2) + NB + 'm²</dd></div>' +
@@ -436,7 +470,7 @@
         '<div><dt>Format</dt><dd>' + HW.esc(f.text) + '</dd></div>' +
         '<div><dt>Muster</dt><dd>' + HW.esc(musterName(z.muster)) + '</dd></div>' +
         '<div><dt>Menge</dt><dd>' + n.bestellen + ' ' + nm + ' (' + n.ganz + ' ganze, ' + n.rand + ' Randstücke, ' + n.reserve + ' Reserve)</dd></div>' +
-        '<div><dt>Beispielpreis</dt><dd>' + HW.euro(p.rund) + ' mit Material</dd></div></dl>' +
+        '<div><dt>' + HW.KVA + '</dt><dd>' + HW.kvaText(p.rund) + ' inkl. MwSt.</dd></div></dl>' +
         '<ul class="hw-anhaenge"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5 10a1.8 1.8 0 0 0 2.5 2.5l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.6 4.6 0 0 0 6.5 6.5L14 10"/></svg>verlegeplan.pdf</li></ul>';
       return { vorn: vorn, hinten: hinten };
     }

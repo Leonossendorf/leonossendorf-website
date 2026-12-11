@@ -29,6 +29,16 @@
       },
       teile: { b: ['Sparren'], t: ['Pfetten'], h: ['Pfosten', 'Kopfbänder'] },
       waechst: 't',
+      /* Umfeld (H6): Carport an der Hauswand, Pflaster mit Randstein darunter und als Einfahrt davor, Rasen, Vorplatz vor der Haustür */
+      umgebung: function (k) {
+        var hx0 = k.x1 + 350, hy0 = k.y0 + 1300, hx1 = hx0 + 8800, hy1 = hy0 + 11000, vy = k.y0 - 3200;
+        return { haus: { r: [hx0, hy0, hx1, hy1], first: 'y', traufe: 3500, neigung: 40, tuer: { seite: 'vorn', bei: 2000 }, ohneFenster: ['links'] },
+          flaechen: [{ art: 'kies', r: [hx0 - 300, hy0 - 300, hx1 + 300, hy1 + 300] },
+            { art: 'pflaster', r: [k.x0 - 350, vy - 700, hx0, Math.max(k.y1 + 450, hy0 + 2500)], kante: [0, 0, 1, 1] },
+            { art: 'pflaster', r: [hx0, vy - 700, hx0 + 3400, hy0], kante: [0, 1, 0, 0] }],
+          platte: [k.x0 - 2600, vy - 700, hx1 + 1400, Math.max(k.y1, hy1) + 1800],
+          blick: [k.x0 - 2300, vy - 400, 0, hx0 + 1600, k.y1 + 300, Math.max(k.z1, 2800)] };
+      },
       modell: function (z, dach) { return HWHolz.carport({ breite: mm(z.b), tiefe: mm(z.t), hoehe: mm(z.h), dach: dach ? (z.dach === 'blech' ? true : z.dach) : false }); },
       dach: 'Trapezblech'
     },
@@ -45,6 +55,15 @@
       },
       teile: { b: ['Sparren'], t: ['Pfetten'], h: ['Pfosten', 'Kopfbänder'] },
       waechst: 'b',
+      /* Umfeld (H6): Terrassendach an der Hauswand (statt der grauen Wand), Terrassenplatten darunter, Terrassentür, Rasen */
+      umgebung: function (k) {
+        var hb = Math.max(11000, k.b + 5000), hx0 = (k.x0 + k.x1) / 2 - hb * 0.42, hx1 = hx0 + hb;
+        return { weg: ['Hauswand'], haus: { r: [hx0, -8500, hx1, 0], first: 'x', traufe: 3700, sockel: 200, neigung: 38, tuer: { seite: 'hinten', bei: hx1 - (k.x0 + k.x1) / 2, art: 'glas' } },
+          flaechen: [{ art: 'kies', r: [hx0 - 300, -8800, hx1 + 300, 300] },
+            { art: 'platten', r: [k.x0 - 400, 0, k.x1 + 400, k.y1 + 700], kante: [0, 1, 1, 1] }],
+          platte: [Math.min(hx0, k.x0 - 2000) - 900, -8500 - 900, Math.max(hx1, k.x1 + 2000) + 900, k.y1 + 3400],
+          blick: [k.x0 - 1500, -600, 0, k.x1 + 1500, k.y1 + 2200, 3400] };
+      },
       modell: function (z, dach) { return HWHolz.terrassendach({ breite: mm(z.b), tiefe: mm(z.t), hoehe: mm(z.h), dach: dach ? true : false }); },
       dach: 'Glas (Beispiel)'
     },
@@ -61,6 +80,16 @@
       },
       teile: { b: ['Giebel vorn', 'Giebel hinten'], t: ['Wand links', 'Wand rechts', 'Bund', 'First'], h: ['Sparren'] },
       waechst: 't',
+      /* Umfeld (H6): Gartenhaus im Garten: Rasen, Trittplatten zur Tür, hinten eine Hecke an der Grenze, rechts das Wohnhaus */
+      umgebung: function (k) {
+        var hx0 = k.x1 + 4200, hy0 = k.y0 - 1500, tritte = [], i;
+        for (i = 0; i < 5; i++) tritte.push({ art: 'platten', r: [k.x0 + k.b / 2 - 300 + i * 850, k.y0 - 1300 - i * 120, k.x0 + k.b / 2 + 300 + i * 850, k.y0 - 900 - i * 120] });
+        return { haus: { r: [hx0, hy0, hx0 + 9000, hy0 + 11000], first: 'y', traufe: 3400, tuer: { seite: 'links', bei: 7000, art: 'glas' } },
+          hecke: [{ r: [k.x0 - 3200, k.y1 + 1800, hx0 - 600, k.y1 + 2500], hoehe: 1300 }],
+          flaechen: [{ art: 'kies', r: [hx0 - 300, hy0 - 300, hx0 + 9300, hy0 + 11300] }].concat(tritte),
+          platte: [k.x0 - 3800, k.y0 - 3600, hx0 + 10200, k.y1 + 3000],
+          blick: [k.x0 - 1800, k.y0 - 2400, 0, k.x1 + 2600, k.y1 + 1800, k.z1 + 200] };
+      },
       modell: function (z, dach) { return HWHolz.gartenhaus({ breite: mm(z.b), tiefe: mm(z.t), hoehe: mm(z.h), dach: dach ? true : false }); },
       dach: 'Schiefer (Beispiel)'
     },
@@ -191,7 +220,8 @@
       return out;
     }
     function kamera() { return A().kamera; }
-    var buehne = HW.buehne(el.querySelector('[data-hw-buehne]'), { label: (dz ? 'Bausatz' : 'Carport') + ' als 3D-Modell' }, function (b) {
+    var buehne = HW.buehne(el.querySelector('[data-hw-buehne]'), { label: (dz ? 'Bausatz' : 'Carport') + ' als 3D-Modell',
+      umgebung: function (k) { return A().umgebung ? A().umgebung(k) : null; } }, function (b) {
       b.laden(m, { kamera: kamera(), fahrt: false });
       farben(b);
       if (zerlegt) b.explosion(1, { dauer: 0 });
@@ -224,7 +254,7 @@
       });
     }
     /* Große Zahl: der Beispielpreis, in dem alles steckt (zählt bei jeder Änderung mit) */
-    function preisZahl() { zahl.zeige(preis().rund, '€ Beispielpreis, netto'); }
+    function preisZahl() { zahl.preis(preis().rund); }   // P7, 11.12. (Leon S5): ca. … € inkl. MwSt.
 
     /* ---------- Zerlegen ---------- */
     function knopfZeigen() {
@@ -288,7 +318,7 @@
     }
     function postenHTML(p) {
       return '<table><tbody>' + p.posten.map(function (x) {
-        return '<tr><td>' + HW.esc(x.name) + '<small>' + HW.esc(x.text) + '</small></td><td>' + HW.euro(x.betrag) + '</td></tr>';
+        return '<tr><td>' + HW.esc(x.name) + '<small>' + HW.esc(x.text) + '</small></td><td>' + HW.euro(HW.brutto(x.betrag)) + '</td></tr>';
       }).join('') + '</tbody></table>';
     }
 
@@ -419,16 +449,16 @@
         (art === 'carport' ? '<div><dt>Dach</dt><dd>' + HW.esc(dachName(z.dach)) + '</dd></div>' : (A().dach ? '<div><dt>Dach</dt><dd>' + HW.esc(A().dach) + '</dd></div>' : '')) +
         '<div><dt>Holz</dt><dd>' + k.teile + ' Teile, ' + HW.zahlText(k.lfm, 1) + NB + 'm, ' + HW.zahlText(k.m3, 2) + NB + 'm³</dd></div></dl>' +
         liste + woerter +
-        '<p class="hw-preis"><span class="hw-preis-name">Beispielpreis, alles aus einer Hand, netto</span><span class="hw-preis-wert">' + HW.euro(p.rund) + '</span></p>' +
+        HW.kva(p.rund) +
         '<details class="hw-alle hw-st-bausatz-posten" open><summary>Was im Preis steckt</summary>' + postenHTML(p) + '</details>' +
         '<details class="hw-alle"><summary>Mehr dazu</summary>' + hinweise +
-        '<p class="hw-hinweis">Beispielpreise mit frei gewählten Sätzen. Dein Betrieb hinterlegt die eigenen. Holzstärken sind Beispiele, die Statik rechnet der Betrieb.</p></details>';
+        '<p class="hw-hinweis">Alles aus einer Hand, Beträge inkl. MwSt., gerechnet mit frei gewählten Sätzen. Dein Betrieb hinterlegt die eigenen. Holzstärken sind Beispiele, die Statik rechnet der Betrieb.</p></details>';
       var clip = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5 10a1.8 1.8 0 0 0 2.5 2.5l6-6a3.2 3.2 0 0 0-4.5-4.5l-6 6a4.6 4.6 0 0 0 6.5 6.5L14 10"/></svg>';
       var hinten =
         '<dl class="hw-zeilen"><div><dt>Von</dt><dd>' + (dz ? 'Petra Beispiel, 49479 Ibbenbüren' : 'Ben Beispiel, 48477 Hörstel') + '</dd></div><div><dt>Wunsch</dt><dd>' + HW.esc(tt) + '</dd></div>' +
         (dz ? '<div><dt>Bauart</dt><dd>' + HW.esc(A().name) + '</dd></div>' : '') + masz +
         (art === 'carport' ? '<div><dt>Dach</dt><dd>' + HW.esc(dachName(z.dach)) + '</dd></div>' : '') +
-        '<div><dt>Holz</dt><dd>' + k.teile + ' Teile, ' + HW.zahlText(k.lfm, 1) + NB + 'm</dd></div><div><dt>Beispielpreis</dt><dd>' + HW.euro(p.rund) + ', alles aus einer Hand</dd></div></dl>' +
+        '<div><dt>Holz</dt><dd>' + k.teile + ' Teile, ' + HW.zahlText(k.lfm, 1) + NB + 'm</dd></div><div><dt>' + HW.KVA + '</dt><dd>' + HW.kvaText(p.rund) + ' inkl. MwSt.</dd></div></dl>' +
         '<ul class="hw-anhaenge"><li>' + clip + A().datei + '-plan.pdf</li><li>' + clip + 'stueckliste.csv</li></ul>';
       return { vorn: vorn, hinten: hinten };
     }

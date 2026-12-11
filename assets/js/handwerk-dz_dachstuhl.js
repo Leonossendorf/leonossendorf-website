@@ -168,6 +168,16 @@
     /* ---------- Bühne ---------- */
     var buehne = HW.buehne(el.querySelector('[data-hw-buehne]'), {
       label: 'Dachstuhl als 3D-Modell', rand: 1.16,
+      /* Umfeld (H6): der Dachstuhl sitzt auf einem Haus mit Fenstern und Haustür, darum Rasen, Weg und hinten eine Hecke (der graue Hauskörper entfällt) */
+      umgebung: function (k, m) {
+        var h = null; (m.kontext || []).forEach(function (t) { if (t.name === 'Haus' && t.tri) { var a = t.tri, i, r = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (i = 0; i < a.length; i += 3) { r[0] = Math.min(r[0], a[i]); r[1] = Math.min(r[1], a[i + 1]); r[2] = Math.min(r[2], a[i + 2]); r[3] = Math.max(r[3], a[i]); r[4] = Math.max(r[4], a[i + 1]); r[5] = Math.max(r[5], a[i + 2]); } h = r; } });
+        if (!h) h = [k.x0 + 300, k.y0 + 300, -HAUS_HOEHE, k.x1 - 300, k.y1 - 300, 0];
+        var boden = h[2] - 400, mx = (h[0] + h[3]) / 2;
+        return { weg: ['Haus'], boden: boden, haus: { r: [h[0], h[1], h[3], h[4]], ohneDach: true, wandOben: h[5], sockel: 400, tuer: { seite: 'vorn', bei: (h[3] - h[0]) * 0.36 }, ausblenden: false },
+          flaechen: [{ art: 'kies', r: [h[0] - 300, h[1] - 300, h[3] + 300, h[4] + 300] }, { art: 'pflaster', r: [h[0] + (h[3] - h[0]) * 0.36 - 700, h[1] - 3800, h[0] + (h[3] - h[0]) * 0.36 + 700, h[1] - 300], kante: [0, 1, 0, 1] }],
+          hecke: [{ r: [h[0] - 3400, h[4] + 1900, h[3] + 2400, h[4] + 2600], hoehe: 1300 }],
+          platte: [h[0] - 4000, h[1] - 3800, h[3] + 3000, h[4] + 3000], blick: [k.x0 - 600, k.y0 - 1500, boden, k.x1 + 600, k.y1 + 600, k.z1] };
+      },
       onWahl: function (info) { waehleZeile(info && info.haupt ? info.zeile : null, 'modell'); }
     }, function (b) {
       // Kamera einmal so, dass auch das größte Haus ins Bild passt; danach bleibt sie stehen und das Modell wächst beim Schieben sichtbar mit
@@ -236,7 +246,7 @@
       if (j === 'breite' || j === 'laenge') { zahl.zeige(z.h[j], 'm ' + MASS_WORT[j], 2); return; }
       if (j === 'neigung') { zahl.zeige(z.h.neigung, '° Neigung', 0); return; }
       if (j === 'ueberstand') { zahl.zeige(z.h.ueberstand, 'm Dachüberstand', 2); return; }
-      var p = pr(); zahl.zeige(p.von, 'bis ' + zahlText(p.bis, 0) + ' € Richtpreis, netto', 0);
+      var p = pr(); zahl.preis([p.von, p.bis]);   // P7, 11.12. (Leon S5): ca. … € inkl. MwSt.
     }
     function massEnde() {   // nach dem Schieben: Maßlinie und Zahl noch kurz stehen lassen, dann wieder der Preis
       if (massT) clearTimeout(massT);
@@ -483,13 +493,14 @@
         '<div><dt>Bearbeitungen</dt><dd>' + (k.bearbSumme || 0) + '</dd></div>' +
         (!ausDatei && m.masse && m.masse.sparren ? '<div><dt>Sparren</dt><dd>' + m.masse.sparren.b + NBSP + '×' + NBSP + m.masse.sparren.h + NBSP + 'mm</dd></div>' : '') +
         '</dl>' + liste + woerter +
-        '<p class="hw-st-dz_dachstuhl-h4">Richtpreis</p>' +
+        '<p class="hw-st-dz_dachstuhl-h4">Was im Preis steckt</p>' +
         '<dl class="hw-zeilen hw-st-dz_dachstuhl-posten">' + p.posten.map(function (x) {
-          return '<div><dt><b>' + esc(x.name) + '</b><span>' + esc(x.was) + '</span></dt><dd>' + HW.euro(Math.round(x.betrag / 10) * 10) + '</dd></div>';
+          return '<div><dt><b>' + esc(x.name) + '</b><span>' + esc(x.was) + '</span></dt><dd>' + HW.euro(HW.brutto(x.betrag)) + '</dd></div>';
         }).join('') + '</dl>' +
-        '<p class="hw-preis"><span class="hw-preis-name">Richtpreis für ' + (z.leistung === 'liefern' ? 'Holz, Abbund und Lieferung' : 'Holz, Abbund und Aufrichten') + ', netto</span><span class="hw-preis-wert">' + HW.euroSpanne(p.von, p.bis) + '</span></p>' +
+        HW.kva([p.von, p.bis]) +
+        '<p class="hw-hinweis">' + (z.leistung === 'liefern' ? 'Holz, Abbund und Lieferung' : 'Holz, Abbund und Aufrichten') + ', alle Beträge inkl. MwSt.</p>' +
         (vergleich ? '<p class="hw-st-dz_dachstuhl-vergleich">' + esc(vergleich) + '</p>' : '') +
-        '<p class="hw-hinweis">Beispielpreise, frei gewählt. Dein Betrieb hinterlegt die eigenen.</p>' +
+        '<p class="hw-hinweis">Gerechnet mit frei gewählten Sätzen. Dein Betrieb hinterlegt die eigenen.</p>' +
         '<details class="hw-alle hw-dz-mehr"><summary>Mehr dazu</summary>' + mehr + '</details>' +
         (!ausDatei ? '<p class="hw-st-dz_dachstuhl-laden"><button type="button" class="hw-knopf-still" data-hw-dz-btlx>Als Planungsdatei herunterladen (BTLx)</button>' +
           '<span class="hw-klein" data-hw-dz-meldung role="status"></span></p>' : '');
@@ -501,7 +512,7 @@
         (ausDatei ? '<div><dt>Von</dt><dd>Zimmerei Beispiel, Jan Muster</dd></div>' : '<div><dt>Von</dt><dd>Mara Beispiel, Neubau in 48431 Rheine</dd></div>') +
         felderHTML() +
         '<div><dt>Holzliste</dt><dd>' + k.teile + ' Hölzer, ' + zahlText(k.m3, 2) + NBSP + 'm³, ' + (k.bearbSumme || 0) + ' Bearbeitungen</dd></div>' +
-        '<div><dt>Richtpreis</dt><dd>' + HW.euroSpanne(p.von, p.bis) + ' netto</dd></div>' +
+        '<div><dt>' + HW.KVA + '</dt><dd>' + HW.kvaText([p.von, p.bis]) + ' inkl. MwSt.</dd></div>' +
         '</dl>' +
         '<ul class="hw-anhaenge">' + anh.map(function (a) { return '<li>' + KLAMMER + esc(a) + '</li>'; }).join('') + '</ul>';
     }
@@ -550,7 +561,7 @@
         begruendung: 'Alles aus einer Hand: Der Betrieb haftet für den ganzen Dachstuhl.',
         optionen: [{ wert: 'aufrichten', text: LEISTUNG.aufrichten, info: 'Der Betrieb liefert und stellt den Dachstuhl auf der Baustelle auf.', grund: 'Alles aus einer Hand: Der Betrieb haftet für den ganzen Dachstuhl.' },
                    { wert: 'liefern', text: LEISTUNG.liefern, info: 'Du oder dein Bauteam richtet selbst auf.', grund: 'Spart das Aufrichten, wenn ein eigenes Team da ist.' },
-                   { wert: 'beraten', text: LEISTUNG.beraten, info: 'Der Betrieb meldet sich und klärt alles mit dir.', grund: 'Der Richtpreis gilt mit Aufrichten, den Rest klärt ihr im Gespräch.' }] },
+                   { wert: 'beraten', text: LEISTUNG.beraten, info: 'Der Betrieb meldet sich und klärt alles mit dir.', grund: 'Der Kostenvoranschlag gilt mit Aufrichten, den Rest klärt ihr im Gespräch.' }] },
       { id: 'zeit', art: 'typisch', kurz: 'Wann', frage: 'Wann soll der Dachstuhl stehen?', start: '',
         optionen: [ZEIT.bald, ZEIT.monate, ZEIT.jahr], beraten: false, frei: true, platzhalter: 'zum Beispiel im März' }
     ];

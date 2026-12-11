@@ -203,7 +203,10 @@
       if (i >= 0) waehle(i, 'tippen');
     }
     var buehne = HW.buehne(el.querySelector('[data-hw-buehne]'),
-      { label: 'Ecke eines Hauses mit gedämmtem Steildach, zur Hälfte aufgeschnitten', grundriss: false, rand: 1.0, onWahl: getippt },
+      { label: 'Ecke eines Hauses mit gedämmtem Steildach, zur Hälfte aufgeschnitten', grundriss: false, rand: 1.0, onWahl: getippt,
+        /* Umfeld (H6): die Hausecke steht auf der Modellplatte, außen Kiesstreifen und Rasen, innen Dielen */
+        umgebung: function (k) { return { boden: 0, platte: [k.x0 - 500, k.y0 - 700, k.x1 + 300, k.y1 + 200], dicke: 180,
+          flaechen: [{ art: 'kies', r: [k.x0 - 500, -420, BREITE + 300, 0] }, { art: 'dielen', r: [0, WAND_D, BREITE - WAND_D, k.y1 + 200] }], blick: [k.x0, k.y0, k.z0, k.x1, k.y1, k.z1] }; } },
       function (b) { if (tween) tween.stopp(); b.laden(mod(), { kamera: 'iso' }); marken(b); });
 
     /* Aufschneiden oder schließen: Für den Übergang wird das Modell an den Schnittstellen beider Stufen geteilt; Teile, die

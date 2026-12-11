@@ -38,7 +38,8 @@
     akzent: '#e9562d',                       // gewaehltes Teil, Markierung (Mennige)
     kanten: { an: true, farbe: '#5f4526', grau: '#33363b', deckkraft: 0.46, winkel: 28, ab: 900 },   // ab: mehr Teile -> keine Kanten
     plan: '#f1ede4', planGrund: '#101113',   // Planzustand: Kantenfarbe (Kalkweiss) und Flaechenfarbe (Graphit); CSS --hw3d-plan / --hw3d-plan-grund gehen vor
-    grundriss: true,                         // Grundriss des Modells als feine Risslinie auf dem Boden
+    grundriss: false,                        // Grundriss des Modells als feine Risslinie auf dem Boden (H6, 10.12. spaet: aus, Leon R16 „ohne die weiße Grundrisslinie“)
+    umgebung: null,                          // Umfeld der Station (Haus, Pflaster, Rasen auf einer Modellplatte), siehe „Umfeld“ unten
     maserung: true,                          // feine Holzmaserung
     boden: { farbe: '#ffffff', deckkraft: 0, groesse: 2.4, raum: '#222326' },    // weiche Bodenscheibe (deckkraft 0 = nur der Schatten); raum: Farbe des dunklen Bodens im Lichtkegel
     raum: true,                              // Schauraum: dunkler Boden, der Licht und Schatten faengt (nur auf dunklem Seitengrund), Spiegelung des Raums auf den Stoffen
@@ -487,8 +488,8 @@
     this._planF = lies('--hw3d-plan', o.plan); this._planG = lies('--hw3d-plan-grund', o.planGrund);
     this._planGT = gegenTon(this._planG, o.tonwert);
     // dunkler Boden nur auf dunklem Seitengrund; auf hellem Grund (Papier) bleibt es beim reinen Schatten
-    var dunkel = hell(this._planG) < 0.2;
-    if (this.raumBoden) { this.raumBoden.visible = dunkel; this.schattenBoden.visible = !dunkel || !this.schattenAn; this.el.classList.toggle('hw3d-raum', dunkel); }
+    this._dunkel = hell(this._planG) < 0.2;
+    this._bodenSicht();
     var sd = parseFloat(cs.getPropertyValue('--hw3d-schatten'));
     if (!this._schattenEigen && sd >= 0 && sd <= 1 && this.schattenBoden) this.schattenBoden.material.opacity = this.schattenAn ? sd : Math.min(0.5, sd * 1.5);
     if (this._grundriss) this._grundriss.material.color.copy(this._planF);
@@ -496,6 +497,13 @@
   };
 
   /* ---------- Eingaben: Maus, Finger, Tasten ---------- */
+  /* Welche Boeden sind zu sehen? Mit Umfeld faengt die Modellplatte den Schatten (ohne Schatten: weicher Fleck), der dunkle Raumboden ruht */
+  p._bodenSicht = function () {
+    var dunkel = !!this._dunkel, um = !!this._um;
+    if (this.raumBoden) this.raumBoden.visible = dunkel && !um;
+    if (this.schattenBoden) this.schattenBoden.visible = um ? !this.schattenAn : (!dunkel || !this.schattenAn);
+    this.el.classList.toggle('hw3d-raum', dunkel && !um);
+  };
   p._eingriff = function () { this._nutzer = true; this._dreht = false; this._stoppeFahrt('kamera'); };
   p._setzeAktiv = function (an) {
     if (this._aktiv === an || !this.controls) return;
@@ -608,6 +616,7 @@
     this._maus.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
     this._strahl.setFromCamera(this._maus, this.camera);
     for (i = 0; i < this.teile.length; i++) { var t = this.teile[i]; if (t.mesh && t.mesh.visible) netze.push(t.mesh); }
+    this._umNetze(netze);
     return this._strahl.intersectObjects(netze, false).length > 0;
   };
   p._punktUnter = function (cx, cy) {
@@ -615,6 +624,7 @@
     this._maus.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
     this._strahl.setFromCamera(this._maus, this.camera);
     for (i = 0; i < this.teile.length; i++) { var t = this.teile[i]; if (t.mesh.visible && t.mat.opacity > 0.25) netze.push(t.mesh); }
+    this._umNetze(netze);
     var h = this._strahl.intersectObjects(netze, false);
     if (h.length) return h[0].point.clone();
     var e = new T.Plane().setFromNormalAndCoplanarPoint(this._richtung(), this.controls.target), v = new T.Vector3();
@@ -736,6 +746,7 @@
       if (offen) lebt = true;
       else { this._planOffen = false; var w = this._planWarten; this._planWarten = []; w.forEach(function (f) { f(); }); }
     }
+    if (this._umSicht(dt)) lebt = true;
     if (this._dreht) {
       this._drehZeit += dt;
       if (ruhig() || this._drehZeit > this.opt.drehDauer * 1000) this._dreht = false;
@@ -943,7 +954,8 @@
     this.modell = modell || {};
     var haupt = this.modell.teile || [], kontext = this.modell.kontext || [], mitKanten = haupt.length + kontext.length <= this.opt.kanten.ab;
     haupt.forEach(function (s, i) { self._neuesTeil(s, i, true, mitKanten); });
-    kontext.forEach(function (s, i) { self._neuesTeil(s, i, false, mitKanten); });
+    var A = this._umfeld(this._teileKiste()), weg = (A && A.weg) || [];
+    kontext.forEach(function (s, i) { if (weg.indexOf(s.name) < 0) self._neuesTeil(s, i, false, mitKanten); });
     this.teile.forEach(function (t) {
       var an = t.gelenk && t.gelenk.an != null ? self._nachId[String(t.gelenk.an)] : null;
       if (an && an !== t) { t.eltern = an; an.kinder.push(t); }
@@ -954,6 +966,7 @@
     var name = o.kamera && o.kamera !== 'behalten' ? o.kamera : (erstes || !dir ? this.opt.ansicht : null);
     var richtung = name ? nachWelt(name.richtung || HW3D.ANSICHTEN[name] || HW3D.ANSICHTEN.iso).normalize() : dir;
     if (name || !this._heimDir) this._heimDir = richtung.clone();
+    if (name || !this._lichtDir) { this._lichtDir = this._heimDir.clone(); this._licht(); }
     this._stelleKamera(richtung, !erstes && o.fahrt !== false);
     if (erstes || name) this._nutzer = false;
     var dreh = o.drehen != null ? o.drehen : this.opt.drehen;
@@ -974,7 +987,7 @@
     });
     this._geos.forEach(function (e) { e.g.dispose(); if (e.k) e.k.dispose(); });
     this._geos.clear();
-    this._grundrissWeg();
+    this._grundrissWeg(); this._umfeldWeg(false);
     this._planOffen = false; (this._planWarten || []).forEach(function (f) { f(); }); this._planWarten = [];
     this.teile = []; this._nachId = {}; this._reihe = []; this._waehlbar = []; this._wahl = null; this._ueber = null; this._marke = null; this._ex = 0;
     this.beschrifte([]); this.masse([]);
@@ -994,23 +1007,36 @@
     this.teile.forEach(function (t) { if (t.spec.ohneRahmen) return; b.union(self._kisteTeil(t)); });
     if (b.isEmpty()) b.set(new T.Vector3(-500, -500, 0), new T.Vector3(500, 500, 1000));
     this._kiste = b; this._diag = b.getSize(new T.Vector3()).length(); this._mitte = b.getCenter(new T.Vector3());
-    this._bodenZ = typeof this.modell.boden === 'number' ? this.modell.boden : b.min.z;
+    this._bodenZ = this._um ? this._um.boden : (typeof this.modell.boden === 'number' ? this.modell.boden : b.min.z);
   };
-  p._rahmenSzene = function (f) {
+  /* Rahmen der Teile (mm) als { x0, y0, z0, x1, y1, z1, b, t, h } fuer die Umgebung der Station */
+  p._teileKiste = function () {
+    var b = new T.Box3(), self = this;
+    this.teile.forEach(function (t) { if (t.haupt && !t.spec.ohneRahmen) b.union(self._kisteTeil(t)); });
+    if (b.isEmpty()) b.set(new T.Vector3(-500, -500, 0), new T.Vector3(500, 500, 1000));
+    return { x0: b.min.x, y0: b.min.y, z0: b.min.z, x1: b.max.x, y1: b.max.y, z1: b.max.z, b: b.max.x - b.min.x, t: b.max.y - b.min.y, h: b.max.z - b.min.z };
+  };
+  p._rahmenSzene = function (f, ohneUmfeld) {
     var b = new T.Box3(), self = this;
     if (f) this.teile.forEach(function (t) { if (!t.spec.ohneRahmen) b.union(self._kisteTeil(t, f)); }); else b.copy(this._kiste);
+    if (this._um && !ohneUmfeld) b.union(this._um.blick);
     this.welt.updateMatrixWorld(true);
     return b.applyMatrix4(this.welt.matrixWorld);
   };
   p._licht = function () {
     var b = this._rahmenSzene(Math.max(this._ex, 0)), c = b.getCenter(new T.Vector3()), R = Math.max(0.4, b.getSize(new T.Vector3()).length() / 2), s = this.sonne;
     var dir = new T.Vector3(-0.7, 0.98, 0.72).normalize(), y = this._bodenZ / 1000, L = this.opt.licht, D = R * 6;   // Strahler von links vorn oben
+    // H6: der Strahler steht immer links vorn oben, von der Startansicht des Modells aus gesehen (auch bei Blick von hinten, z. B. Terrassendach)
+    if (this._lichtDir) { var wk = Math.atan2(this._lichtDir.z, this._lichtDir.x) + 0.216; dir.set(Math.cos(wk), 0.98, Math.sin(wk)).normalize(); }
     s.target.position.copy(c); s.position.copy(c).addScaledVector(dir, D); s.target.updateMatrixWorld();
-    s.angle = Math.atan((L.kegel || 2.1) * R / D);
+    var kegelR = (L.kegel || 2.1) * R;
+    if (this._um) { var pl = this._um.platte; kegelR = Math.max(kegelR, Math.hypot(pl[2] - pl[0], pl[3] - pl[1]) / 2000 * 1.15); }   // mit Umfeld: die ganze Platte im Licht
+    s.angle = Math.min(1.2, Math.atan(kegelR / D));
     var k = s.shadow.camera; k.near = Math.max(0.01, D - R * 2.6); k.far = D + R * 4.5; k.updateProjectionMatrix();
     s.shadow.normalBias = R * 0.004;
     this.fuell.position.copy(c).add(new T.Vector3(0.9, 0.5, -0.8).multiplyScalar(R * 4));
-    var gr = this._rahmenSzene(0), g = gr.getSize(new T.Vector3());
+    var gr = this._rahmenSzene(0, true), g = gr.getSize(new T.Vector3());
+    this._bodenSicht();
     if (this.schattenAn) { this.schattenBoden.scale.set(R * 7, 1, R * 7); this.schattenBoden.position.set(c.x, y + 0.002, c.z); }
     else { this.schattenBoden.scale.set(g.x * 1.5 + 0.4, 1, g.z * 1.5 + 0.4); this.schattenBoden.position.set((gr.min.x + gr.max.x) / 2, y + 0.002, (gr.min.z + gr.max.z) / 2); }
     if (this.raumBoden) { this.raumBoden.scale.set(R * 5.6, 1, R * 5.6); this.raumBoden.position.set(c.x, y + 0.001, c.z); }
@@ -1373,6 +1399,9 @@
     if (this.ohne3d) { this._zerstoert = true; (this._ersatzEl || []).forEach(function (x) { if (x.parentNode) x.parentNode.removeChild(x); }); this.el.classList.remove('hw3d', 'hw3d-ohne', 'hw3d-leer'); return; }
     this._stoppeFahrt(null);
     this.leeren();
+    this._umfeldWeg(true);
+    if (this._umMat) Object.keys(this._umMat).forEach(function (n) { this._umMat[n].dispose(); }, this);
+    if (this._umFleck) this._umFleck.dispose(); if (this._umFleckBild) this._umFleckBild.dispose();
     this._zerstoert = true;
     if (this._raf) cancelAnimationFrame(this._raf); this._raf = 0;
     if (this._io) this._io.disconnect(); if (this._ro) this._ro.disconnect();
@@ -1388,6 +1417,332 @@
     this.scene = this.camera = this.welt = this.sonne = this.fuell = this.schattenBoden = this.boden = this.raumBoden = null;
   };
   p.stopp = p.zerstoere;
+
+
+  /* =====================================================================================================
+     Umfeld (H6, 10.12. spaet, Leon R16 „9“: „Man soll sich das nämlich gut vorstellen können.“)
+     Das Modell steht im Zusammenhang auf einer Modellplatte: Haus mit Putz, Sockel, dunklem Ziegeldach, Fenstern, Tuer;
+     Pflaster mit Randsteinen, Terrassenplatten, Kies, Rasen. Ruhiger und weniger gesaettigt als das geplante Ding.
+     Die Station meldet ihre Umgebung als Option an:  umgebung: function (k, modell) { return angaben; }
+       k = Rahmen der Teile in mm { x0, y0, z0, x1, y1, z1, b, t, h } (nach jedem laden() neu, die Umgebung waechst mit).
+       angaben (alles mm, Modellkoordinaten, Z oben; alles freiwillig):
+         boden: z des Gelaendes (Standard k.z0) · platte: [x0, y0, x1, y1] (Standard: alles + rand) · rand (Standard 1200) · dicke (Platte, 320)
+         flaechen: [{ art: 'pflaster' | 'platten' | 'kies' | 'rasen' | 'dielen', r: [x0, y0, x1, y1], kante: [vorn, rechts, hinten, links] (Randstein ja/nein) }]
+         haus: { r: [x0, y0, x1, y1], traufe: 3300 (ueber Gelaende), neigung: 40, first: 'x' | 'y' (Richtung des Firsts), sockel: 450,
+                 ueberstand: 450, ortgang: 300, ohneDach: false, wandOben: z (Oberkante der Waende bei ohneDach),
+                 tuer: { seite: 'vorn' | 'hinten' | 'links' | 'rechts', bei: mm entlang der Wand ab ihrem Anfang },
+                 ohneFenster: ['links', …] (Seiten ohne Fenster), ausblenden: true (wird durchsichtig, wenn es das Ding verdeckt) }
+         hecke: [{ r: [x0, y0, x1, y1], hoehe: 1100 }] · blick: [x0, y0, z0, x1, y1, z1] (soll im Bild sein; Standard: k plus 1,2 m)
+         weg: ['Hauswand', …] (Kontext-Koerper des Modells mit diesem Namen weglassen, weil das Umfeld sie besser zeigt)
+     Gezeichnet wird mit wenigen Netzen (je Stoff eines), gemeinsamen Bildern (einmal je Seite erzeugt) und dem Schatten der Buehne. */
+  var UM_BILD = {};
+  function umBild(name) {
+    if (UM_BILD[name]) return UM_BILD[name];
+    var c = document.createElement('canvas'), N = name === 'pflaster' || name === 'platten' || name === 'ziegel' ? 512 : 256, x, i, j, r;
+    c.width = c.height = N; x = c.getContext('2d');
+    function rausch(staerke, n, groesse, hell) {
+      for (i = 0; i < n; i++) {
+        var a = zufall(i * 3.1 + N + staerke * 100), b = zufall(i * 7.3 + 11), d = zufall(i * 1.7 + 5);
+        x.fillStyle = (d > 0.5 === !!hell ? 'rgba(255,255,255,' : 'rgba(0,0,0,') + (staerke * (0.4 + zufall(i + 3) * 0.6)).toFixed(3) + ')';
+        x.fillRect(a * N, b * N, groesse, groesse);
+      }
+    }
+    if (name === 'putz') {                       // 1 m: Kalkputz, feines Korn
+      x.fillStyle = '#ffffff'; x.fillRect(0, 0, N, N); rausch(0.05, 5200, 1.2); rausch(0.035, 900, 2.2);
+    } else if (name === 'rasen') {               // 1,5 m: kurzer Rasen, ruhig
+      x.fillStyle = '#ffffff'; x.fillRect(0, 0, N, N);
+      for (i = 0; i < 5200; i++) { var gx = zufall(i * 1.3) * N, gy = zufall(i * 2.9 + 4) * N, h = zufall(i + 9); x.fillStyle = h > 0.5 ? 'rgba(255,255,240,.10)' : 'rgba(20,30,10,.11)'; x.fillRect(gx, gy, 1, 2 + h * 2); }
+      rausch(0.06, 300, 7);
+    } else if (name === 'kies') {                // 0,6 m: Kies
+      x.fillStyle = '#ffffff'; x.fillRect(0, 0, N, N);
+      for (i = 0; i < 2600; i++) { r = 1 + zufall(i + 2) * 2.2; x.fillStyle = 'rgba(' + (zufall(i) > 0.5 ? '255,255,255,.35' : '0,0,0,.22') + ')'; x.beginPath(); x.arc(zufall(i * 1.9) * N, zufall(i * 3.7 + 1) * N, r, 0, 6.283); x.fill(); }
+    } else if (name === 'pflaster') {            // 1,6 m: Rechteckpflaster 20 x 10 cm im Laeuferverband
+      var sw = N / 8, sh = N / 16;
+      x.fillStyle = '#5a5751'; x.fillRect(0, 0, N, N);
+      for (j = 0; j < 16; j++) for (i = -1; i < 8; i++) {
+        var v = 0.9 + zufall(i * 17 + j * 31) * 0.16, off = j % 2 ? sw / 2 : 0, g = Math.round(255 * v);
+        x.fillStyle = 'rgb(' + g + ',' + Math.round(g * 0.985) + ',' + Math.round(g * 0.955) + ')';
+        x.fillRect(i * sw + off + 1.5, j * sh + 1.5, sw - 3, sh - 3);
+      }
+      rausch(0.06, 6000, 1.3);
+    } else if (name === 'platten') {             // 1,2 m: Terrassenplatten 60 x 60 cm
+      var pw = N / 2;
+      x.fillStyle = '#77736b'; x.fillRect(0, 0, N, N);
+      for (j = 0; j < 2; j++) for (i = 0; i < 2; i++) { var q = Math.round(255 * (0.93 + zufall(i * 5 + j * 9 + 2) * 0.07)); x.fillStyle = 'rgb(' + q + ',' + q + ',' + Math.round(q * 0.97) + ')'; x.fillRect(i * pw + 2, j * pw + 2, pw - 4, pw - 4); }
+      rausch(0.05, 7000, 1.4);
+    } else if (name === 'ziegel') {              // 1 m quer, 1 m die Flaeche hinauf: Reihen von 33 cm, Ziegel 25 cm breit
+      var rh = N / 3, zw = N / 4;
+      x.fillStyle = '#ffffff'; x.fillRect(0, 0, N, N);
+      for (j = 0; j < 3; j++) {
+        var y0 = j * rh, gr = x.createLinearGradient(0, y0, 0, y0 + rh);
+        gr.addColorStop(0, 'rgba(0,0,0,.42)'); gr.addColorStop(0.08, 'rgba(0,0,0,.08)'); gr.addColorStop(0.75, 'rgba(255,255,255,.06)'); gr.addColorStop(1, 'rgba(0,0,0,.05)');
+        x.fillStyle = gr; x.fillRect(0, y0, N, rh);
+        for (i = 0; i < 4; i++) { var xx = i * zw + (j % 2 ? zw / 2 : 0); x.fillStyle = 'rgba(0,0,0,.28)'; x.fillRect(xx % N, y0 + 3, 2, rh - 3); x.fillStyle = 'rgba(0,0,0,' + (zufall(i + j * 4) * 0.08).toFixed(3) + ')'; x.fillRect(xx % N + 2, y0 + 3, zw - 2, rh - 3); }
+      }
+    } else if (name === 'dielen') {              // 1,2 m: Holzdielen 14 cm
+      var dw = N / 8.6;
+      x.fillStyle = '#ffffff'; x.fillRect(0, 0, N, N);
+      for (i = 0; i < 9; i++) { x.fillStyle = 'rgba(0,0,0,' + (0.02 + zufall(i + 1) * 0.07).toFixed(3) + ')'; x.fillRect(0, i * dw, N, dw); x.fillStyle = 'rgba(0,0,0,.3)'; x.fillRect(0, i * dw, N, 1.5); }
+      rausch(0.04, 3000, 1.2);
+    }
+    var t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.encoding = T.sRGBEncoding; t.anisotropy = grob ? 2 : 4;
+    UM_BILD[name] = t;
+    return t;
+  }
+  /* Stoffe des Umfelds: Farbe (wird mit dem Bild multipliziert), Bild, Groesse einer Kachel des Bilds in m, Rauheit. haus: blendet mit dem Haus aus */
+  var UM_STOFF = {
+    platte: { farbe: '#5e5b56', rau: 0.9 },
+    rasen: { farbe: '#626c4e', bild: 'rasen', kachel: 1.5, rau: 1 },
+    pflaster: { farbe: '#8f8a81', bild: 'pflaster', kachel: 1.6, rau: 0.95 },
+    platten: { farbe: '#a7a297', bild: 'platten', kachel: 1.2, rau: 0.92 },
+    kies: { farbe: '#8e8a82', bild: 'kies', kachel: 0.6, rau: 1 },
+    dielen: { farbe: '#9c8a74', bild: 'dielen', kachel: 1.2, rau: 0.85 },
+    kante: { farbe: '#aaa69d', rau: 0.95 },
+    hecke: { farbe: '#4a5440', bild: 'rasen', kachel: 0.8, rau: 1 },
+    putz: { farbe: '#efebe3', bild: 'putz', kachel: 1, rau: 0.97, haus: true },
+    sockel: { farbe: '#77736c', bild: 'putz', kachel: 1, rau: 0.97, haus: true },
+    dach: { farbe: '#505154', bild: 'ziegel', kachel: 1, rau: 0.88, haus: true },
+    blech: { farbe: '#7d8287', rau: 0.6, haus: true },
+    rahmen: { farbe: '#3e3f41', rau: 0.6, haus: true },
+    glas: { farbe: '#2b333b', rau: 0.12, spiegel: 1.4, haus: true },
+    bank: { farbe: '#a9adb0', rau: 0.5, metall: 0.2, haus: true },
+    untersicht: { farbe: '#d9d3c7', rau: 0.9, haus: true }
+  };
+  /* Netz des Umfelds: Dreiecke mit Normalen und Texturkoordinaten in Kacheln (Welt-verankert, darum laufen Muster ueber Kanten weiter) */
+  function UNetz(kachel) { this.p = []; this.n = []; this.u = []; this.k = (kachel || 1) * 1000; }
+  UNetz.prototype.drei = function (a, b, c, n, U, V) {
+    var k = this.k, self = this;
+    [a, b, c].forEach(function (q) {
+      self.p.push(q[0], q[1], q[2]); self.n.push(n[0], n[1], n[2]);
+      self.u.push((q[0] * U[0] + q[1] * U[1] + q[2] * U[2]) / k, (q[0] * V[0] + q[1] * V[1] + q[2] * V[2]) / k);
+    });
+  };
+  /* Vieleck (konvex, eben) mit Normale n und Bildachsen U, V; die Windung richtet sich nach n */
+  UNetz.prototype.flaeche = function (pts, n, U, V) {
+    var a = pts[0], b = pts[1], c = pts[2], e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    var f = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]], um = f[0] * n[0] + f[1] * n[1] + f[2] * n[2] < 0;
+    for (var i = 1; i < pts.length - 1; i++) { if (um) this.drei(pts[0], pts[i + 1], pts[i], n, U, V); else this.drei(pts[0], pts[i], pts[i + 1], n, U, V); }
+    return this;
+  };
+  UNetz.prototype.kiste = function (x0, y0, z0, x1, y1, z1, ohneUnten) {
+    if (x1 < x0) { var t = x0; x0 = x1; x1 = t; } if (y1 < y0) { t = y0; y0 = y1; y1 = t; } if (z1 < z0) { t = z0; z0 = z1; z1 = t; }
+    if (x1 - x0 < 0.5 || y1 - y0 < 0.5 || z1 - z0 < 0.5) return this;
+    var X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1];
+    this.flaeche([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Z, X, Y);
+    if (!ohneUnten) this.flaeche([[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], [0, 0, -1], X, Y);
+    this.flaeche([[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], [0, -1, 0], X, Z);
+    this.flaeche([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], Y, X, Z);
+    this.flaeche([[x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1]], [-1, 0, 0], Y, Z);
+    this.flaeche([[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], X, Y, Z);
+    return this;
+  };
+  /* Prisma: konvexes Profil [[a, b], …] quer zur Achse ('x': a = y, b = z; 'y': a = x, b = z), von w0 bis w1 entlang der Achse */
+  UNetz.prototype.prisma = function (achse, profil, w0, w1) {
+    function P(q, w) { return achse === 'x' ? [w, q[0], q[1]] : [q[0], w, q[1]]; }
+    var A = achse === 'x' ? [1, 0, 0] : [0, 1, 0], Ua = achse === 'x' ? [0, 1, 0] : [1, 0, 0], Z = [0, 0, 1], n = profil.length, i;
+    var ma = 0, mb = 0; profil.forEach(function (q) { ma += q[0] / n; mb += q[1] / n; });
+    this.flaeche(profil.map(function (q) { return P(q, w0); }), [-A[0], -A[1], -A[2]], Ua, Z);
+    this.flaeche(profil.map(function (q) { return P(q, w1); }), A, Ua, Z);
+    for (i = 0; i < n; i++) {
+      var a = profil[i], b = profil[(i + 1) % n], da = b[0] - a[0], db = b[1] - a[1], l = Math.hypot(da, db); if (l < 0.5) continue;
+      var na = db / l, nb = -da / l; if (na * (a[0] - ma) + nb * (a[1] - mb) < 0) { na = -na; nb = -nb; }
+      var N = achse === 'x' ? [0, na, nb] : [na, 0, nb], V = achse === 'x' ? [0, da / l, db / l] : [da / l, 0, db / l];
+      if (V[2] < 0 || (V[2] === 0 && (V[0] + V[1]) < 0)) V = [-V[0], -V[1], -V[2]];
+      this.flaeche([P(a, w0), P(b, w0), P(b, w1), P(a, w1)], N, A, V);
+    }
+    return this;
+  };
+  /* Dreiecke nach ihrer Normale (z-Anteil) auf andere Netze verteilen: wohin(nz) -> Netz */
+  UNetz.prototype.verteile = function (wohin) {
+    for (var i = 0, j = 0; i < this.p.length; i += 9, j += 6) {
+      var z = wohin(this.n[i + 2]); Array.prototype.push.apply(z.p, this.p.slice(i, i + 9)); Array.prototype.push.apply(z.n, this.n.slice(i, i + 9));
+      for (var q = 0; q < 6; q++) z.u.push(this.u[j + q] * this.k / z.k);
+    }
+  };
+  UNetz.prototype.geo = function () {
+    if (!this.p.length) return null;
+    var g = new T.BufferGeometry();
+    g.setAttribute('position', new T.BufferAttribute(new Float32Array(this.p), 3));
+    g.setAttribute('normal', new T.BufferAttribute(new Float32Array(this.n), 3));
+    g.setAttribute('uv', new T.BufferAttribute(new Float32Array(this.u), 2));
+    g.computeBoundingBox(); g.computeBoundingSphere();
+    return g;
+  };
+
+  /* Ein Haus: Sockel, Putzwaende mit Giebel, Satteldach mit Ueberstand, Ortgang, Rinnen, Fenster mit Rahmen, Glas und Bank, Tuer */
+  function umHaus(N, h, boden) {
+    var r = h.r, x0 = r[0], y0 = r[1], x1 = r[2], y1 = r[3], so = h.sockel == null ? 450 : h.sockel, tr = boden + (h.traufe || 3300);
+    var fx = (h.first || (x1 - x0 >= y1 - y0 ? 'x' : 'y')) === 'x', a = (h.neigung || 40) * RAD, ta = Math.tan(a);
+    var hb = fx ? (y1 - y0) / 2 : (x1 - x0) / 2, fz = tr + hb * ta, ue = h.ueberstand == null ? 450 : h.ueberstand, og = h.ortgang == null ? 300 : h.ortgang;
+    var oben = h.ohneDach ? (h.wandOben != null ? h.wandOben : tr) : tr;
+    N.sockel.kiste(x0 - 25, y0 - 25, boden - 40, x1 + 25, y1 + 25, boden + so);
+    if (h.ohneDach) N.putz.kiste(x0, y0, boden + so, x1, y1, oben);
+    else if (fx) N.putz.prisma('x', [[y0, boden + so], [y1, boden + so], [y1, tr], [(y0 + y1) / 2, fz], [y0, tr]], x0, x1);
+    else N.putz.prisma('y', [[x0, boden + so], [x1, boden + so], [x1, tr], [(x0 + x1) / 2, fz], [x0, tr]], y0, y1);
+    if (!h.ohneDach) {
+      // Dachflaechen: unten an der Wandkante auf Traufhoehe, 22 cm stark, mit Ueberstand an Traufe und Ortgang
+      var d = 230, m = fx ? (y0 + y1) / 2 : (x0 + x1) / 2, s0 = fx ? y0 : x0, s1 = fx ? y1 : x1, w0 = (fx ? x0 : y0) - og, w1 = (fx ? x1 : y1) + og;
+      var ez = tr - ue * ta;
+      // Unterseite der Dachflaechen (Untersicht) hell gestrichen, sonst steht sie von der Seite gesehen als schwarzer Keil da
+      var dt = new UNetz(1);
+      dt.prisma(fx ? 'x' : 'y', [[s0 - ue, ez], [m, fz], [m, fz + d], [s0 - ue, ez + d]], w0, w1);
+      dt.prisma(fx ? 'x' : 'y', [[m, fz], [s1 + ue, ez], [s1 + ue, ez + d], [m, fz + d]], w0, w1);
+      dt.verteile(function (nz) { return nz < -0.2 ? N.untersicht : N.dach; });
+      // First, Ortgangbleche, Rinnen
+      if (fx) { N.blech.kiste(w0, m - 110, fz + d - 40, w1, m + 110, fz + d + 70); }
+      else N.blech.kiste(m - 110, w0, fz + d - 40, m + 110, w1, fz + d + 70);
+      [s0 - ue - 70, s1 + ue - 60].forEach(function (s) {
+        if (fx) N.blech.kiste(w0 + 40, s, ez - 120, w1 - 40, s + 110, ez + 10); else N.blech.kiste(s, w0 + 40, ez - 120, s + 110, w1 - 40, ez + 10);
+      });
+    }
+    // Fenster und Tuer: je Wand gleichmaessig verteilt (Erdgeschoss), im Giebel ein Fenster oben
+    var ohne = h.ohneFenster || [], wo = [
+      { seite: 'vorn', a: [x0, y0], dir: [1, 0], n: [0, -1], l: x1 - x0, giebel: !fx },
+      { seite: 'hinten', a: [x1, y1], dir: [-1, 0], n: [0, 1], l: x1 - x0, giebel: !fx },
+      { seite: 'links', a: [x0, y1], dir: [0, -1], n: [-1, 0], l: y1 - y0, giebel: fx },
+      { seite: 'rechts', a: [x1, y0], dir: [0, 1], n: [1, 0], l: y1 - y0, giebel: fx }];
+    var fb = 1230, fh = 1380, bz = boden + so + 520;   // Fenster 1,23 x 1,38 m, Bruestung ab Fussboden (Sockel = Fussboden)
+    wo.forEach(function (w) {
+      if (ohne.indexOf(w.seite) >= 0) return;
+      var tuer = h.tuer && h.tuer.seite === w.seite ? h.tuer.bei : null, plaetze = [], anz = Math.max(1, Math.floor((w.l - 1400) / 2900)), i;
+      for (i = 0; i < anz; i++) plaetze.push(w.l * (i + 0.5) / anz);
+      if (tuer != null) plaetze = plaetze.filter(function (p) { return Math.abs(p - tuer) > ((h.tuer.breite || (h.tuer.art === 'glas' ? 2400 : 1100)) / 2 + 1300); });
+      plaetze.forEach(function (p) { umOeffnung(N, w, p, bz, fb, fh, 'fenster'); });
+      if (tuer != null) umOeffnung(N, w, tuer, boden + so, h.tuer.breite || (h.tuer.art === 'glas' ? 2400 : 1100), 2200, h.tuer.art === 'glas' ? 'glastuer' : 'tuer');
+      if (w.giebel && !h.ohneDach) {
+        var gh = Math.min(1150, (fz - tr) - 900);
+        if (gh > 600) umOeffnung(N, w, w.l / 2, tr + 250, 900, gh, 'fenster');
+      }
+    });
+    return { kiste: [x0 - (fx ? og : ue), y0 - (fx ? ue : og), boden - 40, x1 + (fx ? og : ue), y1 + (fx ? ue : og), h.ohneDach ? oben : fz + 300] };
+  }
+  /* Fenster oder Tuer in einer Wand: w = Wand (Anfang a, Richtung dir, Aussennormale n), p = Mitte entlang der Wand, z0 unten, b x h */
+  function umOeffnung(N, w, p, z0, b, h, art) {
+    var ax = w.a[0] + w.dir[0] * p, ay = w.a[1] + w.dir[1] * p, dx = w.dir[0], dy = w.dir[1], nx = w.n[0], ny = w.n[1];
+    function k(N_, u0, u1, v0, v1, t0, t1) {   // u entlang der Wand (um die Mitte), v Hoehe, t nach aussen
+      var xa = ax + dx * u0 + nx * t0, ya = ay + dy * u0 + ny * t0, xb = ax + dx * u1 + nx * t1, yb = ay + dy * u1 + ny * t1;
+      N_.kiste(xa, ya, v0, xb, yb, v1);
+    }
+    var hb = b / 2, rf = 75;
+    k(N.sockel, -hb - 10, hb + 10, z0 - 10, z0 + h + 10, -1, 6);   // dunkle Laibung als Kante um die Oeffnung
+    k(N.rahmen, -hb, hb, z0 + h - rf, z0 + h, 0, 55); k(N.rahmen, -hb, -hb + rf, z0, z0 + h, 0, 55); k(N.rahmen, hb - rf, hb, z0, z0 + h, 0, 55);
+    if (art === 'tuer') {
+      k(N.rahmen, -hb + rf, hb - rf, z0, z0 + h - rf, 0, 34);
+      k(N.glas, -hb + rf + 90, -hb + rf + 250, z0 + 300, z0 + h - rf - 160, 34, 40);
+      k(N.bank, hb - rf - 160, hb - rf - 140, z0 + 900, z0 + 1500, 34, 90);
+      k(N.sockel, -hb - 250, hb + 250, z0 - 200, z0, 0, 1100);   // Podest vor der Tuer
+      return;
+    }
+    k(N.rahmen, -hb, hb, z0, z0 + rf, 0, 55);
+    if (art === 'glastuer') {
+      for (var st = 1, nf = Math.max(2, Math.round(b / 1100)); st < nf; st++) k(N.rahmen, -hb + b * st / nf - 35, -hb + b * st / nf + 35, z0 + rf, z0 + h - rf, 0, 50);
+      k(N.glas, -hb + rf, hb - rf, z0 + rf, z0 + h - rf, 0, 22);
+      return;
+    }
+    if (b > 1000) k(N.rahmen, -rf / 2 + 5, rf / 2 - 5, z0 + rf, z0 + h - rf, 0, 50);
+    k(N.glas, -hb + rf, hb - rf, z0 + rf, z0 + h - rf, 0, 22);
+    k(N.bank, -hb - 40, hb + 40, z0 - 45, z0 + 5, -10, 95);
+  }
+
+  /* Umfeld aus den Angaben bauen: Gruppe in mm (wie die Welt), Netze je Stoff, Haus-Netze getrennt (zum Ausblenden) */
+  p._umfeldBau = function (A, k) {
+    var self = this, boden = A.boden != null ? A.boden : k.z0, N = {}, kisten = [], i;
+    Object.keys(UM_STOFF).forEach(function (n) { N[n] = new UNetz(UM_STOFF[n].kachel); });
+    // Haus zuerst (bestimmt die Platte mit)
+    var haus = A.haus ? [].concat(A.haus) : [];
+    var hausKisten = haus.map(function (h) { var e = umHaus(N, h, boden); kisten.push(e.kiste); return e.kiste; });
+    (A.hecke || []).forEach(function (h) { var r = h.r; N.hecke.kiste(r[0], r[1], boden - 40, r[2], r[3], boden + (h.hoehe || 1100)); kisten.push([r[0], r[1], boden, r[2], r[3], boden + (h.hoehe || 1100)]); });
+    // Platte: alles plus Rand
+    var pl = A.platte;
+    if (!pl) {
+      var rand = A.rand == null ? 1200 : A.rand, bx = [k.x0, k.y0, k.x1, k.y1];
+      kisten.forEach(function (q) { bx = [Math.min(bx[0], q[0]), Math.min(bx[1], q[1]), Math.max(bx[2], q[3]), Math.max(bx[3], q[4])]; });
+      (A.flaechen || []).forEach(function (f) { bx = [Math.min(bx[0], f.r[0]), Math.min(bx[1], f.r[1]), Math.max(bx[2], f.r[2]), Math.max(bx[3], f.r[3])]; });
+      pl = [bx[0] - rand, bx[1] - rand, bx[2] + rand, bx[3] + rand];
+    }
+    var dk = A.dicke || 240, pz0 = boden - 40 - dk;
+    N.platte.kiste(pl[0], pl[1], pz0, pl[2], pl[3], boden - 40);
+    N.rasen.kiste(pl[0], pl[1], boden - 40, pl[2], pl[3], boden - 14, true);
+    (A.flaechen || []).forEach(function (f) {
+      var r = [Math.max(pl[0], f.r[0]), Math.max(pl[1], f.r[1]), Math.min(pl[2], f.r[2]), Math.min(pl[3], f.r[3])];
+      var zo = f.art === 'kies' ? -6 : (f.art === 'rasen' ? -14 : 0), n = N[f.art] || N.pflaster;
+      n.kiste(r[0], r[1], boden - 40, r[2], r[3], boden + zo, true);
+      var ka = f.kante || [], kb = 90;
+      if (ka[0]) N.kante.kiste(r[0] - kb, r[1] - kb, boden - 40, r[2] + (ka[1] ? kb : 0), r[1], boden + 18, true);
+      if (ka[2]) N.kante.kiste(r[0] - (ka[3] ? kb : 0), r[3], boden - 40, r[2] + (ka[1] ? kb : 0), r[3] + kb, boden + 18, true);
+      if (ka[3]) N.kante.kiste(r[0] - kb, r[1], boden - 40, r[0], r[3], boden + 18, true);
+      if (ka[1]) N.kante.kiste(r[2], r[1], boden - 40, r[2] + kb, r[3], boden + 18, true);
+    });
+    // Gruppe aus den Netzen
+    var g = new T.Group(); g.name = 'umfeld';
+    var mats = this._umMat || (this._umMat = {}), hausNetze = [];
+    Object.keys(N).forEach(function (n) {
+      var geo = N[n].geo(); if (!geo) return;
+      var st = UM_STOFF[n], mat = mats[n];
+      if (!mat) {
+        mat = mats[n] = new T.MeshStandardMaterial({ color: farbe(st.farbe), roughness: st.rau, metalness: st.metall || 0, map: st.bild ? umBild(st.bild) : null });
+        mat.envMapIntensity = st.spiegel || 0.35;
+        // Schattenseiten nicht schwarz: ein wenig Eigenhelligkeit in der eigenen Farbe (wie Streulicht in der Halle)
+        if (!st.spiegel) { mat.emissive = farbe(st.farbe).multiplyScalar(st.hell || 0.16); mat.emissiveMap = mat.map; }
+      }
+      var me = new T.Mesh(geo, mat); me.castShadow = n !== 'platte' && n !== 'rasen' && n !== 'pflaster' && n !== 'platten' && n !== 'kies' && n !== 'dielen'; me.receiveShadow = n !== 'glas';
+      me.userData.umfeld = n; g.add(me);
+      if (st.haus) hausNetze.push(me);
+    });
+    // weicher Schatten der Platte auf dem Hallenboden
+    if (!this._umFleckBild) this._umFleckBild = scheibenBild('20,18,14', 0.75, 0);
+    var fl = new T.Mesh(this._ebenGeo, this._umFleck || (this._umFleck = new T.MeshBasicMaterial({ map: this._umFleckBild, transparent: true, opacity: 0.55, depthWrite: false, toneMapped: false })));
+    fl.rotation.x = Math.PI / 2; fl.scale.set((pl[2] - pl[0]) * 1.32, 1, (pl[3] - pl[1]) * 1.5); fl.position.set((pl[0] + pl[2]) / 2, (pl[1] + pl[3]) / 2 + (pl[3] - pl[1]) * 0.04, pz0 - 2); fl.renderOrder = -4;
+    fl.userData.umfeld = 'fleck'; g.add(fl);
+    var hk = null; hausKisten.forEach(function (q) { var b = new T.Box3(new T.Vector3(q[0], q[1], q[2]), new T.Vector3(q[3], q[4], q[5])); hk = hk ? hk.union(b) : b; });
+    var bl = A.blick ? new T.Box3(new T.Vector3(A.blick[0], A.blick[1], A.blick[2]), new T.Vector3(A.blick[3], A.blick[4], A.blick[5]))
+      : new T.Box3(new T.Vector3(k.x0 - 1200, k.y0 - 1200, boden), new T.Vector3(k.x1 + 1200, k.y1 + 1200, k.z1));
+    return { gruppe: g, haus: hausNetze, hausKiste: hk, ausblenden: haus.some(function (h) { return h.ausblenden !== false; }), blick: bl, boden: boden, platte: pl };
+  };
+  /* Nach dem Laden: Umfeld anfragen und einsetzen (gleiche Angaben -> gleiches Umfeld, nichts wird neu gebaut) */
+  p._umfeld = function (k) {
+    var fn = this.opt.umgebung, A = null;
+    if (typeof fn === 'function') { try { A = fn(k, this.modell, this); } catch (e) { if (window.console) console.warn('HW3D: Fehler in umgebung()', e); } }
+    else if (fn && typeof fn === 'object') A = fn;
+    var schluessel = A ? JSON.stringify(A) : '';
+    if (schluessel !== this._umSchluessel) {
+      this._umfeldWeg(true);
+      this._umSchluessel = schluessel;
+      if (A) this._um = this._umfeldBau(A, k);
+    }
+    if (this._um) { this.welt.add(this._um.gruppe); this._umBlende = this._umBlende == null ? 1 : this._umBlende; }
+    return A;
+  };
+  p._umfeldWeg = function (freigeben) {
+    var u = this._um; if (!u) return;
+    if (u.gruppe.parent) u.gruppe.parent.remove(u.gruppe);
+    if (freigeben) {
+      u.gruppe.children.forEach(function (m) { if (m.geometry && m.geometry !== this._ebenGeo) m.geometry.dispose(); }, this);
+      this._um = null; this._umSchluessel = null;
+    }
+  };
+  /* Verdeckt das Haus das Ding? Dann wird es durchsichtig (weich, 0,2 s). Gibt true zurueck, solange es sich aendert. */
+  p._umSicht = function (dt) {
+    var u = this._um; if (!u || !u.ausblenden || !u.hausKiste || !u.haus.length) return false;
+    var w = this.welt.matrixWorld, hk = u._hkS || (u._hkS = u.hausKiste.clone().applyMatrix4(w)), kb = this._kiste.clone().applyMatrix4(w);
+    var cam = this.camera.position, c = kb.getCenter(new T.Vector3()), punkte = [c, new T.Vector3(c.x, kb.max.y, c.z)], zu = false, ray = new T.Ray(), hit = new T.Vector3();
+    if (hk.containsPoint(cam)) zu = true;
+    for (var i = 0; i < punkte.length && !zu; i++) {
+      ray.origin.copy(cam); ray.direction.copy(punkte[i]).sub(cam); var l = ray.direction.length(); ray.direction.divideScalar(l);
+      if (ray.intersectBox(hk, hit) && hit.distanceTo(cam) < l - 0.05 && !kb.containsPoint(hit)) zu = true;
+    }
+    var ziel = zu ? 0.1 : 1, v = this._umBlende == null ? 1 : this._umBlende;
+    if (Math.abs(ziel - v) < 1e-3 && this._umBlendeGesetzt === v) return false;
+    v = ruhig() ? ziel : (ziel > v ? Math.min(ziel, v + dt / 200) : Math.max(ziel, v - dt / 200));
+    this._umBlende = v; this._umBlendeGesetzt = v;
+    var mats = this._umMat;
+    // Waende und Dach werden durchsichtig, kleine Teile (Fenster, Baenke, Rinnen) verschwinden ganz, damit kein Gewirr bleibt
+    var klein = { rahmen: 1, glas: 1, bank: 1, blech: 1, untersicht: 1 };
+    u.haus.forEach(function (m) { var mt = m.material, durch = v < 0.999; mt.opacity = v; if (mt.transparent !== durch) { mt.transparent = durch; mt.needsUpdate = true; } mt.depthWrite = !durch; m.castShadow = v > 0.5 && m.userData.umfeld !== 'glas'; if (klein[m.userData.umfeld]) m.visible = v > 0.55; });
+    this._schattenAlt = true;
+    return Math.abs(ziel - v) > 1e-3;
+  };
+  p._umNetze = function (liste) { if (this._um) this._um.gruppe.children.forEach(function (m) { if (m.userData.umfeld !== 'fleck' && m.material.opacity > 0.25) liste.push(m); }); return liste; };
 
   /* Ohne 3D und nach dem Abbau tun alle Aufrufe nichts (und werfen keinen Fehler) */
   var STILL = {
