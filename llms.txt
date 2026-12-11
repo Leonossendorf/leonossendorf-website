@@ -23,7 +23,6 @@ Wichtig zu wissen:
 - [Websites für Osteopathie-Praxen](https://leonossendorf.de/therapie/osteopathie/): Websites für Osteopathie-Praxen: Preise, Kassenzuschuss und Ablauf der ersten Behandlung, sachlich erklärt. Der Erstentwurf ist kostenlos und unverbindlich.
 - [Websites für Therapiepraxen](https://leonossendorf.de/therapie/): Websites für Physiotherapie, Heilpraktiker, Ergotherapie, Logopädie, Podologie und Osteopathie: eigens gestaltet, kein Baukasten. Der Erstentwurf ist kostenlos und unverbindlich.
 - [Websites für Rechtsanwälte und Notare](https://leonossendorf.de/kanzlei/): Websites für Rechtsanwälte und Notare: geführte Anfrage mit Frist und Termin, Vorbereitung auf den Notartermin, genaue Pflichtangaben. Mit einer Beispiel-Kanzlei zum Durchklicken. Der Entwurf ist kostenlos und unverbindlich.
-- [Websites für Handwerk und Industrie](https://leonossendorf.de/handwerk/): Die Website deines Betriebs: Anfragen mit Eckdaten, Bewerbungen, Anbindung an CRM und ERP. Ich baue den Erstentwurf, bevor du dich entscheiden musst.
 - [Etwas anderes? Websites für jede Idee](https://leonossendorf.de/sonstiges/): Vereine, Behörden, Beratung oder etwas ganz Neues: Ich baue Websites für jedes Vorhaben. Der Erstentwurf ist kostenlos und unverbindlich. Gesonderte Konditionen für soziale Vereine.
 - [Referenzen: Websites von Leon Oßendorf](https://leonossendorf.de/referenzen/): Ausgewählte Websites von Leon Oßendorf: die Storytelling-Website von Engelshove Bau, der Golfclub Euregio Bad Bentheim mit Film über den ganzen Bildschirm und eigener Greenkeeper-App, dazu Onepager für die Gastronomie.
 - [Websites für Restaurants](https://leonossendorf.de/restaurant/): Deine Website für Restaurant, Bar oder Imbiss. Ich baue den Erstentwurf, bevor du dich entscheiden musst.
@@ -34,3 +33,5 @@ Wichtig zu wissen:
 - [Impressum](https://leonossendorf.de/impressum/): Impressum von leonossendorf.de.
 - [Datenschutz](https://leonossendorf.de/datenschutz/): Datenschutz von leonossendorf.de.
 - [Erklärung zur Barrierefreiheit](https://leonossendorf.de/erklaerung-barrierefreiheit/): Erklärung zur Barrierefreiheit von leonossendorf.de.
+- [Websites für Handwerksbetriebe](https://leonossendorf.de/handwerk/): Die Website deines Betriebs mit Funktionen zum Ausprobieren: Konfiguratoren, Anfragen mit Eckdaten, 3D-Modelle. Ich baue den Erstentwurf, bevor du dich entscheiden musst.
+- [Websites für Dachdecker und Zimmerer](https://leonossendorf.de/handwerk/dachdecker-zimmerer/): Websites für Dachdeckereien und Zimmereien: Dachstuhl planen, Dach berechnen, Planungsdatei hochladen. Ich baue den Erstentwurf, bevor du dich entscheiden musst.
