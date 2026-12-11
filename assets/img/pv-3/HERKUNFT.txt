@@ -1,0 +1,8 @@
+Beispielbilder für Entwurf 3 der Arztpraxis-Seite (Avicenna, 11.12.2026). Beide Fotos von Unsplash, Unsplash-Lizenz
+(https://unsplash.com/license): frei nutzbar, auch kommerziell, ohne Pflicht zur Nennung. Auf der Seite als Beispielbilder gekennzeichnet.
+Keine Personen auf den Bildern. Unverändert, nur verkleinert und als WebP gespeichert.
+
+warteraum-*.webp   Heller Wartebereich mit Baum und Bänken
+                   Foto: rawkkim, https://unsplash.com/photos/a-white-room-with-a-tree-in-the-center-X8Y3CJA0aNs
+liege-*.webp       Untersuchungsliege am Fenster mit Jalousie
+                   Foto: charlesdeluvio, https://unsplash.com/photos/a-hospital-room-with-a-bed-and-a-window-S5meg_j_W1U

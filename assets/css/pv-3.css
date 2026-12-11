@@ -1,0 +1,357 @@
+/* Entwurf 3 der Arztpraxis-Seite: „Der Praxisalltag“ (Avicenna, 11.12.2026). Gilt nur für html[data-stil="pv3"].
+   Schrift: Atkinson Hyperlegible Next und Mono (Braille Institute, OFL), für die nachgebaute Beispielpraxis im Handy Red Hat Text/Display (OFL). */
+@font-face{font-family:"Atkinson Next";src:url(/assets/fonts/pv-3/atkinson-next.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Mono";src:url(/assets/fonts/pv-3/atkinson-mono.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Red Hat Text";src:url(/assets/fonts/pv-3/redhat-text.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Red Hat Display";src:url(/assets/fonts/pv-3/redhat-display.woff2) format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+
+html[data-stil="pv3"]{
+  --p-tinte:#15222b;--p-text:#26343e;--p-grau:#55626b;--p-linie:#d5dcdf;--p-flaeche:#eef2f3;--p-weiss:#fff;
+  --p-neu:#b9420e;--p-ok:#18694a;--p-offen:#8a5300;
+  --m-indigo:#24346e;--m-hell:#eef1f8;--m-linie:#cdd3e2;
+  --mono:"Atkinson Mono",ui-monospace,Consolas,monospace;
+  --sans:"Atkinson Next",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:var(--sans);
+  --bg:#fff;--ink:var(--p-tinte);--muted:var(--p-grau);--line:var(--p-linie);--soft:var(--p-flaeche);--accent:var(--p-tinte);
+  --kopf:var(--sans);--kopf-fett:760;--kopf-sperre:-.022em;--kopf-hoehe:1.06;
+  --rand:clamp(1.25rem,4.5vw,3.5rem);
+}
+html[data-stil="pv3"] body{font:400 1.125rem/1.55 var(--sans);color:var(--p-text);background:#fff}
+.pv3 h1,.pv3 h2,.pv3 h3{color:var(--p-tinte);font-family:var(--sans)}
+.pv3 h1{font-size:clamp(2.55rem,5.4vw,4.6rem);font-weight:770;letter-spacing:-.028em;line-height:1.02}
+.pv3 h2{font-size:clamp(1.85rem,3.2vw,2.8rem);font-weight:750;letter-spacing:-.022em;line-height:1.1;text-wrap:balance}
+.pv3 h3{font:700 1.15rem/1.3 var(--sans);letter-spacing:-.005em}
+.pv3 p{text-wrap:pretty}
+.pv3 a{text-underline-offset:.2em}
+.pv3 .ic{width:1.25em;height:1.25em;flex:none}
+.pv3 [hidden]{display:none!important}
+.pv3-w{width:min(100% - 2*var(--rand),76rem);margin-inline:auto}
+.pv3 section{scroll-margin-top:1rem}
+.pv3-kopf{max-width:46rem;margin-bottom:clamp(2rem,4vw,3rem)}
+.pv3-kopf p{margin-top:1rem;font-size:1.15rem;color:var(--p-text)}
+
+/* Knöpfe: eckig mit kleinem Radius, keine Pillen */
+.pv3-knopf{display:inline-flex;align-items:center;gap:.65rem;background:var(--p-tinte);color:#fff;border:2px solid var(--p-tinte);border-radius:.6rem;padding:1rem 1.45rem;font:700 1.08rem/1.15 var(--sans);text-decoration:none;transition:background .2s,transform .2s}
+.pv3-knopf:hover{background:#000;transform:translateY(-1px)}
+.pv3-knopf .ic{transition:transform .2s}
+.pv3-knopf:hover .ic,.pv3-link:hover .ic{transform:translateX(.2rem)}
+.pv3-knopf-hell{background:#fff;color:var(--p-tinte);border-color:#fff}
+.pv3-knopf-hell:hover{background:var(--p-flaeche)}
+.pv3-link{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;color:var(--p-tinte);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.28em}
+.pv3-link .ic{transition:transform .2s}
+
+/* Kopf der Website: Telefon dazu */
+html[data-stil="pv3"] .kopf{padding-top:1rem}
+.pv3-kopf-tel{display:inline-flex;align-items:center;gap:.5rem;font:700 1rem/1 var(--sans);text-decoration:none;color:var(--p-tinte);margin-right:.5rem;padding:.55rem .2rem}
+.pv3-kopf-tel svg{width:1.25rem;height:1.25rem}
+.pv3-kopf-tel:hover span{text-decoration:underline}
+@media (max-width:640px){.pv3-kopf-tel{width:2.9rem;height:2.9rem;border:1.5px solid currentColor;border-radius:50%;justify-content:center;margin-right:0;padding:0}.pv3-kopf-tel span{display:none}}
+
+/* ---------------------------------------------------------------- 1. Einstieg */
+.pv3-auftakt{padding:clamp(6.2rem,11vw,9.5rem) 0 clamp(3rem,6vw,5.5rem);border-bottom:1px solid var(--p-linie)}
+.pv3-auftakt-raster{display:grid;gap:clamp(2.2rem,4vw,4.5rem);align-items:start}
+@media (min-width:1000px){.pv3-auftakt-raster{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}.pv3-auftakt-text{padding-top:1.6rem}}
+.pv3-fuer{font-weight:700;font-size:1.02rem;color:var(--p-grau);margin-bottom:1.1rem;display:flex;align-items:center;gap:.7rem}
+.pv3-fuer:before{content:"";width:1.6rem;height:2px;background:var(--p-tinte)}
+.pv3-lead{font-size:clamp(1.12rem,1.5vw,1.3rem);line-height:1.5;margin-top:1.3rem;max-width:34rem;color:var(--p-text)}
+.pv3-knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.8rem;margin-top:1.8rem}
+.pv3-zusage{margin-top:1.6rem;max-width:33rem;font-size:1rem;color:var(--p-grau);padding-top:1.1rem;border-top:1px solid var(--p-linie)}
+.pv3-zusage b{color:var(--p-tinte);font-weight:700}
+
+/* Der Eingang der Anmeldung */
+.pv3-eingang{margin:0;background:#fff;border:1px solid var(--p-linie);border-radius:.9rem;overflow:hidden;box-shadow:0 2.2rem 4rem -2.6rem rgba(21,34,43,.45)}
+.pv3-e-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;background:var(--p-tinte);color:#e9eef0;padding:.85rem 1.15rem;font:400 .88rem/1.3 var(--mono)}
+.pv3-e-kopf b{color:#fff;font-weight:700}
+.pv3-e-zahl b{display:inline-block;min-width:1.6em;text-align:center;background:var(--p-neu);color:#fff;border-radius:.3rem;padding:.05em .3em;margin-left:.2rem}
+.pv3-e-liste{list-style:none;margin:0;padding:0}
+.pv3-e-zeile{display:grid;grid-template-columns:4.3rem 7.6rem minmax(0,1fr) auto;gap:.2rem .9rem;align-items:baseline;padding:.62rem 1.15rem;border-top:1px solid #e6eaec;font-size:.95rem;line-height:1.35}
+.pv3-e-zeile:first-child{border-top:0}
+.pv3-e-zeit{font:400 .82rem/1.35 var(--mono);color:var(--p-grau)}
+.pv3-e-art{font-weight:700;color:var(--p-tinte)}
+.pv3-e-was{color:var(--p-text)}
+.pv3-e-wer{display:block;font:400 .78rem/1.3 var(--mono);color:var(--p-grau);margin-top:.1rem}
+.pv3-e-stand{font:700 .78rem/1.3 var(--mono);white-space:nowrap;display:inline-flex;align-items:center;gap:.35rem}
+.pv3-ok .pv3-e-stand{color:var(--p-ok)}
+.pv3-ok .pv3-e-stand:before{content:"";width:.5rem;height:.85rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(42deg) translateY(-.15rem);margin-right:.1rem}
+.pv3-offen .pv3-e-stand{color:var(--p-offen)}
+.pv3-offen .pv3-e-stand:before{content:"";width:.55rem;height:.55rem;border:2px solid currentColor;border-radius:50%}
+.pv3-e-fuss{padding:.9rem 1.15rem;background:var(--p-flaeche);font-size:.95rem;font-weight:700;color:var(--p-tinte);border-top:1px solid var(--p-linie)}
+.pv3-eingang figcaption{padding:.75rem 1.15rem .9rem;font-size:.85rem;color:var(--p-grau);border-top:1px solid #e6eaec}
+html.js:not(.ruhig) .pv3-e-zeile{animation:pv3-rein .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.35s + var(--i)*.12s)}
+@keyframes pv3-rein{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:none}}
+@media (max-width:620px){
+  .pv3-e-zeile{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"zeit art stand" "zeit was was";padding:.65rem .95rem;gap:.15rem .7rem}
+  .pv3-e-zeit{grid-area:zeit}.pv3-e-art{grid-area:art}.pv3-e-stand{grid-area:stand}.pv3-e-was{grid-area:was;font-size:.93rem}
+  .pv3-e-wer{display:none}
+  .pv3-e-kopf,.pv3-e-fuss,.pv3-eingang figcaption{padding-left:.95rem;padding-right:.95rem}
+}
+
+/* ---------------------------------------------------------------- 2. Ehrlich sortiert */
+.pv3-alltag{background:var(--p-flaeche);padding:clamp(4rem,8vw,7rem) 0}
+.pv3-alltag .pv3-kopf{max-width:50rem}
+.pv3-sortierung{display:grid;gap:2.5rem 4rem}
+@media (min-width:900px){.pv3-sortierung{grid-template-columns:1.25fr 1fr}}
+.pv3-sortierung h3{display:flex;align-items:center;gap:.7rem;padding-bottom:.9rem;border-bottom:2px solid var(--p-tinte);margin-bottom:.2rem}
+.pv3-sortierung h3:before{content:"";width:.8rem;height:.8rem;border-radius:2px;background:var(--p-ok)}
+.pv3-sortierung div+div h3:before{background:var(--p-tinte)}
+.pv3-saetze{list-style:none;margin:0;padding:0}
+.pv3-saetze li{padding:1.05rem 0;border-bottom:1px solid #cfd7da;display:grid;gap:.3rem}
+.pv3-saetze q{quotes:"„" "“";font-weight:700;font-size:1.12rem;color:var(--p-tinte);line-height:1.35}
+.pv3-saetze span{color:var(--p-text);font-size:1.02rem}
+
+/* ---------------------------------------------------------------- 3. Demo */
+.pv3-demo{padding:clamp(4rem,8vw,7rem) 0;scroll-margin-top:0}
+.pv3-reiter{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.pv3-reiter button{display:inline-flex;align-items:center;gap:.55rem;font:700 1rem/1.2 var(--sans);color:var(--p-tinte);background:#fff;border:1.5px solid var(--p-linie);border-radius:.6rem;padding:.8rem 1.15rem;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.pv3-reiter button:hover{border-color:var(--p-tinte)}
+.pv3-reiter button[aria-selected="true"]{background:var(--p-tinte);border-color:var(--p-tinte);color:#fff}
+.pv3-reiter .ic{width:1.3rem;height:1.3rem}
+@media (max-width:620px){.pv3-reiter{display:grid;grid-template-columns:1fr 1fr}.pv3-reiter button{padding:.75rem .8rem;font-size:.95rem;justify-content:flex-start;text-align:left}}
+.pv3-buehne{display:grid;gap:2rem 3.5rem;align-items:start}
+@media (min-width:900px){.pv3-buehne{grid-template-columns:21rem minmax(0,1fr)}}
+.pv3-schild{font-size:.92rem;font-weight:700;color:var(--p-grau);margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem}
+.pv3-schild:before{content:"";width:1.2rem;height:2px;background:currentColor}
+.pv3-demo-weiter{margin-top:2.2rem}
+
+/* Das Handy mit der nachgebauten Beispielpraxis (Red Hat, Indigo) */
+.pv3-handy{width:min(100%,21rem);height:37.5rem;background:#11161a;border-radius:2.9rem;padding:.7rem;box-shadow:0 2.2rem 4rem -2.2rem rgba(17,22,26,.6);margin-inline:auto}
+.pv3-handy-glas{height:100%;background:#fff;border-radius:2.25rem;overflow:hidden auto;font:400 15px/1.45 "Red Hat Text",system-ui,sans-serif;color:#1c2333;scrollbar-width:none;position:relative}
+.pv3-handy-glas::-webkit-scrollbar{display:none}
+.m-seite[hidden]{display:none}
+.m-kopf{display:flex;align-items:center;gap:9px;padding:30px 16px 12px;border-bottom:1px solid var(--m-linie);color:var(--m-indigo)}
+.m-logo{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:22px;height:22px}
+.m-logo i{background:var(--m-indigo);border-radius:1px}
+.m-logo i:nth-child(2),.m-logo i:nth-child(3){opacity:.45}
+.m-name{font:700 12.5px/1.15 "Red Hat Display",sans-serif;flex:1}
+.m-tel{width:34px;height:34px;border:1.5px solid var(--m-linie);border-radius:9px;display:grid;place-items:center}
+.m-tel .ic{width:17px;height:17px}
+.m-inhalt{padding:14px 16px 20px}
+.m-titel{font:750 19px/1.2 "Red Hat Display",sans-serif;color:#141b2d;margin-bottom:10px}
+.m-gross{font-size:22px;margin:6px 0 14px}
+.m-form{display:grid;gap:9px}
+.m-form label{display:grid;gap:3px;font-size:12px;font-weight:600;color:#4c556b}
+.m-form input{font:500 15px/1.2 "Red Hat Text",sans-serif;color:#141b2d;border:1.5px solid var(--m-linie);border-radius:8px;padding:8px 10px;width:100%;background:#fff}
+.m-form input:focus{outline:2px solid var(--m-indigo);outline-offset:1px;border-color:var(--m-indigo)}
+.m-frage{font-size:12px;font-weight:600;color:#4c556b;margin:3px 0 -3px}
+.m-chips{display:flex;flex-wrap:wrap;gap:6px}
+.m-chips button,.m-slots button{font:600 13px/1.2 "Red Hat Text",sans-serif;color:var(--m-indigo);background:#fff;border:1.5px solid var(--m-linie);border-radius:8px;padding:7px 10px;cursor:pointer;text-align:left}
+.m-chips button[aria-checked="true"],.m-slots button[aria-checked="true"]{background:var(--m-indigo);border-color:var(--m-indigo);color:#fff}
+.m-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.m-slots button{text-align:center;padding:9px 4px}
+.m-senden{margin-top:6px;width:100%;font:700 15px/1 "Red Hat Text",sans-serif;background:var(--m-indigo);color:#fff;border:0;border-radius:10px;padding:14px;cursor:pointer}
+.m-senden:disabled{background:#b7bdd0;cursor:default}
+.m-fertig p{margin-bottom:10px;font-size:14px}
+.m-fertig .m-titel{color:#17643f}
+.m-zurueck{font:600 14px/1 "Red Hat Text",sans-serif;background:none;border:1.5px solid var(--m-linie);border-radius:9px;padding:10px 12px;color:var(--m-indigo);cursor:pointer}
+.m-status{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;padding:5px 10px 5px 8px;border-radius:7px;background:#e7f3ec;color:#17643f}
+.m-status i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.m-status.m-zu{background:#f8e9e8;color:#9b2a22}
+.m-status.m-bald{background:#fdf2dc;color:#7a4a00}
+.m-urlaub{background:#fdf0c4;color:#4a3800;padding:11px 16px;font-size:13px;line-height:1.4;border-bottom:1px solid #ecd78f}
+.m-urlaub b{display:block;font-size:14px;margin-bottom:2px}
+html.js:not(.ruhig) .m-urlaub.m-neu{animation:pv3-banner .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes pv3-banner{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+.m-kacheln{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.m-kacheln span{display:grid;gap:8px;background:var(--m-hell);color:var(--m-indigo);border-radius:10px;padding:12px;font:700 13.5px/1.25 "Red Hat Text",sans-serif}
+.m-kacheln .ic{width:22px;height:22px}
+.m-klein{font-size:12.5px;color:#5c6478}
+.m-hinweis{font-size:13.5px;line-height:1.45;background:#f4f5f9;border-radius:10px;padding:11px 12px;margin-bottom:12px}
+.m-hinweis b{display:block}
+.m-hinweis a{color:var(--m-indigo);font-weight:700}
+
+/* Die Anmeldung */
+.pv3-praxis{background:#fff;border:1px solid var(--p-linie);border-radius:.9rem;padding:clamp(1.1rem,2.5vw,1.8rem);min-height:20rem}
+.p-seite[hidden]{display:none}
+.p-seite{display:grid;gap:1.1rem}
+.p-ueber{font-size:.9rem;font-weight:700;color:var(--p-grau)}
+.p-klein{font-size:.92rem;color:var(--p-grau)}
+.p-warte{border:1.5px dashed #c4cdd1;border-radius:.7rem;padding:1.2rem;color:var(--p-tinte);font-weight:700}
+.p-warte .p-klein{font-weight:400;margin-top:.2rem}
+.p-karte{border:1.5px solid var(--p-tinte);border-radius:.7rem;overflow:hidden;background:#fff}
+.p-karte header{display:flex;align-items:center;gap:.7rem;padding:.75rem 1rem;border-bottom:1px solid var(--p-linie);background:var(--p-flaeche)}
+.p-karte header b{color:var(--p-tinte);font-size:1.05rem}
+.p-neu{font:700 .75rem/1 var(--mono);background:var(--p-neu);color:#fff;border-radius:.25rem;padding:.25rem .4rem}
+.p-karte time{margin-left:auto;font:400 .85rem/1 var(--mono);color:var(--p-grau)}
+.p-karte dl{display:grid;grid-template-columns:8.5rem minmax(0,1fr);margin:0;padding:.6rem 1rem;font:400 .95rem/1.4 var(--mono)}
+.p-karte dt{color:var(--p-grau);padding:.28rem 0}
+.p-karte dd{margin:0;color:var(--p-tinte);font-weight:700;padding:.28rem 0;overflow-wrap:anywhere}
+.p-stand{padding:.7rem 1rem;border-top:1px solid var(--p-linie);font-weight:700;color:var(--p-ok);display:flex;gap:.5rem;align-items:center}
+.p-stand.p-fehlt{color:var(--p-offen)}
+html.js:not(.ruhig) .p-karte.p-rein{animation:pv3-karte .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes pv3-karte{from{opacity:0;transform:translateY(-.6rem);box-shadow:0 0 0 .5rem rgba(185,66,14,.18)}to{opacity:1;transform:none;box-shadow:0 0 0 0 rgba(185,66,14,0)}}
+.p-vergleich{background:var(--p-flaeche);border-radius:.7rem;padding:1rem 1.1rem}
+.p-notiz{font:400 .95rem/1.5 var(--mono);color:var(--p-text);margin-top:.35rem}
+.p-hinweis{font-size:.95rem;color:var(--p-grau);border-left:3px solid var(--p-linie);padding-left:.9rem}
+.p-kalender{list-style:none;margin:0;padding:0;border:1px solid var(--p-linie);border-radius:.7rem;overflow:hidden}
+.p-kalender li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);border-top:1px solid #e6eaec;min-height:2.45rem;align-items:center}
+.p-kalender li:first-child{border-top:0}
+.p-kalender time{font:400 .85rem/1 var(--mono);color:var(--p-grau);padding-left:.9rem}
+.p-kalender span{height:100%;display:flex;align-items:center;padding:.4rem .8rem;font-size:.92rem}
+.p-kalender .k-belegt span{background:repeating-linear-gradient(135deg,#f1f4f5 0 6px,#e8edef 6px 12px);color:#7a868e}
+.p-kalender .k-frei span{color:#9aa5ab}
+.p-kalender .k-gebucht span{background:#e3f1ea;color:var(--p-tinte);font-weight:700;box-shadow:inset 3px 0 0 var(--p-ok)}
+.p-kalender .k-gebucht span small{font:400 .78rem/1 var(--mono);color:var(--p-ok);margin-left:.6rem}
+html.js:not(.ruhig) .p-kalender .k-gebucht span{animation:pv3-karte .7s cubic-bezier(.2,.7,.2,1)}
+.p-chat{display:grid;gap:.7rem;justify-items:start}
+.p-blase{max-width:30rem;border-radius:1rem;padding:.8rem 1rem;font-size:1rem;line-height:1.45}
+.p-sie{justify-self:end;background:var(--p-tinte);color:#fff;border-bottom-right-radius:.25rem}
+.p-ich{background:var(--p-flaeche);color:var(--p-tinte);border-bottom-left-radius:.25rem}
+html.js:not(.ruhig) .p-ich:not([hidden]){animation:pv3-rein .5s cubic-bezier(.2,.7,.2,1)}
+.p-knopf{justify-self:end;display:inline-flex;align-items:center;gap:.5rem;font:700 1rem/1.1 var(--sans);background:#fff;color:var(--p-tinte);border:1.5px solid var(--p-tinte);border-radius:.6rem;padding:.7rem 1rem;cursor:pointer}
+.p-knopf:hover{background:var(--p-tinte);color:#fff}
+.p-knopf[hidden]{display:none}
+.p-tagwahl{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.p-tagwahl button{font:700 .95rem/1.1 var(--sans);color:var(--p-tinte);background:#fff;border:1.5px solid var(--p-linie);border-radius:.5rem;padding:.6rem .85rem;cursor:pointer}
+.p-tagwahl button:hover{border-color:var(--p-tinte)}
+.p-tagwahl button[aria-checked="true"]{background:var(--p-tinte);color:#fff;border-color:var(--p-tinte)}
+.p-uhrwahl{margin-top:-.5rem}
+.p-woche{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.p-woche li{display:grid;grid-template-columns:2rem minmax(0,1fr);align-items:center;gap:.6rem}
+.p-woche b{font:700 .85rem/1 var(--mono);color:var(--p-grau)}
+.w-tag{position:relative;height:1.05rem;border-radius:.25rem;background:#e3ecef;box-shadow:inset 0 -3px 0 #8cc5ab}
+.w-tag i{position:absolute;top:0;bottom:0;left:calc(var(--a)*100%);width:calc(var(--b)*100%);background:var(--p-tinte);border-radius:.15rem}
+.p-woche-achse{display:flex;justify-content:space-between;margin:-.6rem 0 0 2.6rem;font:400 .75rem/1 var(--mono);color:var(--p-grau)}
+.p-summe{font-size:1.02rem}
+.p-summe b{font-size:1.5rem;color:var(--p-tinte)}
+
+/* ---------------------------------------------------------------- 4. Beispielpraxis */
+.pv3-beispiel{background:var(--p-tinte);color:#dfe6e9;padding:clamp(4rem,8vw,6.5rem) 0}
+.pv3-beispiel h2{color:#fff}
+.pv3-beispiel-raster{display:grid;gap:3rem;align-items:center}
+@media (min-width:960px){.pv3-beispiel-raster{grid-template-columns:1.25fr 1fr;gap:4.5rem}}
+.pv3-beispiel-text p{margin-top:1rem;font-size:1.08rem;color:#d3dce0}
+.pv3-beispiel-text .pv3-knopf{margin-top:1.8rem}
+.pv3-geraete{position:relative;display:block;padding:0 0 2.5rem;text-decoration:none}
+.pv3-pc{display:block;border-radius:.6rem;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 2rem 4rem -2rem rgba(0,0,0,.6);width:88%}
+.pv3-fon{position:absolute;right:0;bottom:0;width:27%;border-radius:1.4rem;overflow:hidden;border:.35rem solid #0b1014;box-shadow:0 1.5rem 3rem -1.2rem rgba(0,0,0,.7);background:#0b1014}
+.pv3-fon img{border-radius:1rem}
+html.js:not(.ruhig) .pv3-geraete .pv3-pc,html.js:not(.ruhig) .pv3-geraete .pv3-fon{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+html.js:not(.ruhig) .pv3-geraete:hover .pv3-pc{transform:translateY(-.3rem)}
+html.js:not(.ruhig) .pv3-geraete:hover .pv3-fon{transform:translateY(-.6rem)}
+
+/* ---------------------------------------------------------------- 5. + 10. Formulare */
+.pv3-entwurf{background:var(--p-flaeche);padding:clamp(4rem,8vw,6.5rem) 0}
+.pv3-anfrage{padding:clamp(4rem,8vw,6.5rem) 0;border-top:1px solid var(--p-linie)}
+.pv3-form-raster{display:grid;gap:2.5rem 4.5rem;align-items:start}
+@media (min-width:960px){.pv3-form-raster{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.pv3-form-text h2{max-width:34rem}
+.pv3-drei{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;gap:.9rem;max-width:32rem}
+.pv3-drei li{padding-left:2rem;position:relative}
+.pv3-drei li:before{content:"";position:absolute;left:.25rem;top:.35rem;width:.55rem;height:1rem;border:solid var(--p-ok);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.pv3-drei b{color:var(--p-tinte)}
+.pv3-wer{display:flex;gap:1rem;align-items:center;margin-top:2rem;max-width:30rem}
+.pv3-wer img{width:3.6rem;height:3.6rem;border-radius:50%;flex:none}
+.pv3-wer p{font-size:1rem}
+.pv3-wer b{display:block;color:var(--p-tinte)}
+.pv3-direkt{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.3rem;margin-top:1.6rem;font-size:1rem}
+.pv3-direkt span{color:var(--p-grau)}
+.pv3-direkt a{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;color:var(--p-tinte);text-decoration:none;border-bottom:1.5px solid var(--p-linie);padding:.3rem 0}
+.pv3-direkt a:hover{border-color:var(--p-tinte)}
+.pv3-direkt svg{width:1.2rem;height:1.2rem}
+.pv3-form-kasten{background:#fff;border:1px solid var(--p-linie);border-radius:1rem;padding:clamp(1.3rem,3vw,2.2rem);box-shadow:0 2rem 4rem -3rem rgba(21,34,43,.4)}
+.pv3-form-titel{font:750 1.45rem/1.2 var(--sans);color:var(--p-tinte);letter-spacing:-.01em}
+.pv3-form-unter{color:var(--p-grau);margin:.35rem 0 1.4rem;font-size:1rem}
+.pv3 .formular .feld input,.pv3 .formular .feld textarea{font-family:var(--sans);border:1.5px solid #8b979e;border-radius:.55rem;color:var(--p-tinte)}
+.pv3 .formular .feld input:focus,.pv3 .formular .feld textarea:focus{outline:3px solid var(--p-tinte);outline-offset:1px;border-color:var(--p-tinte)}
+.pv3 .formular .knopf{background:var(--p-tinte);border-color:var(--p-tinte);color:#fff;border-radius:.6rem;font-family:var(--sans);font-weight:700}
+.pv3 .formular .knopf:hover{background:#000;box-shadow:none}
+.pv3 .wahlweg span{border-radius:.5rem;border-color:#8b979e}
+.pv3 .wahlweg input:checked+span{background:var(--p-tinte);color:#fff;border-color:var(--p-tinte)}
+.pv3-portrait{margin:2rem 0 0;display:flex;gap:1.2rem;align-items:flex-end;max-width:30rem}
+.pv3-portrait img{width:9rem;height:11.5rem;object-fit:cover;object-position:50% 22%;border-radius:.6rem;flex:none}
+.pv3-portrait figcaption{font-size:1rem}
+.pv3-portrait b{display:block;color:var(--p-tinte);font-size:1.1rem}
+
+/* ---------------------------------------------------------------- 6. Inhalte als Tabelle */
+.pv3-inhalte{padding:clamp(4rem,8vw,7rem) 0}
+.pv3-tabelle{width:100%;border-collapse:collapse;font-size:1.02rem}
+.pv3-tabelle thead th{text-align:left;font-size:.9rem;font-weight:700;color:var(--p-grau);padding:0 1rem .8rem 0;border-bottom:2px solid var(--p-tinte)}
+.pv3-tabelle tbody th{text-align:left;color:var(--p-tinte);font-weight:700;width:22%}
+.pv3-tabelle tbody th,.pv3-tabelle td{padding:1rem 1.5rem 1rem 0;border-bottom:1px solid var(--p-linie);vertical-align:top}
+.pv3-tabelle td:last-child{color:var(--p-grau);width:30%}
+.pv3-tabelle td:last-child:before{content:"";display:inline-block;width:.75rem;height:2px;background:var(--p-ok);vertical-align:middle;margin-right:.55rem}
+@media (max-width:760px){
+  .pv3-tabelle thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .pv3-tabelle,.pv3-tabelle tbody,.pv3-tabelle tr,.pv3-tabelle th,.pv3-tabelle td{display:block;width:auto!important}
+  .pv3-tabelle tr{padding:1.1rem 0;border-bottom:1px solid var(--p-linie)}
+  .pv3-tabelle tbody th,.pv3-tabelle td{border:0;padding:0}
+  .pv3-tabelle tbody th{font-size:1.12rem;margin-bottom:.3rem}
+  .pv3-tabelle td:last-child{margin-top:.35rem;font-size:.98rem}
+}
+
+/* ---------------------------------------------------------------- 7. Pflichten */
+.pv3-pflichten{background:var(--p-flaeche);padding:clamp(4rem,8vw,7rem) 0}
+.pv3-pflichten-raster{display:grid;gap:1rem 4.5rem}
+@media (min-width:960px){.pv3-pflichten-raster{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+.pv3-schrift-hinweis{font-size:1rem!important;color:var(--p-grau)!important;border-left:3px solid var(--p-tinte);padding-left:.9rem;margin-top:1.6rem!important}
+.pv3-pflicht-liste{margin:0;counter-reset:p}
+.pv3-pflicht-liste div{padding:1.15rem 0 1.15rem 3rem;border-top:1px solid #cfd7da;position:relative;counter-increment:p}
+.pv3-pflicht-liste div:last-child{border-bottom:1px solid #cfd7da}
+.pv3-pflicht-liste div:before{content:counter(p,decimal-leading-zero);position:absolute;left:0;top:1.3rem;font:400 .9rem/1 var(--mono);color:var(--p-grau)}
+.pv3-pflicht-liste dt{font-weight:700;color:var(--p-tinte);font-size:1.1rem}
+.pv3-pflicht-liste dd{margin:.3rem 0 0;font-size:1.02rem}
+
+/* ---------------------------------------------------------------- 8. Ablauf und Preis */
+.pv3-ablauf{padding:clamp(4rem,8vw,7rem) 0}
+.pv3-schritte{list-style:none;margin:0;padding:0;display:grid;gap:0 2rem}
+@media (min-width:820px){.pv3-schritte{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pv3-schritte li{border-top:2px solid var(--p-tinte);padding:1.1rem 0 1.6rem}
+.pv3-nr{display:block;font:300 2.4rem/1 var(--sans);color:var(--p-grau);margin-bottom:.8rem}
+.pv3-schritte b{display:block;color:var(--p-tinte);font-size:1.15rem;margin-bottom:.35rem}
+.pv3-schritte p{font-size:1rem}
+.pv3-preise{display:grid;gap:0;margin-top:clamp(2rem,4vw,3rem);border:1px solid var(--p-linie);border-radius:1rem;overflow:hidden}
+@media (min-width:900px){.pv3-preise{grid-template-columns:.8fr 1.1fr 1.3fr}}
+.pv3-preise>div{padding:1.5rem 1.6rem;border-top:1px solid var(--p-linie)}
+.pv3-preise>div:first-child{border-top:0}
+@media (min-width:900px){.pv3-preise>div{border-top:0;border-left:1px solid var(--p-linie)}.pv3-preise>div:first-child{border-left:0}}
+.pv3-betrag{font:760 1.75rem/1.1 var(--sans);color:var(--p-tinte);letter-spacing:-.015em;margin-bottom:.6rem}
+.pv3-betrag small{font-size:1rem;font-weight:600;color:var(--p-grau)}
+.pv3-preise p:not(.pv3-betrag){font-size:1rem}
+.pv3-preise b{color:var(--p-tinte)}
+
+/* ---------------------------------------------------------------- 9. Fragen */
+.pv3-fragen{background:var(--p-flaeche);padding:clamp(4rem,8vw,7rem) 0}
+.pv3-fragen-raster{display:grid;gap:1rem 4.5rem}
+@media (min-width:960px){.pv3-fragen-raster{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}}
+.pv3-fragen .frage{border-top:1px solid #cfd7da}
+.pv3-fragen .frage:last-child{border-bottom:1px solid #cfd7da}
+.pv3-fragen summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 0;font-weight:700;font-size:1.1rem;color:var(--p-tinte)}
+.pv3-fragen summary::-webkit-details-marker{display:none}
+.pv3-fragen summary:after{content:"+";font:400 1.6rem/1 var(--sans);color:var(--p-grau);flex:none;width:1.2rem;text-align:center}
+.pv3-fragen details[open] summary:after{content:"–"}
+.pv3-fragen summary:focus-visible{outline:3px solid var(--p-tinte);outline-offset:3px;border-radius:.3rem}
+.pv3-fragen details p{padding:0 2.2rem 1.3rem 0;font-size:1.04rem}
+
+/* ---------------------------------------------------------------- Fuß */
+.pv3-fuss{border-top:1px solid var(--p-linie);padding:1.6rem 0 2rem;font-size:.92rem;color:var(--p-grau)}
+.pv3-fuss .pv3-w{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;align-items:center}
+.pv3-fuss span{flex-basis:100%;margin-bottom:.2rem}
+@media (min-width:1100px){.pv3-fuss span{flex-basis:auto;margin-right:auto}}
+.pv3-fuss a{color:var(--p-grau)}
+.pv3-fuss button{font:inherit;color:var(--p-grau);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+
+/* ---------------------------------------------------------------- Cookie-Frage: schmale, feste Leiste unten */
+html[data-stil="pv3"] .mess{left:0;right:0;bottom:0;width:auto;border-radius:0;padding:.75rem var(--rand);grid-template-columns:minmax(0,1fr) auto;gap:.15rem 2rem;align-items:center;font:400 .84rem/1.4 var(--sans);box-shadow:0 -1rem 2.5rem -1.5rem rgba(0,0,0,.4);border-top:1px solid var(--p-linie);color:var(--p-text)}
+html[data-stil="pv3"] .mess-titel{font-size:.92rem;font-weight:700;color:var(--p-tinte)}
+html[data-stil="pv3"] .mess>p{grid-column:1;max-width:60rem}
+html[data-stil="pv3"] .mess-wahl{grid-column:2;grid-row:1/span 3;margin:0;grid-template-columns:auto auto}
+html[data-stil="pv3"] .mess-wahl button{font:700 .95rem/1 var(--sans);padding:.8em 1.3em;border-radius:.5rem;background:var(--p-tinte);border-color:var(--p-tinte)}
+html[data-stil="pv3"] .mess-wahl button:hover{background:#fff;color:var(--p-tinte)}
+@media (max-width:700px){
+  html[data-stil="pv3"] .mess{grid-template-columns:1fr;padding:.6rem .9rem .7rem;gap:.15rem;font-size:.78rem;line-height:1.35}
+  html[data-stil="pv3"] .mess-titel{font-size:.86rem}
+  html[data-stil="pv3"] .mess-wahl{grid-column:1;grid-row:auto;grid-template-columns:1fr 1fr;margin-top:.35rem;gap:.5rem}
+  html[data-stil="pv3"] .mess-wahl button{padding:.7em 1em;font-size:.9rem}
+}
+
+/* ---------------------------------------------------------------- Barrierefreiheit */
+html.grosstext[data-stil="pv3"] .pv3-e-kopf,html.grosstext[data-stil="pv3"] .pv3-e-fuss,html.grosstext[data-stil="pv3"] .pv3-eingang figcaption{font-size:max(1.05rem,1em)}
+html.grosstext[data-stil="pv3"] .pv3-e-was{font-size:1.1rem}
+html.grosstext[data-stil="pv3"] .pv3-praxis :is(p,dd,dt,button,span,time,b){font-size:max(1.12rem,1em)}
+html.grosstext[data-stil="pv3"] .p-karte dl{grid-template-columns:minmax(0,9rem) minmax(0,1fr)}
+html.kontrast[data-stil="pv3"]{--p-tinte:#000;--p-text:#000;--p-grau:#000;--p-linie:#000;--p-flaeche:#fff;--p-ok:#005c37;--p-offen:#6b3a00}
+html.kontrast[data-stil="pv3"] .pv3-beispiel{background:#000;color:#fff}
+html.kontrast[data-stil="pv3"] .pv3-beispiel-text p{color:#fff}
+html.kontrast[data-stil="pv3"] :is(.pv3-alltag,.pv3-entwurf,.pv3-pflichten,.pv3-fragen){border-top:2px solid #000}
+html.kontrast[data-stil="pv3"] :is(.pv3-knopf,.pv3-kopf-tel){text-decoration:none}
+html.ruhig[data-stil="pv3"] *{scroll-behavior:auto!important}
+@media print{.pv3-demo,.pv3-beispiel,.mess{display:none}}
