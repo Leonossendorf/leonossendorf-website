@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innere Medizin am Kornmarkt (Beispiel-Praxis) · Entwurf von Leon Oßendorf</title>
+<meta name="description" content="Erfundene internistische Gemeinschaftspraxis zum Ausprobieren: Sprechzeiten mit „jetzt geöffnet“, Urlaub und Vertretung, Online-Termin, Rezept und Überweisung. Alle Namen und Daten sind erfunden.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#12505c">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/assets/fonts/pv-1/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/pv-1/plex-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/pv-1-demo.css?v=12111927">
+<script>(function(){var d=document.documentElement;d.classList.add('js');if(/[?&]rahmen=1/.test(location.search))d.classList.add('rahmen');try{var s=JSON.parse(localStorage.getItem('pv1-demo-bf')||'{}');if(s.gross)d.classList.add('d-gross');if(s.kontrast)d.classList.add('d-kontrast');}catch(e){}})();</script>
+</head>
+<body>
+<a class="d-sprung" href="#start">Zum Inhalt springen</a>
+<div class="d-beispiel" role="note"><p><b>Beispiel-Praxis.</b> Namen, Adresse und Zeiten sind erfunden. Website-Entwurf von Leon Oßendorf.</p><a href="/praxis-vorschau-r4k8/1/">← Zurück zur Seite für Arztpraxen</a></div>
+
+<div class="d-hinweis" data-hinweis hidden role="region" aria-label="Hinweis der Praxis">
+  <div class="d-w d-hinweis-innen"><p data-hinweis-text></p><a href="#sprechzeiten" class="d-hinweis-mehr">Vertretung und Notdienst</a></div>
+</div>
+
+<header class="d-kopf">
+  <div class="d-w d-kopf-innen">
+    <a class="d-marke" href="#start" aria-label="Innere Medizin am Kornmarkt, zum Anfang">
+      <svg class="d-logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11.17 1.5v29M20.83 1.5v29M1.5 11.17h29M1.5 20.83h29" stroke="currentColor" stroke-width="1"/><rect x="11.17" y="11.17" width="9.66" height="9.66" class="d-logo-mitte"/></svg>
+      <span><b>Innere Medizin</b> am Kornmarkt</span>
+    </a>
+    <nav class="d-nav" aria-label="Bereiche der Praxis">
+      <a href="#sprechzeiten">Sprechzeiten</a><a href="#termin">Termin</a><a href="#rezept">Rezept</a><a href="#leistungen">Leistungen</a><a href="#team">Team</a><a href="#anfahrt">Anfahrt</a>
+    </nav>
+    <div class="d-kopf-rechts">
+      <a class="d-tel" href="tel:+4912345678900"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>01234 567 89-0</span></a>
+      <button class="d-rund" type="button" data-bf-knopf aria-expanded="false" aria-controls="d-bf" aria-label="Barrierefreiheit: Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="1.6" class="voll"/><path d="M4.5 8.6c5 1.2 10 1.2 15 0M12 9.5v5.2M12 14.7l-3.3 6M12 14.7l3.3 6"/></svg></button>
+      <button class="d-rund d-menue-knopf" type="button" data-menue-knopf aria-expanded="false" aria-controls="d-menue" aria-label="Menü"><span></span></button>
+    </div>
+  </div>
+  <div class="d-bf" id="d-bf" hidden>
+    <p class="d-bf-titel">Barrierefreiheit</p>
+    <button class="d-schalter" type="button" role="switch" aria-checked="false" data-bf="gross"><span><b>Große Schrift</b><small>Alle Texte größer</small></span><i aria-hidden="true"></i></button>
+    <button class="d-schalter" type="button" role="switch" aria-checked="false" data-bf="kontrast"><span><b>Starker Kontrast</b><small>Schwarz auf Weiß, Links unterstrichen</small></span><i aria-hidden="true"></i></button>
+  </div>
+  <nav class="d-menue" id="d-menue" hidden aria-label="Menü">
+    <a href="#sprechzeiten">Sprechzeiten</a><a href="#termin">Online-Termin</a><a href="#rezept">Rezept und Überweisung</a><a href="#neu">Neue Patienten</a><a href="#leistungen">Leistungen</a><a href="#team">Team</a><a href="#anfahrt">Anfahrt</a>
+  </nav>
+</header>
+
+<main>
+<section class="d-start" id="start">
+  <div class="d-w d-start-raster">
+    <div class="d-start-text">
+      <p class="d-fach">Internistische Gemeinschaftspraxis · Hausärztliche Versorgung</p>
+      <h1>Innere Medizin am Kornmarkt</h1>
+      <p class="d-namen">Dr. med. Ines Verhoeven · Dr. med. Paul Lindqvist</p>
+      <div class="d-status" data-status-feld aria-live="polite">
+        <p class="d-status-zeile"><i class="d-punkt" aria-hidden="true"></i><b data-status>Sprechzeiten</b><span data-status-dazu></span></p>
+        <p class="d-status-heute"><span>Heute</span><span data-heute class="d-mono">–</span></p>
+        <a class="d-status-tel" href="tel:+4912345678900"><span>Anmeldung</span><b class="d-mono">01234 567 89-0</b></a>
+      </div>
+      <ul class="d-wege">
+        <li><a href="#termin" class="d-knopf">Termin online buchen</a></li>
+        <li><a href="#rezept" class="d-knopf d-knopf-hell">Rezept oder Überweisung</a></li>
+        <li><a href="#neu" class="d-wege-link">Neu in der Praxis? Das brauchen Sie →</a></li>
+      </ul>
+    </div>
+    <figure class="d-start-bild">
+      <img src="/assets/img/pv-1/licht-800.webp" srcset="/assets/img/pv-1/licht-800.webp 800w, /assets/img/pv-1/licht-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 100vw" width="1600" height="1067" alt="Heller Raum mit weißen Lamellen, durch die Tageslicht fällt">
+      <figcaption>Beispielbild</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="d-ab d-zeiten" id="sprechzeiten" aria-labelledby="t-zeiten">
+  <div class="d-w d-zwei">
+    <div>
+      <h2 id="t-zeiten">Sprechzeiten</h2>
+      <table class="d-tabelle" data-woche>
+        <caption class="d-nur-vorlesen">Sprechzeiten nach Wochentag</caption>
+        <tbody>
+          <tr data-tag="1"><th scope="row">Montag</th><td class="d-mono">08:00–12:00</td><td class="d-mono">15:00–18:00</td></tr>
+          <tr data-tag="2"><th scope="row">Dienstag</th><td class="d-mono">08:00–12:00</td><td class="d-mono">15:00–18:00</td></tr>
+          <tr data-tag="3"><th scope="row">Mittwoch</th><td class="d-mono">08:00–12:00</td><td class="d-leer">–</td></tr>
+          <tr data-tag="4"><th scope="row">Donnerstag</th><td class="d-mono">08:00–12:00</td><td class="d-mono">15:00–19:00</td></tr>
+          <tr data-tag="5"><th scope="row">Freitag</th><td class="d-mono">08:00–12:00</td><td class="d-leer">–</td></tr>
+        </tbody>
+      </table>
+      <dl class="d-zusatz">
+        <div><dt>Offene Sprechstunde</dt><dd>Mo bis Fr <span class="d-mono">08:00–09:30</span>, ohne Termin. Bei Fieber bitte vorher anrufen.</dd></div>
+        <div><dt>Telefonisch erreichbar</dt><dd>Mo bis Fr ab <span class="d-mono">07:45</span>, nachmittags ab <span class="d-mono">14:30</span></dd></div>
+      </dl>
+    </div>
+    <aside class="d-notdienst" aria-label="Wenn die Praxis geschlossen ist">
+      <h3>Wenn die Praxis geschlossen ist</h3>
+      <p class="d-urlaub-zeile" data-vertretung hidden></p>
+      <a class="d-nummer" href="tel:116117"><span>Ärztlicher Bereitschaftsdienst</span><b class="d-mono">116 117</b></a>
+      <a class="d-nummer d-nummer-rot" href="tel:112"><span>Lebensbedrohlicher Notfall</span><b class="d-mono">112</b></a>
+    </aside>
+  </div>
+</section>
+
+<section class="d-ab d-termin" id="termin" aria-labelledby="t-termin">
+  <div class="d-w">
+    <div class="d-ab-kopf"><h2 id="t-termin">Online-Termin</h2><p>Freie Termine der nächsten Tage. Die Bestätigung kommt per SMS.</p></div>
+    <form class="d-buchung" data-buchung novalidate>
+      <ol class="d-schritte" aria-label="Schritte der Buchung"><li class="an">Anliegen</li><li>Zeit</li><li>Angaben</li><li>Fertig</li></ol>
+      <fieldset class="d-schritt" data-schritt="0">
+        <legend>Worum geht es?</legend>
+        <div class="d-wahl" data-anliegen>
+          <label><input type="radio" name="anliegen" value="akut" data-akut><span><b>Akute Beschwerden</b><small>Infekt, Schmerzen, Fieber</small></span></label>
+          <label><input type="radio" name="anliegen" value="Kontrolle oder Befundbesprechung" data-dauer="15"><span><b>Kontrolle oder Befundbesprechung</b><small>15 Minuten</small></span></label>
+          <label><input type="radio" name="anliegen" value="Gesundheits-Check-up" data-dauer="30"><span><b>Gesundheits-Check-up</b><small>30 Minuten, nüchtern kommen</small></span></label>
+          <label><input type="radio" name="anliegen" value="Ultraschall" data-dauer="20"><span><b>Ultraschall</b><small>Bauch, Schilddrüse oder Halsgefäße</small></span></label>
+          <label><input type="radio" name="anliegen" value="Langzeit-EKG oder -Blutdruck" data-dauer="10"><span><b>Langzeit-EKG oder -Blutdruck</b><small>Anlegen, 10 Minuten</small></span></label>
+          <label><input type="radio" name="anliegen" value="Impfung" data-dauer="10"><span><b>Impfung</b><small>Impfpass bitte mitbringen</small></span></label>
+        </div>
+        <div class="d-akut" data-akut-hinweis hidden><p><b>Dafür brauchen Sie keinen Termin.</b> Kommen Sie in die offene Sprechstunde, Mo bis Fr <span class="d-mono">08:00–09:30</span>. Bei Fieber rufen Sie bitte vorher an: <a href="tel:+4912345678900">01234 567 89-0</a>.</p></div>
+      </fieldset>
+      <fieldset class="d-schritt" data-schritt="1" hidden>
+        <legend>Tag und Uhrzeit</legend>
+        <div class="d-tage" data-tage role="group" aria-label="Tag wählen"></div>
+        <div class="d-zeiten-wahl" data-uhrzeiten role="group" aria-label="Uhrzeit wählen"></div>
+      </fieldset>
+      <fieldset class="d-schritt" data-schritt="2" hidden>
+        <legend>Ihre Angaben</legend>
+        <div class="d-felder">
+          <label class="d-feld"><span>Vor- und Nachname</span><input name="name" autocomplete="off" required></label>
+          <label class="d-feld"><span>Geburtsdatum</span><input name="geburt" inputmode="numeric" placeholder="TT.MM.JJJJ" autocomplete="off"></label>
+          <label class="d-feld"><span>Handynummer für die SMS</span><input name="tel" type="tel" autocomplete="off" required></label>
+          <fieldset class="d-feld d-feld-wahl"><legend>Versicherung</legend><label><input type="radio" name="kasse" value="gesetzlich" checked> gesetzlich</label><label><input type="radio" name="kasse" value="privat"> privat</label></fieldset>
+        </div>
+        <p class="d-fehler" data-fehler aria-live="polite"></p>
+      </fieldset>
+      <div class="d-schritt d-fertig" data-schritt="3" hidden tabindex="-1">
+        <p class="d-fertig-marke">Termin vorgemerkt</p>
+        <p class="d-fertig-was" data-fertig></p>
+        <p class="d-klein">Beispiel: Es wurde nichts gesendet. In einer echten Praxis kommt jetzt die SMS, und der Termin steht im Praxiskalender.</p>
+        <button type="button" class="d-knopf d-knopf-hell" data-ics>In meinen Kalender</button>
+      </div>
+      <div class="d-buchung-fuss">
+        <button type="button" class="d-zurueck" data-zurueck hidden>← Zurück</button>
+        <button type="button" class="d-knopf" data-weiter disabled>Weiter</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="d-ab d-rezept" id="rezept" aria-labelledby="t-rezept">
+  <div class="d-w d-zwei">
+    <div class="d-ab-kopf">
+      <h2 id="t-rezept">Rezept und Überweisung</h2>
+      <p>Für Medikamente, die Sie bereits bei uns bekommen, und für Überweisungen, die wir mit Ihnen besprochen haben. Bis 12 Uhr bestellt, ist alles am nächsten Werktag ab 14 Uhr fertig.</p>
+      <p class="d-klein">Die Angaben werden verschlüsselt an die Praxis übertragen und nur dort gelesen.</p>
+    </div>
+    <form class="d-rezept-form" data-rezept novalidate>
+      <fieldset class="d-feld d-feld-wahl d-umschalter"><legend>Ich brauche</legend><label><input type="radio" name="art" value="rezept" checked><span>ein Folgerezept</span></label><label><input type="radio" name="art" value="ueberweisung"><span>eine Überweisung</span></label></fieldset>
+      <label class="d-feld" data-nur="rezept"><span>Medikament, Stärke, Packungsgröße</span><input name="mittel" placeholder="z. B. Ramipril 5 mg, 100 Stück" autocomplete="off"></label>
+      <label class="d-feld" data-nur="ueberweisung" hidden><span>Zu welcher Fachrichtung?</span><select name="fach"><option>Kardiologie</option><option>Gastroenterologie</option><option>Augenheilkunde</option><option>Orthopädie</option><option>Radiologie</option><option>andere</option></select></label>
+      <fieldset class="d-feld d-feld-wahl" data-nur="rezept"><legend>So möchte ich es bekommen</legend><label><input type="radio" name="weg" value="e" checked> als E-Rezept auf die Gesundheitskarte</label><label><input type="radio" name="weg" value="papier"> zum Abholen in der Praxis</label></fieldset>
+      <div class="d-felder">
+        <label class="d-feld"><span>Vor- und Nachname</span><input name="name" autocomplete="off"></label>
+        <label class="d-feld"><span>Geburtsdatum</span><input name="geburt" inputmode="numeric" placeholder="TT.MM.JJJJ" autocomplete="off"></label>
+      </div>
+      <p class="d-fehler" data-fehler aria-live="polite"></p>
+      <button class="d-knopf" type="submit">Bestellen</button>
+      <div class="d-quittung" data-quittung hidden tabindex="-1"><p class="d-fertig-marke">Bestellung eingegangen</p><p data-quittung-text></p><p class="d-klein">Beispiel: Es wurde nichts gesendet.</p></div>
+    </form>
+  </div>
+</section>
+
+<section class="d-ab d-neu" id="neu" aria-labelledby="t-neu">
+  <div class="d-w d-zwei">
+    <div class="d-ab-kopf">
+      <h2 id="t-neu">Neu in der Praxis</h2>
+      <p class="d-aufnahme"><i class="d-punkt" aria-hidden="true"></i><span>Wir nehmen neue Patientinnen und Patienten auf. <span class="d-mono">Stand: Dezember 2026</span></span></p>
+      <p>Für den ersten Termin planen Sie bitte etwa 45 Minuten ein. Den Anamnesebogen können Sie zu Hause ausfüllen, das spart Zeit im Wartezimmer.</p>
+      <a class="d-datei" href="#neu" data-beispiel-link><span><b>Anamnesebogen</b><small>PDF, 2 Seiten</small></span><span aria-hidden="true">↓</span></a>
+    </div>
+    <div>
+      <h3>Bitte mitbringen</h3>
+      <ol class="d-liste">
+        <li>Gesundheitskarte</li>
+        <li>Medikationsplan oder Ihre Medikamente in der Packung</li>
+        <li>Befunde und Arztbriefe der letzten Jahre</li>
+        <li>Impfpass</li>
+        <li>Überweisung, falls vorhanden</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="d-ab d-leistungen" id="leistungen" aria-labelledby="t-leistungen">
+  <div class="d-w">
+    <div class="d-ab-kopf"><h2 id="t-leistungen">Leistungen</h2><p>Hausärztliche und fachinternistische Versorgung unter einem Dach.</p></div>
+    <div class="d-leist">
+      <section><h3>Hausärztliche Versorgung</h3><p>Erste Anlaufstelle bei Beschwerden, Hausbesuche für Patienten, die nicht in die Praxis kommen können, Abstimmung mit Fachärzten und Kliniken.</p></section>
+      <section><h3>Vorsorge</h3><p>Gesundheits-Check-up ab 18 Jahren, Darmkrebsvorsorge mit Stuhltest, Impfungen nach Empfehlung der Ständigen Impfkommission (STIKO).</p></section>
+      <section><h3>Herz und Kreislauf</h3><p>Ruhe- und Belastungs-EKG, Langzeit-EKG, Langzeit-Blutdruckmessung, Ultraschall des Herzens.</p></section>
+      <section><h3>Ultraschall</h3><p>Bauchorgane, Schilddrüse und Halsgefäße.</p></section>
+      <section><h3>Lunge</h3><p>Lungenfunktionsprüfung bei Asthma, COPD und anhaltendem Husten.</p></section>
+      <section><h3>Chronische Erkrankungen</h3><p>Betreuung in den Programmen für Diabetes Typ 2, koronare Herzkrankheit, Asthma und COPD (DMP).</p></section>
+    </div>
+  </div>
+</section>
+
+<section class="d-ab d-team" id="team" aria-labelledby="t-team">
+  <div class="d-w">
+    <div class="d-ab-kopf"><h2 id="t-team">Team</h2></div>
+    <div class="d-personen">
+      <div class="d-person"><span class="d-kuerzel" aria-hidden="true">IV</span><div><h3>Dr. med. Ines Verhoeven</h3><p>Fachärztin für Innere Medizin</p><p class="d-klein">Tätigkeitsschwerpunkt Diabetologie</p></div></div>
+      <div class="d-person"><span class="d-kuerzel" aria-hidden="true">PL</span><div><h3>Dr. med. Paul Lindqvist</h3><p>Facharzt für Innere Medizin und Kardiologie</p><p class="d-klein">Tätigkeitsschwerpunkt Herzultraschall</p></div></div>
+      <div class="d-person"><span class="d-kuerzel" aria-hidden="true">MA</span><div><h3>Mira Achterberg</h3><p>Ärztin in Weiterbildung, Allgemeinmedizin</p></div></div>
+    </div>
+    <p class="d-praxisteam"><b>Anmeldung und Praxisteam:</b> Jana Wolters (Praxismanagerin), Selin Arslan, Marie Holtkamp, Tom Lindner (Medizinische Fachangestellte)</p>
+    <figure class="d-flur"><img src="/assets/img/pv-1/flur-800.webp" srcset="/assets/img/pv-1/flur-800.webp 800w, /assets/img/pv-1/flur-1600.webp 1600w" sizes="(min-width: 900px) 1100px, 100vw" width="1600" height="1247" loading="lazy" alt="Heller Flur mit weißen Lamellen, am Ende eine gelbe Wand"><figcaption>Beispielbild</figcaption></figure>
+  </div>
+</section>
+
+<section class="d-ab d-anfahrt" id="anfahrt" aria-labelledby="t-anfahrt">
+  <div class="d-w d-zwei">
+    <div>
+      <h2 id="t-anfahrt">Anfahrt</h2>
+      <address class="d-adresse">Innere Medizin am Kornmarkt<br>Kornmarkt 7, 1. Obergeschoss<br>12345 Musterstadt</address>
+      <dl class="d-zusatz">
+        <div><dt>Zugang</dt><dd>Stufenlos, Aufzug im Haus, Türen ab 90 cm breit</dd></div>
+        <div><dt>Parken</dt><dd>Parkhaus Kornmarkt, 2 Minuten zu Fuß. Zwei Behindertenparkplätze direkt vor dem Haus.</dd></div>
+        <div><dt>Bus</dt><dd>Linien 4 und 11, Haltestelle Kornmarkt</dd></div>
+      </dl>
+    </div>
+    <figure class="d-plan">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Lageplan: Die Praxis liegt an der Nordseite des Kornmarkts, das Parkhaus östlich davon, die Bushaltestelle südlich.">
+        <rect width="400" height="300" class="p-grund"/>
+        <path d="M0 70H400M0 236H400M96 0V300M318 0V300" class="p-strasse"/>
+        <rect x="128" y="104" width="160" height="104" class="p-platz"/>
+        <text x="208" y="164" class="p-text" text-anchor="middle">Kornmarkt</text>
+        <rect x="170" y="80" width="76" height="20" class="p-praxis"/>
+        <text x="208" y="58" class="p-text p-fett" text-anchor="middle">Praxis, Nr. 7</text>
+        <path d="M208 62v16" class="p-zeiger"/>
+        <rect x="332" y="96" width="52" height="58" class="p-haus"/><text x="358" y="131" class="p-text" text-anchor="middle">P</text>
+        <circle cx="160" cy="236" r="9" class="p-halt"/><text x="160" y="240" class="p-text p-weiss" text-anchor="middle">H</text>
+        <text x="174" y="262" class="p-text">Bus 4 und 11</text>
+        <text x="8" y="64" class="p-klein">Marktstraße</text>
+        <text x="8" y="230" class="p-klein">Bahnhofstraße</text>
+      </svg>
+      <figcaption>Lageplan (Beispiel)</figcaption>
+    </figure>
+    <figure class="d-haus"><img src="/assets/img/pv-1/haus-800.webp" srcset="/assets/img/pv-1/haus-800.webp 800w, /assets/img/pv-1/haus-1600.webp 1600w" sizes="(min-width: 900px) 560px, 100vw" width="1600" height="1067" loading="lazy" alt="Hausecke aus hellem Naturstein vor blauem Himmel"><figcaption>Beispielbild</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer class="d-fuss">
+  <div class="d-w d-fuss-raster">
+    <p><b>Innere Medizin am Kornmarkt</b><br>Kornmarkt 7, 12345 Musterstadt<br><a href="tel:+4912345678900">01234 567 89-0</a></p>
+    <p><a href="#start" data-beispiel-link>Impressum</a><br><a href="#start" data-beispiel-link>Datenschutz</a><br><a href="#start" data-beispiel-link>Erklärung zur Barrierefreiheit</a></p>
+    <p class="d-klein">Beispiel-Praxis mit erfundenen Daten. Website-Entwurf: <a href="/praxis-vorschau-r4k8/1/">Leon Oßendorf</a></p>
+  </div>
+</footer>
+<div class="d-toast" data-toast role="status" aria-live="polite" hidden></div>
+<script src="/assets/js/pv-1-demo.js?v=12111927" defer></script>
+</body>
+</html>

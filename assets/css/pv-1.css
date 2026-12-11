@@ -1,0 +1,339 @@
+/* Seite für Arztpraxen, Entwurf 1 „Präzision“ (Hygieia, 11.12.2026). Lädt nach site.css und gilt nur auf html[data-stil="pv1"].
+   Schweizer Raster mit Randspalte, Haarlinien, IBM Plex Sans für Text, IBM Plex Mono für Zahlen, Zeiten und Normen.
+   Der Beweis steht oben: die echte Demo-Praxis im Handy in Originalgröße (390 px), mit Maßlinie und Notizen wie auf einer technischen Zeichnung. */
+@font-face{font-family:"Plex";src:url(/assets/fonts/pv-1/plex-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex";src:url(/assets/fonts/pv-1/plex-sans-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plex";src:url(/assets/fonts/pv-1/plex-sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/assets/fonts/pv-1/plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/assets/fonts/pv-1/plex-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+
+html[data-stil="pv1"]{
+  --bg:#ffffff;--ink:#0f1a21;--muted:#56616b;--line:#dadcd8;--soft:#f2f3f0;--accent:#0f1a21;--on-accent:#fff;
+  --sans:"Plex",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:var(--sans);--kopf:var(--sans);--kopf-fett:500;--kopf-sperre:-.02em;--kopf-hoehe:1.08;
+  --mono:"Plex Mono",ui-monospace,Consolas,monospace;
+  --p-text:#28333c;--p-linie:#dadcd8;--p-linie-2:#bfc4c3;--p-grund:#f3f4f1;--p-signal:#c4441a;--p-gruen:#1f7a4a;
+  --p-rand:20px;--p-max:1360px;--p-t:1.0625rem;--p-t-klein:.875rem;
+  scroll-padding-top:84px}
+html[data-stil="pv1"] body{background:#fff;color:var(--p-text);font:400 var(--p-t)/1.6 var(--sans);font-feature-settings:"kern"}
+html[data-stil="pv1"] ::selection{background:#0f1a21;color:#fff}
+html[data-stil="pv1"] :focus-visible{outline:3px solid var(--p-signal);outline-offset:2px}
+
+/* ---------- Kopf der Website: weiß, mit Haarlinie, bleibt oben ---------- */
+html[data-stil="pv1"] .kopf{position:sticky;top:0;background:rgba(255,255,255,.97);border-bottom:1px solid var(--p-linie);padding:10px var(--p-rand);color:var(--ink)}
+html[data-stil="pv1"].menue-offen .kopf{position:sticky;z-index:60;background:transparent;border-color:transparent;color:#fff}
+html[data-stil="pv1"].menue-offen .kopf .marke,html[data-stil="pv1"].menue-offen .p1-kopf-tel{visibility:hidden}
+html[data-stil="pv1"].menue-offen .kopf .rund{border-color:rgba(255,255,255,.35);color:#fff}
+html[data-stil="pv1"].menue-offen .menue-knopf{position:static}
+html[data-stil="pv1"].menue-offen .menue-knopf .streifen:after{transform-origin:center}
+html[data-stil="pv1"] .marke{font-weight:600;font-size:1rem;letter-spacing:-.01em}
+html[data-stil="pv1"] .marke img{height:30px}
+html[data-stil="pv1"] .kopf-rechts{gap:8px}
+html[data-stil="pv1"] .rund{width:44px;height:44px;border:1px solid var(--p-linie-2)}
+html[data-stil="pv1"] .rund svg{width:22px;height:22px}
+html[data-stil="pv1"] .rund:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.p1-kopf-tel{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--p-linie-2);border-radius:50%;color:var(--ink);text-decoration:none}
+.p1-kopf-tel svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.p1-kopf-tel span{display:none}
+.p1-kopf-tel:hover{border-color:var(--ink)}
+html[data-stil="pv1"] .klappe{top:64px;border:1px solid var(--p-linie-2);border-radius:10px;box-shadow:0 20px 40px -20px rgba(15,26,33,.45)}
+html[data-stil="pv1"] .vorhang{background:#0f1a21}
+html[data-stil="pv1"] .vorhang ol a{font:400 clamp(1.25rem,2.2vw,1.625rem)/1.25 var(--sans);letter-spacing:-.015em;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.12)}
+html[data-stil="pv1"] .vorhang small{font:500 .75rem var(--mono);letter-spacing:0}
+html[data-stil="pv1"] .vorhang a[aria-current]{font-style:normal}
+
+/* ---------- Grundbausteine ---------- */
+.p1-w{width:100%;max-width:var(--p-max);margin:0 auto;padding:0 var(--p-rand)}
+.p1-mono{font-family:var(--mono);letter-spacing:-.01em}
+.p1-nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.p1 h1,.p1 h2,.p1 h3{font-family:var(--sans);color:var(--ink);margin:0;font-weight:500}
+.p1 h1{font-size:2.125rem;line-height:1.08;letter-spacing:-.025em}
+.p1 h2{font-size:1.75rem;line-height:1.14;letter-spacing:-.02em}
+.p1 h3{font-size:1.0625rem;line-height:1.3;font-weight:600;letter-spacing:-.005em}
+.p1 p{margin:0}
+.p1 a{color:var(--ink);text-underline-offset:.2em;text-decoration-thickness:1px}
+.p1-pfeil{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.p1-knopf{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:.8rem 1.35rem;border-radius:4px;background:var(--ink);color:#fff!important;border:1px solid var(--ink);font:500 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background .2s}
+.p1-knopf:hover{background:#25333d}
+.p1-knopf-leer{background:#fff;color:var(--ink)!important;border-color:var(--p-linie-2)}
+.p1-knopf-leer:hover{background:var(--p-grund);border-color:var(--ink)}
+.p1-klein-knopf{min-height:44px;padding:.55rem 1rem;font-size:.9375rem}
+
+/* ---------- Erster Bildschirm ---------- */
+.p1-hero{padding:22px 0 40px;border-bottom:1px solid var(--p-linie)}
+.p1-hero-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:1440px}
+.p1-hero-text{display:contents}
+.p1-hero-demo{order:2;margin-top:30px!important}
+.p1-daten{order:3}
+
+.p1-ober{font:400 .8125rem/1.5 var(--mono);color:var(--muted);margin-bottom:14px!important}
+.p1-lead{font-size:1.0625rem;line-height:1.55;margin-top:14px!important;max-width:34rem;color:var(--p-text)}
+.p1-knoepfe{display:grid;gap:10px;margin-top:20px}
+.p1-daten{margin:26px 0 0;border-top:1px solid var(--ink)}
+.p1-daten div{display:grid;grid-template-columns:7.6rem 1fr;gap:.8rem;padding:9px 0;border-bottom:1px solid var(--p-linie)}
+.p1-daten dt{font:400 .8125rem/1.5 var(--mono);color:var(--muted);padding-top:.12rem}
+.p1-daten dd{margin:0;font-size:.9375rem;line-height:1.45;color:var(--ink)}
+
+/* Das Gerät: Handy in Originalgröße, darin die echte Demo */
+.p1-hero-demo{margin:0;display:grid;justify-items:center;gap:12px}
+.p1-geraet{position:relative;--s:1;--h:700}
+.p1-mass{position:relative;height:16px;width:calc(390px * var(--s));margin:0 auto 10px;border-left:1px solid var(--muted);border-right:1px solid var(--muted)}
+.p1-mass::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--muted)}
+.p1-mass-zahl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;padding:0 .5rem;font:400 .75rem/1 var(--mono);color:var(--muted)}
+.p1-handy{background:#161e24;border-radius:46px;padding:11px;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 40px 70px -40px rgba(15,26,33,.55),0 0 0 1px #0b1115;margin:0 auto;width:max-content}
+.p1-schirm{position:relative;width:calc(390px * var(--s));height:calc(var(--h) * 1px * var(--s));border-radius:35px;overflow:hidden;background:#fff;isolation:isolate}
+.p1-schirm iframe{position:absolute;left:0;top:0;width:390px;height:calc(var(--h) * 1px);border:0;transform:scale(var(--s));transform-origin:0 0;pointer-events:none;background:#fff}
+.p1-geraet.aktiv .p1-schirm iframe{pointer-events:auto}
+.p1-geraet.aktiv .p1-handy{box-shadow:0 0 0 2px var(--p-signal),0 40px 70px -40px rgba(15,26,33,.55)}
+.p1-bedienen{position:absolute;inset:0;z-index:3;width:100%;border:0;background:transparent;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:0 0 22px;font:inherit}
+.p1-bedienen span{background:rgba(15,26,33,.9);color:#fff;font:500 .875rem/1 var(--sans);padding:.75rem 1.1rem;border-radius:99px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);transition:transform .2s,background .2s}
+.p1-bedienen:hover span,.p1-bedienen:focus-visible span{background:var(--ink);transform:translateY(-2px)}
+.p1-bedienen:focus-visible{outline:3px solid var(--p-signal);outline-offset:-3px;border-radius:35px}
+.p1-geraet.aktiv .p1-bedienen{display:none}
+.p1-hero-demo figcaption{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 1rem;font-size:.8125rem;color:var(--muted);text-align:center}
+.p1-hero-demo figcaption a{display:inline-flex;align-items:center;gap:.3rem;color:var(--ink);font-weight:500}
+.p1-notizen,.p1-linien{display:none}
+
+/* ---------- Abschnitte im Raster ---------- */
+.p1-ab{padding:56px 0;border-bottom:1px solid var(--p-linie)}
+.p1-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.p1-rand{font:400 .8125rem/1.4 var(--mono);color:var(--muted);display:flex;align-items:center;gap:.6rem}
+.p1-rand::before{content:"";width:18px;height:1px;background:var(--p-signal)}
+.p1-kopfzeile{display:grid;gap:.7rem;margin-bottom:26px}
+.p1-kopfzeile p{max-width:40rem}
+.p1-zwei{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.p1-leise{color:var(--muted);font-size:.9375rem;margin-top:.5rem!important}
+.p1-fussnote{font-size:var(--p-t-klein);color:var(--muted);margin-top:22px!important;max-width:46rem}
+.p1-fussnote a{color:var(--ink)}
+
+/* Formular oben */
+.p1-oben{background:var(--p-grund)}
+.p1-oben-text p:first-of-type{margin-top:.7rem}
+.p1-form{background:#fff;border:1px solid var(--p-linie-2);border-radius:6px;padding:20px}
+.p1-direkt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px;max-width:30rem}
+.p1-direkt .p1-mail{grid-column:1/-1}
+.p1-direkt a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.5rem .9rem;border:1px solid var(--p-linie-2);border-radius:4px;background:#fff;text-decoration:none;color:var(--ink);font-size:.9375rem}
+.p1-direkt a:hover{border-color:var(--ink)}
+.p1-direkt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.p1-direkt .p1-wa{background:#0f1a21;color:#fff;border-color:#0f1a21}
+.p1-direkt .p1-wa:hover{background:#25333d}
+
+/* Formular der Website, im Stil dieser Seite */
+html[data-stil="pv1"] .formular{gap:16px}
+html[data-stil="pv1"] .feld label,html[data-stil="pv1"] .feld legend{font-weight:500;font-size:.9375rem;color:var(--ink);margin-bottom:6px}
+html[data-stil="pv1"] .feld input,html[data-stil="pv1"] .feld textarea{font:400 1rem/1.3 var(--sans);border:1px solid #8d969c;border-radius:4px;padding:.8rem .9rem;min-height:48px}
+html[data-stil="pv1"] .feld input:focus,html[data-stil="pv1"] .feld textarea:focus{outline:2px solid var(--ink);outline-offset:0;border-color:var(--ink)}
+html[data-stil="pv1"] .zwei-felder{gap:10px}
+html[data-stil="pv1"] .zwei-felder label{font-size:.8125rem;font-family:var(--mono);font-weight:400;color:var(--muted)}
+html[data-stil="pv1"] .feld .hilfe{font-size:.8125rem}
+html[data-stil="pv1"] .fehler{font-weight:500;font-size:.875rem}
+html[data-stil="pv1"] .formular .knopf{width:100%;justify-content:center;border-radius:4px;background:var(--ink);border:1px solid var(--ink);color:#fff;font:500 1.0625rem/1.2 var(--sans);padding:1rem 1.2rem;min-height:54px}
+html[data-stil="pv1"] .formular .knopf:hover{transform:none;box-shadow:none;background:#25333d}
+html[data-stil="pv1"] .mehr summary{font-size:.9375rem}
+html[data-stil="pv1"] .vorschau-hinweis{background:var(--p-grund);border-radius:4px;font-size:.875rem}
+
+/* ---------- Prüfstand ---------- */
+.p1-demo{background:#fff}
+.p1-stand{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.p1-bedien{min-width:0}
+.p1-reiterleiste{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--p-rand));padding:0 var(--p-rand) 2px}
+.p1-reiterleiste::-webkit-scrollbar{display:none}
+.p1-reiter{flex:none;display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.5rem .85rem;border:1px solid var(--p-linie-2);border-radius:4px;background:#fff;color:var(--ink);font:500 .9375rem/1.2 var(--sans);cursor:pointer;white-space:nowrap}
+.p1-reiter .p1-mono{font-size:.75rem;color:var(--muted);font-weight:400}
+.p1-reiter[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.p1-reiter[aria-pressed="true"] .p1-mono{color:#9fb0ba}
+.p1-feld{padding:16px 0 4px;display:grid;gap:.7rem;align-content:start}
+.p1-feld[hidden]{display:none}
+.p1-feld h3{font-size:1.25rem}
+.p1-entlastet{display:flex;gap:.7rem;align-items:baseline;font-size:.9375rem;border-top:1px solid var(--p-linie);padding-top:.7rem;margin-top:.3rem!important}
+.p1-entlastet .p1-mono{font-size:.75rem;color:var(--p-signal);flex:none}
+.p1-uhr{display:grid;gap:10px;margin-top:.2rem}
+.p1-tagwahl{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.p1-tagwahl button{min-height:40px;border:1px solid var(--p-linie-2);border-radius:4px;background:#fff;color:var(--ink);font:500 .875rem var(--mono);cursor:pointer;padding:0}
+.p1-tagwahl button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.p1-regler{display:block;padding:4px 0}
+.p1-regler input{width:100%;margin:0;accent-color:var(--ink);height:28px;cursor:pointer}
+.p1-skala{display:flex;justify-content:space-between;font:400 .6875rem var(--mono);color:var(--muted);margin-top:-6px;padding:0 2px}
+.p1-anzeige{display:flex;flex-wrap:wrap;gap:.2rem .9rem;align-items:baseline;padding:10px 12px;background:var(--p-grund);border-radius:4px;min-height:44px}
+.p1-anzeige .p1-mono{font-size:.9375rem;color:var(--ink)}
+.p1-anzeige b{font-weight:500;color:var(--ink)}
+.p1-anzeige b.offen::before,.p1-anzeige b.zu::before,.p1-anzeige b.urlaub::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.45rem;background:#9a958a;transform:translateY(-1px)}
+.p1-anzeige b.offen::before{background:var(--p-gruen)}
+.p1-anzeige b.urlaub::before{background:#b5552e}
+.p1-schalter{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:52px;padding:10px 12px;border:1px solid var(--p-linie-2);border-radius:4px;background:#fff;color:var(--ink);font:500 .9375rem/1.35 var(--sans);text-align:left;cursor:pointer}
+.p1-schalter i{flex:none;width:42px;height:24px;border-radius:12px;background:#b7bcbb;position:relative;transition:background .2s}
+.p1-schalter i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.p1-schalter[aria-checked="true"]{border-color:var(--ink)}
+.p1-schalter[aria-checked="true"] i{background:var(--ink)}
+.p1-schalter[aria-checked="true"] i::after{transform:translateX(18px)}
+.p1-schalter-liste{display:grid;gap:8px}
+.p1-geraet-pruef{justify-self:center}
+
+/* ---------- Inhalt: Register ---------- */
+.p1-register{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.p1-register li{display:grid;grid-template-columns:2.4rem 1fr;column-gap:.4rem;row-gap:.2rem;padding:14px 0;border-bottom:1px solid var(--p-linie)}
+.p1-register .p1-mono{grid-row:1/3;font-size:.8125rem;color:var(--p-signal);padding-top:.2rem}
+.p1-register b{color:var(--ink);font-weight:600}
+.p1-register p{font-size:.9375rem}
+
+/* ---------- Vorschriften ---------- */
+.p1-regeln{background:var(--p-grund)}
+.p1-tabelle{border-top:1px solid var(--ink)}
+.p1-zeile{display:grid;gap:.3rem;padding:16px 0;border-bottom:1px solid var(--p-linie-2)}
+.p1-norm{font-size:.8125rem;color:var(--p-signal);font-weight:500}
+.p1-zeile p:last-child{font-size:.9375rem}
+
+/* ---------- Ablauf als Zeitachse ---------- */
+.p1-zeitachse{list-style:none;margin:0;padding:0 0 0 22px;position:relative;display:grid;gap:22px}
+.p1-zeitachse::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;border-left:1px solid var(--ink)}
+.p1-zeitachse li{position:relative;display:grid;gap:.3rem}
+.p1-zeitachse li::before{content:"";position:absolute;left:-22px;top:.35rem;width:11px;height:11px;background:#fff;border:1px solid var(--ink);border-radius:50%}
+.p1-zeitachse li:nth-child(2)::before{background:var(--p-signal);border-color:var(--p-signal)}
+.p1-tag{font-size:.8125rem;color:var(--muted)}
+.p1-zeitachse p:last-child{font-size:.9375rem}
+.p1-mehr-link{margin-top:26px!important}
+.p1-mehr-link a,.p1-links a{display:inline-flex;align-items:center;gap:.4rem;font-weight:500}
+
+/* ---------- Kosten ---------- */
+.p1-preise{display:grid;border-top:1px solid var(--ink)}
+.p1-preis{padding:18px 0;border-bottom:1px solid var(--p-linie);display:grid;gap:.35rem;align-content:start}
+.p1-betrag{font:500 1.75rem/1.1 var(--sans);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.p1-betrag small{font-size:.9375rem;font-weight:400;color:var(--muted);letter-spacing:0}
+.p1-preis p:last-child{font-size:.9375rem}
+
+/* ---------- Ansprechpartner ---------- */
+.p1-ich-raster{display:grid;gap:24px}
+.p1-foto{margin:0;max-width:180px}
+.p1-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:4px;background:var(--p-grund)}
+.p1-ich-raster h2{margin-bottom:14px}
+.p1-ich-raster p+p{margin-top:.8rem}
+.p1-links{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1.2rem!important}
+
+/* ---------- Häufige Fragen ---------- */
+html[data-stil="pv1"] .p1-fragenliste{border-top:1px solid var(--ink);display:block}
+html[data-stil="pv1"] .p1-fragenliste details{border-bottom:1px solid var(--p-linie);border-top:0;padding:0;margin:0;background:none;border-radius:0}
+html[data-stil="pv1"] .p1-fragenliste summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;padding:16px 0;font:500 1.0625rem/1.4 var(--sans);color:var(--ink)}
+html[data-stil="pv1"] .p1-fragenliste summary::-webkit-details-marker{display:none}
+html[data-stil="pv1"] .p1-fragenliste summary::after{content:"+";font:400 1.25rem/1.1 var(--mono);color:var(--muted);flex:none}
+html[data-stil="pv1"] .p1-fragenliste details[open] summary::after{content:"–"}
+html[data-stil="pv1"] .p1-fragenliste summary::before{display:none}
+html[data-stil="pv1"] .p1-fragenliste details p{padding:0 0 18px;max-width:46rem;font-size:.9375rem;margin:0}
+
+/* ---------- Schluss ---------- */
+.p1-schluss{background:var(--p-grund);border-bottom:0}
+.p1-schluss h2{margin-bottom:.8rem}
+.p1-haken{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--ink)}
+.p1-haken li{padding:9px 0 9px 1.6rem;border-bottom:1px solid var(--p-linie);position:relative;color:var(--ink);font-size:.9375rem}
+.p1-haken li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:5px;border-left:1.6px solid var(--p-gruen);border-bottom:1.6px solid var(--p-gruen);transform:rotate(-45deg)}
+html[data-stil="pv1"] .p1-wer{margin-top:20px;display:flex;gap:.8rem;align-items:center;font-size:.9375rem}
+html[data-stil="pv1"] .p1-wer img{width:48px;height:48px;border-radius:50%}
+html[data-stil="pv1"] .p1-wer b{display:block;color:var(--ink);font-weight:600}
+
+/* ---------- Fuß ---------- */
+.p1-fuss{border-top:1px solid var(--p-linie);padding:26px 0 90px;font-size:.875rem;color:var(--muted)}
+.p1-fuss .p1-w{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem}
+.p1-fuss a,.p1-fuss button{color:var(--muted);text-decoration:none;font:inherit;background:none;border:0;padding:0;cursor:pointer}
+.p1-fuss a:hover,.p1-fuss button:hover{color:var(--ink);text-decoration:underline}
+
+/* ---------- Leiste am Handy ---------- */
+.p1-leiste{position:fixed;left:0;right:0;bottom:var(--p-unten,0px);z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--p-rand);background:#fff;border-top:1px solid var(--p-linie-2);box-shadow:0 -10px 30px -20px rgba(15,26,33,.4);transform:translateY(110%);transition:transform .3s}
+.p1-leiste.da{transform:none}
+.p1-leiste[hidden]{display:none}
+.p1-leiste p{display:grid;line-height:1.25;font-size:.9375rem;color:var(--ink)}
+.p1-leiste p span{font-size:.8125rem;color:var(--muted)}
+.p1-leiste .p1-knopf{min-height:46px;padding:.6rem 1.2rem}
+
+/* ---------- Cookie-Frage: schmale feste Leiste unten, verdeckt nichts Wichtiges ---------- */
+html[data-stil="pv1"] .mess{left:0;right:0;bottom:0;width:auto;border-radius:0;padding:10px var(--p-rand) calc(10px + env(safe-area-inset-bottom));gap:6px 12px;display:grid;grid-template-columns:1fr auto;align-items:center;box-shadow:0 -1px 0 var(--p-linie-2),0 -16px 30px -24px rgba(15,26,33,.5);font:400 .875rem/1.45 var(--sans);animation:none}
+html[data-stil="pv1"] .mess-titel{font-size:.9375rem;font-weight:600;grid-column:1}
+html[data-stil="pv1"] .mess>p:not(.mess-titel){display:none;grid-column:1/-1;order:3}
+html[data-stil="pv1"] .mess.p1-offen>p:not(.mess-titel){display:block}
+html[data-stil="pv1"] .mess-wahl{grid-column:2;grid-row:1/3;margin:0;grid-template-columns:auto auto;gap:6px}
+html[data-stil="pv1"] .mess-wahl button{font:500 .875rem/1 var(--sans);padding:.7em .9em;border-radius:4px;border:1px solid var(--ink);min-height:40px}
+html[data-stil="pv1"] .mess-wahl button[data-m="nein"]{background:#fff;color:var(--ink)}
+html[data-stil="pv1"] .mess-wahl button[data-m="nein"]:hover{background:var(--p-grund)}
+.p1-mess-mehr{grid-column:1;justify-self:start;background:none;border:0;padding:0;font:400 .8125rem var(--sans);color:var(--muted);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+
+/* ---------- Große Schrift (Schalter der Website): gleiche Seite, größere Lesetexte ---------- */
+html.grosstext[data-stil="pv1"]{--p-t:1.25rem;--p-t-klein:1.0625rem}
+html.grosstext .p1 :is(p,li,dd,dt,summary,.p1-reiter,.p1-schalter,.p1-tagwahl button,.p1-direkt a,.p1-knopf,figcaption,.p1-rand){font-size:max(1.1875rem,1em)}
+html.grosstext .p1 :is(.p1-betrag){font-size:2rem}
+html.grosstext .p1 :is(.p1-ober,.p1-daten dt,.p1-norm,.p1-register .p1-mono,.p1-tag,.p1-mass-zahl,.p1-entlastet .p1-mono,.p1-skala){font-size:1.0625rem}
+html.grosstext .p1-daten div{grid-template-columns:9.5rem 1fr}
+html.grosstext .p1-leiste p{font-size:1.125rem}
+/* Starker Kontrast */
+html.kontrast[data-stil="pv1"]{--muted:#222;--p-text:#000;--p-linie:#000;--p-linie-2:#000;--p-grund:#fff;--p-signal:#8a2600}
+html.kontrast[data-stil="pv1"] .p1 a{text-decoration:underline}
+/* Bewegung aus */
+html.ruhig .p1-leiste,html.ruhig .p1-knopf,html.ruhig .p1-bedienen span{transition:none}
+
+/* ---------- Ab Tablet ---------- */
+@media (min-width:720px){
+  html[data-stil="pv1"]{--p-rand:36px}
+  .p1 h1{font-size:2.75rem}
+  .p1 h2{font-size:2.125rem}
+  .p1-knoepfe{display:flex;flex-wrap:wrap}
+  .p1-zwei{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start}
+  .p1-register{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+  .p1-zeile{grid-template-columns:10rem 13rem 1fr;gap:1.2rem;align-items:baseline}
+  .p1-preise{grid-template-columns:repeat(3,1fr);column-gap:32px}
+  .p1-preis{border-bottom:0;padding-right:8px}
+  .p1-ich-raster{grid-template-columns:minmax(200px,280px) 1fr;gap:44px;align-items:start}
+  .p1-foto{max-width:none}
+  .p1-kopf-tel{width:auto;border-radius:22px;padding:0 14px 0 12px;display:inline-flex;gap:.5rem;font:500 .875rem var(--mono)}
+  .p1-kopf-tel span{display:inline}
+  .p1-leiste{display:none!important}
+  .p1-fuss{padding-bottom:70px}
+}
+/* ---------- Computer ---------- */
+@media (min-width:1080px){
+  html[data-stil="pv1"]{--p-rand:56px}
+  html[data-stil="pv1"] .klappe{top:72px}
+  .p1 h1{font-size:3.375rem;line-height:1.04}
+  .p1 h2{font-size:2.5rem}
+  .p1-hero{padding:40px 0 56px}
+  .p1-hero-raster{grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center;margin:0 auto}
+  .p1-hero-text{display:block}
+  .p1-hero-demo{order:0;margin-top:0!important}
+  .p1-hero-text{max-width:35rem}
+  .p1-lead{font-size:1.1875rem}
+  .p1-ab{padding:96px 0}
+  .p1-raster{grid-template-columns:180px minmax(0,1fr);gap:40px}
+  .p1-rand{align-self:start;position:sticky;top:96px;padding-top:.7rem}
+  .p1-stand{grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:start}
+  .p1-reiterleiste{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;overflow:visible;margin:0;padding:0;gap:0 28px;border-top:1px solid var(--ink)}
+  .p1-reiter{border:0;border-bottom:1px solid var(--p-linie);border-radius:0;min-height:52px;padding:.7rem .2rem;background:none;color:var(--ink);font-size:1rem;justify-content:flex-start;gap:.9rem;position:relative}
+  .p1-reiter:hover{background:var(--p-grund)}
+  .p1-reiter[aria-pressed="true"]{background:none;color:var(--ink);border-color:var(--p-linie)}
+  .p1-reiter[aria-pressed="true"]::after{content:"";position:absolute;right:0;top:50%;width:28px;border-top:1px solid var(--p-signal)}
+  .p1-reiter[aria-pressed="true"] .p1-mono{color:var(--p-signal)}
+  .p1-bedien{display:grid;gap:22px;align-content:start}
+  .p1-feld{max-width:34rem}
+  .p1-feld h3{font-size:1.375rem}
+  .p1-feld{padding-top:6px}
+  .p1-geraet-pruef{position:sticky;top:96px}
+  .p1-zeitachse{grid-template-columns:repeat(4,1fr);padding:26px 0 0;gap:28px}
+  .p1-zeitachse::before{left:0;right:0;top:5px;bottom:auto;border-left:0;border-top:1px solid var(--ink)}
+  .p1-zeitachse li::before{left:0;top:-26px}
+  .p1-zeitachse li{padding-right:8px}
+}
+/* Breite Bildschirme: Notizen neben dem Handy wie auf einer technischen Zeichnung */
+@media (min-width:1240px){
+  .p1-geraet-hero{padding-right:250px}
+  .p1-geraet-hero .p1-mass{margin-left:0}
+  .p1-hero-demo{justify-items:start}
+  .p1-hero-demo figcaption{justify-content:flex-start;width:calc(390px * var(--s) + 22px);padding-left:0}
+  .p1-notizen{display:block;list-style:none;margin:0;padding:0;position:absolute;right:0;top:0;width:220px;height:100%}
+  .p1-notizen li{position:absolute;left:0;width:220px;display:grid;gap:.1rem;font-size:.875rem;line-height:1.4;color:var(--muted);transform:translateY(-.7rem);transition:top .25s,opacity .25s}
+  .p1-notizen li b{color:var(--ink);font-weight:600;font-size:.9375rem}
+  .p1-notizen li.weg{opacity:0;visibility:hidden}
+  .p1-linien{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
+  .p1-linien path{fill:none;stroke:var(--ink);stroke-width:1}
+  .p1-linien circle{fill:var(--p-signal);stroke:#fff;stroke-width:2}
+  .p1-linien .weg{opacity:0}
+}
+@media (min-width:1440px){
+  .p1-geraet-hero{padding-right:270px}
+  .p1-notizen{width:236px}
+  .p1-notizen li{width:236px}
+}
+@media print{.p1-leiste,.p1-bedienen{display:none!important}}
