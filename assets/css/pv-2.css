@@ -195,6 +195,14 @@ html.grosstext #pv2-fon p.mp-notdienst{font-size:11.5px;line-height:1.4}
 .pv2 .form-fuss .knopf{width:100%;justify-content:center}
 .pv2 .vorschau-hinweis{font-family:var(--p-grotesk)}
 
+/* WhatsApp direkt unter dem Formular */
+.pv2-wa{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1rem;margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--p-linie);font:500 .98rem/1.3 var(--p-grotesk);color:var(--p-grau)}
+.pv2-wa-knopf{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.6rem 1.1rem;border:1.5px solid var(--p-tinte);border-radius:.45rem;font-weight:600;color:var(--p-tinte);text-decoration:none}
+.pv2-wa-knopf svg{width:1.2rem;height:1.2rem}
+.pv2-wa-knopf:hover{background:var(--p-tinte);color:#fff}
+.pv2-fett{font-family:var(--p-grotesk);font-weight:600}
+html.grosstext .pv2 :is(.pv2-wa,.pv2-wa-knopf){font-size:max(1.2rem,1em)}
+
 /* Wege zu Leon */
 .pv2-wege{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;border-top:1px solid var(--p-linie)}
 .pv2-wege a{display:flex;align-items:center;gap:.9rem;padding:.85rem 0;border-bottom:1px solid var(--p-linie);text-decoration:none}
