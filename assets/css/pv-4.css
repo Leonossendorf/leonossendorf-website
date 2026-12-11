@@ -1,0 +1,291 @@
+/* Entwurf 4 der Praxis-Seite „Klinik-Niveau“ (Vesalius, 11.12.2026). Lädt nach site.css und gilt nur für html[data-stil="pv4"].
+   Schriften (SIL Open Font License, selbst gehostet): Schibsted Grotesk für Überschriften, Zahlen und Bedienung, Newsreader für längere Texte.
+   Farben: Nacht (Graphit) im Wechsel mit hellem Stein und Weiß, ein warmer Ton aus dem Licht der Fotos nur als feine Linie. */
+@font-face{font-family:"Schibsted Grotesk";src:url(/assets/fonts/pv-4/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(/assets/fonts/pv-4/newsreader.woff2) format("woff2");font-weight:380 560;font-style:normal;font-display:swap}
+
+html[data-stil="pv4"]{
+  --pv-g:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --pv-t:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:var(--pv-g);--serif:var(--pv-t);--kopf:var(--pv-g);--kopf-fett:600;--kopf-sperre:-.02em;--kopf-hoehe:1.05;
+  --bg:#fff;--ink:#11181c;--muted:#525d65;--line:#d6dad6;--soft:#eef0ec;--accent:#11181c;--on-accent:#fff;
+  --pv-nacht:#0e1417;--pv-nacht2:#151d21;--pv-stein:#f0f1ed;--pv-licht:#d6a15a;
+  --rand:clamp(1.25rem,5vw,4.5rem);
+  background:var(--bg)
+}
+html[data-stil="pv4"] body{font:400 1.0625rem/1.55 var(--pv-g);color:var(--ink);background:var(--bg);font-feature-settings:"kern","lnum"}
+html[data-stil="pv4"] .w{width:min(100% - 2*var(--rand),80rem)}
+.pv-nacht,.pv-hero,.pv-stunden,.pv-schluss,html[data-stil="pv4"] .fuss{--bg:#0e1417;--ink:#eef0ec;--muted:#a9b2b6;--line:#2a3439;--soft:#151d21;--accent:#eef0ec;--on-accent:#0e1417;background:var(--bg);color:var(--ink)}
+html[data-stil="pv4"] :is(h1,h2,h3){font-family:var(--pv-g);font-weight:600;letter-spacing:-.022em;line-height:1.06;margin:0;text-wrap:balance}
+html[data-stil="pv4"] h2{font-size:clamp(1.85rem,3.3vw,2.9rem)}
+html[data-stil="pv4"] h3{font-size:1.25rem;letter-spacing:-.01em;line-height:1.2}
+html[data-stil="pv4"] :where(main p){margin:0}
+html[data-stil="pv4"] main a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+html[data-stil="pv4"] ::selection{background:#d6a15a;color:#0e1417}
+html[data-stil="pv4"] :focus-visible{outline:3px solid #d6a15a;outline-offset:3px}
+.pv-hero :focus-visible,.pv-stunden :focus-visible,.pv-schluss :focus-visible{outline-color:#f1c27d}
+/* Lesetext in Newsreader: ruhiger Lesefluss für alles, was länger als eine Zeile ist */
+.pv-kopfzeile p,.pv-kopf-links p,.pv-panel-text>p:not(.pv-klein),.pv-oben-text>p,.pv-stunden-text>p:not(.pv-quelle),.pv-liste span,.pv-schritte p,.pv-person-text>p:not(.pv-person-zeile),.pv-frage p,.pv-hero-satz,.pv-ganz-text>span,.pv-tabelle-preis td:last-child{font-family:var(--pv-t);font-size:1.2rem;line-height:1.5;font-optical-sizing:auto}
+
+/* ---------------------------------------------------------------- Kopf (über dem dunklen Startbild) */
+html[data-stil="pv4"] .kopf{color:#fff;padding-block:1.2rem}
+html[data-stil="pv4"] .kopf .n-logo{display:none}
+html[data-stil="pv4"] .kopf .w-logo{display:block}
+html[data-stil="pv4"] .marke{font-family:var(--pv-g);font-weight:600;letter-spacing:-.01em}
+html[data-stil="pv4"] .rund{border-radius:4px;border-width:1px;border-color:rgba(255,255,255,.55);width:2.75rem;height:2.75rem}
+html[data-stil="pv4"] .rund:hover{background:#fff;color:#0e1417}
+.pv-kopf-tel{display:inline-flex;align-items:center;gap:.5rem;color:#fff;text-decoration:none;font:500 .98rem/1 var(--pv-g);padding:.75rem .4rem;margin-right:.4rem;font-variant-numeric:tabular-nums}
+.pv-kopf-tel svg{width:1.1rem;height:1.1rem}
+.pv-kopf-tel:hover span{text-decoration:underline;text-underline-offset:.2em}
+html[data-stil="pv4"] .klappe{border-radius:4px;border:1px solid #0e1417;box-shadow:0 1.5rem 3rem -1.5rem rgba(0,0,0,.45);top:4.6rem}
+html[data-stil="pv4"] .klappe h2{font:600 1.05rem/1.2 var(--pv-g)}
+html[data-stil="pv4"] .vorhang{background:#0e1417}
+html[data-stil="pv4"] .vorhang ol a{font:500 clamp(1.4rem,2.2vw,1.75rem)/1.2 var(--pv-g);letter-spacing:-.01em}
+html[data-stil="pv4"] .vorhang a[aria-current]{font-style:normal;color:#d6a15a}
+html[data-stil="pv4"] .vorhang ol a:hover{color:#d6a15a}
+@media (max-width:40rem){.pv-kopf-tel span{display:none}.pv-kopf-tel{border:1px solid rgba(255,255,255,.55);border-radius:4px;width:2.75rem;height:2.75rem;justify-content:center;padding:0;margin:0}.pv-kopf-tel svg{width:1.3rem;height:1.3rem}html[data-stil="pv4"] .marke span{font-size:.98rem}}
+
+/* ---------------------------------------------------------------- Knöpfe */
+.pv-knopf,html[data-stil="pv4"] .knopf{display:inline-flex;align-items:center;justify-content:center;gap:.7em;border-radius:3px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 1.04rem/1.15 var(--pv-g);letter-spacing:-.005em;padding:1.02em 1.55em;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.pv-knopf:hover,html[data-stil="pv4"] .knopf:hover{transform:none;box-shadow:none;background:transparent;color:var(--ink)}
+.pv-knopf.hell{background:#eef0ec;border-color:#eef0ec;color:#0e1417}
+.pv-knopf.hell:hover{background:transparent;color:#eef0ec}
+.pv-knopf .pfeil,html[data-stil="pv4"] .knopf .pfeil{transition:transform .25s}
+.pv-knopf:hover .pfeil,html[data-stil="pv4"] .knopf:hover .pfeil{transform:translateX(.25em)}
+.pv-link{font:500 1.04rem/1.2 var(--pv-g);color:inherit;text-decoration:underline;text-decoration-color:#d6a15a;text-decoration-thickness:2px;text-underline-offset:.35em;padding:.9em .2em}
+.pv-link:hover{text-decoration-color:currentColor}
+
+/* ---------------------------------------------------------------- Startbild */
+.pv-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.pv-foto{margin:0;position:relative}
+.pv-foto img{display:block;width:100%;height:100%;object-fit:cover}
+.pv-foto figcaption{position:absolute;right:.7rem;bottom:.55rem;font:500 .72rem/1 var(--pv-g);letter-spacing:.02em;color:rgba(255,255,255,.82);background:rgba(14,20,23,.55);padding:.3rem .45rem;border-radius:2px}
+.pv-hero-bild{grid-area:1/1;height:min(68vh,40rem);min-height:22rem}
+.pv-hero-bild img{object-position:50% 40%}
+.pv-hero-bild figcaption{bottom:auto;top:5.4rem}
+.pv-hero-tafel{grid-area:1/1;align-self:end;justify-self:start;position:relative;z-index:2;background:var(--pv-nacht);margin-left:var(--rand);width:min(46rem,calc(100% - 2*var(--rand)));padding:clamp(1.6rem,3vw,2.8rem) clamp(1.4rem,3vw,3rem) 0 clamp(1.4rem,3vw,3rem);transform:translateY(clamp(4rem,12vh,9rem))}
+.pv-ober{font:500 1rem/1.3 var(--pv-g);color:#c3cacd;margin:0 0 1rem}
+.pv-hero h1{font-size:clamp(2.45rem,5.4vw,4.9rem);letter-spacing:-.035em;line-height:.98;max-width:13ch}
+.pv-hero-satz{margin-top:1.3rem!important;color:#cdd3d5;max-width:34ch;font-size:clamp(1.2rem,1.6vw,1.38rem)!important}
+.pv-hero-knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;margin-top:1.8rem}
+.pv-hero-direkt{margin-top:1.1rem!important;font-size:.95rem;color:#a9b2b6}
+.pv-hero-direkt a{color:#eef0ec;font-variant-numeric:tabular-nums;hyphens:manual;white-space:nowrap}
+.pv-zahlen{position:relative;z-index:1;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:clamp(6rem,15vh,11rem) var(--rand) clamp(2.6rem,5vh,3.6rem);gap:0;border-top:0}
+.pv-zahlen>div{padding:1.3rem 1.4rem 0 0;border-top:1px solid #2f3a40;margin-right:1.4rem}
+.pv-zahlen dt{font:600 clamp(1.7rem,2.6vw,2.45rem)/1 var(--pv-g);letter-spacing:-.03em;color:#fff}
+.pv-zahlen dd{margin:.6rem 0 0;font:400 .98rem/1.4 var(--pv-g);color:#a9b2b6;max-width:22ch}
+@media (max-width:60rem){
+  .pv-zahlen{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.6rem}
+}
+@media (max-width:40rem){
+  .pv-hero-bild{height:15.5rem;min-height:0}
+  .pv-hero-bild figcaption{top:auto;bottom:.55rem}
+  .pv-hero{grid-template-rows:auto auto}
+  .pv-hero-tafel{grid-area:auto;transform:none;margin:-2.4rem 0 0;width:auto;margin-right:1.1rem;padding:1.5rem 1.25rem 0}
+  .pv-hero h1{font-size:2.35rem;line-height:1.02}
+  .pv-ober{font-size:.9rem;margin-bottom:.8rem}
+  .pv-hero-satz{margin-top:.9rem!important;font-size:1.13rem!important}
+  .pv-hero-knoepfe{margin-top:1.3rem;gap:.2rem 1.2rem}
+  .pv-hero-knoepfe .pv-knopf{width:100%}
+  .pv-zahlen{padding-top:2.4rem}
+  .pv-zahlen>div{margin-right:1rem;padding-right:0}
+}
+
+/* ---------------------------------------------------------------- Abschnitte allgemein */
+.pv-demo,.pv-oben,.pv-register,.pv-ablauf,.pv-kosten,.pv-person,.pv-fragen,.pv-schluss{padding:clamp(4.5rem,9vw,8rem) 0}
+.pv-demo,.pv-drin,.pv-ablauf,.pv-fragen{background:var(--pv-stein)}
+.pv-kopfzeile{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.2rem 4rem;align-items:end;margin-bottom:clamp(2.2rem,4vw,3.4rem)}
+.pv-kopfzeile p{color:var(--muted);max-width:40ch}
+.pv-zwei{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:2.5rem clamp(3rem,7vw,7rem);align-items:start}
+.pv-kopf-links{position:sticky;top:2rem}
+.pv-kopf-links p{color:var(--muted);margin-top:1.1rem;max-width:32ch}
+@media (max-width:60rem){.pv-kopfzeile,.pv-zwei{grid-template-columns:minmax(0,1fr)}.pv-kopf-links{position:static}}
+html.js:not(.ruhig) .pv-ein{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+html.js:not(.ruhig) .pv-ein.da{opacity:1;transform:none}
+.pv-klein{font:400 .95rem/1.5 var(--pv-g);color:var(--muted);margin-top:1rem!important}
+
+/* ---------------------------------------------------------------- Demo mit Reitern */
+.pv-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:clamp(1.6rem,3vw,2.4rem);overflow-x:auto;scrollbar-width:none}
+.pv-tabs button{flex:none;font:500 1.02rem/1.2 var(--pv-g);color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:1rem 1.3rem 1rem 0;margin-right:1.3rem;cursor:pointer}
+.pv-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.pv-tabs button:hover{color:var(--ink)}
+.pv-panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr);gap:2rem clamp(2.5rem,6vw,6rem);align-items:start}
+.pv-panel[hidden]{display:none}
+.pv-panel-text h3{font-size:clamp(1.4rem,2vw,1.75rem);margin-bottom:1rem}
+.pv-panel-text>p:not(.pv-klein){color:#2c363c}
+.pv-wahl{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.pv-wahl button{font:500 .98rem/1.2 var(--pv-g);color:var(--ink);background:#fff;border:1px solid #c5cac6;border-radius:3px;padding:.75rem 1rem;cursor:pointer;text-align:left}
+.pv-wahl button small{display:block;font-size:.82rem;color:var(--muted);margin-top:.2rem}
+.pv-wahl button small:empty{display:none}
+.pv-wahl button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pv-wahl button[aria-pressed="true"] small{color:#c9cfd1}
+.pv-geraet{background:#fff;border:1px solid #cfd3cf;box-shadow:0 2.5rem 4rem -3rem rgba(14,20,23,.45);min-height:30rem;overflow:hidden}
+.pv-geraet-kopf{display:flex;align-items:center;gap:.65rem;padding:.9rem 1.2rem;border-bottom:1px solid #e1e4e0;font:600 .98rem/1.2 "Libre Franklin",var(--pv-g);color:#14232b;background:#fff}
+.pv-geraet-kopf small{margin-left:auto;font:400 .82rem/1.2 var(--pv-g);color:#6a747a;text-align:right}
+.dm-mini-marke{display:inline-grid;gap:2px;width:1.15rem}
+.dm-mini-marke i{display:block;height:4px;background:#2b4c7e;border-radius:1px}
+.dm-mini-marke i:nth-child(2){margin-left:3px}
+.dm-mini-marke i:nth-child(3){margin-left:6px;background:#b9894b}
+.pv-geraet .tb{padding:1.3rem 1.3rem 1.5rem}
+.pv-status-gross{padding:1.4rem 1.3rem 1.1rem;border-bottom:1px solid #e1e4e0}
+.pv-status-gross b{display:flex;align-items:center;gap:.6rem;font:600 1.25rem/1.25 var(--pv-g);color:#14232b}
+.pv-status-gross b i,.dm-jetzt b i{flex:none;width:.7rem;height:.7rem;border-radius:50%;background:#a3342b}
+.pv-status-gross.ist-offen b i,.dm-jetzt.ist-offen b i{background:#1f7a4d}
+.pv-status-gross span{display:block;margin-top:.45rem;font:400 1rem/1.45 var(--pv-g);color:#4b565d}
+.pv-tabelle{padding:.4rem 1.3rem 1.3rem}
+.pv-geraet-seite{display:flex;flex-direction:column}
+.dm-mini-urlaub{background:#2b4c7e;color:#fff;font:400 .95rem/1.45 var(--pv-g);padding:.85rem 1.2rem}
+.dm-mini-urlaub b{font-weight:600;margin-right:.3rem}
+.pv-geraet-foto{height:17rem}
+.pv-geraet-foto img{object-position:50% 30%}
+.dm-mini-titel{font:600 clamp(1.35rem,2.2vw,1.8rem)/1.12 "Libre Franklin",var(--pv-g);letter-spacing:-.02em;color:#14232b;padding:1.3rem 1.3rem 1.6rem}
+@media (max-width:60rem){.pv-panel{grid-template-columns:minmax(0,1fr)}.pv-geraet{min-height:0}}
+@media (max-width:40rem){.pv-geraet{margin-inline:calc(-1*var(--rand) + .5rem)}.pv-geraet .tb{padding:1.1rem 1rem 1.3rem}.pv-tabs button{padding-right:.2rem;margin-right:1.1rem;font-size:.98rem}.pv-geraet-foto{height:12rem}}
+
+/* Weg zur ganzen Beispiel-Website: Computer und Handy, echte Bildschirmfotos */
+.pv-ganz{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:2rem clamp(2rem,5vw,5rem);margin-top:clamp(3rem,6vw,5rem);padding-top:clamp(2.4rem,4vw,3.4rem);border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.pv-ganz-bilder{position:relative;display:block;padding:0 9% 6% 0}
+.pv-ganz-bilder .pc{display:block;width:100%;height:auto;border:1px solid #c9cdc9;box-shadow:0 2rem 3rem -2.4rem rgba(14,20,23,.5);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pv-ganz-bilder .fon{position:absolute;right:0;bottom:0;width:24%;height:auto;border:5px solid #14232b;border-radius:14px;box-shadow:0 1.4rem 2.4rem -1.2rem rgba(14,20,23,.55);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pv-ganz:hover .pc{transform:translateY(-4px)}
+.pv-ganz:hover .fon{transform:translateY(-8px)}
+.pv-ganz-text b{display:block;font:600 clamp(1.5rem,2.4vw,2.1rem)/1.1 var(--pv-g);letter-spacing:-.02em}
+.pv-ganz-text>span{display:block;margin-top:.9rem;color:#2c363c}
+.pv-ganz-text i{display:inline-flex;gap:.6rem;margin-top:1.4rem;font:600 1.04rem/1.2 var(--pv-g);font-style:normal;border-bottom:2px solid #d6a15a;padding-bottom:.3rem}
+.pv-ganz:hover .pv-ganz-text i{border-bottom-color:var(--ink)}
+@media (max-width:60rem){.pv-ganz{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------------------------------------------------------------- Anfrage oben und unten */
+.pv-oben{background:#fff}
+.pv-oben-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2.5rem clamp(3rem,7vw,7rem);align-items:start}
+.pv-oben-text>p{margin-top:1.2rem;color:#2c363c;max-width:36ch}
+.pv-schluss .pv-oben-text>p{color:#cdd3d5}
+.pv-haken{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:.15rem}
+.pv-haken li{display:flex;gap:.8rem;align-items:baseline;font:500 1.02rem/1.4 var(--pv-g);padding:.55rem 0;border-top:1px solid var(--line)}
+.pv-haken li:before{content:"";flex:none;width:.7rem;height:.38rem;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-.25em) rotate(-45deg)}
+.pv-direkt{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.8rem}
+.pv-direkt span{font:400 .95rem var(--pv-g);color:var(--muted);margin-right:.4rem;width:100%}
+.pv-direkt a{display:inline-flex;align-items:center;gap:.5rem;font:500 1rem/1 var(--pv-g);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:.8rem 1rem;color:inherit;font-variant-numeric:tabular-nums;transition:border-color .2s}
+.pv-direkt a:hover{border-color:currentColor}
+.pv-direkt svg{width:1.1rem;height:1.1rem}
+.pv-formular{background:#fff;color:#11181c;border:1px solid #cfd3cf;padding:clamp(1.4rem,3vw,2.4rem)}
+.pv-schluss .pv-formular{border-color:#fff}
+html[data-stil="pv4"] .pv-formular{--bg:#fff;--ink:#11181c;--muted:#525d65;--line:#d6dad6;--soft:#eef0ec;--accent:#11181c;--on-accent:#fff}
+html[data-stil="pv4"] .feld label,html[data-stil="pv4"] .feld legend{font:500 1rem/1.3 var(--pv-g)}
+html[data-stil="pv4"] .feld input,html[data-stil="pv4"] .feld textarea{border-radius:3px;border:1px solid #8b9499;font:400 1.08rem/1.3 var(--pv-g);padding:.85rem .9rem}
+html[data-stil="pv4"] .feld input:focus,html[data-stil="pv4"] .feld textarea:focus{border-color:#11181c;outline:2px solid #11181c;outline-offset:0}
+html[data-stil="pv4"] .wahlweg span{border-radius:3px;border-width:1px}
+html[data-stil="pv4"] details.mehr summary{font:500 1rem/1.3 var(--pv-g)}
+html[data-stil="pv4"] .form-fuss .knopf{width:100%}
+html[data-stil="pv4"] .formular{gap:1.1rem}
+@media (max-width:60rem){.pv-oben-raster{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:40rem){.pv-formular{margin-inline:calc(-1*var(--rand) + .5rem)}}
+
+/* ---------------------------------------------------------------- 168 Stunden */
+.pv-stunden{position:relative;display:grid;overflow:hidden;padding:0 0 clamp(4.5rem,9vw,8rem)}
+.pv-stunden-bild{height:clamp(16rem,46vw,34rem)}
+.pv-stunden-bild img{object-position:50% 60%}
+.pv-stunden-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2.5rem clamp(3rem,7vw,7rem);position:relative;align-items:start}
+.pv-stunden-zahl{margin-top:clamp(-7rem,-9vw,-3rem);background:var(--pv-nacht);padding:clamp(1.6rem,3vw,2.6rem) clamp(1.4rem,3vw,2.6rem) 0 0;display:grid;gap:1.6rem}
+.pv-stunden-zahl p{display:grid;gap:.4rem;border-top:1px solid #2f3a40;padding-top:1.2rem}
+.pv-stunden-zahl b{font:600 clamp(4rem,9vw,7.5rem)/.9 var(--pv-g);letter-spacing:-.05em;color:#fff}
+.pv-stunden-zahl p:last-child b{color:#d6a15a}
+.pv-stunden-zahl span{font:400 1.08rem/1.4 var(--pv-g);color:#a9b2b6;max-width:26ch}
+.pv-stunden-zahl sup a{color:#d6a15a;text-decoration:none;padding:0 .2rem}
+.pv-stunden-text{padding-top:clamp(2.4rem,4vw,3.4rem)}
+.pv-stunden-text>p:not(.pv-quelle){margin-top:1.3rem;color:#cdd3d5;max-width:38ch}
+.pv-quelle{margin-top:2rem!important;font:400 .88rem/1.5 var(--pv-g);color:#8f999e;border-top:1px solid #2f3a40;padding-top:1rem}
+.pv-quelle a{color:#cdd3d5}
+@media (max-width:60rem){.pv-stunden-raster{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------------------------------------------------------------- Register (Inhalt, Pflichten) */
+.pv-register{background:#fff}
+.pv-liste{list-style:none;margin:0;padding:0;counter-reset:pv}
+.pv-liste li{display:grid;grid-template-columns:3rem minmax(0,.9fr) minmax(0,1.3fr);gap:.4rem 1.6rem;padding:1.35rem 0;border-top:1px solid var(--line);counter-increment:pv}
+.pv-liste li:last-child{border-bottom:1px solid var(--line)}
+.pv-liste li:before{content:counter(pv,decimal-leading-zero);font:500 .9rem/1.6 var(--pv-g);color:var(--muted);font-variant-numeric:tabular-nums}
+.pv-liste b{font:600 1.1rem/1.35 var(--pv-g);letter-spacing:-.01em}
+.pv-liste span{color:#2c363c;font-size:1.1rem!important}
+.pv-drin{background:var(--pv-stein)}
+.pv-liste-norm li{grid-template-columns:3rem minmax(0,1fr);grid-template-areas:"n b" ". s" ". a"}
+.pv-liste-norm li:before{grid-area:n}
+.pv-liste-norm b{grid-area:b}
+.pv-liste-norm span{grid-area:s}
+.pv-norm{grid-area:a;justify-self:start;font:500 .92rem/1.3 var(--pv-g);color:#11181c;background:#f0f1ed;border-left:2px solid #d6a15a;padding:.4rem .7rem;margin-top:.4rem;text-decoration:none!important}
+.pv-norm:hover{background:#e4e6e1}
+@media (max-width:40rem){.pv-liste li{grid-template-columns:2.2rem minmax(0,1fr)}.pv-liste li span{grid-column:2}.pv-liste-norm li{grid-template-columns:2.2rem minmax(0,1fr)}}
+
+/* ---------------------------------------------------------------- Ablauf */
+.pv-kopfzeile p a{white-space:nowrap}
+.pv-schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.pv-schritte li{border-top:2px solid var(--ink);padding:1.4rem 2rem 0 0}
+.pv-schritte li+li{padding-left:2rem;border-left:1px solid var(--line)}
+.pv-schritte small{display:block;font:500 .95rem/1 var(--pv-g);color:#8a5a1c;margin-bottom:1rem;font-variant-numeric:tabular-nums}
+.pv-schritte h3{font-size:clamp(1.35rem,1.9vw,1.6rem);margin-bottom:.8rem}
+.pv-schritte p{color:#2c363c}
+@media (max-width:60rem){.pv-schritte{grid-template-columns:minmax(0,1fr);gap:2rem}.pv-schritte li,.pv-schritte li+li{padding:1.3rem 0 0;border-left:0}}
+
+/* ---------------------------------------------------------------- Kosten */
+.pv-tabelle-preis{width:100%;border-collapse:collapse}
+.pv-tabelle-preis :is(th,td){text-align:left;vertical-align:top;padding:1.4rem 1.4rem 1.4rem 0;border-top:1px solid var(--line)}
+.pv-tabelle-preis tr:last-child :is(th,td){border-bottom:1px solid var(--line)}
+.pv-tabelle-preis th{font:600 1.08rem/1.35 var(--pv-g);width:24%}
+.pv-tabelle-preis .pv-preis{font:600 1.5rem/1.15 var(--pv-g);letter-spacing:-.02em;white-space:nowrap;width:30%}
+.pv-tabelle-preis td:last-child{color:#2c363c;font-size:1.1rem!important;padding-right:0}
+@media (max-width:40rem){.pv-tabelle-preis,.pv-tabelle-preis tbody,.pv-tabelle-preis tr,.pv-tabelle-preis th,.pv-tabelle-preis td{display:block;width:auto}.pv-tabelle-preis tr{border-top:1px solid var(--line);padding:1.2rem 0}.pv-tabelle-preis :is(th,td){border:0!important;padding:0}.pv-tabelle-preis .pv-preis{margin:.4rem 0 .5rem;white-space:normal}}
+
+/* ---------------------------------------------------------------- Ansprechpartner */
+.pv-person{background:#fff;border-top:1px solid var(--line)}
+.pv-person-raster{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:2.5rem clamp(3rem,7vw,7rem);align-items:center}
+.pv-person-bild img{display:block;width:100%;height:auto;max-width:26rem;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;filter:none}
+.pv-person-text>p:not(.pv-person-zeile){margin-top:1.2rem;color:#2c363c;max-width:42ch}
+.pv-person-zeile{display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;margin-top:1.6rem!important;font:500 1.02rem/1.4 var(--pv-g)}
+@media (max-width:40rem){.pv-person-raster{grid-template-columns:minmax(0,1fr)}.pv-person-bild img{max-width:15rem}}
+
+/* ---------------------------------------------------------------- Fragen */
+.pv-fragen-liste{border-bottom:1px solid var(--line)}
+.pv-frage{border-top:1px solid var(--line)}
+.pv-frage summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1.5rem;padding:1.25rem 0;font:600 1.12rem/1.35 var(--pv-g);letter-spacing:-.01em}
+.pv-frage summary::-webkit-details-marker{display:none}
+.pv-frage summary:after{content:"";flex:none;width:.65rem;height:.65rem;margin-top:.35rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .3s}
+.pv-frage[open] summary:after{transform:rotate(-135deg);margin-top:.6rem}
+.pv-frage p{padding:0 2rem 1.5rem 0;color:#2c363c;max-width:60ch}
+
+/* ---------------------------------------------------------------- Schluss und Fuß */
+.pv-schluss .pv-haken li{border-color:#2f3a40}
+html[data-stil="pv4"] .fuss{border-top:1px solid #2a3439}
+html[data-stil="pv4"] .fuss-zeile{color:#a9b2b6;font-family:var(--pv-g)}
+html[data-stil="pv4"] .fuss a{color:#eef0ec}
+html[data-stil="pv4"] .schnell-knopf{background:#0e1417;border-color:#eef0ec;color:#eef0ec}
+html[data-stil="pv4"] .schnell-knopf:hover{background:#eef0ec;color:#0e1417}
+html.pv-ohne-schnell[data-stil="pv4"] .schnell-knopf{transform:translateY(220%)}
+html[data-stil="pv4"] .schnell{border-radius:4px}
+html[data-stil="pv4"] .schnell h2{font:600 clamp(1.5rem,2.4vw,1.9rem)/1.1 var(--pv-g);letter-spacing:-.02em}
+
+/* Cookie-Frage: schmale Leiste am unteren Rand, verdeckt am Handy weder Überschrift noch Knopf */
+html[data-stil="pv4"] .mess{left:0;right:0;bottom:0;width:auto;border-radius:0;padding:.85rem var(--rand);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.4rem 2rem;box-shadow:0 -1rem 2.5rem -1.5rem rgba(0,0,0,.4);border-top:1px solid #11181c;font:400 .9rem/1.4 var(--pv-g);color:#11181c}
+html[data-stil="pv4"] .mess-titel{font:600 .95rem/1.3 var(--pv-g);grid-column:1}
+html[data-stil="pv4"] .mess>p:not(.mess-titel){grid-column:1;margin:0;color:#3b464d}
+html[data-stil="pv4"] .mess-wahl{grid-column:2;grid-row:1/span 3;margin:0;display:flex;gap:.5rem}
+html[data-stil="pv4"] .mess-wahl button{border-radius:3px;border:1px solid #11181c;font:600 .95rem/1 var(--pv-g);padding:.8em 1.4em;background:#11181c;color:#fff}
+html[data-stil="pv4"] .mess-wahl button:hover{background:#fff;color:#11181c}
+@media (max-width:40rem){
+  html[data-stil="pv4"] .mess{grid-template-columns:minmax(0,1fr);padding:.6rem .9rem .7rem;gap:.25rem;font-size:.8rem;line-height:1.35}
+  html[data-stil="pv4"] .mess-titel{display:none}
+  html[data-stil="pv4"] .mess-wahl{grid-column:1;grid-row:auto;margin-top:.25rem}
+  html[data-stil="pv4"] .mess-wahl button{flex:1;padding:.7em 1em}
+}
+
+/* ---------------------------------------------------------------- Große Schrift: gleiche Seite, größere Texte (Zahlen und Überschriften bleiben) */
+html.grosstext[data-stil="pv4"] main .pv-zahlen dt{font-size:clamp(1.7rem,2.6vw,2.45rem)}
+html.grosstext[data-stil="pv4"] main .pv-tabelle-preis .pv-preis{font-size:1.5rem}
+html.grosstext[data-stil="pv4"] main .pv-stunden-zahl span{font-size:1.25rem}
+html.grosstext[data-stil="pv4"] main .pv-hero .pv-hero-satz{font-size:1.4rem!important}
+html.grosstext[data-stil="pv4"] .pv-kopf-tel span{font-size:1.05rem}
+html.grosstext[data-stil="pv4"] main .pv-tabs button{font-size:1.15rem}
+/* Starker Kontrast: dunkle Flächen schwarz, helle weiß */
+html.kontrast[data-stil="pv4"] :is(.pv-hero,.pv-stunden,.pv-schluss,.fuss,.pv-hero-tafel,.pv-stunden-zahl){--bg:#000;--ink:#fff;--muted:#fff;--line:#fff;background:#000;color:#fff}
+html.kontrast[data-stil="pv4"] :is(.pv-hero-satz,.pv-hero-direkt,.pv-zahlen dd,.pv-stunden-zahl span,.pv-stunden-text>p,.pv-quelle,.pv-schluss .pv-oben-text>p){color:#fff!important}
+html.kontrast[data-stil="pv4"] :is(.pv-demo,.pv-drin,.pv-ablauf,.pv-fragen){background:#fff}
+html.kontrast[data-stil="pv4"] :is(.pv-kopfzeile p,.pv-kopf-links p,.pv-liste span,.pv-schritte p,.pv-frage p,.pv-panel-text>p,.pv-klein){color:#000}
+html.kontrast[data-stil="pv4"] .pv-ober{color:#fff}

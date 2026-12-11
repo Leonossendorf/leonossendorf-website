@@ -1,0 +1,81 @@
+/* Entwurf 4 der Praxis-Seite (Vesalius, 11.12.2026): Online-Termin nach Leistung der Beispielpraxis „Orthopädie Westufer“.
+   Gilt auf Leons Seite (Abschnitt #demo) und in der ganzen Beispiel-Website gleich. Schrift der Beispielpraxis: Libre Franklin (SIL Open Font License). */
+@font-face{font-family:"Libre Franklin";src:url(/assets/fonts/pv-4/libre-franklin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+.tb{--tb-ink:#14232b;--tb-grau:#56636b;--tb-akzent:#2b4c7e;--tb-linie:#dde1dd;--tb-flaeche:#f3f4f1;font-family:"Libre Franklin",system-ui,sans-serif;color:var(--tb-ink);font-size:1rem;line-height:1.45}
+.tb button{font:inherit;color:inherit;cursor:pointer}
+.tb :focus-visible{outline:3px solid #b9894b;outline-offset:2px}
+.tb-ohne{margin:0;color:var(--tb-grau)}
+.tb-kopf{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem}
+.tb-schritt{margin:0;font-weight:600;font-size:1rem}
+.tb-weg{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.tb-weg li{width:1.6rem;height:4px;background:var(--tb-linie)}
+.tb-weg li.fertig{background:var(--tb-akzent)}
+.tb-weg li.jetzt{background:var(--tb-ink)}
+.tb-wahl{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.tb-wahl button{background:var(--tb-flaeche);border:1px solid var(--tb-linie);border-radius:3px;padding:.4rem .65rem;font-size:.9rem;text-align:left;font-variant-numeric:tabular-nums}
+.tb-wahl button small{display:block;font-size:.72rem;color:var(--tb-grau)}
+.tb-wahl button:hover{border-color:var(--tb-ink)}
+.tb h4{outline:0}
+.tb-liste{list-style:none;margin:0;padding:0;border-top:1px solid var(--tb-linie)}
+.tb-liste button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:1rem;text-align:left;background:none;border:0;border-bottom:1px solid var(--tb-linie);padding:.85rem .2rem;transition:background .2s}
+.tb-liste button:hover{background:var(--tb-flaeche)}
+.tb-liste button[aria-current]{box-shadow:inset 3px 0 0 var(--tb-akzent);padding-left:.8rem}
+.tb-liste b{display:block;font-weight:600;font-size:1.02rem}
+.tb-liste small{display:block;color:var(--tb-grau);font-size:.9rem;margin-top:.15rem}
+.tb-liste em{flex:none;font-style:normal;font-size:.88rem;color:var(--tb-grau);font-variant-numeric:tabular-nums}
+.tb-tage{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem}
+.tb-tage button{background:#fff;border:1px solid var(--tb-linie);border-radius:3px;padding:.55rem .2rem;text-align:center;font-variant-numeric:tabular-nums}
+.tb-tage button small{display:block;font-size:.78rem;color:var(--tb-grau)}
+.tb-tage button b{display:block;font-size:1.15rem;font-weight:600;line-height:1.2}
+.tb-tage button span{display:block;font-size:.72rem;color:var(--tb-grau)}
+.tb-tage button[aria-pressed="true"]{background:var(--tb-ink);border-color:var(--tb-ink);color:#fff}
+.tb-tage button[aria-pressed="true"] :is(small,span){color:#d3d9dc}
+.tb-tage button:disabled{opacity:.45;cursor:default}
+.tb-tage button:not(:disabled):hover{border-color:var(--tb-ink)}
+.tb-tag-text{margin:1rem 0 .6rem;font-weight:600}
+.tb-zeiten{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.6rem,1fr));gap:.4rem}
+.tb-zeiten button{background:#fff;border:1px solid var(--tb-akzent);border-radius:3px;padding:.5rem .3rem;color:var(--tb-akzent);font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.tb-zeiten button b{display:block;font-weight:600;font-size:1.05rem}
+.tb-zeiten button small{display:block;font-size:.74rem;color:var(--tb-grau)}
+.tb-zeiten button:hover{background:var(--tb-akzent);color:#fff}
+.tb-zeiten button:hover small{color:#dfe6f2}
+.tb-leer{color:var(--tb-grau)}
+.tb-form{display:grid;gap:.9rem}
+.tb-feld{border:0;margin:0;padding:0;min-width:0}
+.tb-feld label,.tb-feld legend{display:block;font-weight:600;font-size:.95rem;margin-bottom:.35rem;padding:0}
+.tb-feld label span{font-weight:400;color:var(--tb-grau)}
+.tb-feld input{width:100%;font:inherit;font-size:1.02rem;color:var(--tb-ink);background:#fff;border:1px solid #8d979c;border-radius:3px;padding:.7rem .8rem}
+.tb-feld input:focus{outline:2px solid var(--tb-akzent);outline-offset:0;border-color:var(--tb-akzent)}
+.tb-feld input[aria-invalid="true"]{border-color:#a3342b;border-width:2px}
+.tb-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.tb-chips label{margin:0;font-weight:500;cursor:pointer}
+.tb-chips input{position:absolute;opacity:0;width:1px;height:1px}
+.tb-chips span{display:inline-block;border:1px solid #8d979c;border-radius:3px;padding:.5rem .8rem;font-size:.95rem}
+.tb-chips input:checked+span{background:var(--tb-ink);color:#fff;border-color:var(--tb-ink)}
+.tb-chips input:focus-visible+span{outline:3px solid #b9894b;outline-offset:2px}
+.tb-hinweis{margin:0;font-size:.92rem;background:var(--tb-flaeche);border-left:3px solid #b9894b;padding:.6rem .8rem}
+.tb-fehler{margin:0;color:#a3342b;font-weight:600;font-size:.92rem}
+.tb-fehler:empty{display:none}
+.tb-knopf{background:var(--tb-akzent);color:#fff!important;border:1px solid var(--tb-akzent);border-radius:3px;padding:.95rem 1.2rem;font-weight:600!important;font-size:1.02rem;transition:background .2s}
+.tb-knopf:hover{background:var(--tb-ink);border-color:var(--tb-ink)}
+.tb-demo{margin:0;font-size:.82rem;color:var(--tb-grau)}
+.tb-fertig{outline:0}
+.tb-fertig h4{margin:0 0 1rem;font-size:1.25rem;font-weight:600;display:flex;gap:.6rem;align-items:center}
+.tb-fertig h4:before{content:"";flex:none;width:.7rem;height:.38rem;border-left:2px solid #1f7a4d;border-bottom:2px solid #1f7a4d;transform:translateY(-.15em) rotate(-45deg)}
+.tb-fertig dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.45rem 1.2rem;margin:0 0 1rem;border-top:1px solid var(--tb-linie);padding-top:.9rem}
+.tb-fertig dt{color:var(--tb-grau);font-size:.92rem}
+.tb-fertig dd{margin:0;font-weight:500}
+.tb-fertig p{margin:0 0 1rem}
+.tb-neu{background:none;border:0;padding:.3rem 0;text-decoration:underline;text-underline-offset:.2em}
+
+/* Tabelle der Sprechzeiten (Leons Seite im Reiter „Sprechzeiten“ und die Beispiel-Website) */
+.pv-tabelle table,.dm-tabelle table{width:100%;border-collapse:collapse;font:400 .98rem/1.35 "Libre Franklin",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#14232b}
+.pv-tabelle :is(th,td),.dm-tabelle :is(th,td){text-align:left;padding:.62rem .6rem .62rem 0;border-bottom:1px solid #e6e8e4;vertical-align:top}
+.pv-tabelle thead th,.dm-tabelle thead th{font-weight:500;font-size:.82rem;color:#6a747a}
+.pv-tabelle tbody th,.dm-tabelle tbody th{font-weight:500}
+.pv-tabelle td,.dm-tabelle td{white-space:nowrap}
+.pv-tabelle tr.heute,.dm-tabelle tr.heute{background:#f4f1ea}
+.pv-tabelle tr.heute th small,.dm-tabelle tr.heute th small{font-size:.78rem;color:#8a5a1c;margin-left:.3rem}
+@media (max-width:30rem){.tb-tage{grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem}.tb-tage button small{font-size:.72rem}.tb-kopf{flex-direction:column;align-items:flex-start;gap:.5rem}}
+@media (prefers-reduced-motion:reduce){.tb *{transition:none!important}}
+@media (max-width:40rem){html.dm-gross .dm-tabelle td,html.grosstext .pv-tabelle td{white-space:normal}html.dm-gross .dm-tabelle table{table-layout:fixed}}
