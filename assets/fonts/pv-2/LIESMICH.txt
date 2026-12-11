@@ -1,0 +1,10 @@
+Schriften für Entwurf 2 der Praxis-Seite (Panakeia, 11.12.2026)
+
+pv2-text.woff2     = Untermenge (lateinische Zeichen) von Source Serif 4 Variable, Roman, Achse wght 300 bis 700, optische Größe fest auf 17 (Lesetext).
+                     Quelle: https://github.com/adobe-fonts/source-serif (Zweig release, WOFF2/VAR/SourceSerif4Variable-Roman.ttf.woff2)
+pv2-grotesk.woff2  = Untermenge (lateinische Zeichen) von Source Sans 3 VF, Upright, Achse wght.
+                     Quelle: https://github.com/adobe-fonts/source-sans (Zweig release, WOFF2/VF/SourceSans3VF-Upright.ttf.woff2)
+
+Beide stehen unter der SIL Open Font License 1.1 (Texte daneben: OFL-Source-Serif-4.txt, OFL-Source-Sans-3.txt).
+„Source“ ist ein geschützter Schriftname (Reserved Font Name). Weil die Dateien verkleinert (verändert) sind,
+heißen sie hier „PV2 Text“ und „PV2 Grotesk“, wie es die Lizenz für veränderte Fassungen verlangt.
