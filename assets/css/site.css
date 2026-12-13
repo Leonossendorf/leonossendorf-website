@@ -2125,3 +2125,95 @@ html.js:not(.ruhig) .lwt-balken i:nth-child(2){animation-delay:-.42s}html.js:not
   .lwt-text{justify-content:flex-end;max-width:none;padding:1.6rem 1.4rem 2rem}
   .lwt-satz{font-size:clamp(2.3rem,10.5vw,3.1rem)}
 }
+
+/* --- Lumen 13.12.2026: Beispielpraxis im Handy zum Ausprobieren (/praxis/, /praxis/entwurf/; Markup tour() in tools/seiten_praxis.py, Skript assets/js/pd-tour.js) --- */
+.pdt{scroll-margin-top:0;padding-top:clamp(2.6rem,5vw,4.2rem)}
+.pdt-buehne{display:grid;grid-template-columns:minmax(0,1.12fr) auto minmax(0,.88fr);gap:clamp(1.4rem,3vw,3.2rem);align-items:start}
+.pdt-links h2{font-size:clamp(1.9rem,2.9vw,2.7rem);line-height:1.08;max-width:12em}
+.pdt-ein{margin:1rem 0 1.4rem;max-width:32rem;font-size:1.08rem;line-height:1.5;color:var(--muted)}
+.pdt-liste{list-style:none;margin:0 0 0 -1rem;padding:0;display:grid;gap:.25rem}
+.pdt-liste li{border-radius:1.15rem;transition:background .2s}
+.pdt-liste li.an{background:var(--soft)}
+.pdt-liste button[data-kap]{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.9rem;align-items:center;width:100%;padding:.62rem 1rem;border:0;border-radius:1.15rem;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.pdt-liste li:not(.an) button[data-kap]:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.pdt-nr{display:grid;place-items:center;width:2.15rem;height:2.15rem;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);font:650 .95rem/1 var(--sans);color:var(--muted);transition:background .2s,color .2s}
+.pdt-liste li.an .pdt-nr{background:var(--accent);color:#fff;box-shadow:none}
+.pdt-liste b{display:block;font:650 1.14rem/1.25 var(--sans);letter-spacing:-.01em}
+.pdt-liste small{display:block;margin-top:.1rem;font-size:.98rem;line-height:1.35;color:var(--muted)}
+.pdt-mehr{display:none;padding:0 1.1rem 1.05rem 4.05rem;font-size:1.02rem;line-height:1.5}
+.pdt-mehr .pdt-nutzen{display:none}
+.pdt-liste li.an .pdt-mehr,html:not(.pdt-js) .pdt-mehr{display:block}
+.pdt-echt{margin-top:.65rem;padding-left:.85rem;border-left:3px solid var(--accent);font-size:.98rem;color:var(--muted)}
+.pdt-pillen{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.pdt-pille{display:inline-flex;align-items:center;gap:.55rem;padding:.5rem .95rem;border:0;border-radius:99rem;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font:600 .98rem/1.2 var(--sans);color:var(--ink);cursor:pointer}
+.pdt-pille:before{content:"";width:1.9rem;height:1.1rem;border-radius:99rem;background:radial-gradient(circle at .55rem 50%,#fff .36rem,transparent .4rem) #b9c3d3;transition:background .2s}
+.pdt-pille[aria-pressed="true"]:before{background:radial-gradient(circle at 1.35rem 50%,#fff .36rem,transparent .4rem) var(--accent)}
+.pdt-mitte{display:grid;justify-items:center;gap:.7rem;position:sticky;top:1.2rem}
+.pdt-oben{font:600 .95rem/1.2 var(--sans);color:var(--muted)}
+.pdt-oben:before{content:"";display:inline-block;width:.55rem;height:.55rem;margin-right:.5rem;border-radius:50%;background:#1e9e5a;vertical-align:.05em}
+.pdt-handy{position:relative;margin:0;width:21.5rem;max-width:100%;aspect-ratio:390/780;max-height:max(30rem,calc(100svh - 7.5rem));border-radius:2.7rem;background:#11141a;box-shadow:0 0 0 1px #2c313b,0 2.8rem 4.5rem -2.2rem rgba(15,36,64,.6);transition:box-shadow .25s}
+.pdt-handy.pdt-aktiv{box-shadow:0 0 0 1px #2c313b,0 0 0 5px color-mix(in srgb,var(--accent) 55%,transparent),0 2.8rem 4.5rem -2.2rem rgba(15,36,64,.6)}
+.pdt-schirm{position:absolute;inset:.6rem;border-radius:2.15rem;overflow:hidden;overflow:clip;background:#fff;isolation:isolate}
+.pdt-schirm img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pdt-schirm iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff;opacity:0;transition:opacity .35s}
+.pdt-da .pdt-schirm iframe{opacity:1}
+.pdt-unter{display:flex;flex-wrap:wrap;justify-content:center;gap:.1rem 1.4rem;font:600 .95rem/1.2 var(--sans)}
+.pdt-unter :is(button,a){background:none;border:0;padding:.4rem .2rem;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.pdt-praxis{display:grid;gap:1rem;align-content:start;padding:1.35rem 1.3rem 1.25rem;border-radius:1.4rem;background:var(--soft)}
+.pdt-praxis h3{display:flex;align-items:center;gap:.65rem;font:650 1.2rem/1.2 var(--sans);letter-spacing:-.01em}
+.pdt-praxis h3 svg{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pdt-post{display:grid;gap:.7rem}
+.pdt-leer{padding:1.3rem 1.2rem;border-radius:1rem;border:1.5px dashed color-mix(in srgb,var(--ink) 28%,transparent);font-size:1rem;line-height:1.45;color:var(--muted)}
+.pdt-fuellt{display:flex;align-items:center;gap:.75rem;padding:.85rem 1rem;border-radius:1rem;background:#fff;font-size:.98rem;line-height:1.35;color:var(--muted)}
+.pdt-fuellt b{color:var(--ink)}
+.pdt-tipp{display:inline-flex;gap:.24rem;flex:none}
+.pdt-tipp i{width:.44rem;height:.44rem;border-radius:50%;background:var(--accent);animation:pdt-tipp 1.1s ease-in-out infinite}
+.pdt-tipp i:nth-child(2){animation-delay:.16s}.pdt-tipp i:nth-child(3){animation-delay:.32s}
+@keyframes pdt-tipp{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-.2rem)}}
+.pdt-karte{padding:1rem 1.1rem;border-radius:1rem;background:#fff;box-shadow:0 0 0 1px var(--line),0 1.4rem 2.2rem -1.6rem rgba(15,36,64,.45);animation:pdt-rein .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes pdt-rein{from{opacity:0;transform:translateY(-.8rem) scale(.97)}}
+.pdt-karte header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .6rem;align-items:center}
+.pdt-marke{padding:.24rem .58rem;border-radius:99rem;background:#17794a;color:#fff;font:650 .78rem/1 var(--sans)}
+.pdt-karte header b{font:650 1.05rem/1.25 var(--sans)}
+.pdt-karte time{grid-column:1/-1;font-size:.9rem;color:var(--muted)}
+.pdt-karte dl{margin:.75rem 0 0}
+.pdt-karte dl div{display:grid;grid-template-columns:8.4rem minmax(0,1fr);gap:.6rem;padding:.48rem 0;border-top:1px solid var(--line)}
+.pdt-karte dt{font-size:.9rem;line-height:1.4;color:var(--muted)}
+.pdt-karte dd{margin:0;font-size:1rem;line-height:1.35;font-weight:600}
+.pdt-ok{margin-top:.2rem;padding-top:.65rem;border-top:1px solid var(--line);font:600 .95rem/1.35 var(--sans);color:#17794a}
+.pdt-karte:not(:first-child){opacity:.72;animation:none}
+.pdt-karte:not(:first-child) :is(dl,.pdt-ok){display:none}
+.pdt-fuss{font-size:.92rem;line-height:1.45;color:var(--muted)}
+.pdt-jetzt{display:none}
+.pdt-klar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;align-items:center;margin-top:clamp(2.2rem,4.5vw,3.6rem);padding:1.4rem 1.6rem;border-radius:1.4rem;box-shadow:inset 0 0 0 1.5px var(--line)}
+.pdt-klar p{font-size:1.08rem;line-height:1.5;max-width:46rem}
+@media (max-width:980px){
+  /* Eine Spalte: Überschrift, Themen als Leiste zum Wischen (bleibt oben stehen), Handy, darunter Erklärung und Praxis-Kasten */
+  .pdt-buehne{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .pdt-links{display:contents}
+  .pdt-ein{margin:0}
+  .pdt-liste{display:flex;flex-wrap:wrap;gap:.45rem;margin-left:0}
+  .pdt-liste li{display:contents}
+  .pdt-liste button[data-kap]{display:inline-flex;flex:none;width:auto;padding:.6rem 1rem;border-radius:99rem;box-shadow:inset 0 0 0 1.5px var(--line);white-space:nowrap;background:var(--bg)}
+  .pdt-liste li.an button[data-kap]{background:var(--ink);color:#fff;box-shadow:none}
+  .pdt-nr,.pdt-liste small{display:none}
+  .pdt-liste b{font-size:1rem}
+  .pdt-mehr{order:9;flex:0 0 100%;margin-top:.3rem;padding:1rem 1.1rem;border-radius:1rem;background:var(--soft)}
+  .pdt-mehr .pdt-nutzen,.pdt-jetzt .pdt-nutzen{display:block;margin-bottom:.25rem;font-weight:650}
+  html.pdt-js .pdt-liste{position:sticky;top:0;z-index:6;flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--rand));padding:.65rem var(--rand);background:var(--bg);box-shadow:0 1px 0 var(--line);scrollbar-width:none}
+  html.pdt-js .pdt-liste::-webkit-scrollbar{display:none}
+  html.pdt-js .pdt-liste .pdt-mehr{display:none}
+  html.pdt-js .pdt-jetzt{display:block;padding:1rem 1.1rem;border-radius:1rem;background:var(--soft);font-size:1.02rem;line-height:1.5}
+  .pdt-mitte{position:static}
+  .pdt-handy{max-height:max(27rem,calc(100svh - 14.5rem))}   /* darunter bleiben „Von vorn“ und der Link über dem schwebenden Knopf sichtbar */
+  .pdt-klar{grid-template-columns:minmax(0,1fr);padding:1.2rem}
+  .pdt-klar .knopf{justify-content:center}
+}
+html.ruhig :is(.pdt-karte,.pdt-tipp i){animation:none}
+html.ruhig .pdt-schirm iframe{transition:none}
+html.kontrast :is(.pdt-praxis,.pdt-liste li.an,.pdt-mehr){background:#fff;box-shadow:inset 0 0 0 2px #000}
+html.kontrast :is(.pdt-ok,.pdt-fuss,.pdt-leer,.pdt-echt,.pdt-liste small){color:#000}
+html:is(.gross-schrift,.grosstext) .pdt-buehne{grid-template-columns:minmax(0,1fr)}
+html:is(.gross-schrift,.grosstext) .pdt-mitte{position:static}
+/* Einstieg der Werbeseite für Arztpraxen: Der Knopf zur Beispielpraxis steht vorn, die Geräte führen zum Handy weiter unten */
+.px-werbe-demo.zum-handy .px-werbe-zeile b:after{content:" ↓"}

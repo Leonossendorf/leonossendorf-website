@@ -246,6 +246,10 @@ html.pd-gross .nav{display:none}
 html.pd-kontrast{--text:#06181c;--grau:#1e3134;--linie:#6f8285;--petrol:#0b4a53;--petrol-d:#07363c;--mint:#d5ebe8}
 html.pd-kontrast .weg,html.pd-kontrast .lk,html.pd-kontrast .tk,html.pd-kontrast .karte,html.pd-kontrast .plan{border-width:2px}
 
+/* Im Handy-Rahmen auf Leons Seiten (?rahmen=1): ohne Leons Leiste, scrollt erst nach dem ersten Tipp selbst */
+html.pd-rahmen .demo{display:none}
+html.pd-rahmen{scrollbar-width:none}html.pd-rahmen::-webkit-scrollbar{display:none}
+html.pd-rahmen:not(.pd-frei){overflow:hidden}
 @media (max-width:1060px){.nav{display:none}.leist{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
   .held .w{grid-template-columns:minmax(0,1fr)}

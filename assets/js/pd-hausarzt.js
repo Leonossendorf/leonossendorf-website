@@ -1,10 +1,19 @@
 /* Beispielpraxis „Hausarztpraxis Lindenhof“ (Lumen, 13.12.2026): Status aus den Sprechzeiten, Termin/Rezept/Überweisung/Rückruf als kurze Wege
    (eine Frage je Schritt, Auswahl geht von selbst weiter), Leistungen und Team zum Aufklappen, Hilfen für große Schrift und Kontrast.
-   Es wird nichts verschickt und nichts gespeichert. */
+   Es wird nichts verschickt und nichts gespeichert.
+   Im Handy-Rahmen (?rahmen=1, auf /praxis/ und /praxis/entwurf/, gesteuert von assets/js/pd-tour.js): ohne Leons Leiste; die Seite scrollt erst selbst,
+   nachdem jemand hineingetippt hat (vorher bewegt Wischen die Seite drumherum). Nachrichten von außen: { pdDemo:1, tu:'zeige', fluss, ort, urlaub, gross,
+   kontrast, hilfen } und { pdDemo:1, ruhe:1 }. Nachrichten nach außen: bereit, frei, fluss/schritt/von, fertig (mit zeilen), zu.
+   Ohne &zettel=1 zeigt das Handy am Ende nur die Sicht des Patienten; was in der Praxis ankommt, zeigt dann die Seite drumherum. */
 (function () {
   'use strict';
   var H = document.documentElement, $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   H.classList.add('pd-js');
+  var PARAM = new URLSearchParams(location.search), RAHMEN = PARAM.get('rahmen') === '1', ZETTEL = !RAHMEN || PARAM.get('zettel') === '1';
+  function melde(o) { if (RAHMEN && parent !== window) { try { o.pdDemo = 1; parent.postMessage(o, location.origin); } catch (e) {} } }
+  function frei(an) { if (H.classList.contains('pd-frei') === an) return; H.classList.toggle('pd-frei', an); melde({ frei: an ? 1 : 0 }); }
+  if (RAHMEN) { H.classList.add('pd-rahmen'); ['click', 'keydown', 'pointerup'].forEach(function (n) { addEventListener(n, function (e) { if (e.isTrusted) frei(true); }, true); }); }
+  else { try { var her = new URL(document.referrer); if (her.origin === location.origin && /^\/(praxis|zahnarzt)\/(entwurf\/)?$/.test(her.pathname)) $$('[data-heim]').forEach(function (a) { a.href = her.pathname + (a.hash || ''); }); } catch (e) {} }
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) H.classList.add('pd-ruhig');
 
   /* weiches Einblenden */
@@ -30,22 +39,25 @@
 
   /* Urlaubshinweis (Schalter in der Leiste der Vorführung) */
   var urlaub = $('.urlaub'), uKnopf = $('[data-urlaub]');
-  if (urlaub && uKnopf) uKnopf.addEventListener('click', function () { var an = uKnopf.getAttribute('aria-pressed') !== 'true'; uKnopf.setAttribute('aria-pressed', an); urlaub.hidden = !an; });
+  function setzeUrlaub(an) { if (!urlaub) return; urlaub.hidden = !an; if (uKnopf) uKnopf.setAttribute('aria-pressed', !!an); }
+  if (urlaub && uKnopf) uKnopf.addEventListener('click', function () { setzeUrlaub(uKnopf.getAttribute('aria-pressed') !== 'true'); });
 
   /* Hilfen: große Schrift, mehr Kontrast */
   var hKnopf = $('[data-hilfen]'), hFeld = $('.hilfen-feld');
   if (hKnopf && hFeld) {
     hKnopf.addEventListener('click', function () { var zu = !hFeld.hidden; hFeld.hidden = zu; hKnopf.setAttribute('aria-expanded', !zu); });
     document.addEventListener('click', function (e) { if (!hFeld.hidden && !e.target.closest('.hilfen')) { hFeld.hidden = true; hKnopf.setAttribute('aria-expanded', 'false'); } });
-    $$('button', hFeld).forEach(function (b) { b.addEventListener('click', function () { var an = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', an); H.classList.toggle(b.getAttribute('data-klasse'), an); }); });
+    $$('button', hFeld).forEach(function (b) { b.addEventListener('click', function () { setzeKlasse(b.getAttribute('data-klasse'), b.getAttribute('aria-pressed') !== 'true'); }); });
   }
+  function setzeKlasse(k, an) { H.classList.toggle(k, !!an); var b = hFeld && $('[data-klasse="' + k + '"]', hFeld); if (b) b.setAttribute('aria-pressed', !!an); }
 
   /* ---------- Fenster ---------- */
   var fen = $('dialog.fen'); if (!fen) return;
   var fTitel = $('.fen-kopf b', fen), fIc = $('.fen-kopf .weg-ic', fen), leib = $('.fen-leib', fen);
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function zeige(titel, icon) { fTitel.textContent = titel; fIc.innerHTML = icon || fIc.innerHTML; if (!fen.open) { if (fen.showModal) fen.showModal(); else fen.setAttribute('open', ''); } leib.scrollTop = 0; }
-  function zu() { if (fen.close) fen.close(); else fen.removeAttribute('open'); }
+  function zu() { if (!fen.open) return; if (fen.close) fen.close(); else fen.removeAttribute('open'); }
+  fen.addEventListener('close', function () { if (fen.open) return; lauf = null; melde({ zu: 1 }); });
   $('.fen-zu', fen).addEventListener('click', zu);
   fen.addEventListener('click', function (e) { if (e.target === fen) zu(); });
   var HAKEN = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -91,20 +103,22 @@
       h += WER.concat(s.tel ? [['Telefonnummer', 'tel', 'tel', '0151 2345678']] : []).map(function (w) { return '<label class="feld"><span>' + w[0] + '</span><input type="' + (w[1] === 'tel' ? 'tel' : 'text') + '" data-feld="' + w[0] + '" data-muster="' + w[3] + '" placeholder="' + w[3] + '" autocomplete="off"></label>'; }).join('')
         + '<p class="klein-hinweis">In dieser Beispielpraxis können Sie die Felder leer lassen. Es wird nichts verschickt.</p>' + fuss('Anfrage ansehen →');
     }
-    leib.innerHTML = h;
+    leib.innerHTML = h; melde({ fluss: lauf.name, schritt: lauf.nr + 1, von: lauf.f.schritte.length });
     if (s.art === 'zeit') { var tg = naechsteTage(), uhrEl = $('.uhr', leib), wahlTag = function (i) { $$('.tage button', leib).forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); }); uhrEl.innerHTML = zeitenAm(tg[i]).map(function (z) { return '<button type="button" data-wert="' + TAG[tg[i].getDay()] + ', ' + tg[i].getDate() + '.' + (tg[i].getMonth() + 1) + '., ' + z + ' Uhr">' + z + '</button>'; }).join(''); };
       wahlTag(0); $$('.tage button', leib).forEach(function (b) { b.addEventListener('click', function () { wahlTag(+b.getAttribute('data-tagnr')); }); }); }
     var erstes = $('input, .wahl button, .uhr button', leib); if (erstes && s.art !== 'wahl' && s.art !== 'zeit') { try { erstes.focus({ preventScroll: true }); } catch (e) {} }
   }
   function weiter(wert) { var s = lauf.f.schritte[lauf.nr]; if (s.was) lauf.ant[lauf.nr] = [[s.was, wert]]; lauf.nr++; if (lauf.nr >= lauf.f.schritte.length) fertig(); else male(); }
   function fertig() {
-    var d = new Date(), zeilen = []; lauf.ant.forEach(function (a) { (a || []).forEach(function (x) { zeilen.push(x); }); });
+    var d = new Date(), zeilen = [], zeit = 'heute, ' + uhr(d.getHours() + d.getMinutes() / 60) + ' Uhr'; lauf.ant.forEach(function (a) { (a || []).forEach(function (x) { zeilen.push(x); }); });
+    melde({ fertig: lauf.name, titel: lauf.f.titel, zeilen: zeilen, zeit: zeit });
     leib.innerHTML = '<p class="fertig-ic">' + HAKEN + '</p><h4>' + esc(lauf.f.danke) + '</h4><p>' + esc(lauf.f.dann) + '</p>'
-      + '<div class="zettel"><p class="zettel-kopf"><span>So kommt es an der Anmeldung an</span><span>heute, ' + uhr(d.getHours() + d.getMinutes() / 60) + ' Uhr</span></p><dl>' + zeilen.map(function (z) { return '<div><dt>' + esc(z[0]) + '</dt><dd>' + esc(z[1]) + '</dd></div>'; }).join('') + '</dl></div>'
-      + '<p class="klein-hinweis"><b>Beispielpraxis:</b> Es wurde nichts verschickt. So vollständig käme die Anfrage in Ihrer Praxis an, ohne Rückfrage am Telefon.</p>'
+      + (ZETTEL ? '<div class="zettel"><p class="zettel-kopf"><span>So kommt es an der Anmeldung an</span><span>' + zeit + '</span></p><dl>' + zeilen.map(function (z) { return '<div><dt>' + esc(z[0]) + '</dt><dd>' + esc(z[1]) + '</dd></div>'; }).join('') + '</dl></div>'
+        + '<p class="klein-hinweis"><b>Beispielpraxis:</b> Es wurde nichts verschickt. So vollständig käme die Anfrage in Ihrer Praxis an, ohne Rückfrage am Telefon.</p>'
+        : '<p class="klein-hinweis"><b>Beispielpraxis:</b> Es wurde nichts verschickt. Neben dem Handy steht jetzt, was in der Praxis ankommt.</p>')
       + '<p class="fen-fuss"><span></span><button type="button" class="knopf" data-schliessen>Fertig</button></p>';
   }
-  function starte(name, icon) { lauf = { f: FLUSS[name], nr: 0, ant: [] }; zeige(lauf.f.titel, icon); male(); }
+  function starte(name, icon) { if (!FLUSS[name]) return; lauf = { name: name, f: FLUSS[name], nr: 0, ant: [] }; zeige(lauf.f.titel, icon); male(); }
 
   leib.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
@@ -125,6 +139,22 @@
   /* Wege (Termin, Rezept ...) und Infos (Leistungen, Team, Hinweise) */
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-fluss]'); if (a && !fen.contains(a)) { e.preventDefault(); return starte(a.getAttribute('data-fluss'), iconVon(a) || iconVon($('.weg[data-fluss="' + a.getAttribute('data-fluss') + '"]'))); }
-    var i = e.target.closest('[data-info]'); if (i) { e.preventDefault(); var v = document.getElementById(i.getAttribute('data-info')); if (!v) return; lauf = null; zeige(v.getAttribute('data-titel'), iconVon(i) || '<span class="punkte" aria-hidden="true"><i></i><i></i><i></i></span>'); leib.innerHTML = '<div class="fen-text">' + v.innerHTML + '</div>'; }
+    var i = e.target.closest('[data-info]'); if (i) { e.preventDefault(); var v = document.getElementById(i.getAttribute('data-info')); if (!v) return; lauf = null; melde({ info: 1 }); zeige(v.getAttribute('data-titel'), iconVon(i) || '<span class="punkte" aria-hidden="true"><i></i><i></i><i></i></span>'); leib.innerHTML = '<div class="fen-text">' + v.innerHTML + '</div>'; }
   });
+
+  /* ---------- Im Handy-Rahmen: die Seite drumherum sagt, was zu sehen sein soll ---------- */
+  if (RAHMEN) {
+    addEventListener('message', function (e) {
+      var d = e.data; if (e.origin !== location.origin || !d || !d.pdDemo) return;
+      if (d.ruhe) return frei(false);
+      if (d.tu !== 'zeige') return;
+      setzeUrlaub(!!d.urlaub); setzeKlasse('pd-gross', !!d.gross); setzeKlasse('pd-kontrast', !!d.kontrast);
+      if (hFeld) { hFeld.hidden = !d.hilfen; hKnopf.setAttribute('aria-expanded', !!d.hilfen); }
+      if (d.fluss) return starte(d.fluss, iconVon($('.weg[data-fluss="' + d.fluss + '"]')));
+      zu();
+      var ziel = d.ort && document.getElementById(d.ort), y = ziel ? ziel.getBoundingClientRect().top + (window.pageYOffset || 0) - 64 : 0;
+      try { window.scrollTo({ top: Math.max(0, y), behavior: H.classList.contains('pd-ruhig') ? 'auto' : 'smooth' }); } catch (f) { window.scrollTo(0, Math.max(0, y)); }
+    });
+    melde({ bereit: 1 });
+  }
 })();
