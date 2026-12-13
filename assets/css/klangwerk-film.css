@@ -1,0 +1,92 @@
+/* Klangwerk, Versuch 2 „Film im Takt“ (Schritt Seite, 13.12.2026). Drehbuch Abschnitt 7: tiefes Schwarz, Kino 2,42:1 ohne Rahmen,
+   Ränder laufen ins Schwarz, Überschrift Wort für Wort, Taktleiste aus Lichtpunkten, Steuerzeile aus Text-Knöpfen. */
+
+/* Start-Ebene: das Luftbild im Abendlicht, 25 % hell, unscharf, atmet langsam */
+.kw-v-film .kw-start{background:#000}
+.kw-v-film .kw-start::before{content:"";position:absolute;inset:-3%;background:#000 url(/assets/klang/film/golf-528-start.webp) center/cover no-repeat;
+  filter:blur(6px);opacity:.25;animation:fi-atem 6s ease-in-out infinite}
+.kw-v-film .kw-start::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(0,0,0,.1) 0%,rgba(0,0,0,.55) 70%,#000 100%)}
+@keyframes fi-atem{0%,100%{opacity:.22}50%{opacity:.28}}
+
+.kw-v-film,.kw-v-film body{background:#000}
+.fi-buehne{--fi-b:min(92vw,1400px,calc((100vh - 330px) * 2.42));--fi-b:min(92vw,1400px,calc((100svh - 330px) * 2.42));
+  position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;
+  padding:5.2rem 0 var(--kw-unten-frei);box-sizing:border-box;background:#000}
+.fi-kino{position:relative;width:var(--fi-b);max-width:100%}
+
+/* Überschrift: Wort für Wort auf den Schlägen */
+.fi-titel{margin:0 0 28px;font:300 clamp(26px,3vw,50px)/1.1 var(--sans);letter-spacing:-.015em;color:rgba(255,255,255,.92);
+  transition:color .9s var(--weich);min-height:1.1em}
+.fi-titel.fi-gedimmt{color:rgba(255,255,255,.45)}
+.fi-wort{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(6px)}
+.fi-wort.fi-an{opacity:1;filter:blur(0);transform:none;transition:opacity .12s linear,filter .12s linear,transform .12s ease-out}
+
+/* Leinwand */
+.fi-leinwand{position:relative;width:100%;aspect-ratio:1280/528;background:#000}
+.fi-film{display:block;width:100%;height:100%;background:#000;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 2%,#000 98%,transparent 100%),linear-gradient(180deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 2%,#000 98%,transparent 100%),linear-gradient(180deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%);
+  mask-composite:intersect;cursor:pointer}
+.fi-film.fi-blitz{filter:brightness(1.4)}   /* Gegenprobe: +20 % war am Bildschirm kaum zu merken */
+.fi-film.fi-zurueck{transition:filter .35s ease-out}
+.fi-linie{position:absolute;left:2%;right:2%;bottom:0;height:1px;background:rgba(255,255,255,.75);opacity:0;pointer-events:none}
+.fi-zeigen-an .fi-linie.fi-an{opacity:1}
+.fi-info,.fi-schnitt{position:absolute;left:3%;margin:0;font:400 13px/1.2 var(--sans);font-variant-numeric:tabular-nums;color:rgba(255,255,255,.7);
+  text-shadow:0 0 4px #000,0 0 14px rgba(0,0,0,.85);pointer-events:none;opacity:0;transition:opacity .25s}
+.fi-info{top:5%}
+.fi-schnitt{top:calc(5% + 20px);color:rgba(255,255,255,.55)}
+.fi-zeigen-an .fi-info{opacity:1}
+.fi-zeigen-an .fi-schnitt.fi-an{opacity:1;transition:none}
+.fi-hinweis{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;padding:0 8%;text-align:center;
+  font:400 clamp(14px,1.3vw,17px)/1.5 var(--sans);color:rgba(255,255,255,.6)}
+.fi-hinweis[hidden]{display:none}
+
+/* Weiter (nach Anhalten) und Ende */
+.fi-buehne .fi-weiter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:.6rem 1.4rem;border:0;background:none;cursor:pointer;
+  font:400 clamp(30px,3.2vw,44px)/1 var(--serif);color:#fff;text-shadow:0 0 24px rgba(0,0,0,.9)}
+.fi-buehne .fi-weiter[hidden],.fi-ende[hidden]{display:none}
+.fi-ende{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.6rem,1.6vw,1.2rem);
+  animation:fi-auf .9s var(--weich) both}
+@keyframes fi-auf{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fi-buehne .fi-nochmal{border:0;background:none;padding:.2rem .6rem;cursor:pointer;font:400 clamp(32px,3.2vw,44px)/1 var(--serif);color:#fff;
+  text-shadow:0 0 28px rgba(0,0,0,.9)}
+.fi-ende-zeile{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.2rem .7rem;margin:0;font:400 16px/1.4 var(--sans);color:rgba(255,255,255,.4)}
+
+/* Text-Knöpfe (keine Pillen) */
+.fi-buehne .fi-text{border:0;background:none;padding:.35rem 0;margin:0;cursor:pointer;font:inherit;color:rgba(255,255,255,.55);text-decoration:none;
+  transition:color .3s;-webkit-tap-highlight-color:transparent}
+.fi-buehne .fi-text:hover,.fi-buehne .fi-text:focus-visible{color:rgba(255,255,255,.9)}
+.fi-buehne .fi-text[aria-pressed="true"]{color:#fff}
+.fi-buehne .fi-text.fi-wunsch{color:rgba(255,255,255,.8);text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:.35em}
+.fi-buehne .fi-ende-zeile .fi-text{color:rgba(255,255,255,.72)}
+.fi-buehne .fi-ende-zeile .fi-text:hover{color:#fff}
+.fi-buehne .fi-weiter:focus-visible,.fi-buehne .fi-nochmal:focus-visible,.fi-buehne .fi-text:focus-visible{outline:1px solid rgba(255,255,255,.5);outline-offset:4px}
+
+/* Taktleiste und Steuerzeile */
+.fi-leiste{display:block;width:100%;height:30px;margin-top:16px}
+.fi-steuer{display:flex;align-items:baseline;gap:.4rem 2rem;margin-top:10px;font:400 15px/1.3 var(--sans)}
+.fi-stimmung{display:flex;align-items:baseline;gap:.7rem;margin:0;color:rgba(255,255,255,.3)}
+.fi-buehne .fi-selbst{margin-left:auto}   /* Gegenprobe: .fi-buehne .fi-text setzte margin 0, Steuerzeile klebte links */
+.fi-quelle{margin:0 0 0 1rem;font-size:12px;color:rgba(255,255,255,.4)}
+.fi-unter{min-height:1.4em;margin:12px 0 0;font:400 14px/1.4 var(--sans);color:rgba(255,255,255,.55);text-align:center}
+.fi-quer{display:none;margin:.4rem 0 0;font:400 12px/1.4 var(--sans);color:rgba(255,255,255,.4);text-align:center}
+.fi-funke{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+
+@media (max-width:760px){
+  .fi-buehne{--fi-b:100vw;padding-top:5.4rem}
+  .fi-kino{width:100vw}
+  .fi-titel{font-size:24px;margin:0 var(--rand) 18px}
+  .fi-steuer{flex-wrap:wrap;gap:.1rem 1.2rem;padding:0 var(--rand);font-size:15px}
+  .fi-stimmung{flex-basis:100%}
+  .fi-buehne .fi-selbst{margin-left:0}
+  .fi-quelle{margin-left:auto}
+  .fi-leiste{width:calc(100% - 2 * var(--rand));margin:14px var(--rand) 0}
+  .fi-unter{padding:0 var(--rand)}
+  .fi-ende-zeile{font-size:14px;gap:.1rem .5rem;padding:0 4%}
+}
+@media (max-width:760px) and (orientation:portrait){.fi-quer{display:block}}
+@media (prefers-reduced-motion:reduce){
+  .kw-v-film .kw-start::before{animation:none}
+  .fi-wort,.fi-wort.fi-an{filter:none;transform:none;transition:opacity .12s linear}
+  .fi-ende{animation:none}
+}

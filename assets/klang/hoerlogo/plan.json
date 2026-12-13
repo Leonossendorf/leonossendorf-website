@@ -1,0 +1,288 @@
+{
+ "stand": "2026-12-13",
+ "quelle": "tools/klangwerk/hoerlogo_musik.py (nicht von Hand ändern)",
+ "ordner": "/assets/klang/hoerlogo/",
+ "laden_mit": "KW.lade(datei) ohne Endung (Kern wählt Opus oder MP3)",
+ "standard_kleid": "glas",
+ "standard_datei": "c-glas-voll",
+ "laden": [
+  {
+   "stufe": 1,
+   "wann": "sofort, vor dem Klick auf Starten (erster Eindruck)",
+   "dateien": [
+    "c-glas-voll"
+   ],
+   "opus_bytes": 103234
+  },
+  {
+   "stufe": 2,
+   "wann": "nach dem ersten Abspielen des Logos",
+   "dateien": [
+    "c-glas-langsam",
+    "kurz",
+    "klick-1",
+    "klick-2",
+    "klick-3",
+    "tippen-1",
+    "tippen-2",
+    "tippen-3"
+   ],
+   "opus_bytes": 137437
+  },
+  {
+   "stufe": 3,
+   "wann": "danach im Hintergrund (Vergleich, Kleider, Familie, Einzeltöne)",
+   "dateien": [
+    "c-orchester-voll",
+    "c-strom-voll",
+    "a-spektrum-voll",
+    "b-tiefe-voll",
+    "geschafft",
+    "ankunft",
+    "hinweis",
+    "gehen",
+    "ankommen",
+    "glas.json",
+    "glas-57",
+    "glas-62",
+    "glas-66",
+    "glas-69",
+    "glas-74",
+    "glas-76",
+    "glas-77",
+    "glas-78"
+   ],
+   "opus_bytes": 437213
+  }
+ ],
+ "laut": {
+  "c-glas-voll": 0.7,
+  "c-orchester-voll": 0.7,
+  "c-strom-voll": 0.7,
+  "c-glas-langsam": 0.7,
+  "a-spektrum-voll": 0.7,
+  "b-tiefe-voll": 0.7,
+  "kurz": 0.7,
+  "geschafft": 0.7,
+  "ankunft": 0.7,
+  "hinweis": 0.7,
+  "gehen": 0.7,
+  "ankommen": 0.7,
+  "klick-1": 0.7,
+  "klick-2": 0.7,
+  "klick-3": 0.7,
+  "tippen-1": 0.7,
+  "tippen-2": 0.7,
+  "tippen-3": 0.7
+ },
+ "laut_einzeltoene": {
+  "strahl_antippen": 0.35,
+  "laedt": 0.22
+ },
+ "laut_hinweis": "Alle Dateien sind untereinander fertig ausgesteuert. Mit diesen laut-Werten bleibt der Begrenzer des Kerns bei 0 (Logo -16 LUFS, wahre Spitze -1 dBFS, mal 0,7 = etwa -4 dBFS). Nie zwei Logos zugleich.",
+ "regeln": {
+  "logo_neu": "laufendes Logo in 0,08 s ausblenden, neues 0,12 s später; Sperre 1,5 s zwischen zwei Logo-Starts",
+  "ruhe_vor_dem_moment_s": 0.9,
+  "familie_neu_beendet_alten_s": 0.06,
+  "klick_min_abstand_s": 0.12,
+  "strahl_min_abstand_s": 0.09,
+  "gleicher_strahl_min_abstand_s": 0.25,
+  "bedien_zeit": "KW.uhr() + 0.01 (nie auf ein Raster)",
+  "familie_zeit": "KW.uhr() + 0.03",
+  "wechsel": "klick-1..3 und tippen-1..3 der Reihe nach abwechseln",
+  "gehen_ankommen_min_abstand_s": 0.32
+ },
+ "laedt": {
+  "bpm": 96,
+  "schlaege": 4,
+  "raster": "schlag",
+  "instrument": "glas.json",
+  "muster": [
+   {
+    "schlag": 0,
+    "midi": 62,
+    "staerke": 0.6
+   },
+   {
+    "schlag": 1,
+    "midi": 69,
+    "staerke": 0.6
+   },
+   {
+    "schlag": 2,
+    "midi": 76,
+    "staerke": 0.6
+   }
+  ],
+  "pause_schlag": 3,
+  "duenner_ab_s": 8.0,
+  "duenn": [
+   {
+    "takt_jeder": 2,
+    "schlag": 0,
+    "midi": 62,
+    "staerke": 0.5
+   }
+  ],
+  "tiefpass_hz": {
+   "start": 1500,
+   "ende": 5000,
+   "nach": "Fortschritt 0 bis 1"
+  },
+  "abbruch_ausblenden_s": 0.3,
+  "ende": {
+   "datei": "ankunft",
+   "raster": "achtel",
+   "hinweis": "Balken springt genau dann auf 100 %"
+  }
+ },
+ "einzeltoene": {
+  "manifest": "/assets/klang/hoerlogo/glas.json",
+  "toene": [
+   57,
+   62,
+   66,
+   69,
+   74,
+   76,
+   77,
+   78
+  ],
+  "lautheit_lufs": -18.0,
+  "klang": "Glas mit Klavier eine Oktave tiefer (Körper)"
+ },
+ "groessen": {
+  "c-glas-voll": {
+   "sekunden": 3.8,
+   "opus_bytes": 56741,
+   "mp3_bytes": 77325
+  },
+  "c-orchester-voll": {
+   "sekunden": 3.8,
+   "opus_bytes": 57940,
+   "mp3_bytes": 77325
+  },
+  "c-strom-voll": {
+   "sekunden": 3.8,
+   "opus_bytes": 64394,
+   "mp3_bytes": 77325
+  },
+  "c-glas-langsam": {
+   "sekunden": 6.5,
+   "opus_bytes": 98674,
+   "mp3_bytes": 131085
+  },
+  "a-spektrum-voll": {
+   "sekunden": 3.2,
+   "opus_bytes": 52911,
+   "mp3_bytes": 65325
+  },
+  "b-tiefe-voll": {
+   "sekunden": 4.4,
+   "opus_bytes": 65585,
+   "mp3_bytes": 89325
+  },
+  "kurz": {
+   "sekunden": 1.2,
+   "opus_bytes": 19288,
+   "mp3_bytes": 25005
+  },
+  "geschafft": {
+   "sekunden": 1.6,
+   "opus_bytes": 24962,
+   "mp3_bytes": 33165
+  },
+  "ankunft": {
+   "sekunden": 1.2,
+   "opus_bytes": 19371,
+   "mp3_bytes": 25005
+  },
+  "hinweis": {
+   "sekunden": 0.45,
+   "opus_bytes": 8067,
+   "mp3_bytes": 10125
+  },
+  "gehen": {
+   "sekunden": 0.4,
+   "opus_bytes": 7142,
+   "mp3_bytes": 9165
+  },
+  "ankommen": {
+   "sekunden": 0.8,
+   "opus_bytes": 13983,
+   "mp3_bytes": 17325
+  },
+  "klick-1": {
+   "sekunden": 0.18,
+   "opus_bytes": 3895,
+   "mp3_bytes": 4845
+  },
+  "klick-2": {
+   "sekunden": 0.18,
+   "opus_bytes": 3930,
+   "mp3_bytes": 4845
+  },
+  "klick-3": {
+   "sekunden": 0.18,
+   "opus_bytes": 3842,
+   "mp3_bytes": 4845
+  },
+  "tippen-1": {
+   "sekunden": 0.12,
+   "opus_bytes": 2600,
+   "mp3_bytes": 3405
+  },
+  "tippen-2": {
+   "sekunden": 0.12,
+   "opus_bytes": 2581,
+   "mp3_bytes": 3405
+  },
+  "tippen-3": {
+   "sekunden": 0.12,
+   "opus_bytes": 2627,
+   "mp3_bytes": 3405
+  },
+  "glas-57": {
+   "sekunden": 1.2,
+   "opus_bytes": 14374,
+   "mp3_bytes": 25005
+  },
+  "glas-62": {
+   "sekunden": 1.2,
+   "opus_bytes": 14202,
+   "mp3_bytes": 25005
+  },
+  "glas-66": {
+   "sekunden": 1.2,
+   "opus_bytes": 14339,
+   "mp3_bytes": 25005
+  },
+  "glas-69": {
+   "sekunden": 1.2,
+   "opus_bytes": 14423,
+   "mp3_bytes": 25005
+  },
+  "glas-74": {
+   "sekunden": 1.2,
+   "opus_bytes": 16106,
+   "mp3_bytes": 25005
+  },
+  "glas-76": {
+   "sekunden": 1.2,
+   "opus_bytes": 16536,
+   "mp3_bytes": 25005
+  },
+  "glas-77": {
+   "sekunden": 1.2,
+   "opus_bytes": 16469,
+   "mp3_bytes": 25005
+  },
+  "glas-78": {
+   "sekunden": 1.2,
+   "opus_bytes": 16409,
+   "mp3_bytes": 25005
+  },
+  "partitur.json": 40670,
+  "plan.json": 5823
+ }
+}

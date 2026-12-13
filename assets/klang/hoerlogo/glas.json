@@ -1,0 +1,50 @@
+{
+ "name": "glas",
+ "quelle": "erzeugt",
+ "staerke": 0.7,
+ "lautheit": -18.0,
+ "proben": {
+  "57": "/assets/klang/hoerlogo/glas-57",
+  "62": "/assets/klang/hoerlogo/glas-62",
+  "66": "/assets/klang/hoerlogo/glas-66",
+  "69": "/assets/klang/hoerlogo/glas-69",
+  "74": "/assets/klang/hoerlogo/glas-74",
+  "76": "/assets/klang/hoerlogo/glas-76",
+  "77": "/assets/klang/hoerlogo/glas-77",
+  "78": "/assets/klang/hoerlogo/glas-78"
+ },
+ "bytes": {
+  "57": {
+   "opus": 14374,
+   "mp3": 25005
+  },
+  "62": {
+   "opus": 14202,
+   "mp3": 25005
+  },
+  "66": {
+   "opus": 14339,
+   "mp3": 25005
+  },
+  "69": {
+   "opus": 14423,
+   "mp3": 25005
+  },
+  "74": {
+   "opus": 16106,
+   "mp3": 25005
+  },
+  "76": {
+   "opus": 16536,
+   "mp3": 25005
+  },
+  "77": {
+   "opus": 16469,
+   "mp3": 25005
+  },
+  "78": {
+   "opus": 16409,
+   "mp3": 25005
+  }
+ }
+}

@@ -1,0 +1,31 @@
+/* Klangwerk Technik-Probe /klangwerk/probe/ (Lumen-Helfer „Klang-Kern“, 13.12.2026). Nicht verlinkt; zeigt und prüft den Kern. */
+.kwp{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1.4rem,3.4vh,2.4rem);padding:6.5rem var(--rand) var(--kw-unten-frei);text-align:center}
+.kwp-takt{position:relative;width:clamp(13rem,30vmin,19rem);aspect-ratio:1}
+.kwp-ring{position:absolute;inset:0}
+.kwp-ring i{position:absolute;left:50%;top:50%;width:.42rem;height:.42rem;margin:-.21rem 0 0 -.21rem;border-radius:50%;background:#fff;opacity:.16;
+  transform:rotate(calc(var(--n) * 22.5deg)) translateY(calc(clamp(13rem,30vmin,19rem) * -.5 + .3rem));transition:opacity .5s,box-shadow .5s}
+.kwp-ring i:nth-child(4n+1){width:.6rem;height:.6rem;margin:-.3rem 0 0 -.3rem;opacity:.3}
+.kwp-ring i.war{opacity:.42}
+.kwp-ring i.an{opacity:1;box-shadow:0 0 .9rem .2rem rgba(255,255,255,.65);transition:none}
+.kwp-kern{position:absolute;left:50%;top:50%;width:1.4rem;height:1.4rem;margin:-.7rem 0 0 -.7rem;border-radius:50%;background:#fff;box-shadow:0 0 1.4rem .3rem rgba(255,255,255,.45)}
+.kwp-kern.an{animation:kwp-schlag .5s cubic-bezier(.2,.7,.2,1)}
+.kwp-kern.an.eins{animation:kwp-eins .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes kwp-schlag{0%{transform:scale(1.9);box-shadow:0 0 3rem 1rem rgba(255,255,255,.7)}100%{transform:scale(1)}}
+@keyframes kwp-eins{0%{transform:scale(3);box-shadow:0 0 5rem 2rem rgba(255,255,255,.85)}100%{transform:scale(1)}}
+.kwp-zahl{margin:0;font:400 clamp(1.5rem,2.6vw,2.1rem)/1 var(--serif);letter-spacing:-.005em;min-height:1em;font-variant-numeric:tabular-nums}
+.kwp-reihe{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.6rem}
+.kwp-reihe button{display:inline-flex;align-items:center;gap:.55rem;padding:.55rem .2rem;border:0;background:none;cursor:pointer;font:500 .92rem/1 var(--sans);color:#a6adbd;transition:color .3s}
+.kwp-reihe button::before{content:"";width:.5rem;height:.5rem;border-radius:50%;border:1px solid currentColor;transition:background .3s,box-shadow .3s}
+.kwp-reihe button[aria-pressed="true"]{color:#fff}
+.kwp-reihe button[aria-pressed="true"]::before{background:#fff;box-shadow:0 0 .7rem rgba(255,255,255,.7)}
+.kwp-tasten{display:flex;justify-content:center;gap:clamp(.5rem,1.6vw,1.1rem);max-width:100%}
+.kwp-tasten button{width:clamp(2.3rem,6vw,3.4rem);height:clamp(4.6rem,13vh,7rem);padding:0;border-radius:99rem;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.03);cursor:pointer;touch-action:none;transition:border-color .3s}
+.kwp-tasten button:hover{border-color:rgba(255,255,255,.6)}
+.kwp-tasten button.an{animation:kwp-taste .6s ease-out}
+@keyframes kwp-taste{0%{background:rgba(255,255,255,.85);box-shadow:0 0 2rem .3rem rgba(255,255,255,.5)}100%{background:rgba(255,255,255,.03)}}
+.kwp-pegel{display:flex;align-items:center;gap:1rem;font:500 .8rem/1 var(--sans);color:#a6adbd;font-variant-numeric:tabular-nums}
+.kwp-pegel span:first-of-type{min-width:4.6rem;text-align:right}
+.kwp-leiste{position:relative;width:clamp(9rem,26vw,16rem);height:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.kwp-leiste i{position:absolute;inset:0;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.kwp-stand{margin:0;font:400 .74rem/1.5 var(--sans);color:#6f7688;max-width:40rem}
+@media (max-width:640px){.kwp-pegel{flex-wrap:wrap;justify-content:center}}

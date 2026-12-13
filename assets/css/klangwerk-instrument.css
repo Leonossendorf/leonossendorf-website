@@ -1,0 +1,51 @@
+/* Klangwerk, Versuch 3 „Instrument“ (die Lichtharfe). Schritt Seite, 13.12.2026. Nur diese Seite (body.kw-v-instrument).
+   Bühne: eine Leinwand über den ganzen Bildschirm, darunter ein schmaler Rand mit Klangfarben und Knöpfen (72 px, am Handy zwei Zeilen). */
+.kw-v-instrument .kw-start{background:radial-gradient(ellipse 70% 60% at 50% 56%,rgba(11,12,18,.62) 0%,rgba(5,5,7,.55) 55%,rgba(3,3,4,.5) 100%)}
+.kw-v-instrument .kw-buehne{min-height:0}
+.ins{position:relative;height:100vh;height:100svh;min-height:30rem;overflow:hidden;background:#000}
+.ins-feld{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:default}
+.ins-unsichtbar{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Hinweise: ruhig, mittig, 6 % über der Unterkante des Feldes */
+.ins-hinweis,.ins-vorf{position:absolute;left:0;right:0;margin:0 auto;max-width:36rem;padding:0 var(--rand);text-align:center;pointer-events:none;
+  font:400 17px/1.45 var(--sans);color:rgba(255,255,255,.72);opacity:0;transition:opacity .8s var(--weich)}
+.ins-hinweis{bottom:calc(16vh + 6vh)}
+.ins-vorf{top:clamp(5.2rem,13vh,7.5rem);font:italic 400 clamp(1.35rem,2.2vw,1.8rem)/1.2 var(--serif);color:rgba(255,255,255,.86)}
+.ins-hinweis.an,.ins-vorf.an{opacity:1;transition:opacity .6s var(--weich)}
+
+/* Unterer Rand: Wörter statt Pillen */
+.ins-rand{position:absolute;left:0;right:0;bottom:0;height:72px;transition:opacity 1s .4s;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--rand);z-index:3}
+.ins-rand button,.ins-rand a{position:relative;margin:0;padding:.5rem 0;border:0;background:none;font:400 15px/1 var(--sans);color:rgba(255,255,255,.45);cursor:pointer;text-decoration:none;
+  transition:color .35s,opacity 1s}
+.ins-rand button:hover,.ins-rand a:hover{color:rgba(255,255,255,.85)}
+.ins-farben{display:flex;align-items:center;gap:1.5rem}
+.ins-farben button[aria-pressed="true"]{color:#fff}
+.ins-farben button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:.18rem;height:1px;background:currentColor}
+.ins-farben button.laedt{color:rgba(255,255,255,.7)}
+.ins-ohne{position:absolute!important;left:50%;transform:translateX(-50%);white-space:nowrap}
+.ins-ohne[hidden]{display:none}
+.ins-rechts{display:flex;align-items:center;gap:1.8rem}
+.ins-weiter{display:inline-flex!important;align-items:center;gap:.45rem;color:rgba(255,255,255,.5)!important}
+.ins-weiter:hover,.ins-weiter.hell{color:rgba(255,255,255,.9)!important}
+.ins-weiter svg{transition:transform .5s var(--weich)}
+.ins-weiter:hover svg{transform:translateX(.2rem)}
+
+html:not(.kw-gestartet) .ins-rand{opacity:0;visibility:hidden}
+/* „So ist es gemacht“: oben rechts neben dem Ton-Schalter (unten links stehen die Klangfarben) */
+.kw-v-instrument .kw-gemacht{left:auto;right:calc(var(--rand) + 3.6rem);top:clamp(1.15rem,2.5vw,1.75rem);bottom:auto;display:flex;flex-direction:column;align-items:flex-end}
+.kw-v-instrument .kw-gemacht-text{max-width:24rem}
+.ins-tonaus{position:fixed;top:clamp(1.85rem,3vw,2.45rem);right:calc(var(--rand) + 3.6rem);z-index:61;margin:0;font:400 .82rem/1 var(--sans);color:var(--kw-grau)}
+.kw-v-instrument .ins-tonaus~.kw-gemacht{right:calc(var(--rand) + 10rem)}
+
+@media (max-width:859px){
+  .ins-rand{height:112px;flex-wrap:wrap;align-content:center;justify-content:center;row-gap:.35rem;padding-bottom:env(safe-area-inset-bottom)}
+  .ins-farben{width:100%;justify-content:center;gap:1.6rem}
+  .ins-ohne{position:relative!important;left:auto;transform:none}
+  .ins-ohne[hidden]{display:inline-block;visibility:hidden}   /* Platz freihalten: sonst springt der Rand nach oben, wenn der Knopf erscheint */
+  .ins-rechts{gap:1.3rem}
+  .ins-rand button,.ins-rand a{font-size:14px}
+  .ins-hinweis{font-size:15px;bottom:calc(20vh + 6vh)}
+  .kw-v-instrument .kw-gemacht{position:relative;left:auto;right:auto;top:auto;bottom:auto;align-items:flex-start;max-width:40rem;margin:0;padding:1.6rem var(--rand) 1.2rem;opacity:1;visibility:visible}
+  .ins-tonaus{top:auto;bottom:auto;right:auto;left:var(--rand);position:absolute;margin-top:4.6rem}
+}
+@media (prefers-reduced-motion:reduce){.ins-hinweis,.ins-vorf{transition:none}}
