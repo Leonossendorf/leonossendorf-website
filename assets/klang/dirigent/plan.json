@@ -66,253 +66,253 @@
  "laden_hinweis": "Reihe 1 ist der erste Eindruck (vor dem Klick laden). Danach Reihe für Reihe in Einsatzreihenfolge. Eine Gruppe setzt erst ein, wenn ihre beiden Fassungen geladen sind.",
  "dateien": {
   "a-baesse-kraeftig": {
-   "dauer_s": 20.6,
-   "opus": 174451,
-   "mp3": 330669,
+   "dauer_s": 21.612,
+   "opus": 161516,
+   "mp3": 346797,
    "schleife_proben": 960000
   },
   "a-baesse-ruhig": {
-   "dauer_s": 20.0,
-   "opus": 171064,
-   "mp3": 321069,
+   "dauer_s": 20.211,
+   "opus": 142488,
+   "mp3": 324525,
    "schleife_proben": 960000
   },
   "a-blech-kraeftig": {
-   "dauer_s": 20.643,
-   "opus": 168304,
-   "mp3": 331437,
+   "dauer_s": 20.838,
+   "opus": 172907,
+   "mp3": 334509,
    "schleife_proben": 960000
   },
   "a-blech-ruhig": {
-   "dauer_s": 20.719,
-   "opus": 176979,
-   "mp3": 332589,
+   "dauer_s": 20.967,
+   "opus": 180267,
+   "mp3": 336429,
    "schleife_proben": 960000
   },
   "a-bratschen-kraeftig": {
-   "dauer_s": 20.448,
-   "opus": 183182,
-   "mp3": 327981,
-   "schleife_proben": 960000
-  },
-  "a-bratschen-ruhig": {
-   "dauer_s": 20.378,
-   "opus": 181493,
-   "mp3": 327213,
-   "schleife_proben": 960000
-  },
-  "a-celli-kraeftig": {
-   "dauer_s": 20.532,
-   "opus": 226436,
-   "mp3": 329517,
-   "schleife_proben": 960000
-  },
-  "a-celli-ruhig": {
-   "dauer_s": 20.326,
-   "opus": 227543,
-   "mp3": 326061,
-   "schleife_proben": 960000
-  },
-  "a-harfe-kraeftig": {
-   "dauer_s": 20.809,
-   "opus": 224195,
-   "mp3": 334125,
-   "schleife_proben": 960000
-  },
-  "a-harfe-ruhig": {
-   "dauer_s": 20.566,
-   "opus": 216027,
+   "dauer_s": 20.567,
+   "opus": 160641,
    "mp3": 329901,
    "schleife_proben": 960000
   },
-  "a-hoerner-kraeftig": {
-   "dauer_s": 20.78,
-   "opus": 232778,
-   "mp3": 333357,
+  "a-bratschen-ruhig": {
+   "dauer_s": 20.423,
+   "opus": 162222,
+   "mp3": 327597,
    "schleife_proben": 960000
   },
-  "a-hoerner-ruhig": {
-   "dauer_s": 20.727,
-   "opus": 236102,
-   "mp3": 332589,
+  "a-celli-kraeftig": {
+   "dauer_s": 20.599,
+   "opus": 174535,
+   "mp3": 330669,
    "schleife_proben": 960000
   },
-  "a-pauken-kraeftig": {
-   "dauer_s": 21.756,
-   "opus": 154199,
-   "mp3": 349101,
-   "schleife_proben": 960000
-  },
-  "a-pauken-ruhig": {
-   "dauer_s": 20.827,
-   "opus": 153676,
-   "mp3": 334125,
-   "schleife_proben": 960000
-  },
-  "a-violinen-kraeftig": {
-   "dauer_s": 20.464,
-   "opus": 237148,
+  "a-celli-ruhig": {
+   "dauer_s": 20.456,
+   "opus": 165284,
    "mp3": 328365,
    "schleife_proben": 960000
   },
+  "a-harfe-kraeftig": {
+   "dauer_s": 21.297,
+   "opus": 208755,
+   "mp3": 341805,
+   "schleife_proben": 960000
+  },
+  "a-harfe-ruhig": {
+   "dauer_s": 21.076,
+   "opus": 204051,
+   "mp3": 338349,
+   "schleife_proben": 960000
+  },
+  "a-hoerner-kraeftig": {
+   "dauer_s": 20.872,
+   "opus": 233868,
+   "mp3": 334893,
+   "schleife_proben": 960000
+  },
+  "a-hoerner-ruhig": {
+   "dauer_s": 20.772,
+   "opus": 236906,
+   "mp3": 333357,
+   "schleife_proben": 960000
+  },
+  "a-pauken-kraeftig": {
+   "dauer_s": 23.5,
+   "opus": 164143,
+   "mp3": 377133,
+   "schleife_proben": 960000
+  },
+  "a-pauken-ruhig": {
+   "dauer_s": 22.514,
+   "opus": 148104,
+   "mp3": 361389,
+   "schleife_proben": 960000
+  },
+  "a-violinen-kraeftig": {
+   "dauer_s": 20.851,
+   "opus": 196024,
+   "mp3": 334509,
+   "schleife_proben": 960000
+  },
   "a-violinen-ruhig": {
-   "dauer_s": 20.443,
-   "opus": 249923,
-   "mp3": 327981,
+   "dauer_s": 20.692,
+   "opus": 226793,
+   "mp3": 332205,
    "schleife_proben": 960000
   },
   "abschlag-a": {
    "dauer_s": 2.6,
-   "opus": 18937,
+   "opus": 18644,
    "mp3": 42669,
    "schleife_proben": null
   },
   "b-baesse": {
-   "dauer_s": 10.541,
-   "opus": 89200,
-   "mp3": 169773,
+   "dauer_s": 11.827,
+   "opus": 84748,
+   "mp3": 190125,
    "schleife_proben": 480000
   },
   "b-blech": {
-   "dauer_s": 10.631,
-   "opus": 87668,
-   "mp3": 170925,
+   "dauer_s": 10.875,
+   "opus": 90172,
+   "mp3": 175149,
    "schleife_proben": 480000
   },
   "b-bratschen": {
-   "dauer_s": 10.463,
-   "opus": 97569,
-   "mp3": 168237,
+   "dauer_s": 10.558,
+   "opus": 89700,
+   "mp3": 169773,
    "schleife_proben": 480000
   },
   "b-celli": {
-   "dauer_s": 10.491,
-   "opus": 114749,
-   "mp3": 169005,
+   "dauer_s": 10.581,
+   "opus": 89253,
+   "mp3": 170157,
    "schleife_proben": 480000
   },
   "b-harfe": {
-   "dauer_s": 10.844,
-   "opus": 115407,
-   "mp3": 174381,
+   "dauer_s": 11.249,
+   "opus": 109647,
+   "mp3": 180909,
    "schleife_proben": 480000
   },
   "b-hoerner": {
-   "dauer_s": 10.64,
-   "opus": 121383,
-   "mp3": 171309,
+   "dauer_s": 10.688,
+   "opus": 122276,
+   "mp3": 172077,
    "schleife_proben": 480000
   },
   "b-pauken": {
-   "dauer_s": 10.861,
-   "opus": 75090,
-   "mp3": 174765,
+   "dauer_s": 11.551,
+   "opus": 76568,
+   "mp3": 185901,
    "schleife_proben": 480000
   },
   "b-violinen": {
-   "dauer_s": 10.573,
-   "opus": 122048,
-   "mp3": 170157,
+   "dauer_s": 10.856,
+   "opus": 102487,
+   "mp3": 174765,
    "schleife_proben": 480000
   },
   "fermate-a": {
    "dauer_s": 4.0,
-   "opus": 36338,
+   "opus": 34698,
    "mp3": 64941,
    "schleife_proben": null
   },
   "fermate-a-voll": {
    "dauer_s": 4.0,
-   "opus": 35672,
+   "opus": 36279,
    "mp3": 64941,
    "schleife_proben": null
   },
   "fermate-bb": {
    "dauer_s": 4.0,
-   "opus": 36646,
+   "opus": 34867,
    "mp3": 64941,
    "schleife_proben": null
   },
   "fermate-bb-voll": {
    "dauer_s": 4.0,
-   "opus": 35646,
+   "opus": 36534,
    "mp3": 64941,
    "schleife_proben": null
   },
   "fermate-c": {
    "dauer_s": 4.0,
-   "opus": 37839,
+   "opus": 37956,
    "mp3": 64941,
    "schleife_proben": null
   },
   "fermate-c-voll": {
    "dauer_s": 4.0,
-   "opus": 34993,
+   "opus": 39228,
    "mp3": 64941,
    "schleife_proben": null
   },
   "fermate-dm": {
    "dauer_s": 4.0,
-   "opus": 37821,
+   "opus": 35556,
    "mp3": 64941,
    "schleife_proben": null
   },
   "fermate-dm-voll": {
    "dauer_s": 4.0,
-   "opus": 36342,
+   "opus": 36918,
    "mp3": 64941,
    "schleife_proben": null
   },
   "fermate-f": {
    "dauer_s": 4.0,
-   "opus": 38832,
+   "opus": 30604,
    "mp3": 64941,
    "schleife_proben": null
   },
   "fermate-f-voll": {
    "dauer_s": 4.0,
-   "opus": 34832,
+   "opus": 30733,
    "mp3": 64941,
    "schleife_proben": null
   },
   "fermate-gm": {
    "dauer_s": 4.0,
-   "opus": 34060,
+   "opus": 30910,
    "mp3": 64941,
    "schleife_proben": null
   },
   "fermate-gm-voll": {
    "dauer_s": 4.0,
-   "opus": 32546,
+   "opus": 32104,
    "mp3": 64941,
    "schleife_proben": null
   },
   "schlag-d": {
-   "dauer_s": 4.282,
-   "opus": 39544,
-   "mp3": 69549,
+   "dauer_s": 5.421,
+   "opus": 44966,
+   "mp3": 87597,
    "schleife_proben": null
   },
   "schluss-d": {
-   "dauer_s": 6.045,
-   "opus": 56100,
-   "mp3": 97581,
+   "dauer_s": 6.67,
+   "opus": 56909,
+   "mp3": 107565,
    "schleife_proben": null
   }
  },
  "groessen": {
   "erster_eindruck": {
-   "opus": 950632,
-   "mp3": 1567080
+   "opus": 782806,
+   "mp3": 1590120
   },
   "gesamt": {
-   "opus": 4582762,
-   "mp3": 7653723
+   "opus": 4240261,
+   "mp3": 7848411
   }
  },
  "pegel": {
   "spuren_laut": 1.0,
-  "hinweis": "Alle Spuren und Einzelklänge sind mit einem gemeinsamen Faktor gerechnet: tutti kräftig bei laut 1,0 = -18.13 LUFS, wahre Spitze aller geprüften Mischungen (auch +3 dB Hervorhebung) <= -1.3 dBFS. Darum Spuren und Einzelklänge mit laut 1,0 spielen; lauter nur über KW.laut. ruhig/kräftig gleich-laut überblenden: ruhig cos(k*pi/2), kräftig sin(k*pi/2).",
+  "hinweis": "Alle Spuren und Einzelklänge sind mit einem gemeinsamen Faktor gerechnet: tutti kräftig bei laut 1,0 = -16.01 LUFS, wahre Spitze aller geprüften Mischungen (auch +3 dB Hervorhebung) <= -1.3 dBFS. Darum Spuren und Einzelklänge mit laut 1,0 spielen; lauter nur über KW.laut. ruhig/kräftig gleich-laut überblenden: ruhig cos(k*pi/2), kräftig sin(k*pi/2).",
   "einsatz_laut": 0.6,
   "hervorheben_db": 3.0,
   "andere_db": -1.5,

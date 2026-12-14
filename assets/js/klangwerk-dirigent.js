@@ -59,7 +59,7 @@
   function vorbereiten() {
     FARBEN = P.motiv.farben.map(hexRgb);
     G = P.gruppen.map(function (x) {
-      var g = { id: x.id, name: x.name, nr: x.nr, linie: x.einsatz_S, th: x.theta, r: x.r, n: x.spieler, u: x.u, umfang: x.umfang, ein: x.einsaetze_a,
+      var g = { id: x.id, name: x.name, nr: x.nr, linie: x.einsatz_S, th: x.theta, r: x.r, n: x.spieler, u: x.u, umfang: x.umfang, ein: x.einsaetze_a, anlauf: x.anlauf_s || 0,
         aktiv: false, einZeit: -1, ausZeit: -1, zurueckAb: -9, gesetzt: 0, q: {}, nodes: null, spieler: [],
         farbe: WEISS.slice(), ziel: WEISS.slice(), farbTempo: 2.5, eigen: null, schein: 0, puls: 0, nach: 0 };
       g.eigen = spektrum(x.u);
@@ -122,6 +122,8 @@
     var j = KW.uhr(); summe += d; weg += d; eingabeNr++;
     if (art !== 'scroll') stoss = true;
     if (d > 0.0005 || art !== 'scroll') letzteBewegung = j;
+    /* Gegenprobe 2: Der Finale-Hinweis blieb 4 s stehen, auch wenn die Hand schon weiter dirigierte (Foto „Finale farbig“). Jetzt geht er bei der nächsten Bewegung. */
+    if (zustand === 'FINALE' && finaleHinweisBis && (d > 0.0005 || art !== 'scroll')) { finaleHinweisBis = 0; if (/Finale/.test(hinweisText)) hinweis(''); }
     DG.letzteEingabe = j;
     if (DG.eingaben.length < 4000) DG.eingaben.push([+j.toFixed(4), art, +S.toFixed(3)]);
     sofort(j);
@@ -188,8 +190,9 @@
       FASS.forEach(function (f) {
         var nm = 'a-' + g.id + '-' + f; if (!buf[nm] || !g.nodes) return;
         if (g.q[f] && g.q[f].runde === runde) return;
-        var nahtlos = b === 0 && bar > 0 && g.q[f], vor = !nahtlos && b > 0 ? 0.02 : 0;   /* mitten im Stück: 20 ms früher, weich (Horn-Anlauf) */
-        var gr = KW.spiele(buf[nm], { zeit: t - vor, versatz: b * TAKT - vor, ein: nahtlos ? 0 : (b > 0 ? 0.02 : 0.004), aus: 0.005, ziel: g.nodes[f], name: nm, art: 'quelle' });
+        /* mitten im Stück: um den Anlauf der Gruppe früher und weich (echte Streicher streichen bis 0,36 s vor dem Schlag an; Umstellung 14.12.) */
+        var nahtlos = b === 0 && bar > 0 && g.q[f], vor = !nahtlos && b > 0 ? Math.max(0.02, g.anlauf) : 0;
+        var gr = KW.spiele(buf[nm], { zeit: t - vor, versatz: b * TAKT - vor, ein: nahtlos ? 0 : (b > 0 ? vor : 0.004), aus: 0.005, ziel: g.nodes[f], name: nm, art: 'quelle' });
         if (!gr.leer) { g.q[f] = { griff: gr, runde: runde }; quellen.push(gr); }
       });
     });
@@ -232,7 +235,8 @@
   }
   function setzeEin(g, t, mitName) {
     g.aktiv = true; g.einZeit = t; g.ausZeit = -1; letzterWechsel = Math.max(letzterWechsel, t); g.gesetzt = 0.6;
-    if (g.nodes) { var a = g.nodes.stand.gain; a.cancelScheduledValues(t - 0.012); a.setValueAtTime(0, t - 0.012); a.linearRampToValueAtTime(0.6, t + 0.018); }
+    /* Regler öffnet um den Anlauf früher (Umstellung 14.12.): sonst schnitte er den Bogenansatz echter Streicher ab und der Ton spränge hart an */
+    if (g.nodes) { var a = g.nodes.stand.gain, t0 = Math.max(KW.ctx.currentTime, t - Math.max(0.012, g.anlauf)); a.cancelScheduledValues(t0); a.setValueAtTime(0, t0); a.linearRampToValueAtTime(0.6, t + 0.018); }
     KW.merke('einsatz', g.id, t);
     if (letzterPlan && modus === 'A' && t < letzterPlan.t + TAKT) lichtA(g, letzterPlan.b, letzterPlan.t, t - 0.02);   /* Rest des schon geplanten Takts */
     if (mitName) plane(t, function (z, sp) { log('name', z, g.id); DG.namen.push([+z.toFixed(4), g.id]); zeigeName(g.name); g.spieler.forEach(function (p) { p.glanz = Math.max(p.glanz, 0.7); }); });
@@ -280,7 +284,7 @@
     }
     if (S < 0.02 && j - letzteBewegung >= 0.3) {   /* ganz oben spielt niemand mehr: alle zusammen leise, ohne Fermaten-Akkord */
       var to = j + KW.VORLAUF;
-      for (var i = G.length - 1; i >= 0; i--) if (G[i].aktiv || G[i].ausZeit > to) { var g = G[i]; g.aktiv = false; g.ausZeit = to; g.gesetzt = 0; if (g.nodes) { var a = g.nodes.stand.gain; a.cancelScheduledValues(to); a.setTargetAtTime(0, to, 0.15); } KW.merke('abgang', g.id, to); letzterWechsel = to; }
+      for (var i = G.length - 1; i >= 0; i--) if (G[i].aktiv || G[i].ausZeit > to) { var g = G[i], war = g.aktiv; g.aktiv = false; g.ausZeit = to; g.gesetzt = 0; if (g.nodes) { var a = g.nodes.stand.gain; a.cancelScheduledValues(to); a.setTargetAtTime(0, to, 0.15); } if (war) KW.merke('abgang', g.id, to); letzterWechsel = to; }   /* schon gehende Gruppen nicht ein zweites Mal als Abgang zählen */
     }
     if (j - letzteBewegung >= 1.0 && S >= 0.02) {
       geplant = { t: naechsterHalbtakt(j + KW.VORLAUF), art: 'fermate', fn: fermate }; entscheid = j; setzeZustand('FERMATE_GEPLANT'); return;
@@ -321,6 +325,8 @@
     KW.merke('schlag', 'D', t); DG.schlag = { eingabe: j, t: t };
     plane(t, function (z) { log('schlag', z); bildWelle(); });
     P.klaenge['schlag-d'].faecher.forEach(function (f) { plane(t + f.t, function (z) { log('strahl', z, f.index); bildStrahl(f); }); });
+    /* Umstellung 14.12. (Lumen): Das Finale hört nur, wer weiter dreht. Nach den Strahlen ein kleiner, ruhiger Hinweis, wenn die Hand stillsteht */
+    plane(t + 1.0, function () { if (zustand === 'FINALE' && KW.uhr() - letzteBewegung > 0.3) { hinweis(MOBIL ? 'Wisch weiter, dann spielt das Finale.' : 'Scroll weiter, dann spielt das Finale.'); finaleHinweisBis = KW.uhr() + 4; } });
     modus = 'B'; abTakt = 0; runde = 0; uhrTon = !!KW.laeuft; letzterPlan = null; musikStart = tF; finaleEnde = tF + 2 * LB;
     geplant = { t: finaleEnde, art: 'schluss', fn: schluss };
     G.forEach(function (g) {
@@ -342,6 +348,7 @@
     /* Gegenprobe 13.12.: Der Schlussakkord schwillt jetzt an (kein zweiter Schlag). Das Finale klingt darum 0,35 s weich in ihn hinein,
        statt in 40 ms abzureißen (sonst hörte man vor dem leisen Anfang ein Loch). */
     stoppeMusik(t - 0.02, 0.35); G.forEach(function (g) { g.aktiv = false; });
+    if (finaleHinweisBis) { finaleHinweisBis = 0; plane(t, function () { if (/Finale/.test(hinweisText)) hinweis(''); }); }
     spieleEinzel('schluss', 'schluss-d', t, EINZEL_LAUT);
     KW.merke('schluss', 'D', t); schlussZeit = t;
     plane(t, function (z) { log('schluss', z); bildSchluss(); });
@@ -473,7 +480,7 @@
     if (t === hinweisText) return; hinweisText = t;
     if (t) { DG.hinweise.push([+KW.uhr().toFixed(3), t]); hinweisEl.textContent = t; hinweisEl.classList.add('an'); } else hinweisEl.classList.remove('an');
   }
-  var zeigHinweisGegeben = false, zeigHinweisBis = 0;
+  var zeigHinweisGegeben = false, zeigHinweisBis = 0, finaleHinweisBis = 0;
   function oberflaeche(j) {
     for (var i = 0; i < 8 && i < G.length; i++) fortEl[i].classList.toggle('an', zustand !== 'BEREIT' && S >= G[i].linie);
     if (fortEl[8]) fortEl[8].classList.toggle('an', S >= GP_LINIE || /GP|FINALE|SCHLUSS|FERTIG/.test(zustand));
@@ -482,6 +489,7 @@
       zeigHinweisGegeben = true; zeigHinweisBis = j + 4.5; hinweis(MOBIL ? 'Tipp auf eine Gruppe.' : 'Zeig mit der Maus auf eine Gruppe.');
     }
     if (zeigHinweisBis && (j > zeigHinweisBis || mausBewegt || zeig)) { zeigHinweisBis = 0; if (/Gruppe/.test(hinweisText)) hinweis(''); }
+    if (finaleHinweisBis && j > finaleHinweisBis) { finaleHinweisBis = 0; if (/Finale/.test(hinweisText)) hinweis(''); }
   }
   if (nochEl) nochEl.addEventListener('click', function () {
     endeEl.classList.remove('an'); setTimeout(function () { endeEl.hidden = true; }, 600); setzeZustand('ZURUECK');
@@ -609,7 +617,7 @@
       g.schein += ((lv > 0 ? 0.6 + 0.4 * Math.min(1, lv) : 0) + 0.8 * g.nach - g.schein) * (nach ? 0 : 1 - Math.exp(-dt / 0.5));
       if (g.schein > 0.01 && gestartet) {   /* ruhiger Schein über einer spielenden Gruppe */
         var gw = Math.max(90, Math.abs(Math.cos(g.th[0] * PI / 180) - Math.cos(g.th[1] * PI / 180)) * Rx * g.rM + 60 * skal) * 1.5, ghh = gw * 0.55;
-        cx.globalAlpha = Math.min(1, 0.075 * g.schein * dunkel + g.puls * 0.06 * dunkel); cx.drawImage(spr, g.cx - gw / 2, g.cy - ghh / 2 - 6 * skal, gw, ghh);
+        cx.globalAlpha = Math.min(1, 0.1 * g.schein * dunkel + g.puls * 0.06 * dunkel); cx.drawImage(spr, g.cx - gw / 2, g.cy - ghh / 2 - 6 * skal, gw, ghh);
       }
       if (g.fermBogen) {   /* Fermate: ein Lichtbogen über der Gruppe dehnt sich mit dem Akkord (0,9 s) und glüht aus (bis 4 s) */
         var fa2 = Math.max(0, jetzt - g.fermBogen.t0);
@@ -631,7 +639,9 @@
         var p = g.spieler[pi];
         if (wr >= 0 && !p.an && p.d <= wr) { p.an = 1; p.glanz = Math.max(p.glanz, 1); }
         var atem = 1 + 0.05 * Math.sin(jetzt * 1.2566 + p.atem);
-        var basis = gestartet ? (0.24 + 0.4 * lv + 0.55 * g.nach) * atem : 0.2;
+        /* Umstellung 14.12. (Lumen): in Ruhe etwas mehr Licht (vorher 0,24 und 0,2). Der Schlag behält seine Wirkung: davor ist die Bühne in der
+           Generalpause dunkel (dunkel = 0), und der Schlag hebt jeden Punkt auf Glanz 1 */
+        var basis = gestartet ? (0.33 + 0.4 * lv + 0.55 * g.nach) * atem : 0.28;
         var hell = ((basis + p.glanz * 0.85) * p.tief * p.an) * dunkel + glimmen * 0.5 + blitz;
         var e = platz < 1 ? glatt((platz - p.fy * 0.3) / 0.7) : 1;
         var kxp = p.x + (p.x - pultX) / (p.d || 1) * 2 * zucken, kyp = p.y + (p.y - pultY) / (p.d || 1) * 2 * zucken;

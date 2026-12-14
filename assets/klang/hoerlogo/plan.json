@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13",
+ "stand": "2026-12-14",
  "quelle": "tools/klangwerk/hoerlogo_musik.py (nicht von Hand ändern)",
  "ordner": "/assets/klang/hoerlogo/",
  "laden_mit": "KW.lade(datei) ohne Endung (Kern wählt Opus oder MP3)",
@@ -12,7 +12,7 @@
    "dateien": [
     "c-glas-voll"
    ],
-   "opus_bytes": 103234
+   "opus_bytes": 105638
   },
   {
    "stufe": 2,
@@ -27,7 +27,7 @@
     "tippen-2",
     "tippen-3"
    ],
-   "opus_bytes": 137437
+   "opus_bytes": 138982
   },
   {
    "stufe": 3,
@@ -52,7 +52,7 @@
     "glas-77",
     "glas-78"
    ],
-   "opus_bytes": 437213
+   "opus_bytes": 432112
   }
  ],
  "laut": {
@@ -154,12 +154,12 @@
  "groessen": {
   "c-glas-voll": {
    "sekunden": 3.8,
-   "opus_bytes": 56741,
+   "opus_bytes": 58371,
    "mp3_bytes": 77325
   },
   "c-orchester-voll": {
    "sekunden": 3.8,
-   "opus_bytes": 57940,
+   "opus_bytes": 54469,
    "mp3_bytes": 77325
   },
   "c-strom-voll": {
@@ -169,120 +169,120 @@
   },
   "c-glas-langsam": {
    "sekunden": 6.5,
-   "opus_bytes": 98674,
+   "opus_bytes": 99674,
    "mp3_bytes": 131085
   },
   "a-spektrum-voll": {
    "sekunden": 3.2,
-   "opus_bytes": 52911,
+   "opus_bytes": 48484,
    "mp3_bytes": 65325
   },
   "b-tiefe-voll": {
    "sekunden": 4.4,
-   "opus_bytes": 65585,
+   "opus_bytes": 64087,
    "mp3_bytes": 89325
   },
   "kurz": {
    "sekunden": 1.2,
-   "opus_bytes": 19288,
+   "opus_bytes": 19629,
    "mp3_bytes": 25005
   },
   "geschafft": {
    "sekunden": 1.6,
-   "opus_bytes": 24962,
+   "opus_bytes": 24686,
    "mp3_bytes": 33165
   },
   "ankunft": {
    "sekunden": 1.2,
-   "opus_bytes": 19371,
+   "opus_bytes": 18631,
    "mp3_bytes": 25005
   },
   "hinweis": {
    "sekunden": 0.45,
-   "opus_bytes": 8067,
+   "opus_bytes": 8207,
    "mp3_bytes": 10125
   },
   "gehen": {
    "sekunden": 0.4,
-   "opus_bytes": 7142,
+   "opus_bytes": 7122,
    "mp3_bytes": 9165
   },
   "ankommen": {
    "sekunden": 0.8,
-   "opus_bytes": 13983,
+   "opus_bytes": 14147,
    "mp3_bytes": 17325
   },
   "klick-1": {
    "sekunden": 0.18,
-   "opus_bytes": 3895,
+   "opus_bytes": 3890,
    "mp3_bytes": 4845
   },
   "klick-2": {
    "sekunden": 0.18,
-   "opus_bytes": 3930,
+   "opus_bytes": 3932,
    "mp3_bytes": 4845
   },
   "klick-3": {
    "sekunden": 0.18,
-   "opus_bytes": 3842,
+   "opus_bytes": 3875,
    "mp3_bytes": 4845
   },
   "tippen-1": {
    "sekunden": 0.12,
-   "opus_bytes": 2600,
+   "opus_bytes": 2659,
    "mp3_bytes": 3405
   },
   "tippen-2": {
    "sekunden": 0.12,
-   "opus_bytes": 2581,
+   "opus_bytes": 2649,
    "mp3_bytes": 3405
   },
   "tippen-3": {
    "sekunden": 0.12,
-   "opus_bytes": 2627,
+   "opus_bytes": 2674,
    "mp3_bytes": 3405
   },
   "glas-57": {
    "sekunden": 1.2,
-   "opus_bytes": 14374,
+   "opus_bytes": 14546,
    "mp3_bytes": 25005
   },
   "glas-62": {
    "sekunden": 1.2,
-   "opus_bytes": 14202,
+   "opus_bytes": 14849,
    "mp3_bytes": 25005
   },
   "glas-66": {
    "sekunden": 1.2,
-   "opus_bytes": 14339,
+   "opus_bytes": 15087,
    "mp3_bytes": 25005
   },
   "glas-69": {
    "sekunden": 1.2,
-   "opus_bytes": 14423,
+   "opus_bytes": 15695,
    "mp3_bytes": 25005
   },
   "glas-74": {
    "sekunden": 1.2,
-   "opus_bytes": 16106,
+   "opus_bytes": 16597,
    "mp3_bytes": 25005
   },
   "glas-76": {
    "sekunden": 1.2,
-   "opus_bytes": 16536,
+   "opus_bytes": 16867,
    "mp3_bytes": 25005
   },
   "glas-77": {
    "sekunden": 1.2,
-   "opus_bytes": 16469,
+   "opus_bytes": 17051,
    "mp3_bytes": 25005
   },
   "glas-78": {
    "sekunden": 1.2,
-   "opus_bytes": 16409,
+   "opus_bytes": 17193,
    "mp3_bytes": 25005
   },
-  "partitur.json": 40670,
+  "partitur.json": 41444,
   "plan.json": 5823
  }
 }

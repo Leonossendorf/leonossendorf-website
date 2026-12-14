@@ -1,5 +1,7 @@
-/* Klangwerk, Versuch 2 „Film im Takt“ (Schritt Seite, 13.12.2026). Drehbuch: C:/Users/Leon/.lumen-bau/klang/recherche/film.md.
-   Die Seite schneidet den Golf-Film live: Bilder kommen aus einem eigenen Bild-Index (golf-528.bin/.json) über VideoDecoder,
+/* Klangwerk, Versuch 2 „Film im Takt“ (Schritt Seite 13.12.2026, Umstellung auf das Original und echte Aufnahmen 14.12.).
+   Drehbuch: C:/Users/Leon/.lumen-bau/klang/recherche/film.md.
+   Die Seite schneidet den Golf-Film live: Bilder kommen aus einem eigenen Bild-Index (golf-528.json, zwei Teile golf-528-a.bin
+   für Stück A und golf-528-b.bin für Stück B und Selbst schneiden; Bildnummern wie im Original) über VideoDecoder,
    jeder Schnitt wird mit KW.zeichneZu genau zu der Audio-Zeit gezeigt, zu der sein Schlag aus den Boxen kommt.
    Das Bild ist eine reine Rechnung aus der Hör-Uhr (KW.hoerZeit): Filmbild = Einstieg + floor((Zeit - Schnittzeit) * 25).
    Teile: Laden, Bild-Dekoder, Läufe (Vorführung A/B, Umschalten, Selbst schneiden), Zeichnen (Film, Taktleiste, Funke), Bedienung, Prüf-Schnittstelle (window.KWFilm). */
@@ -12,7 +14,7 @@
   var B = '/assets/klang/film/';
   var VORAUS = 1.6;                 /* so weit im Voraus werden Bilder dekodiert (Sekunden) */
   var LAUT_MIX = 0.7, LAUT_SCHLEIFE = 0.62;
-  var NAMEN = []; for (var e_ = 2; e_ <= 25; e_++) NAMEN.push('E' + (e_ < 10 ? '0' : '') + e_);
+  var NAMEN = [];                   /* Erzählfolge für Selbst schneiden, aus film-a.json (selbst.folge) */
   var FARBEN = ['#ff5a4d', '#ff9a3d', '#ffd84a', '#7dea6a', '#5ad2ff', '#6f8cff', '#b57bff'];
   var MOBIL = !!(W.matchMedia && W.matchMedia('(max-width: 760px)').matches);
 
@@ -35,16 +37,21 @@
   }
 
   /* ---------- Laden ---------- */
-  var DATEN = {}, VID = null, BIN = null, PUF = {}, PLATZ = {}, SCHLEIFE = {}, SCHLUSS = {};
+  var DATEN = {}, VID = null, BIN = [null, null], KARTE = {}, PUF = {}, PLATZ = {}, SCHLEIFE = {}, SCHLUSS = {};
   function json(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); }); }
   function fang(p) { return p.catch(function (e) { merke('ladefehler', String(e && e.message || e)); return null; }); }
-  var grundP = Promise.all([json(B + 'film-a.json'), json(B + 'golf-528.json'),
-    fetch(B + 'golf-528.bin').then(function (r) { if (!r.ok) throw new Error('golf-528.bin: ' + r.status); return r.arrayBuffer(); })])
+  function bin(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ': ' + r.status); return r.arrayBuffer(); }); }
+  var vidP = json(B + 'golf-528.json').then(function (v) {
+    VID = v; if (typeof VID.index === 'string') VID.index = JSON.parse(VID.index);
+    VID.index.forEach(function (x) { KARTE[x[0]] = x; });      /* Bildnummer im Original -> [n, Teil, Versatz, Länge, Schlüssel] */
+    return v;
+  });
+  var grundP = Promise.all([json(B + 'film-a.json'), vidP.then(function (v) { return bin(v.teile[0].datei); })])
     .then(function (l) {
-      DATEN.a = l[0]; VID = l[1]; BIN = new Uint8Array(l[2]);
-      if (typeof VID.index === 'string') VID.index = JSON.parse(VID.index);
+      DATEN.a = l[0]; BIN[0] = new Uint8Array(l[1]);
+      NAMEN = (DATEN.a.selbst && DATEN.a.selbst.folge) || NAMEN;
       if (DATEN.a.treffer && DATEN.a.treffer.farben) FARBEN = DATEN.a.treffer.farben;
-      zeichneLeerLeiste();
+      zeichneLeerLeiste(); aufwaermen();
       try { return Promise.resolve(vStart()).catch(function () { vOhne(); return false; }); } catch (e) { vOhne(); return false; }
     });
   var mixAP = fang(KW.lade(B + 'a-mix').then(function (b) { PUF.a = b; return b; }));
@@ -53,7 +60,8 @@
     if (restP) return restP;
     restP = fang(json(B + 'film-b.json')).then(function (b) {
       if (b) DATEN.b = b;
-      var l = [fang(KW.lade(B + 'b-mix').then(function (x) { PUF.b = x; }))];
+      var l = [fang(KW.lade(B + 'b-mix').then(function (x) { PUF.b = x; })),
+               fang(vidP.then(function (v) { return bin(v.teile[1].datei); }).then(function (x) { BIN[1] = new Uint8Array(x); pumpe(); }))];
       ['a', 'b'].forEach(function (s) {
         var d = DATEN[s]; if (!d) return;
         var sl = d.selbst.schleife.dateien;
@@ -105,8 +113,8 @@
   }
   function vSchluesselVor(n) { var k = V.schluessel[0]; for (var i = 0; i < V.schluessel.length && V.schluessel[i] <= n; i++) k = V.schluessel[i]; return k; }
   function vSende(m) {
-    var ix = VID.index[m - VID.erstes_bild]; if (!ix) return;
-    V.dec.decode(new EncodedVideoChunk({ type: ix[2] ? 'key' : 'delta', timestamp: m * 40000, data: BIN.subarray(ix[0], ix[0] + ix[1]) }));
+    var ix = KARTE[m]; if (!ix || !BIN[ix[1]]) return;
+    V.dec.decode(new EncodedVideoChunk({ type: ix[4] ? 'key' : 'delta', timestamp: m * 40000, data: BIN[ix[1]].subarray(ix[2], ix[2] + ix[3]) }));
     V.unterwegs[m] = true; V.letztes = m;
   }
   /* liste: benötigte Filmbilder in Reihenfolge des Bedarfs. Fehlendes wird ab dem passenden Schlüsselbild dekodiert. */
@@ -116,10 +124,10 @@
     V.brauche = neu;
     for (n in V.cache) if (!neu[n] && V.cache[n] !== 'wird') { try { V.cache[n].close(); } catch (e) {} delete V.cache[n]; V.verworfen++; }
     if (!V.ok || !V.dec || V.dec.state !== 'configured') return;
-    var budget = 80;
+    var budget = 10;                 /* je 40 ms höchstens 10 Bilder an den Dekoder: große Schübe hielten die Seite bis 300 ms an (14.12.) */
     for (i = 0; i < liste.length && budget > 0; i++) {
       n = liste[i];
-      if (V.cache[n] || V.unterwegs[n] || n < VID.erstes_bild || n >= VID.erstes_bild + VID.bilder) continue;
+      if (V.cache[n] || V.unterwegs[n] || !KARTE[n] || !BIN[KARTE[n][1]]) continue;   /* nicht enthalten oder Teil noch nicht geladen */
       var k = vSchluesselVor(n), von = (V.letztes >= k && V.letztes < n) ? V.letztes + 1 : k;
       if (n === k) von = n;
       for (var m = von; m <= n; m++) { vSende(m); budget--; }
@@ -127,13 +135,13 @@
   }
 
   /* ---------- Leinwand-Größen ---------- */
-  var DPR = 1;
+  var DPR = 1, FS = 0.5;            /* Funke-Ebene in halber Auflösung: sie deckt das ganze Kino ab, voll aufgelöst kostete sie Bilder */
   function groessen() {
     DPR = Math.min(1.5, W.devicePixelRatio || 1);
     var r = el.film.getBoundingClientRect(), w = Math.max(2, Math.round(r.width * DPR)), h = Math.max(2, Math.round(r.height * DPR));
     if (el.film.width !== w || el.film.height !== h) { el.film.width = w; el.film.height = h; fctx.fillStyle = '#000'; fctx.fillRect(0, 0, w, h); if (L) L.gezeichnet = ''; }
     var rl = el.leiste.getBoundingClientRect(); el.leiste.width = Math.round(rl.width * DPR); el.leiste.height = Math.round(rl.height * DPR);
-    var rk = el.kino.getBoundingClientRect(); el.funke.width = Math.round(rk.width * DPR); el.funke.height = Math.round(rk.height * DPR);
+    var rk = el.kino.getBoundingClientRect(); el.funke.width = Math.round(rk.width * DPR * FS); el.funke.height = Math.round(rk.height * DPR * FS);
   }
   if (W.ResizeObserver) new ResizeObserver(groessen).observe(el.kino); else W.addEventListener('resize', groessen);
 
@@ -210,8 +218,7 @@
 
   function treffer(run, z) {
     run.trefferZeit = z;
-    el.film.classList.remove('fi-zurueck'); el.film.classList.add('fi-blitz');
-    requestAnimationFrame(function () { requestAnimationFrame(function () { el.film.classList.add('fi-zurueck'); el.film.classList.remove('fi-blitz'); }); });
+    run.blitzAb = z;   /* Aufhellen 1,4 mit 0,35 s Rückweg, jetzt in der Leinwand gemalt (der CSS-Filter hielt die Bildfolge an) */
     merke('treffer-bild', run.stueck, z);
   }
 
@@ -285,7 +292,7 @@
   function pruefeWunsch() {
     var run = L; if (!run || run.art !== 'vor' || !run.wunsch || run.halt || run.ende || NEU) return;
     var d = run.d, ziel = run.wunsch, j = KW.uhr(), takt = d.takt_s;
-    if (!PUF[ziel] && !KW.ohneTon) { ladeRest(); return; }
+    if ((!PUF[ziel] && !KW.ohneTon) || !BIN[1]) { ladeRest(); return; }
     var k = Math.ceil((j + KW.VORLAUF - run.start) / takt - 1e-9), tB = run.start + k * takt, sB = k * 4;
     if (tB - j > KW.VORLAUF + 0.12) return;                    /* noch zu früh: auf den letzten Moment vor der Grenze warten */
     if (sB >= d.schlaege_gesamt) { run.wunsch = null; zeigeKnoepfe(); return; }
@@ -316,7 +323,7 @@
     var d = DATEN[stueck]; if (!d) { el.unter.textContent = 'Einen Moment, die Musik lädt noch.'; ladeRest(); return; }
     if (L) beende(L, 0.15); if (NEU) { beende(NEU, 0.05); NEU = null; }
     versteckeEnde(); el.weiter.hidden = true;
-    var run = neuerLauf('selbst', stueck); L = run; run.aktEinst = abEinst || 'E25';
+    var run = neuerLauf('selbst', stueck); L = run; run.aktEinst = abEinst || NAMEN[NAMEN.length - 1];
     run.T = KW.takt({ bpm: d.bpm, schlaege: 4 });
     run.T.auf('schlag', function (n, t) { selbstSchlag(run, n, t); });
     var t0 = KW.uhr() + Math.max(KW.VORLAUF, 0.3);
@@ -347,7 +354,9 @@
     var d = run.d, e = d.selbst.einstiege[einst], bild = sonder ? sonder.bild : e.einstieg;
     var seg = { lauf: run.id, nr: run.segs.length, t: t, schlag: (t - run.start) / d.schlag_s, art: 'film', einst: einst, bild: bild, bilder: e.ende - bild + 1, planNr: run.segs.length, druck: mitKlang };
     run.segs.push(seg);
-    (run.klaenge || []).forEach(function (g) { if (g.zeit > t + 1e-4) g.stopp(t, 0.03); });   /* Ereignis-Klang einer weggeschnittenen Einstellung fällt weg */
+    /* Ereignis-Klang einer weggeschnittenen Einstellung fällt weg, auch wenn er genau auf diesem Schnitt läge (Gegenprobe 2:
+       sonst klang z. B. der Sand des Bunkers über dem Putter, das Ereignisbild kam nie). */
+    (run.klaenge || []).forEach(function (g) { if (g.zeit > t - 1e-4) g.stopp(t, 0.03); });
     if (mitKlang) {
       if (sonder && sonder.treffer) {
         var wn = d.selbst.wusch, wp = d.platz[wn];
@@ -422,7 +431,7 @@
     });
     return liste;
   }
-  function pumpe() { if (BIN && V.ok) vBrauche(benoetigt()); }
+  function pumpe() { if (BIN[0] && V.ok) vBrauche(benoetigt()); }
   setInterval(function () { pumpe(); pruefeWunsch(); }, 40);
 
   /* ---------- Zeichnen ---------- */
@@ -452,7 +461,9 @@
     if (s.art === 'leer' || s.art === 'schwarz') key = s.lauf + ':' + s.nr + ':schwarz';
     else if (s.art === 'standbild') { n = s.bild; alpha = s.hell * Math.max(0, Math.min(1, (te - s.t) / s.ein)); key = s.lauf + ':' + s.nr + ':' + n + ':' + alpha.toFixed(3); }
     else { k = Math.max(0, Math.min(s.bilder - 1, Math.floor((te - s.t) * 25 + 1e-6))); n = s.bild + k; key = s.lauf + ':' + s.nr + ':' + n; }
-    key += ':' + w;
+    var bl = 0;
+    if (run.blitzAb != null && !run.halt && te >= run.blitzAb - 0.01 && te < run.blitzAb + 0.35) bl = Math.round(20 * 0.4 * (1 - Math.max(0, te - run.blitzAb) / 0.35)) / 20;
+    key += ':' + w + ':' + bl;
     if (key === run.gezeichnet) return;
     var bm = null;
     if (n != null) {
@@ -464,7 +475,11 @@
       }
     }
     fctx.globalAlpha = 1; fctx.fillStyle = '#000'; fctx.fillRect(0, 0, w, h);
-    if (bm) { fctx.globalAlpha = alpha; fctx.drawImage(bm, 0, 0, w, h); fctx.globalAlpha = 1; }
+    if (bm) {
+      fctx.globalAlpha = alpha; fctx.drawImage(bm, 0, 0, w, h);
+      if (bl > 0) { fctx.globalCompositeOperation = 'lighter'; fctx.globalAlpha = bl * alpha; fctx.drawImage(bm, 0, 0, w, h); fctx.globalCompositeOperation = 'source-over'; }
+      fctx.globalAlpha = 1;
+    }
     run.gezeichnet = key; run.gezeigt = n;
     var neuerSeg = run.letzterSegNr !== s.nr;
     var zeile = [ts || performance.now(), +hz.toFixed(5), +anz.toFixed(5), s.nr, n, run.id];
@@ -497,6 +512,15 @@
     g.globalAlpha = Math.min(1, a); g.fillStyle = farbe || '#fff';
     g.beginPath(); g.arc(x, y, r * DPR, 0, 6.2832); g.fill();
     if (schein > 0) g.shadowBlur = 0;
+  }
+  var SCHEIN = [];
+  function lichtbild(i) {                 /* weicher farbiger Lichthof je Lichtwerk-Farbe, einmal gemalt */
+    if (SCHEIN[i]) return SCHEIN[i];
+    var c = D.createElement('canvas'); c.width = c.height = 64; var k = c.getContext('2d'), r = k.createRadialGradient(32, 32, 0, 32, 32, 32);
+    var f = i < 7 ? FARBEN[i] : '#ffffff';             /* 7 = weiß (Funke), 8 = weicher weißer Lichthof */
+    if (i === 8) { r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); }
+    else { r.addColorStop(0, f); r.addColorStop(0.25, f); r.addColorStop(1, 'rgba(0,0,0,0)'); }
+    k.globalAlpha = i === 8 ? 1 : 0.55; k.fillStyle = r; k.fillRect(0, 0, 64, 64); SCHEIN[i] = c; return c;
   }
   function leisteZeichne(g, m, anz, mal) {
     var w = el.leiste.width, pad = 6 * DPR, y = 8 * DPR, N = m.N, run = m.run, d = run.d;
@@ -532,13 +556,26 @@
     var ts = m.selbst ? run.trefferSchlag : d.treffer && d.treffer.schlag;
     if (ts != null && m.p >= ts) {
       var tl = m.selbst ? ts - m.runde * N : ts, xt = x(Math.max(0, Math.min(N - 1, tl))), u = (m.p - ts);
-      if (u < 1.6 && !run.ende) {
-        var weite = Math.max(xt, w - xt), front = Math.min(1, u) * weite;
+      if (u < 2.2 && !run.ende) {
+        /* Umstellung 14.12. (Lumen: die Welle war zart): ein farbiger Lichtstreif läuft mit der Front, die Punkte sind größer,
+           leuchten länger nach (2,2 statt 1,6 Schläge) und tragen einen farbigen Schein. */
+        var weite = Math.max(xt, w - xt), front = Math.min(1, u / 0.9) * weite, aus = Math.min(1, Math.max(0, 2.2 - u) / 1.2);
+        if (!ruhig) {
+          for (var sd = -1; sd <= 1; sd += 2) {
+            var xf = xt + sd * front, gr = g.createLinearGradient(xt, 0, xf, 0);
+            for (var c = 0; c < 7; c++) gr.addColorStop(c / 6, FARBEN[c]);
+            g.strokeStyle = gr; g.lineCap = 'round';
+            g.globalAlpha = 0.18 * aus * mal; g.lineWidth = 9 * DPR; g.beginPath(); g.moveTo(xt, y); g.lineTo(xf, y); g.stroke();
+            g.globalAlpha = 0.6 * aus * mal; g.lineWidth = 2.2 * DPR; g.beginPath(); g.moveTo(xt, y); g.lineTo(xf, y); g.stroke();
+          }
+        }
         for (var j = 0; j < N; j++) {
           var dx = Math.abs(x(j) - xt); if (dx > front) continue;
-          var hinter = (front - dx) / (90 * DPR), al = ruhig ? Math.max(0, 1 - u) : Math.max(0.25, 1 - hinter) * Math.min(1, Math.max(0, 1.6 - u) * 1.6);
-          var fi = Math.min(6, Math.floor(dx / Math.max(1, weite) * 7));
-          punkt(g, x(j), y, j % 4 === 0 ? 3.6 : 2.8, al * mal, FARBEN[fi], 14);   /* Gegenprobe: Welle größer, sonst am Computer kaum zu sehen */
+          var hinter = (front - dx) / (140 * DPR), al = ruhig ? Math.max(0, 1 - u / 2.2) : Math.max(0.45, 1 - hinter) * aus;
+          var fi = Math.min(6, Math.floor(dx / Math.max(1, weite) * 7)), rr = (j % 4 === 0 ? 4.8 : 3.8) * DPR;
+          g.globalAlpha = Math.min(1, al * mal);
+          g.drawImage(lichtbild(fi), x(j) - rr * 4, y - rr * 4, rr * 8, rr * 8);   /* farbiger Schein als fertiges Bild: shadowBlur war zu teuer */
+          g.fillStyle = FARBEN[fi]; g.beginPath(); g.arc(x(j), y, rr, 0, 6.2832); g.fill();
         }
       }
       if (tl >= 0 && tl < N) {
@@ -561,11 +598,34 @@
   }
   function zeichneLeerLeiste() { groessen(); leisteMalen(KW.uhr()); }
 
+  /* Aufwärmen (14.12.): Beim ersten Treffer hielt die Bildfolge 200 bis 300 ms an, ohne dass ein Skript lief: der Browser
+     richtet Farbverläufe, Bild-in-Bild und das Aufhellen beim ersten Gebrauch ein. Darum alles einmal unsichtbar vorab. */
+  function aufwaermen() {
+    try {
+      var b = el.film.width, gl = [lctx, sctx, fctx];
+      for (var i = 0; i < 9; i++) lichtbild(i);
+      gl.forEach(function (g) {
+        g.save(); g.globalAlpha = 0.004;
+        var lg = g.createLinearGradient(0, 0, 8, 0); for (var c = 0; c < 7; c++) lg.addColorStop(c / 6, FARBEN[c]);
+        g.strokeStyle = lg; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, 1); g.lineTo(8, 1); g.stroke();
+        for (var k = 0; k < 9; k++) g.drawImage(lichtbild(k), 0, 0, 8, 8);
+        g.beginPath(); g.arc(4, 4, 3, 0, 6.2832); g.fill(); g.stroke();
+        g.globalCompositeOperation = 'lighter'; g.drawImage(lichtbild(8), 0, 0, 8, 8);
+        if (g === fctx) g.drawImage(el.film, 0, 0, 4, 4);
+        g.restore();
+      });
+      fctx.fillStyle = '#000'; fctx.fillRect(0, 0, Math.min(16, b), 16);
+      lctx.clearRect(0, 0, el.leiste.width, el.leiste.height); sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.clearRect(0, 0, el.funke.width, el.funke.height);
+      zeichneLeerLeiste();
+    } catch (e) {}
+  }
+
   function funkeMalen(anz) {
     var run = L, g = sctx;
     var aktiv = run && run.trefferZeit != null && !run.halt && anz >= run.trefferZeit && anz < run.trefferZeit + run.d.schlag_s * 1.25;
+    g.setTransform(1, 0, 0, 1, 0, 0);
     if (!aktiv) { if (funkeAn) { g.clearRect(0, 0, el.funke.width, el.funke.height); funkeAn = false; } return; }
-    g.clearRect(0, 0, el.funke.width, el.funke.height); funkeAn = true;
+    g.clearRect(0, 0, el.funke.width, el.funke.height); funkeAn = true; g.setTransform(FS, 0, 0, FS, 0, 0);
     if (KW.ruhig) return;                                   /* weniger Bewegung: kein Flug, nur das Aufleuchten der Leiste */
     var rk = el.kino.getBoundingClientRect(), rf = el.film.getBoundingClientRect(), rl = el.leiste.getBoundingClientRect();
     var ball = run.d.treffer.ball || [745, 384];
@@ -579,21 +639,21 @@
     var sk = Math.max(0.7, Math.min(1.6, rf.width / 1100));
     if (u < 0.45) {   /* der Funke löst sich: Lichthof und Ring am Ball */
       var ur = u / 0.45, rh = (40 + 120 * ur) * sk * DPR;
-      var hof = g.createRadialGradient(bx, by, 0, bx, by, rh);
-      hof.addColorStop(0, 'rgba(255,255,255,' + (0.55 * (1 - ur) * (1 - ur)).toFixed(3) + ')'); hof.addColorStop(1, 'rgba(255,255,255,0)');
-      g.globalAlpha = 1; g.fillStyle = hof; g.beginPath(); g.arc(bx, by, rh, 0, 6.2832); g.fill();
+      g.globalAlpha = Math.min(1, (1 - ur) * (1 - ur)); g.drawImage(lichtbild(8), bx - rh, by - rh, 2 * rh, 2 * rh);   /* Lichthof als fertiges Bild */
       g.globalAlpha = 0.7 * (1 - ur); g.strokeStyle = '#fff'; g.lineWidth = 2 * DPR;
       g.beginPath(); g.arc(bx, by, (8 + 70 * ur) * sk * DPR, 0, 6.2832); g.stroke();
-      g.globalAlpha = 0.95 * (1 - ur); g.fillStyle = '#fff'; g.shadowBlur = 40 * DPR; g.shadowColor = '#fff';
-      g.beginPath(); g.arc(bx, by, (8 - 4 * ur) * sk * DPR, 0, 6.2832); g.fill(); g.shadowBlur = 0;
+      var rk0 = (8 - 4 * ur) * sk * DPR;
+      g.globalAlpha = 0.95 * (1 - ur); g.drawImage(lichtbild(7), bx - rk0 * 5, by - rk0 * 5, rk0 * 10, rk0 * 10);
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(bx, by, rk0, 0, 6.2832); g.fill();
     }
     for (var i = 11; i >= 0; i--) {
       var v = Math.max(0, Math.min(1, u - i * 0.03)), e = 1 - Math.pow(1 - v, 2);
       var px = (1 - e) * (1 - e) * bx + 2 * (1 - e) * e * cx + e * e * tx, py = (1 - e) * (1 - e) * by + 2 * (1 - e) * e * cy + e * e * ty;
       var a = (i === 0 ? 1 : 0.6 * (1 - i / 11)) * (u > 1 ? Math.max(0, 1 - (u - 1) * 4) : 1);
       if (a <= 0) continue;
-      g.globalAlpha = a; g.fillStyle = '#fff'; g.shadowBlur = (i === 0 ? 30 : 12) * DPR; g.shadowColor = 'rgba(255,255,255,.95)';
-      g.beginPath(); g.arc(px, py, (i === 0 ? 5.5 : 3.6 - i * 0.25) * sk * DPR, 0, 6.2832); g.fill();
+      var rp = (i === 0 ? 5.5 : 3.6 - i * 0.25) * sk * DPR, rs = rp * (i === 0 ? 6 : 3.5);
+      g.globalAlpha = a; g.drawImage(lichtbild(7), px - rs, py - rs, 2 * rs, 2 * rs);   /* Schein als fertiges Bild (shadowBlur kostete 200 ms je Bild) */
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(px, py, rp, 0, 6.2832); g.fill();
     }
     g.shadowBlur = 0; g.globalAlpha = 1;
   }

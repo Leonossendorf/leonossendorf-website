@@ -18,11 +18,14 @@
   var V1 = MOBIL ? 0.06 : 0.03;                       /* Vorlauf für Einzeltöne */
   var BASIS = '/assets/klang/instrument/';
   var SCHLAG = 60 / 90, ACHTEL = SCHLAG / 2, SECH = SCHLAG / 4, ZW = SCHLAG / 8, TAKT = SCHLAG * 4;
-  var FOLGE = ['Dm', 'Bb', 'F', 'C', 'Dm', 'Bb', 'Gm', 'A'], N = 14, SPUREN = ['puls', 'herz', 'bewegung', 'weite'];
+  var FOLGE = ['Dm', 'Bb', 'F', 'C', 'Dm', 'Bb', 'Gm', 'A'], N = 14, SPUREN = ['puls', 'herz', 'bewegung', 'weite', 'glanz'];
   var ECHO_F = [0.5, 0.25, 0.12];
   /* Plan B ist Standard (Lumen, bau-instrument.md Punkt 3): gemessen lag die Wartezeit langsamer Töne mit Sechzehnteln und 35 ms Gnadenfenster
      im Median bei 96 ms (über 90). Darum: Gnadenfenster 60 ms, langsame Einzeltöne auf Zweiunddreißigstel. ?planb=0 zeigt den Plan A. */
-  var P = { gnade: 0.06, langsam: ZW, maxSchlag: 16, schnellAb: 0.11, rueckstau: 0.5 };
+  /* Umstellung 14.12.: schnelle Striche auf Vierundsechzigstel (42 ms) statt Zweiunddreißigstel. Gemessen lagen die Töne schneller Striche
+     bis 307 ms hinter der Hand (Median bis 207 ms), weil jeder Ton mindestens 83 ms nach dem vorigen kam, die Hand aber alle 30 ms einen
+     Faden überquert. Jetzt rückt ein Lauf in 42-ms-Schritten nach und bleibt höchstens ein halbes Vierundsechzigstel hinter seinem ersten Ton. */
+  var P = { gnade: 0.06, langsam: ZW, schnellRaster: ZW / 2, maxSchlag: 16, schnellAb: 0.11, rueckstau: 0.5, wartend: 0.045 };
   if (/[?&]planb=0/.test(location.search)) { P.gnade = 0.035; P.langsam = SECH; }
   var jetztS = function () { return performance.now() / 1000; };
   function db2(x) { return Math.pow(10, x / 20); }
@@ -122,6 +125,7 @@
     fetch(BASIS + 'instrument.json').then(function (r) { if (!r.ok) throw new Error('instrument.json ' + r.status); return r.json(); }).then(function (j) {
       J = j; geladen.json = true;
       var sp = j.begleitung.spuren, liste = {};
+      SPUREN = SPUREN.filter(function (n) { return sp[n] && sp[n].datei; });
       SPUREN.forEach(function (n) { liste[n] = sp[n].datei; });
       var h = baueInstrument('harfe');
       return Promise.all([KW.ladeAlle(liste), h.laden]);
@@ -221,7 +225,7 @@
 
   /* ---------- Begleitung: Dichte und Stillstand ---------- */
   function formel(a) {
-    return { puls: 0.55 + 0.45 * Math.min(1, a / 0.3), herz: glatt(0.25, 0.45, a), bewegung: glatt(0.5, 0.7, a), weite: glatt(0.75, 0.95, a) };
+    return { puls: 0.55 + 0.45 * Math.min(1, a / 0.3), herz: glatt(0.25, 0.45, a), bewegung: glatt(0.5, 0.7, a), weite: glatt(0.75, 0.95, a), glanz: 0 };
   }
   function dichte() {
     var j = KW.uhr(), dt = Math.max(0, j - Z.dichteT); Z.dichteT = j;
@@ -230,10 +234,16 @@
     Z.dichte = Math.max(roh, Z.dichte * Math.exp(-dt / 3));
     return Z.dichte;
   }
-  function spurZiel(t) {   /* Lautstärken der vier Spuren zur Zeit t (ohne Stillstand) */
-    var L = (J && J.lautstaerke.spuren) || 0.7, f = formel(dichte()), r = {};
+  /* Umstellung 14.12.: Nach dem Schlag wurde es nur dichter, nicht größer (gemessen −24,4 gegen −23,9 LUFS). Jetzt kommt für die zwei
+     Takte danach die fünfte Spur „Glanz“ dazu (lange echte Streicher, ein Bogen je Takt), und die vier Spuren stehen etwas lauter
+     (lautstaerke.spuren_nach_schlag). Offline gemessen: 3,8 dB über dem Spiel davor, Spitze −2,9 dBFS. Danach in zwei Takten zurück. */
+  function spurZiel(t) {   /* Lautstärken der Spuren zur Zeit t (ohne Stillstand) */
+    var LS = (J && J.lautstaerke) || {}, L = LS.spuren || 0.7, LN = LS.spuren_nach_schlag || L, LG = LS.glanz || 0.7, f = formel(dichte()), r = {};
     var nach = t - Z.schlagZeit, mix = nach >= 0 && nach < 2 * TAKT ? 1 : nach >= 2 * TAKT && nach < 4 * TAKT ? 1 - (nach - 2 * TAKT) / (2 * TAKT) : 0;
-    SPUREN.forEach(function (n) { var v = f[n] + (1 - f[n]) * mix; if (Z.modus === 'halten') v *= 0.5; r[n] = Math.max(0.0001, v * L); });
+    SPUREN.forEach(function (n) {
+      var v = n === 'glanz' ? mix * LG : (f[n] + (1 - f[n]) * mix) * (L + (LN - L) * mix);
+      if (Z.modus === 'halten') v *= 0.5; r[n] = Math.max(0.0001, v);
+    });
     return r;
   }
   takt.auf('schlag', function (n, t) {   /* nur planen */
@@ -250,7 +260,7 @@
     if (j < Z.schlagZeit + 2 * TAKT) return;
     if (ruhe >= 2 && !Z.still) {
       Z.still = true; var L = J.lautstaerke.spuren || 0.7;
-      ['herz', 'bewegung', 'weite'].forEach(function (n) { S.laut(n, 0.0001, 1.5, 'sofort'); });
+      SPUREN.forEach(function (n) { if (n !== 'puls') S.laut(n, 0.0001, 1.5, 'sofort'); });
       S.laut('puls', 0.4 * L, 1.5, 'sofort'); S.filter('puls', 500, 1.5);
       KW.merke({ art: 'still', name: 'ausatmen', zeit: j });
     }
@@ -288,7 +298,7 @@
   }
 
   /* ---------- Spieltöne ---------- */
-  var geste = { dir: 0, letzt: -1e9, tonZeit: -1e9, lag: 0.2, wartend: null, wTimer: 0 };
+  var geste = { dir: 0, letzt: -1e9, tonZeit: -1e9, lag: 0.2, lag0: null, wartend: null, wTimer: 0 };
   function eingabe() {
     Z.letzteEingabe = KW.uhr();
     if (Z.endeGeplant) {   /* der Puls blendet gerade aus: neu anfangen mit eigener Eins */
@@ -324,19 +334,23 @@
     /* Gegenprobe 13.12.: Warten in derselben Geste noch Töne auf ihren Platz, reiht sich auch ein langsamer Faden dahinter ein.
        Vorher sprang er per Gnadenfenster vor (gemessen im ersten Strich: F3, D4, A3 statt F3, A3, D4). */
     if (!schnell && Z.zustand !== 'wartet' && geste.tonZeit > j + V1 - 1e-4 && geste.dir !== 0) schnell = true;
-    if (Z.zustand === 'wartet') { t = starteEins(); rt = t; eins = true; geste.tonZeit = t; }
+    if (Z.zustand === 'wartet') { t = starteEins(); rt = t; eins = true; geste.tonZeit = t; geste.lag0 = t - tc; }
     else if (!schnell) {
       /* langsam: auf das Raster (Plan B: Zweiunddreißigstel). Gnadenfenster: klingt der Ton sofort (jetzt + V1) höchstens P.gnade nach dem
          letzten Rasterpunkt, spielt er sofort; im Echo-Speicher steht der Rasterpunkt. */
       var jv = j + V1, gl = rasterVor(jv, P.langsam);
       if (jv - gl <= P.gnade && jv - gl > 1e-4 && !belegt(i, gl)) { t = KW.rund(jv); rt = gl; }
       else { t = raster(jv, P.langsam); rt = t; }
+      geste.lag0 = t - tc;   /* ein langsamer Ton beginnt einen neuen Lauf */
     } else {
-      t = raster(Math.max(j + V1, geste.tonZeit + ZW - 1e-4), ZW); rt = t;
-      /* Ist die Hand schneller als ein Zweiunddreißigstel je Faden, fällt jeder zweite (dritte …) Zwischenfaden weg: der Lauf bleibt ganz, der Rückstau klein */
-      if (t - tc > P.rueckstau || t - tc > geste.lag + ZW * 0.5) {   /* Lauf zu weit hinter der Hand: Zwischenfaden fällt weg, der letzte klingt immer */
+      var SF = P.schnellRaster;
+      t = raster(Math.max(j + V1, geste.tonZeit + SF - 1e-4), SF); rt = t;
+      /* Ist die Hand schneller als ein Vierundsechzigstel je Faden, fällt ein Zwischenfaden weg, sobald der Lauf mehr als ein halbes
+         Vierundsechzigstel hinter seinem ersten Ton liegt: der Lauf bleibt ganz, der Abstand zur Hand klein, der letzte Faden klingt immer */
+      var grenze = Math.min(P.rueckstau, Math.max(geste.lag0 == null ? 0 : geste.lag0, V1 + SF) + SF * 0.5);
+      if (t - tc > grenze) {
         geste.wartend = { i: i, tc: tc, fy: fy, st: st };
-        clearTimeout(geste.wTimer); geste.wTimer = setTimeout(spieleWartend, 120);
+        clearTimeout(geste.wTimer); geste.wTimer = setTimeout(spieleWartend, P.wartend * 1000);
         F[i].zuck = jetztS(); return;
       }
     }
@@ -345,7 +359,7 @@
   }
   function spieleWartend() {
     var w = geste.wartend; geste.wartend = null; if (!w || Z.zustand !== 'spielt' || Z.modus === 'stille') return;
-    var j = KW.uhr(), t = raster(Math.max(j + V1, geste.tonZeit + ZW - 1e-4), ZW);
+    var j = KW.uhr(), t = raster(Math.max(j + V1, geste.tonZeit + P.schnellRaster - 1e-4), P.schnellRaster);
     plane(w.i, t, t, w.tc, w.fy, w.st, true, false, 'letzter');
   }
   function nah(i, t) {   /* geplanter Live-Ton auf Faden i innerhalb eines Sechzehntels um t (Zeit oder null) */
@@ -491,7 +505,7 @@
       /* Stille: Spieltöne und Echos aus, Begleitung auf -30 dB */
       Object.keys(INS).forEach(function (k) { INS[k].ins.forEach(function (I) { I.stopp(sv, 0.08); }); });
       F.forEach(function (f) { (f.eg || []).forEach(function (x) { if (x.g) { x.g.stopp(sv, 0.08); x.g = null; } }); });
-      if (S) SPUREN.forEach(function (n) { S.laut(n, 0.7 * db2(-30), 0.08, sv); });
+      if (S) SPUREN.forEach(function (n) { S.laut(n, n === 'glanz' ? 0.0001 : 0.7 * db2(-30), 0.08, sv); });
     }
     if (anlaufG) { anlaufG.stopp(sv, 0.08); anlaufG = null; }
     ducke(sv, tS);
@@ -500,7 +514,13 @@
     ringe.push({ x: kern.x, y: kern.y, r0: 120, von: jetztS(), bis: kern.schlagPerf, w: 1, a: 0.6 });
     var a = J ? akkordBei(tS) : 'Dm', buf = BUF.schlag[a], g = null;
     if (buf && KW.laeuft) g = KW.spiele(buf, { zeit: tS, laut: (J.lautstaerke.schlag || 0.85) * s, ein: 0, name: 'schlag ' + a });
-    if (S && !KW.ohneTon) SPUREN.forEach(function (n) { S.laut(n, (J.lautstaerke.spuren || 0.7), 0.25, tS); });
+    if (S && !KW.ohneTon) {
+      var LS = J.lautstaerke;
+      SPUREN.forEach(function (n) {
+        if (n === 'glanz') S.laut(n, LS.glanz || 0.7, LS.glanz_ein_s || 0.6, KW.rund(tS + (LS.glanz_ab_s || 0.12)));   /* erst nach dem Anschlag: Spitzen addieren sich nicht */
+        else S.laut(n, LS.spuren_nach_schlag || LS.spuren || 0.7, 0.25, tS);
+      });
+    }
     KW.merke({ art: 'schlag', name: 'schlag ' + a, zeit: tS, losgelassen: j, stilleVon: sv, akkord: a, staerke: s, gespielt: !!g });
     var kx = kern.x, ky = kern.y;
     zuTon(tS, 'schlag', -1, function () { schlagBild(kx, ky, s); });
@@ -522,15 +542,20 @@
       st.fliegt = T;
     }
   }
-  function planeMotivNachSchlag(tS) {   /* einmal: Kern des Motivs (dunkle Form) auf einer Eins mit Dm, 2 bis 4 Takte nach dem Schlag */
+  /* Kern des Motivs (dunkle Form) einmal nach dem Schlag, auf der ersten Eins mit Dm frühestens 2 Takte danach.
+     Umstellung 14.12.: vorher nur bis 4 Takte nach dem Schlag gesucht. Dm liegt nur auf jeder vierten Eins, darum entfiel das Motiv etwa
+     jedes zweite Mal. Jetzt wird bis 6 Takte gesucht, dort liegt immer eine Dm-Eins: das Motiv kommt bei jedem Schlag, 2 bis 6 Takte danach.
+     Ein neuer Schlag, „Neu anfangen“ oder die Hör-Logo-Antwort heben ein noch nicht gespieltes Motiv auf. */
+  function planeMotivNachSchlag(tS) {
     if (!J || !J.motiv || !J.motiv.nach_schlag) return;
-    var ms = J.motiv.nach_schlag, E = -1;
-    for (var t = raster(tS + 2 * TAKT - 0.01, TAKT); t <= tS + 4 * TAKT + 0.01; t = KW.rund(t + TAKT)) if (ms.passt_auf.indexOf(akkordBei(t)) >= 0) { E = t; break; }
+    var ms = J.motiv.nach_schlag, E = -1, id = Z.motivId = (Z.motivId || 0) + 1;
+    for (var t = raster(tS + 2 * TAKT - 0.01, TAKT); t <= tS + 6 * TAKT + 0.01; t = KW.rund(t + TAKT)) if (ms.passt_auf.indexOf(akkordBei(t)) >= 0) { E = t; break; }
     if (E < 0) { KW.merke({ art: 'motiv-entfaellt', name: 'motiv', zeit: tS }); return; }
     var anker = Z.anker, j = KW.uhr();
     Z.motivBis = E + 1.6;   /* Gegenprobe 13.12.: der Stillstand beendete den Puls vorher oft einen Schlag vor dem Motiv, dann fiel es weg */
+    KW.merke({ art: 'motiv-geplant', name: 'nach dem Schlag', zeit: E, schlag: tS, takte: KW.rund((E - tS) / TAKT) });
     Z.timer.push(setTimeout(function () {
-      if (Z.zustand !== 'spielt' || Z.anker !== anker || Z.modus === 'stille' || Z.logoVon > 0) { KW.merke({ art: 'motiv-entfaellt', name: 'motiv ' + Z.zustand + ' ' + Z.modus, zeit: E }); return; }
+      if (id !== Z.motivId || Z.zustand !== 'spielt' || Z.anker !== anker || Z.modus === 'stille' || (Z.logoVon > 0 && E < Z.logoBis + TAKT)) { KW.merke({ art: 'motiv-entfaellt', name: 'motiv ' + Z.zustand + ' ' + Z.modus + (id !== Z.motivId ? ' neuer schlag' : ''), zeit: E }); return; }
       ms.toene.forEach(function (n) { var t = KW.rund(E + n.t); spieleTon(Z.farbe, n.midi, t, n.staerke * 0.5, n.faden); zuTon(t, 'motiv', n.faden, function () { anschlag(n.faden, 6 * n.staerke, 0.5, 0.8); }); });
       KW.merke({ art: 'motiv', name: 'nach dem Schlag', zeit: E });
     }, Math.max(0, (E - j - 0.6) * 1000)));
@@ -588,7 +613,7 @@
     }
     liste.sort(function (a, b) { return a.q - b.q; });
     liste.forEach(function (c) {
-      if (dir !== geste.dir || c.tc - geste.letzt > 0.25) { geste.dir = dir; geste.letzt = -1e9; geste.tonZeit = -1e9; }
+      if (dir !== geste.dir || c.tc - geste.letzt > 0.25) { geste.dir = dir; geste.letzt = -1e9; geste.tonZeit = -1e9; geste.lag0 = null; }
       var schnell = c.tc - geste.letzt < P.schnellAb;
       geste.letzt = c.tc;
       ueberquere(c.i, c.tc, c.fy, st, schnell, Zg.typ === 'touch' ? 'finger' : 'maus');
@@ -655,7 +680,7 @@
     setTimeout(function () {   /* Tasten, die fast gleichzeitig kommen, sind ein Akkord: tief nach hoch in Zweiunddreißigsteln */
       var s = Z.tastenSlot; Z.tastenSlot = null; if (!s) return;
       s.faeden.sort(function (a, b) { return a - b; });
-      geste.dir = 1; geste.letzt = -1e9; geste.tonZeit = -1e9;
+      geste.dir = 1; geste.letzt = -1e9; geste.tonZeit = -1e9; geste.lag0 = null;
       var t1 = null, r1 = null;
       s.faeden.forEach(function (i, k) {
         if (k === 0) { F[i].neu = null; ueberquere(i, s.tc, 0.45, 0.7, false, 'taste'); if (F[i].neu != null) { t1 = F[i].neu; r1 = rasterVor(t1 + 1e-4, ZW); } return; }

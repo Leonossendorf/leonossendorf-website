@@ -638,7 +638,10 @@
     var kn = eb.querySelector('[data-kw-start]');
     function los() {
       if (h.classList.contains('kw-gestartet')) return;
-      h.classList.add('kw-gestartet'); KW.start(); eb.classList.add('kw-weg'); eb.setAttribute('aria-hidden', 'true');
+      h.classList.add('kw-gestartet'); KW.start(); eb.classList.add('kw-weg');
+      /* Lumen 13.12.: erst den Fokus abgeben, dann verstecken (sonst warnt Chrome: aria-hidden auf einem Element mit Fokus) */
+      if (eb.contains(D.activeElement)) { try { D.activeElement.blur(); } catch (e) {} }
+      eb.setAttribute('aria-hidden', 'true');
       setTimeout(function () { eb.hidden = true; var m = D.querySelector('main'); if (m) { m.setAttribute('tabindex', '-1'); try { m.focus({ preventScroll: true }); } catch (e) {} } }, 900);
     }
     if (kn) { kn.addEventListener('click', los); try { kn.focus({ preventScroll: true }); } catch (e) {} }
