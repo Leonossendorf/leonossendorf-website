@@ -57,7 +57,7 @@ html.pd-js:not(.pd-ruhig) [data-ein].da{opacity:1;transform:none}
 
 /* Kopf */
 .kopf{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--linie)}
-.kopf .w{display:flex;align-items:center;gap:1.2rem;min-height:4.6rem}
+.kopf .w{position:relative;display:flex;align-items:center;gap:1.2rem;min-height:4.6rem}
 .logo{display:flex;align-items:center;gap:.75rem;text-decoration:none;margin-right:auto}
 .logo-zeichen{display:grid;place-items:center;width:2.7rem;height:2.7rem;border-radius:.9rem;background:var(--petrol)}
 .logo-zeichen .punkte i{background:#fff!important;opacity:1!important}.logo-zeichen .punkte i:nth-child(3){background:#ffc9b6!important}
@@ -70,9 +70,16 @@ html.pd-js:not(.pd-ruhig) [data-ein].da{opacity:1;transform:none}
 .tel .ic{width:1.2rem;height:1.2rem;color:var(--petrol)}
 .rund{display:grid;place-items:center;width:2.9rem;height:2.9rem;flex:none;border-radius:50%;border:1.5px solid var(--linie);background:#fff;color:var(--tinte);padding:0}
 .rund:hover{border-color:var(--petrol)}
-.hilfen{position:relative}
-.hilfen-feld{position:absolute;right:0;top:calc(100% + .6rem);width:16.5rem;padding:.5rem;border-radius:1rem;background:#fff;border:1px solid var(--linie);box-shadow:var(--schatten)}
-.hilfen-feld[hidden]{display:none}
+.hilfen,.menue{position:static}
+.menue{display:none}
+/* Klappfelder hängen am Kopf, nicht am Knopf: so passen sie auch am schmalen Handy ganz ins Bild */
+.hilfen-feld,.menue-feld{position:absolute;right:0;top:calc(100% + .6rem);width:min(16.5rem,100%);padding:.5rem;border-radius:1rem;background:#fff;border:1px solid var(--linie);box-shadow:var(--schatten)}
+.hilfen-feld[hidden],.menue-feld[hidden]{display:none}
+.rund[aria-expanded=true]{border-color:var(--petrol);background:var(--mint)}
+.menue-feld{display:grid;gap:.15rem;width:min(19rem,100%)}
+.menue-feld a{display:flex;align-items:center;min-height:3rem;padding:.6rem .8rem;border-radius:.7rem;text-decoration:none;font:600 1.05rem/1.2 var(--kopf);color:var(--tinte)}
+.menue-feld a:hover{background:var(--mint)}
+.menue-feld .knopf{margin-top:.4rem}
 .hilfen-feld button{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-height:3rem;padding:.6rem .8rem;border:0;border-radius:.7rem;background:none;font:600 1rem/1.2 var(--kopf);text-align:left}
 .hilfen-feld button:hover{background:var(--mint)}
 .hilfen-feld button i{position:relative;width:2.5rem;height:1.4rem;border-radius:99rem;background:#c9d3d1;flex:none}
@@ -140,7 +147,7 @@ html.pd-js:not(.pd-ruhig) [data-ein].da{opacity:1;transform:none}
 .plan td{padding:.95rem 1.2rem;border-bottom:1px solid var(--linie);font-variant-numeric:tabular-nums;white-space:nowrap}
 .plan tr:last-child td{border-bottom:0}
 .plan td:first-child{font:700 1.06rem/1.2 var(--kopf);color:var(--tinte)}
-.plan .leer{color:#9aa8aa}
+.plan .leer{color:var(--grau)}
 .plan tr.heute td{background:var(--mint)}
 .plan tr.heute td:first-child:after{content:"Heute";margin-left:.6rem;padding:.2rem .55rem;border-radius:99rem;background:var(--petrol);color:#fff;font:600 .76rem/1 var(--kopf);vertical-align:.1em}
 .plan-fuss{display:flex;gap:.8rem;align-items:flex-start;padding:1rem 1.2rem;background:var(--sand)}
@@ -218,11 +225,15 @@ dialog.fen::backdrop{background:rgba(10,36,42,.55);backdrop-filter:blur(3px)}
 .uhr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
 .uhr button{min-height:3rem;border-radius:.8rem;border:1.5px solid var(--linie);background:#fff;font:600 1.02rem/1 var(--kopf);font-variant-numeric:tabular-nums}
 .uhr button:hover{border-color:var(--petrol);background:var(--mint)}
+.uhr button[aria-pressed=true]{border-color:var(--petrol);background:var(--petrol);color:#fff}
+.fen h4:focus{outline:0}.fen h4:focus-visible{outline:3px solid var(--koralle);outline-offset:4px}
 .feld{display:block;margin-bottom:.9rem}
-.feld span{display:block;margin-bottom:.3rem;font:600 .98rem/1.2 var(--kopf);color:var(--tinte)}
+.feld>span:first-child{display:block;margin-bottom:.3rem;font:600 .98rem/1.2 var(--kopf);color:var(--tinte)}
 .feld small{font-weight:400;color:var(--grau)}
 .feld input,.feld textarea{width:100%;min-height:3.2rem;padding:.7rem .9rem;border-radius:.8rem;border:1.5px solid #b9c6c4;background:#fff;font:400 1.05rem/1.4 var(--lese);color:var(--text)}
 .feld input:focus,.feld textarea:focus{outline:0;border-color:var(--petrol);box-shadow:0 0 0 .22rem rgba(23,97,107,.18)}
+.feld input[aria-invalid=true]{border-color:#b3261e;box-shadow:0 0 0 .22rem rgba(179,38,30,.16)}
+.feld .fehler{display:block;margin-top:.4rem;font:600 .95rem/1.35 var(--lese);color:#a3241a}.feld .fehler[hidden]{display:none}
 .fen-fuss{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:space-between;margin-top:1.2rem}
 .zurueck{background:none;border:0;padding:.6rem .2rem;font:600 1rem/1 var(--kopf);color:var(--grau)}
 .zurueck:hover{color:var(--tinte)}
@@ -238,19 +249,73 @@ dialog.fen::backdrop{background:rgba(10,36,42,.55);backdrop-filter:blur(3px)}
 .fen-text p{margin-bottom:.8rem}.fen-text ul{margin:0 0 1rem;padding-left:1.2rem}.fen-text li{margin-bottom:.3rem}
 .fen-bild{display:flex;gap:1rem;align-items:center;margin-bottom:1rem}.fen-bild img{width:5.5rem;height:5.5rem;border-radius:50%;object-fit:cover;flex:none}
 
-/* große Schrift, mehr Kontrast */
-html.pd-gross body{font-size:1.25rem}
-html.pd-gross .weg small,html.pd-gross .lk span,html.pd-gross .tk span,html.pd-gross .held-wer small,html.pd-gross .plan table,html.pd-gross .nav a,html.pd-gross .demo,html.pd-gross .wahl button small,html.pd-gross .fuss{font-size:1.2rem}
-html.pd-gross .weg b,html.pd-gross .lk b,html.pd-gross .tk b{font-size:1.3rem}
-html.pd-gross .nav{display:none}
-html.pd-kontrast{--text:#06181c;--grau:#1e3134;--linie:#6f8285;--petrol:#0b4a53;--petrol-d:#07363c;--mint:#d5ebe8}
-html.pd-kontrast .weg,html.pd-kontrast .lk,html.pd-kontrast .tk,html.pd-kontrast .karte,html.pd-kontrast .plan{border-width:2px}
+/* Große Schrift (Leon 01.12.: gleiche Seite, größere Texte). Aufbau, Bilder, Spalten und große Überschriften bleiben. Lesetexte, kleine Texte,
+   Knöpfe und Felder wachsen deutlich: Fließtext 17 auf 22 px, kleine Texte mindestens 20 px. Kopfzeile, Symbol und Schalter bleiben gleich groß. */
+html.pd-gross body{font-size:1.4rem;line-height:1.55}
+html.pd-gross main,html.pd-gross .fuss,html.pd-gross dialog.fen,html.pd-gross .urlaub{overflow-wrap:break-word;hyphens:auto}
+html.pd-gross :is(h1,h2,.tk b,.held-wer b,.fen-bild b,.fuss h3,.fuss p:not(.klein)){hyphens:manual}   /* Namen und Überschriften nicht trennen */
+html.pd-gross :is(.held-satz,.ab-kopf p){font-size:1.45rem}
+html.pd-gross :is(.marke,.status,.weg small,.lk>span:not(.weg-ic),.lk em,.tk span,.tk em,.held-wer small,.held-wer .mit,.held-tel,.plan th,
+  .wahl button small,.feld small,.feld .fehler,.klein-hinweis,.fort span,.zettel-kopf,.zettel dt,.fuss,.fuss .klein,.urlaub .w,.karte.not b,.menue-feld a){font-size:1.25rem}
+html.pd-gross :is(.knopf,.weg b,.lk b,.tk b,.held-wer b,.hinweis b,.plan table,.plan td:first-child,.wahl button,.uhr button,.feld>span:first-child,.feld input,.feld textarea,.zurueck,.fen-kopf b){font-size:1.4rem}
+html.pd-gross :is(h3,.fuss h3){font-size:1.5rem}
+html.pd-gross .karte .gross{font-size:1.85rem}
+html.pd-gross .tage button{font-size:1.2rem}html.pd-gross .tage button b{font-size:1.4rem}
+html.pd-gross .tage{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.pd-gross .plan tr.heute td:first-child:after{font-size:1rem}
+html.pd-gross .fen-text li,html.pd-gross .zettel dd{line-height:1.4}
+html.pd-gross .kopf .w>.knopf{font-size:1.02rem}html.pd-gross .leiste .knopf{font-size:1.25rem}
+html.pd-gross .leiste .knopf:last-child{flex:1.5}
+@media (min-width:561px) and (max-width:1180px){html.pd-gross .weg{flex-direction:column;align-items:flex-start;gap:.6rem}}   /* schmale Karten: Symbol über den Text, damit der Text die ganze Breite hat */
+@media (max-width:860px){
+  /* Die Karte mit dem Namen sitzt unter dem Foto statt darauf, sonst deckt der größere Text den Satz darunter zu */
+  html.pd-gross .held-bild{margin-bottom:1.6rem}
+  html.pd-gross .held-wer{position:relative;left:auto;right:auto;bottom:auto;width:auto;margin:-2.2rem .8rem 0}
+}
+@media (max-width:560px){
+  /* Sprechzeiten: je Tag ein Block mit „Vormittag“ und „Nachmittag“, damit nichts abgeschnitten wird */
+  html.pd-gross .plan thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  html.pd-gross .plan tr{display:block;padding:.75rem 1rem;border-bottom:1px solid var(--linie)}
+  html.pd-gross .plan tr:last-child{border-bottom:0}
+  html.pd-gross .plan tr.heute{background:var(--mint)}
+  html.pd-gross .plan td{display:block;padding:.1rem 0;border:0;white-space:normal;background:none}
+  html.pd-gross .plan td:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;padding-bottom:.25rem}
+  html.pd-gross .plan tr.heute td:first-child:after{display:inline-block;margin:0}
+  html.pd-gross .plan td:nth-child(2):before{content:"Vormittag: ";color:var(--grau)}
+  html.pd-gross .plan td:nth-child(3):before{content:"Nachmittag: ";color:var(--grau)}
+  html.pd-gross .wege{gap:.5rem}html.pd-gross .weg{padding:.85rem .75rem}
+  html.pd-gross .weg b{font-size:1.3rem}
+  html.pd-gross .uhr{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Mehr Kontrast: fast schwarze Texte auf Weiß, kräftige Ränder, Knöpfe und Felder klar umrandet, Verweise unterstrichen */
+html.pd-kontrast{--text:#000;--grau:#1d2b2e;--tinte:#001a1f;--linie:#33474b;--petrol:#06414a;--petrol-d:#032b31;--mint:#dbefeb;--sand:#f1e8db;--koralle:#a2321a;--grund:#fff}
+html.pd-kontrast body{background:#fff}
+html.pd-kontrast .kopf{background:#fff;border-bottom:2px solid var(--tinte)}
+html.pd-kontrast :is(.weg,.lk,.tk,.karte,.plan,.plan-karte,.status,.hinweis,.neu li,.zettel,.rund,.fen-zu,.wahl button,.tage button,.uhr button,.feld input,.feld textarea,.hilfen-feld,.menue-feld){border:2px solid var(--tinte)}
+html.pd-kontrast :is(.plan td,.plan th,.zettel div,.adr li){border-color:var(--linie)}
+html.pd-kontrast .knopf{border-width:2px;border-color:var(--tinte)}
+html.pd-kontrast .knopf.leer{background:#fff;color:var(--tinte)}
+html.pd-kontrast .weg.haupt small,html.pd-kontrast .weg.haupt b{color:#fff}
+html.pd-kontrast :is(.lk em,.tk em,.held-wer .mit,.urlaub a,.held-tel a,.menue-feld a,.nav a){text-decoration:underline;text-underline-offset:.2em}
+html.pd-kontrast :is(.zurueck,.fen-text a){color:var(--tinte);text-decoration:underline;text-underline-offset:.2em}
+html.pd-kontrast ::placeholder{color:#3a4a4d;opacity:1}
+html.pd-kontrast :focus-visible{outline:3px solid #000;outline-offset:2px;box-shadow:0 0 0 6px #ffd54a}
+html.pd-kontrast .fort i{background:#6e7f82}
+html.pd-kontrast .hilfen-feld button i{background:#5a6b6e}
+html.pd-kontrast .weg-ic{background:var(--mint);color:var(--tinte)}
+html.pd-kontrast .weg.haupt .weg-ic{background:rgba(255,255,255,.2);color:#fff}
+html.pd-kontrast .hinweis .weg-ic{color:var(--koralle)}
+html.pd-kontrast .fuss,html.pd-kontrast .karte.not{background:#000;color:#fff}
+html.pd-kontrast :is(.fuss .klein,.karte.not p){color:#f0f0f0}
+html.pd-kontrast .plan th{background:#eef3f2;color:var(--tinte)}
+html.pd-kontrast .held-satz,html.pd-kontrast .ab-kopf p{color:var(--text)}
 
 /* Im Handy-Rahmen auf Leons Seiten (?rahmen=1): ohne Leons Leiste, scrollt erst nach dem ersten Tipp selbst */
 html.pd-rahmen .demo{display:none}
 html.pd-rahmen{scrollbar-width:none}html.pd-rahmen::-webkit-scrollbar{display:none}
 html.pd-rahmen:not(.pd-frei){overflow:hidden}
-@media (max-width:1060px){.nav{display:none}.leist{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1060px){.nav{display:none}.menue{display:block}.leist{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
   .held .w{grid-template-columns:minmax(0,1fr)}
   .held .w{gap:0}.held-text{display:contents}
@@ -266,14 +331,17 @@ html.pd-rahmen:not(.pd-frei){overflow:hidden}
   .fuss .w{grid-template-columns:minmax(0,1fr)}
   .leiste{display:flex}
   .fuss{padding-bottom:6.5rem}
-  .kopf .tel span,.kopf .knopf{display:none}
+  .kopf .tel span,.kopf .w>.knopf{display:none}
+  .kopf .w{gap:.55rem}
   .kopf .tel{width:2.9rem;height:2.9rem;justify-content:center;border-radius:50%;border:1.5px solid var(--linie);background:#fff}
 }
 @media (max-width:560px){
   .leist{grid-template-columns:minmax(0,1fr)}
   .wege{gap:.6rem}.weg{flex-direction:column;align-items:flex-start;gap:.6rem;padding:.9rem}
   .hinweis{grid-template-columns:auto minmax(0,1fr)}.hinweis .pfeil{display:none}
-  .plan th,.plan td{padding:.8rem .8rem}.plan table{font-size:1rem}
+  .plan th,.plan td{padding:.8rem .7rem}.plan table{font-size:1rem}
+  .plan tr.heute td:first-child:after{display:block;width:max-content;margin:.35rem 0 0}
+  .tage{gap:.35rem}.tage button b{font-size:1.08rem}
   .logo-text span{font-size:.76rem}.logo-text b{font-size:1.12rem}.logo-zeichen{width:2.4rem;height:2.4rem}
   .tk b{margin-inline:.8rem;font-size:1.04rem}.tk span,.tk em{margin-inline:.8rem}
   .team{gap:.7rem}
