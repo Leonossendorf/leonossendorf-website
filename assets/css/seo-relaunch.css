@@ -1,0 +1,190 @@
+/* leonossendorf.de/website-ueberarbeiten/ (Lumen-Auftrag 15.12.2026). Gehört zu tools/seo_relaunch.py und assets/js/seo-relaunch.js.
+   Leitmotiv: vorher und nachher, „Umbau bei laufendem Betrieb“. Die wiederkehrende Form ist die Naht des Schiebers:
+   eine senkrechte Linie mit rundem Griff (Schieber oben, Redesign/Relaunch, Schluss „Vorher. Nachher.“).
+   Ruhige Fläche in hellem Grau, Schrift ohne Serifen, Akzent nur Leons Orange. Mit „Bewegung aus“ (html.ruhig) steht alles still. */
+html[data-stil="seo-relaunch"]{--bg:#f3f3f0;--ink:#15181d;--muted:#555a63;--line:#d3d3cc;--soft:#e8e8e3;--accent:#d4380d;--on-accent:#fff;
+  --kopf:var(--sans);--kopf-fett:700;--kopf-sperre:-.04em;--kopf-hoehe:1.03;--h1:clamp(2.45rem,5vw,4.9rem);--h2:clamp(2rem,3.7vw,3.4rem);
+  --rl-dunkel:#14171b}
+html[data-stil="seo-relaunch"] :is(h1,h2) em{font-style:normal;color:inherit}
+html[data-stil="seo-relaunch"].js .rl-ohne-js{display:none}
+html[data-stil="seo-relaunch"] .rl-ohne-js{margin-top:2rem}
+html[data-stil="seo-relaunch"] .rl-lead{font-size:clamp(1.08rem,1.3vw,1.2rem);line-height:1.55;color:var(--muted);max-width:36rem}
+html[data-stil="seo-relaunch"] .rl-kopf{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:1.2rem 4rem;align-items:end;margin-bottom:clamp(2.2rem,5vw,4rem)}
+html[data-stil="seo-relaunch"] code{font:500 .92em/1.3 ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:0;overflow-wrap:anywhere}
+
+/* ---------- Einstieg ---------- */
+.rl-held{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.22fr);gap:2.5rem clamp(2.5rem,5vw,5rem);align-items:center;padding:clamp(7rem,11vw,9rem) 0 clamp(3.5rem,7vw,6rem)}
+.rl-wer{font-size:.98rem;color:var(--muted);margin-bottom:1.1rem}
+.rl-held h1{font-size:var(--h1)}
+.rl-held h1 span{display:block;margin-top:.55em;font-size:.5em;line-height:1.15;font-weight:600;letter-spacing:-.025em;color:var(--muted)}
+.rl-unter{font-size:clamp(1.06rem,1.25vw,1.18rem);line-height:1.55;color:var(--muted);max-width:34rem;margin-top:1.5rem}
+.rl-adresse{margin-top:2rem;max-width:36rem}
+.rl-adresse label{display:block;font-weight:600;font-size:.98rem;margin-bottom:.55rem}
+.rl-adresse-zeile{display:flex;align-items:center;gap:.4rem;background:#fff;border:1.5px solid var(--ink);border-radius:99rem;padding:.3rem}
+.rl-adresse-zeile:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+.rl-adresse input{flex:1;min-width:0;border:0;background:transparent;font:500 1.06rem/1.2 var(--sans);color:var(--ink);padding:.85rem .4rem .85rem 1.1rem}
+.rl-adresse input:focus{outline:none}
+.rl-adresse input::placeholder{color:#6b7079}
+.rl-adresse .knopf{flex:none;white-space:nowrap}
+.rl-adresse-hilfe{font-size:.93rem;color:var(--muted);margin-top:.6rem}
+.rl-direkt{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.3rem;margin-top:1.6rem;font-size:.98rem;color:var(--muted)}
+.rl-direkt a{display:inline-flex;align-items:center;gap:.45rem;color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--line);padding:.2rem 0}
+.rl-direkt a:hover{border-bottom-color:var(--ink)}
+.rl-direkt svg{width:1.1em;height:1.1em}
+
+/* ---------- Schieber vorher / nachher ---------- */
+.rl-buehne{margin:0;min-width:0}
+.rl-leiste{display:flex;align-items:center;gap:.4rem;height:2.3rem;padding:0 1rem;background:#e1e1dc;border-radius:1rem 1rem 0 0;border:1px solid #cfcfc8;border-bottom:0}
+.rl-leiste i{width:.6rem;height:.6rem;border-radius:50%;background:#c3c3bc}
+.rl-leiste b{flex:1;text-align:center;font:500 .82rem/1 var(--sans);color:#5d6168;margin-right:2.2rem}
+.rl-schieber{position:relative;width:100%;aspect-ratio:1440/900;overflow:hidden;background:#101215;border-radius:0 0 1rem 1rem;box-shadow:0 2.4rem 5rem -2.2rem rgba(20,23,27,.55);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.rl-schieber picture,.rl-schieber img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rl-schieber img{object-fit:cover;object-position:top center;-webkit-user-drag:none;pointer-events:none}
+.rl-vor{position:absolute;inset:0;overflow:hidden;transform:translateX(calc(var(--pos) - 100%));will-change:transform}
+.rl-innen{position:absolute;inset:0;transform:translateX(calc(100% - var(--pos)));will-change:transform}
+.rl-wort{position:absolute;top:auto;bottom:clamp(.7rem,1.6vw,1.1rem);font:600 .84rem/1 var(--sans);letter-spacing:.01em;color:#fff;background:rgba(16,18,21,.78);padding:.5em .75em;border-radius:.35rem;pointer-events:none}
+.rl-wort.links{left:clamp(.7rem,1.6vw,1.1rem)}
+.rl-wort.rechts{right:clamp(.7rem,1.6vw,1.1rem);background:var(--accent);color:var(--on-accent)}
+.rl-griff{position:absolute;inset:0;transform:translateX(calc(var(--pos) - 100%));will-change:transform;pointer-events:none}
+.rl-griff:before{content:"";position:absolute;top:0;bottom:0;right:-1px;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.rl-griff i{position:absolute;top:50%;left:100%;width:3rem;height:3rem;margin:-1.5rem 0 0 -1.5rem;border-radius:50%;background:#fff;box-shadow:0 .5rem 1.4rem rgba(0,0,0,.4);transition:transform .2s}
+.rl-griff i:before,.rl-griff i:after{content:"";position:absolute;top:50%;width:.5rem;height:.5rem;border:solid var(--ink);border-width:2px 2px 0 0;margin-top:-.27rem}
+.rl-griff i:before{left:.78rem;transform:rotate(-135deg)}.rl-griff i:after{right:.78rem;transform:rotate(45deg)}
+.rl-schieber.zieht .rl-griff i{transform:scale(1.08)}
+.rl-schieber input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none}
+.rl-schieber:has(input:focus-visible) .rl-griff i{outline:3px solid var(--accent);outline-offset:3px}
+.rl-quelle{font-size:.9rem;line-height:1.5;color:var(--muted);margin-top:.9rem}
+.rl-quelle a{color:inherit}
+.nur-zeiger{font-weight:600;color:var(--ink)}
+
+/* ---------- Vorher und nachher am Handy ---------- */
+.rl-vergleich{background:#fff;padding-block:clamp(4rem,9vw,8rem)}
+.rl-vergleich-raster{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:3rem clamp(2.5rem,6vw,6rem);align-items:center}
+.rl-vergleich h2{max-width:14ch}
+.rl-vergleich .rl-lead{margin-top:1.4rem}
+.rl-besser{list-style:none;margin:2.2rem 0 0;padding:0;border-top:1px solid var(--ink)}
+.rl-besser li{padding:1rem 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:1.04rem;line-height:1.5}
+.rl-besser b{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:.15rem}
+.rl-mehr{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin-top:1.8rem}
+.rl-paar{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.9rem,2.4vw,1.8rem);align-items:start;max-width:34rem;justify-self:center;width:100%}
+.rl-handy{margin:0}
+.rl-handy img{width:100%;aspect-ratio:390/760;object-fit:cover;object-position:top;border-radius:1.5rem;border:5px solid #15181d;background:#15181d;box-shadow:0 1.6rem 3rem -1.6rem rgba(20,23,27,.5)}
+.rl-handy figcaption{margin-top:.8rem;text-align:center;font-weight:600;color:var(--muted)}
+.rl-handy.nachher{margin-top:clamp(1.5rem,4vw,3rem)}
+.rl-handy.nachher figcaption{color:var(--accent)}
+.rl-auswahl{margin-top:clamp(2.5rem,5vw,4rem);padding-top:1.4rem;border-top:1px solid var(--line);color:var(--muted);font-size:1rem}
+.rl-auswahl a{color:var(--ink);font-weight:600}
+
+/* ---------- Redesign oder Relaunch ---------- */
+.rl-weg h2{max-width:20ch;margin-bottom:clamp(2.2rem,5vw,4rem)}
+.rl-zwei{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:stretch}
+.rl-seite-name{font-weight:600;color:var(--muted);font-size:1.02rem}
+.rl-seite-satz{font:700 clamp(1.6rem,2.6vw,2.4rem)/1.08 var(--sans);letter-spacing:-.035em;margin:.5rem 0 1rem}
+.rl-seite p:last-child{color:var(--muted);font-size:1.07rem;line-height:1.55;max-width:31rem}
+.rl-naht{position:relative;width:2px;background:var(--ink)}
+.rl-naht i{position:absolute;top:50%;left:50%;width:2.4rem;height:2.4rem;margin:-1.2rem 0 0 -1.2rem;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.rl-naht i:before,.rl-naht i:after{content:"";position:absolute;top:50%;width:.4rem;height:.4rem;border:solid var(--ink);border-width:2px 2px 0 0;margin-top:-.22rem}
+.rl-naht i:before{left:.55rem;transform:rotate(-135deg)}.rl-naht i:after{right:.55rem;transform:rotate(45deg)}
+.rl-ehrlich{margin-top:clamp(2.5rem,5vw,4rem);font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.45;max-width:40rem;padding-left:1.2rem;border-left:3px solid var(--accent)}
+
+/* ---------- Was mitkommt (dunkler Abschnitt) ---------- */
+html[data-stil="seo-relaunch"] .rl-umzug,html[data-stil="seo-relaunch"] .rl-umzug+.ab{padding-block:clamp(4.5rem,9vw,8rem)}
+.rl-umzug{--bg:var(--rl-dunkel);--ink:#f2f1ed;--accent:#ff7a52;--muted:#adb0b6;--line:#30343b;background:var(--bg);color:var(--ink)}
+.rl-liste{width:100%;border-collapse:collapse;text-align:left}
+.rl-liste thead th{font:600 .86rem/1.2 var(--sans);color:var(--muted);padding:0 1rem .9rem 0;border-bottom:1px solid var(--ink)}
+.rl-liste tbody th{font:650 clamp(1.08rem,1.4vw,1.25rem)/1.3 var(--sans);letter-spacing:-.01em;padding:1.4rem 1rem 1.4rem 0;vertical-align:top;width:20%}
+.rl-liste td{padding:1.4rem 1rem 1.4rem 0;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.45}
+.rl-liste tbody th{border-bottom:1px solid var(--line)}
+.rl-v{color:var(--muted);width:19%}
+.rl-n{width:22%;font-weight:600}
+.rl-n:before{content:"→";color:var(--accent);margin-right:.55rem;font-weight:400}
+.rl-w{color:var(--muted);font-size:1rem}
+.rl-etikett{display:none}
+
+/* ---------- Ablauf ---------- */
+.rl-schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4rem}
+.rl-schritte li{border-top:2px solid var(--ink);padding-top:1rem;display:flex;flex-direction:column;gap:.35rem}
+.rl-nr{font:600 .9rem/1 var(--sans);color:var(--muted);margin-bottom:.4rem}
+.rl-schritte b{font-size:1.14rem;line-height:1.3}
+.rl-schritte span:last-child{color:var(--muted);font-size:1rem;line-height:1.5}
+html.js:not(.ruhig) .rl-schritte li.ein{transition-delay:calc(var(--i)*.08s)}
+.rl-band{display:grid;grid-template-columns:4fr 1fr;gap:0;margin-top:2rem;border-radius:.5rem;overflow:hidden;font:600 .88rem/1.25 var(--sans)}
+.rl-band span{padding:.9rem 1rem}
+.rl-band-alt{background:var(--soft);color:var(--ink)}
+.rl-band-neu{background:var(--accent);color:var(--on-accent);text-align:left}
+html.js:not(.ruhig) .rl-band-neu{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.2,.7,.2,1) .5s}
+html.js:not(.ruhig) .rl-band.da .rl-band-neu{clip-path:inset(0 0 0 0)}
+
+/* ---------- Preise ---------- */
+.rl-preisliste{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.rl-preisliste li{display:flex;align-items:baseline;gap:1rem;padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.rl-p-was{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.rl-p-was b{font-size:clamp(1.12rem,1.5vw,1.3rem)}
+.rl-p-was small{color:var(--muted);font-size:.98rem}
+.rl-preisliste i{flex:1;min-width:1.5rem;border-bottom:2px dotted #b9b9b2;transform:translateY(-.35rem)}
+.rl-p-preis{font:700 clamp(1.4rem,2.4vw,2rem)/1 var(--sans);letter-spacing:-.03em;white-space:nowrap}
+.rl-p-preis small{font-size:.5em;font-weight:500;letter-spacing:0;color:var(--muted)}
+.rl-preisliste li:first-child .rl-p-preis{color:var(--accent)}
+.rl-fuss{margin-top:1.4rem;font-size:.95rem;color:var(--muted);max-width:44rem}
+
+/* ---------- Schluss ---------- */
+html[data-stil="seo-relaunch"] .finale-null{display:none}
+html[data-stil="seo-relaunch"] .finale h2{font-family:var(--sans);font-weight:700;letter-spacing:-.04em;line-height:1.02}
+html[data-stil="seo-relaunch"] .finale .direkt a{font-family:var(--sans);font-weight:600;letter-spacing:-.02em}
+.rl-schluss{display:flex;flex-wrap:wrap;gap:0 .3em;margin:0 0 clamp(2.5rem,6vw,5rem);font:800 clamp(3.2rem,12.5vw,11.5rem)/.92 var(--sans);letter-spacing:-.055em;border-bottom:1px solid #30343b;padding-bottom:clamp(1.5rem,3vw,2.5rem)}
+.rl-schluss-v{color:transparent;-webkit-text-stroke:1.5px #5b6068}
+.rl-schluss-n{color:#f2f1ed}
+html.js:not(.ruhig) .rl-schluss .rl-schluss-n{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s cubic-bezier(.2,.7,.2,1) .35s}
+html.js:not(.ruhig) .rl-schluss.da .rl-schluss-n{clip-path:inset(-.1em 0 -.2em 0)}
+
+/* ---------- Kontrast und große Schrift ---------- */
+html.kontrast .rl-umzug{--bg:#000;--ink:#fff;--muted:#fff;--line:#fff;--accent:#ffb199}
+html.kontrast .rl-adresse input::placeholder{color:#333}
+html.kontrast .rl-schluss-v{-webkit-text-stroke-color:#fff}
+html.kontrast .rl-wort.links{background:#000}
+html.kontrast .rl-preisliste i{border-bottom-color:#000}
+html.grosstext .rl-held,html.grosstext .rl-vergleich-raster,html.grosstext .rl-kopf{grid-template-columns:1fr}
+html.grosstext .rl-schritte{grid-template-columns:1fr}
+html.grosstext .rl-band{grid-template-columns:1fr}
+
+/* ---------- Bildschirmbreiten ---------- */
+@media (max-width:1080px){
+  .rl-held{grid-template-columns:1fr;align-items:start}
+  .rl-held-text{max-width:42rem}
+  .rl-schritte{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 1.4rem}
+  .rl-band{grid-template-columns:3fr 2fr}
+}
+@media (max-width:860px){
+  html[data-stil="seo-relaunch"] .rl-kopf,.rl-vergleich-raster{grid-template-columns:1fr}
+  .rl-zwei{grid-template-columns:1fr;gap:1.6rem}
+  .rl-naht{width:auto;height:2px;margin:.6rem 0}
+  .rl-naht i{transform:rotate(90deg)}
+  .rl-liste thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .rl-liste,.rl-liste tbody{display:block}
+  .rl-liste tr{display:grid;grid-template-columns:1fr 1fr;column-gap:1rem;padding:1.3rem 0;border-bottom:1px solid var(--line)}
+  .rl-liste tbody th,.rl-liste td{display:block;width:auto;padding:0;border:0}
+  .rl-liste tbody th{grid-column:1/-1;margin-bottom:.7rem}
+  .rl-liste .rl-w{grid-column:1/-1;margin-top:.8rem}
+  .rl-etikett{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:.2rem}
+  .rl-n:before{content:none}
+  .rl-n .rl-etikett{color:var(--accent)}
+}
+@media (max-width:700px){
+  .rl-schieber{aspect-ratio:390/700}
+  .rl-paar{display:none}
+  .rl-liste td{font-size:.98rem}
+  .rl-leiste{height:1.9rem}
+  .rl-leiste b{font-size:.76rem}
+  .rl-schritte{grid-template-columns:1fr;gap:1.4rem}
+  .rl-band{grid-template-columns:1fr 1fr}
+  .rl-band span{padding:.75rem .8rem;font-size:.82rem}
+  .rl-preisliste li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;align-items:end}
+  .rl-preisliste i{display:none}
+}
+@media (max-width:520px){
+  .rl-adresse-zeile{flex-direction:column;align-items:stretch;border-radius:1.1rem;padding:.35rem}
+  .rl-adresse input{padding:.85rem .9rem}
+  .rl-adresse .knopf{justify-content:center}
+  .rl-paar{gap:.8rem}
+  .rl-handy img{border-width:4px;border-radius:1.1rem}
+}

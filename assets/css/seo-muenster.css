@@ -1,0 +1,226 @@
+/* Webdesign Münster (/webdesign-muenster/), 15.12.2026. Leitmotiv: rot-weiße Radwegweiser und eine echte Karte des Münsterlands.
+   Gebaut von tools/seo_muenster.py. Alle Regeln gelten nur für html[data-stil="seo-muenster"]. */
+@font-face{font-family:"MS Archivo";src:url(/assets/fonts/handwerk-archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+
+html[data-stil="seo-muenster"]{
+  --bg:#f3f4f5;--ink:#15212e;--muted:#4d5a69;--line:#d4d9df;--soft:#e7eaed;
+  --rot:#c1272d;--accent:#c1272d;--on-accent:#fff;
+  --schild:"MS Archivo","Arial Narrow",Arial,sans-serif;
+  --kopf:var(--schild);--kopf-fett:700;--kopf-sperre:-.018em;--kopf-hoehe:1.04;
+  --h1:clamp(2.5rem,5vw,4.6rem);--h2:clamp(2rem,3.7vw,3.3rem);
+  --papier:#fbfbfa;
+}
+html[data-stil="seo-muenster"] :is(h1,h2){font-stretch:86%}
+html[data-stil="seo-muenster"] :is(h1,h2,h3) em{font-style:normal;color:inherit}
+html[data-stil="seo-muenster"] .ms a:not(.knopf):not(.ms-schild):not(.lwt):not(.ms-bild):not(.ms-direkt){color:inherit}
+html[data-stil="seo-muenster"] .dunkel{--bg:#101923;--ink:#f1f2f3;--muted:#a9b2bc;--line:#2a3542;--soft:#18222e;--accent:#e2453c;--on-accent:#fff}
+
+/* ---------- Wegweiser-Schild */
+html[data-stil="seo-muenster"] .ms-schild{display:inline-flex;align-items:center;gap:.55em;align-self:flex-start;background:#fff;color:var(--rot);border:2px solid var(--rot);border-radius:4px;
+  padding:.4em .62em .4em .78em;font:640 1.04rem/1.1 var(--schild);font-stretch:80%;letter-spacing:.005em;text-decoration:none;
+  box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(21,33,46,.13),0 6px 14px -8px rgba(21,33,46,.35);margin:4px}
+html[data-stil="seo-muenster"] .ms-schild b{font-weight:680;white-space:nowrap}
+html[data-stil="seo-muenster"] .ms-schild small{font:500 .74em/1.1 var(--sans);font-stretch:100%;opacity:.9;margin-left:.1em}
+html[data-stil="seo-muenster"] .ms-pfeil{width:1.4em;height:.86em;fill:currentColor;flex:none}
+html[data-stil="seo-muenster"] .ms-rad{width:1.75em;height:1.05em;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
+html[data-stil="seo-muenster"] .ms-schild.links{flex-direction:row-reverse;padding:.4em .78em .4em .62em}
+html[data-stil="seo-muenster"] .ms-schild.links .ms-pfeil{transform:scaleX(-1)}
+html[data-stil="seo-muenster"] .ms-schild.gross{font-size:clamp(1.12rem,1.55vw,1.38rem);padding:.5em .78em .5em .95em}
+html[data-stil="seo-muenster"] .ms-schild.gross.links{padding:.5em .95em .5em .78em}
+html[data-stil="seo-muenster"] a.ms-schild{transition:background .2s,color .2s,transform .2s}
+html[data-stil="seo-muenster"] a.ms-schild:hover{background:var(--rot);color:#fff;transform:translateY(-2px)}
+html[data-stil="seo-muenster"] a.ms-schild:hover .ms-pfeil{transform:translateX(.15em)}
+
+/* ---------- Einstieg und Tour: links der Text, rechts die Karte (bleibt am Computer stehen) */
+html[data-stil="seo-muenster"] .ms-reise{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);column-gap:clamp(2.5rem,4.5vw,4.5rem);align-items:start}
+html[data-stil="seo-muenster"] .ms-kartenspalte{grid-column:2;grid-row:1;align-self:stretch}
+html[data-stil="seo-muenster"] .ms-spalte{grid-column:1;grid-row:1;min-width:0}
+html[data-stil="seo-muenster"] .ms-kartenblatt{position:sticky;top:max(5.5rem,calc(50vh - 20.5rem));margin:0;padding-top:clamp(6rem,10vh,8rem)}
+html[data-stil="seo-muenster"] .ms-held{min-height:min(100svh,60rem);display:flex;flex-direction:column;justify-content:center;padding:7.5rem 0 3.5rem}
+html[data-stil="seo-muenster"] .ms-held h1{margin-top:1.7rem;max-width:15ch}
+html[data-stil="seo-muenster"] .ms-unter{margin-top:1.5rem;max-width:34rem;font-size:clamp(1.08rem,1.3vw,1.22rem);line-height:1.55;color:var(--muted)}
+html[data-stil="seo-muenster"] .ms-knoepfe{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.1rem}
+html[data-stil="seo-muenster"] .ms-fahrkarte{list-style:none;margin:2.4rem 0 0;padding:1.1rem 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.6rem 2rem;font-size:.95rem;color:var(--muted)}
+html[data-stil="seo-muenster"] .ms-fahrkarte b{font:700 1.3rem/1 var(--schild);font-stretch:86%;color:var(--ink);margin-right:.2em}
+
+/* Karte */
+html[data-stil="seo-muenster"] .ms-karte{display:block;width:100%;height:auto;background:var(--papier);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 50px -34px rgba(21,33,46,.45);max-height:calc(100vh - 8rem)}
+html[data-stil="seo-muenster"] .ms-kartenblatt figcaption{margin-top:.7rem;font-size:.8rem;color:var(--muted)}
+html[data-stil="seo-muenster"] .k-ringe circle{fill:none;stroke:#c3cad2;stroke-width:1;stroke-dasharray:2 6}
+html[data-stil="seo-muenster"] .k-km text{font:500 11px var(--sans);fill:#7d8896}
+html[data-stil="seo-muenster"] .k-nord path{fill:var(--ink)}
+html[data-stil="seo-muenster"] .k-nord text{font:700 12px var(--schild);fill:var(--ink);text-anchor:middle}
+html[data-stil="seo-muenster"] .k-neben circle{fill:#a7b0ba}
+html[data-stil="seo-muenster"] .k-neben text{font:500 12px var(--sans);fill:#7d8896}
+html[data-stil="seo-muenster"] .k-verb{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s cubic-bezier(.3,.6,.2,1)}
+html[data-stil="seo-muenster"] .k-route{fill:none;stroke:var(--rot);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ms-zeichnen 1.5s .5s cubic-bezier(.45,.1,.2,1) forwards}
+html[data-stil="seo-muenster"] .k-dauer text{font:640 13px var(--schild);font-stretch:86%;fill:var(--rot);text-anchor:middle;animation:ms-ein .6s 1.8s backwards}
+html[data-stil="seo-muenster"] .k-ort{cursor:pointer;animation:ms-ein .6s backwards;transition:opacity .4s}
+html[data-stil="seo-muenster"] .k-ort[data-ort="oc"]{animation-delay:.1s}
+html[data-stil="seo-muenster"] .k-ort[data-ort="ne"]{animation-delay:.25s}
+html[data-stil="seo-muenster"] .k-ort[data-ort="bb"]{animation-delay:.35s}
+html[data-stil="seo-muenster"] .k-ort[data-ort="gr"]{animation-delay:.45s}
+html[data-stil="seo-muenster"] .k-ort[data-ort="ms"]{animation-delay:1.7s}
+html[data-stil="seo-muenster"] .k-punkt{fill:var(--ink);stroke:var(--papier);stroke-width:2.5;transition:fill .3s}
+html[data-stil="seo-muenster"] .k-hof{fill:var(--rot);opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .35s,transform .35s}
+html[data-stil="seo-muenster"] .k-name{font:680 18px var(--schild);font-stretch:84%;fill:var(--ink)}
+html[data-stil="seo-muenster"] .k-was{font:500 12.5px var(--sans);fill:var(--muted)}
+html[data-stil="seo-muenster"] .k-ort[data-ort="ms"] .k-punkt{fill:var(--rot)}
+html[data-stil="seo-muenster"] .k-ort[data-ort="oc"] .k-punkt{fill:var(--papier);stroke:var(--ink);stroke-width:3.5}
+html[data-stil="seo-muenster"] .k-ort[data-ort="ms"] .k-name{fill:var(--rot);font-size:21px}
+html[data-stil="seo-muenster"] .k-ort[data-ort="ms"] .k-hof{animation:ms-puls 2.6s 2.4s ease-out infinite}
+html[data-stil="seo-muenster"] .k-ort:hover .k-punkt,html[data-stil="seo-muenster"] .k-ort:focus-visible .k-punkt{fill:var(--rot)}
+html[data-stil="seo-muenster"] .k-ort:focus-visible{outline:none}
+html[data-stil="seo-muenster"] .k-ort:focus-visible .k-hof{opacity:.25}
+/* Tour: der aktive Ort leuchtet, die Linie von Ochtrup zeigt, wie nah er ist */
+html[data-stil="seo-muenster"] .ms-karte[data-aktiv]:not([data-aktiv=""]) .k-ort{opacity:.42}
+html[data-stil="seo-muenster"] .ms-karte[data-aktiv]:not([data-aktiv=""]) .k-ort[data-ort="oc"]{opacity:1}
+html[data-stil="seo-muenster"] .ms-karte[data-aktiv="ne"] .k-ort[data-ort="ne"],html[data-stil="seo-muenster"] .ms-karte[data-aktiv="bb"] .k-ort[data-ort="bb"],
+html[data-stil="seo-muenster"] .ms-karte[data-aktiv="gr"] .k-ort[data-ort="gr"],html[data-stil="seo-muenster"] .ms-karte[data-aktiv="oc"] .k-ort[data-ort="oc"],
+html[data-stil="seo-muenster"] .ms-karte[data-aktiv="ms"] .k-ort[data-ort="ms"]{opacity:1}
+html[data-stil="seo-muenster"] .ms-karte[data-aktiv="ne"] .k-ort[data-ort="ne"] :is(.k-punkt),html[data-stil="seo-muenster"] .ms-karte[data-aktiv="bb"] .k-ort[data-ort="bb"] .k-punkt,
+html[data-stil="seo-muenster"] .ms-karte[data-aktiv="gr"] .k-ort[data-ort="gr"] .k-punkt,html[data-stil="seo-muenster"] .ms-karte[data-aktiv="oc"] .k-ort[data-ort="oc"] .k-punkt{fill:var(--rot)}
+html[data-stil="seo-muenster"] .ms-karte[data-aktiv="ne"] .k-ort[data-ort="ne"] .k-hof,html[data-stil="seo-muenster"] .ms-karte[data-aktiv="bb"] .k-ort[data-ort="bb"] .k-hof,
+html[data-stil="seo-muenster"] .ms-karte[data-aktiv="gr"] .k-ort[data-ort="gr"] .k-hof,html[data-stil="seo-muenster"] .ms-karte[data-aktiv="oc"] .k-ort[data-ort="oc"] .k-hof{opacity:.16;transform:scale(1.5)}
+html[data-stil="seo-muenster"] .ms-karte[data-aktiv="ne"] .k-verb[data-ort="ne"],html[data-stil="seo-muenster"] .ms-karte[data-aktiv="bb"] .k-verb[data-ort="bb"],
+html[data-stil="seo-muenster"] .ms-karte[data-aktiv="gr"] .k-verb[data-ort="gr"]{stroke-dashoffset:0}
+html[data-stil="seo-muenster"] .ms-karte[data-aktiv="ms"] .k-route{stroke-width:4.6;transition:stroke-width .4s}
+html[data-stil="seo-muenster"] .ms-karte[data-aktiv="ms"] .k-ort[data-ort="ms"] .k-hof{opacity:.16;transform:scale(1.5)}
+html[data-stil="seo-muenster"] .k-legende text{font:500 11.5px var(--sans);fill:var(--muted)}
+html[data-stil="seo-muenster"] .k-l-punkt{fill:var(--ink)}
+html[data-stil="seo-muenster"] .k-l-ring{fill:var(--papier);stroke:var(--ink);stroke-width:3}
+html[data-stil="seo-muenster"] .k-l-linie{stroke:var(--rot);stroke-width:3.2;stroke-linecap:round}
+@keyframes ms-zeichnen{to{stroke-dashoffset:0}}
+@keyframes ms-ein{from{opacity:0}}
+@keyframes ms-puls{0%{opacity:.35;transform:scale(.5)}70%,100%{opacity:0;transform:scale(2.2)}}
+
+/* Stationen der Tour */
+html[data-stil="seo-muenster"] .ms-tour{padding:clamp(2rem,5vw,4rem) 0 2rem}
+html[data-stil="seo-muenster"] .ms-tour-kopf p{margin-top:1rem;max-width:34rem;font-size:1.1rem;color:var(--muted)}
+html[data-stil="seo-muenster"] .ms-station{min-height:min(80vh,46rem);display:flex;flex-direction:column;justify-content:center;gap:.9rem;padding:3.5rem 0;border-bottom:1px solid var(--line);scroll-margin-top:5rem}
+html[data-stil="seo-muenster"] .ms-station:last-child{border-bottom:0}
+html[data-stil="seo-muenster"] .ms-station h3{font:700 clamp(1.7rem,2.7vw,2.4rem)/1.08 var(--schild);font-stretch:86%;letter-spacing:-.015em;margin-top:.5rem}
+html[data-stil="seo-muenster"] .ms-station>p{max-width:34rem;font-size:1.08rem;line-height:1.55;color:var(--muted)}
+html[data-stil="seo-muenster"] .ms-bild{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:9px;margin-top:.6rem;background:#dfe3e7;box-shadow:0 22px 44px -28px rgba(21,33,46,.55)}
+html[data-stil="seo-muenster"] .ms-bild img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+html[data-stil="seo-muenster"] .ms-bild:hover img{transform:scale(1.025)}
+html[data-stil="seo-muenster"] .ms-wege{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:.3rem}
+html[data-stil="seo-muenster"] .ms-weg{font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--rot) 55%,transparent);text-underline-offset:.25em;display:inline-flex;align-items:center;gap:.35em}
+html[data-stil="seo-muenster"] .ms-weg:hover{color:var(--rot)}
+html[data-stil="seo-muenster"] .ms-raus{width:.78em;height:.78em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+/* Münster: das Ziel */
+html[data-stil="seo-muenster"] .ms-ziel h3{font-size:clamp(2rem,3.4vw,3rem)}
+html[data-stil="seo-muenster"] .ms-ziel-raster{display:grid;grid-template-columns:minmax(9rem,13rem) minmax(0,1fr);gap:1.6rem;align-items:start;margin-top:.6rem}
+html[data-stil="seo-muenster"] .ms-leon{margin:0}
+html[data-stil="seo-muenster"] .ms-leon img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:9px}
+html[data-stil="seo-muenster"] .ms-ziel-raster p{font-size:1.08rem;line-height:1.55;color:var(--muted)}
+html[data-stil="seo-muenster"] .ms-ziel-raster p+p{margin-top:.8rem}
+html[data-stil="seo-muenster"] .ms-kontakt{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1.5rem}
+html[data-stil="seo-muenster"] .ms-direkt{display:inline-flex;align-items:center;gap:.5em;padding:.8rem 1.15rem;border:1.5px solid var(--line);border-radius:99rem;background:#fff;font-weight:600;text-decoration:none;color:var(--ink);transition:border-color .2s}
+html[data-stil="seo-muenster"] .ms-direkt:hover{border-color:var(--ink)}
+html[data-stil="seo-muenster"] .ms-direkt svg{width:1.15em;height:1.15em}
+
+/* ---------- Lichtwerk */
+html[data-stil="seo-muenster"] .ms-lw{padding:clamp(2rem,5vw,4rem) 0 0}
+html[data-stil="seo-muenster"] .ms-lw-satz{font:640 clamp(1.25rem,2vw,1.6rem)/1.3 var(--schild);font-stretch:86%;max-width:40rem;margin-bottom:1.4rem}
+
+/* ---------- Was du bekommst: Wegweiser-Mast */
+html[data-stil="seo-muenster"] .ms-leistung{padding:clamp(4.5rem,10vw,8.5rem) 0 clamp(3rem,6vw,5rem)}
+html[data-stil="seo-muenster"] .ms-kopf{max-width:46rem}
+html[data-stil="seo-muenster"] .ms-kopf p{margin-top:1.1rem;font-size:1.12rem;color:var(--muted);max-width:40rem}
+html[data-stil="seo-muenster"] .ms-mast{list-style:none;margin:3.5rem 0 0;padding:1.4rem 0 0;position:relative;display:flex;flex-direction:column}
+html[data-stil="seo-muenster"] .ms-mast:before{content:"";position:absolute;left:50%;top:0;bottom:-1.5rem;width:12px;margin-left:-6px;border-radius:6px 6px 2px 2px;background:linear-gradient(90deg,#7c858f,#cfd4d9 42%,#99a2ab 70%,#7c858f)}
+html[data-stil="seo-muenster"] .ms-arm{position:relative;width:50%;display:flex;flex-direction:column;gap:.85rem}
+html[data-stil="seo-muenster"] .ms-arm:nth-child(odd){align-self:flex-start;align-items:flex-end;text-align:right;padding-right:2px}
+html[data-stil="seo-muenster"] .ms-arm:nth-child(even){align-self:flex-end;align-items:flex-start;padding-left:2px}
+html[data-stil="seo-muenster"] .ms-arm+.ms-arm{margin-top:-1.6rem}
+html[data-stil="seo-muenster"] .ms-arm .ms-schild{align-self:auto;position:relative;z-index:1}
+html[data-stil="seo-muenster"] .ms-arm p{max-width:24rem;padding:0 1.2rem;color:var(--muted);font-size:1.02rem;line-height:1.5}
+
+/* ---------- Ablauf und Preise */
+html[data-stil="seo-muenster"] .ms-fahrplan{padding:clamp(3.5rem,8vw,6.5rem) 0}
+html[data-stil="seo-muenster"] .ms-fahrplan-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,6vw,5.5rem);margin-top:3rem;align-items:start}
+html[data-stil="seo-muenster"] .ms-halte{list-style:none;margin:0;padding:0;position:relative}
+html[data-stil="seo-muenster"] .ms-halte:before{content:"";position:absolute;left:10px;top:.7rem;bottom:2.6rem;width:3px;background:var(--rot);border-radius:2px}
+html[data-stil="seo-muenster"] .ms-halte li{position:relative;padding:0 0 2.3rem 3rem}
+html[data-stil="seo-muenster"] .ms-halte li:before{content:"";position:absolute;left:0;top:.2rem;width:23px;height:23px;border-radius:50%;background:var(--papier);border:3px solid var(--rot);box-sizing:border-box}
+html[data-stil="seo-muenster"] .ms-halte li:last-child{padding-bottom:0}
+html[data-stil="seo-muenster"] .ms-halte li:last-child:before{background:var(--rot)}
+html[data-stil="seo-muenster"] .ms-halt-marke{display:inline-block;font:640 .82rem/1 var(--schild);font-stretch:86%;color:var(--rot);border:1.5px solid var(--rot);border-radius:3px;padding:.28em .5em;background:#fff}
+html[data-stil="seo-muenster"] .ms-halte h3{font:680 1.38rem/1.2 var(--schild);font-stretch:86%;margin-top:.55rem}
+html[data-stil="seo-muenster"] .ms-halte p{margin-top:.35rem;color:var(--muted);max-width:30rem}
+html[data-stil="seo-muenster"] .ms-tarif{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(1.3rem,3vw,2rem) clamp(1.2rem,3vw,2.1rem);box-shadow:0 24px 50px -36px rgba(21,33,46,.45)}
+html[data-stil="seo-muenster"] .ms-tarif-kopf{font:700 1.3rem/1 var(--schild);font-stretch:86%;color:var(--rot);padding-bottom:.8rem;border-bottom:2px solid var(--rot)}
+html[data-stil="seo-muenster"] .ms-tarif-zeile{display:grid;grid-template-columns:auto minmax(1rem,1fr) auto;align-items:baseline;column-gap:.7rem;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+html[data-stil="seo-muenster"] .ms-tarif-zeile i{border-bottom:2px dotted #c2c9d1;transform:translateY(-.3em)}
+html[data-stil="seo-muenster"] .ms-tarif-name{font:680 1.2rem/1.2 var(--schild);font-stretch:86%}
+html[data-stil="seo-muenster"] .ms-tarif-preis{font:700 1.45rem/1 var(--schild);font-stretch:86%;white-space:nowrap}
+html[data-stil="seo-muenster"] .ms-tarif-preis small{font:500 .82rem var(--sans);font-stretch:100%;color:var(--muted);margin:0 .2em}
+html[data-stil="seo-muenster"] .ms-tarif-text{grid-column:1/-1;margin-top:.4rem;color:var(--muted);font-size:.98rem;line-height:1.5}
+html[data-stil="seo-muenster"] .ms-tarif-text a{text-decoration-color:var(--rot)}
+html[data-stil="seo-muenster"] .ms-tarif-fuss{margin-top:1rem;font-size:.85rem;color:var(--muted)}
+
+/* ---------- Branchen */
+html[data-stil="seo-muenster"] .ms-branchen{padding:clamp(2rem,5vw,4rem) 0 clamp(3rem,6vw,5rem);text-align:center}
+html[data-stil="seo-muenster"] .ms-branchen h2{font-size:clamp(1.7rem,3vw,2.5rem)}
+html[data-stil="seo-muenster"] .ms-branchen>p{margin-top:.7rem;color:var(--muted);font-size:1.08rem}
+html[data-stil="seo-muenster"] .ms-branchen-wege{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem 1.3rem;margin-top:2rem}
+html[data-stil="seo-muenster"] .ms-branchen-wege .ms-schild{font-size:1.2rem;padding:.55em .7em .55em .95em}
+
+/* ---------- Fragen */
+html[data-stil="seo-muenster"] .ms-fragen{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2rem clamp(2rem,6vw,5rem);padding:clamp(3rem,7vw,5.5rem) 0;border-top:1px solid var(--line)}
+html[data-stil="seo-muenster"] .ms-fragen h2{font-size:clamp(1.8rem,3.2vw,2.8rem)}
+html[data-stil="seo-muenster"] .ms-fragen .frage summary:after{color:var(--rot)}
+
+/* ---------- Schluss (finale aus build.py) */
+html[data-stil="seo-muenster"] .finale h2{font:700 clamp(2.4rem,4.8vw,4.4rem)/1.02 var(--schild);font-stretch:86%;letter-spacing:-.02em}
+html[data-stil="seo-muenster"] .finale-null{font-family:var(--schild);font-weight:800;font-stretch:80%;-webkit-text-stroke-color:#26323f}
+html[data-stil="seo-muenster"] .finale .direkt a{font:640 clamp(1.3rem,2.1vw,1.85rem)/1.25 var(--schild);font-stretch:86%}
+html[data-stil="seo-muenster"] .finale .wer img{object-fit:cover;object-position:50% 18%}
+html[data-stil="seo-muenster"] .finale-form{--accent:#c1272d}
+
+/* ---------- Handy und Tablet */
+@media (max-width:1000px){
+  html[data-stil="seo-muenster"] .ms-reise{display:flex;flex-direction:column}
+  html[data-stil="seo-muenster"] .ms-spalte{display:contents}
+  html[data-stil="seo-muenster"] .ms-held{order:1;min-height:0;padding:6.5rem 0 2.5rem}
+  html[data-stil="seo-muenster"] .ms-kartenspalte{order:2}
+  html[data-stil="seo-muenster"] .ms-tour{order:3}
+  html[data-stil="seo-muenster"] .ms-kartenblatt{position:static;padding-top:0;max-width:36rem;margin-inline:auto}
+  html[data-stil="seo-muenster"] .ms-karte{max-height:none}
+  html[data-stil="seo-muenster"] .ms-station{min-height:0;padding:2.8rem 0}
+  html[data-stil="seo-muenster"] .ms-fahrplan-raster,html[data-stil="seo-muenster"] .ms-fragen{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  html[data-stil="seo-muenster"] .ms-held h1{max-width:none}
+  html[data-stil="seo-muenster"] .ms-knoepfe .knopf{width:100%;justify-content:center}
+  html[data-stil="seo-muenster"] .k-name{font-size:25px}
+  html[data-stil="seo-muenster"] .k-ort[data-ort="ms"] .k-name{font-size:28px}
+  html[data-stil="seo-muenster"] .k-was{display:none}
+  html[data-stil="seo-muenster"] .k-ort[data-ort="ms"] .k-was{display:inline;font-size:17px}
+  html[data-stil="seo-muenster"] .k-legende text{font-size:16px}
+  html[data-stil="seo-muenster"] .k-neben text,html[data-stil="seo-muenster"] .k-km text{font-size:15px}
+  html[data-stil="seo-muenster"] .k-dauer text{font-size:17px}
+  html[data-stil="seo-muenster"] .ms-ziel-raster{grid-template-columns:1fr}
+  html[data-stil="seo-muenster"] .ms-leon{max-width:15rem}
+  html[data-stil="seo-muenster"] .ms-kontakt .knopf{width:100%;justify-content:center}
+  html[data-stil="seo-muenster"] .ms-mast:before{left:12px;margin-left:0}
+  html[data-stil="seo-muenster"] .ms-arm,html[data-stil="seo-muenster"] .ms-arm:nth-child(odd),html[data-stil="seo-muenster"] .ms-arm:nth-child(even){width:100%;align-self:stretch;align-items:flex-start;text-align:left;padding:0 0 0 22px}
+  html[data-stil="seo-muenster"] .ms-arm+.ms-arm{margin-top:1.8rem}
+  html[data-stil="seo-muenster"] .ms-arm .ms-schild.links{flex-direction:row;padding:.5em .78em .5em .95em}
+  html[data-stil="seo-muenster"] .ms-arm .ms-schild.links .ms-pfeil{transform:none}
+  html[data-stil="seo-muenster"] .ms-arm p{padding:0 0 0 .3rem}
+  html[data-stil="seo-muenster"] .ms-tarif-zeile{grid-template-columns:auto minmax(.6rem,1fr) auto}
+  html[data-stil="seo-muenster"] .ms-branchen-wege .ms-schild{font-size:1.08rem}
+}
+
+/* ---------- Bewegung aus */
+html[data-stil="seo-muenster"].ruhig .k-route{animation:none;stroke-dashoffset:0}
+html[data-stil="seo-muenster"].ruhig :is(.k-ort,.k-dauer text){animation:none}
+html[data-stil="seo-muenster"].ruhig .k-ort[data-ort="ms"] .k-hof{animation:none}
+html[data-stil="seo-muenster"].ruhig .k-verb{transition:none}
+@media (prefers-reduced-motion:reduce){
+  html[data-stil="seo-muenster"] .k-route{animation:none;stroke-dashoffset:0}
+  html[data-stil="seo-muenster"] :is(.k-ort,.k-dauer text){animation:none}
+  html[data-stil="seo-muenster"] .k-ort[data-ort="ms"] .k-hof{animation:none}
+}

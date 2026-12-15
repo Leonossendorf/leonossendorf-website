@@ -1,0 +1,249 @@
+/* /webdesign-osnabrueck/ (tools/seo_osnabrueck.py). Leitmotiv: die Strecke von Ochtrup nach Osnabrück als ruhiger Linienplan.
+   Wiederkehrende Form: der Ring eines Halts. Farben: Papierweiß, Tinte (Dunkelblau), eine rote Linie. Schrift: Inter, ohne Kursiv-Akzente. */
+html[data-stil="seo-osnabrueck"]{--bg:#f2f1ec;--ink:#14202e;--muted:#55606e;--line:#d9d6ce;--soft:#e8e6df;--accent:#b8321f;--on-accent:#fff;
+  --kopf:var(--sans);--kopf-fett:650;--kopf-sperre:-.035em;--kopf-hoehe:1.04;--h1:clamp(2.6rem,5.2vw,5rem);--h2:clamp(2rem,3.7vw,3.3rem);
+  --os-ring:1.5rem;--os-dick:.3rem}
+html[data-stil="seo-osnabrueck"] :is(h1,h2) em{font-style:normal}
+html[data-stil="seo-osnabrueck"] .os-strecke.dunkel,html[data-stil="seo-osnabrueck"] .finale.dunkel{--bg:#13233a;--ink:#f1efe9;--muted:#aab4c3;--line:#2c3d55;--soft:#1a2d47;--accent:#ff6f52;--on-accent:#111}
+html[data-stil="seo-osnabrueck"] .os-strecke.dunkel{background:var(--bg);color:var(--ink)}
+
+/* ---------- Die Marke: Ring wie ein Halt, daneben Ort oder Thema ---------- */
+html[data-stil="seo-osnabrueck"] .os-marke{display:flex;align-items:center;gap:.75rem;font:600 1rem/1.3 var(--sans);color:var(--ink);margin-bottom:1.3rem}
+html[data-stil="seo-osnabrueck"] .os-marke i{flex:none;width:var(--os-ring);height:var(--os-ring);border-radius:50%;border:var(--os-dick) solid var(--accent);background:var(--bg)}
+
+/* ---------- Auftakt ---------- */
+html[data-stil="seo-osnabrueck"] .os-held{padding:clamp(6.5rem,9vw,7.6rem) 0 clamp(2.5rem,5vw,4rem)}
+html[data-stil="seo-osnabrueck"] .os-held-raster{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+html[data-stil="seo-osnabrueck"] .os-held h1{max-width:13ch}
+html[data-stil="seo-osnabrueck"] .os-unter{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.5;color:var(--muted);max-width:35rem;margin:1.3rem 0 1.9rem}
+html[data-stil="seo-osnabrueck"] .os-held .knopfzeile{display:flex;flex-wrap:wrap;gap:.8rem}
+html[data-stil="seo-osnabrueck"] .os-direkt{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.4rem;margin-top:1.3rem;color:var(--muted);font-size:.98rem}
+html[data-stil="seo-osnabrueck"] .os-direkt a{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;color:var(--ink);text-decoration:none}
+html[data-stil="seo-osnabrueck"] .os-direkt a:hover{text-decoration:underline}
+html[data-stil="seo-osnabrueck"] .os-direkt svg{width:1.15rem;height:1.15rem;color:var(--accent)}
+html[data-stil="seo-osnabrueck"] .os-fakten{list-style:none;margin:2rem 0 0;padding:1.3rem 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:1.2rem 2.8rem}
+html[data-stil="seo-osnabrueck"] .os-fakten b{display:block;font:650 1.9rem/1.1 var(--sans);letter-spacing:-.03em}
+html[data-stil="seo-osnabrueck"] .os-fakten span{display:block;margin-top:.25rem;font-size:.92rem;color:var(--muted);max-width:13rem}
+html[data-stil="seo-osnabrueck"] .os-held-handy{justify-self:center;text-align:center}
+html[data-stil="seo-osnabrueck"] .os-handy{display:block;width:min(100%,17.5rem);margin-inline:auto;padding:.55rem;border-radius:2.6rem;background:#10161f;
+  box-shadow:0 2.5rem 4rem -2rem rgba(20,32,46,.55),0 0 0 1px rgba(255,255,255,.06) inset;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+html[data-stil="seo-osnabrueck"] .os-handy:hover{transform:translateY(-.35rem)}
+html[data-stil="seo-osnabrueck"] .os-handy img{width:100%;aspect-ratio:9/17.5;object-fit:cover;object-position:top;border-radius:2.1rem}
+html[data-stil="seo-osnabrueck"] .os-held-handy figcaption{margin-top:1.1rem;font-size:.92rem;color:var(--muted)}
+html[data-stil="seo-osnabrueck"] .os-held-handy figcaption b{display:block;color:var(--ink)}
+
+/* Die Fahrt: Ochtrup ● ——— gut eine Stunde ——— ● Osnabrück */
+html[data-stil="seo-osnabrueck"] .os-fahrt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1.1rem;margin-top:clamp(2.6rem,4vw,3.2rem)}
+html[data-stil="seo-osnabrueck"] .os-fahrt-halt{display:flex;align-items:center;gap:.9rem}
+html[data-stil="seo-osnabrueck"] .os-fahrt-halt>span{display:grid;line-height:1.25}
+html[data-stil="seo-osnabrueck"] .os-fahrt-halt:first-child>span{text-align:right}
+html[data-stil="seo-osnabrueck"] .os-fahrt-halt b{font-size:1.1rem}
+html[data-stil="seo-osnabrueck"] .os-fahrt-halt small{font-size:.88rem;color:var(--muted)}
+html[data-stil="seo-osnabrueck"] .os-fahrt-halt i{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;border:var(--os-dick) solid var(--accent);background:var(--bg)}
+html[data-stil="seo-osnabrueck"] .os-fahrt-halt.ziel i{border-color:var(--ink);border-width:.4rem}
+html[data-stil="seo-osnabrueck"] .os-fahrt-linie{position:relative;height:var(--os-dick);background:var(--accent);border-radius:9rem}
+html[data-stil="seo-osnabrueck"] .os-fahrt-zeit{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-.55rem);font-size:.9rem;color:var(--muted);white-space:nowrap}
+html[data-stil="seo-osnabrueck"] .os-fahrt-punkt{position:absolute;top:50%;left:100%;width:1rem;height:1rem;border-radius:50%;background:#fff;border:.22rem solid var(--ink);transform:translate(-50%,-50%)}
+html[data-stil="seo-osnabrueck"]:not(.ruhig) .os-fahrt-punkt{animation:os-fahrt 3.4s cubic-bezier(.5,0,.25,1) .5s both}
+html[data-stil="seo-osnabrueck"]:not(.ruhig) .os-fahrt-halt.ziel i{animation:os-puls 1.8s ease-out 3.9s 2}
+@keyframes os-fahrt{from{left:0}to{left:100%}}
+@keyframes os-puls{0%{box-shadow:0 0 0 0 rgba(184,50,31,.45)}100%{box-shadow:0 0 0 1.1rem rgba(184,50,31,0)}}
+
+/* ---------- Abschnitte allgemein ---------- */
+html[data-stil="seo-osnabrueck"] .os-ab{padding-block:clamp(4.5rem,9vw,8rem)}
+html[data-stil="seo-osnabrueck"] .os-kopf{max-width:46rem;margin-bottom:clamp(2.2rem,4.5vw,3.8rem)}
+html[data-stil="seo-osnabrueck"] .os-lead{font-size:clamp(1.08rem,1.4vw,1.25rem);line-height:1.55;color:var(--muted);margin-top:1.2rem;max-width:40rem}
+
+/* ---------- NYD: Rundgang ---------- */
+html[data-stil="seo-osnabrueck"] .os-nyd{border-top:1px solid var(--line)}
+html[data-stil="seo-osnabrueck"] .os-tour{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+html[data-stil="seo-osnabrueck"] .os-tour-halte{list-style:none;margin:0;padding:0;position:relative}
+html[data-stil="seo-osnabrueck"] .os-tour-halte:before{content:"";position:absolute;left:calc(var(--os-ring)/2 - var(--os-dick)/2);top:1.6rem;bottom:1.6rem;width:var(--os-dick);background:var(--accent);border-radius:9rem}
+html[data-stil="seo-osnabrueck"] .os-tour-halte button{position:relative;display:grid;grid-template-columns:var(--os-ring) minmax(0,1fr);gap:.2rem 1.1rem;align-items:center;width:100%;padding:.95rem 0;
+  background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+html[data-stil="seo-osnabrueck"] .os-tour-halte i{width:var(--os-ring);height:var(--os-ring);border-radius:50%;border:var(--os-dick) solid var(--accent);background:var(--bg);transition:background .3s,transform .3s}
+html[data-stil="seo-osnabrueck"] .os-tour-halte b{font:650 clamp(1.25rem,1.8vw,1.5rem)/1.2 var(--sans);letter-spacing:-.02em;color:var(--muted);transition:color .3s}
+html[data-stil="seo-osnabrueck"] .os-tour-text{grid-column:2;display:none;gap:.45rem;padding-top:.35rem;font-size:1rem;line-height:1.5;color:var(--muted)}
+html[data-stil="seo-osnabrueck"] .os-bei-dir{color:var(--ink);font-weight:500}
+html[data-stil="seo-osnabrueck"] .os-tour-halte button[aria-pressed="true"] i{background:var(--accent);transform:scale(1.12)}
+html[data-stil="seo-osnabrueck"] .os-tour-halte button[aria-pressed="true"] b,html[data-stil="seo-osnabrueck"] .os-tour-halte button:hover b{color:var(--ink)}
+html[data-stil="seo-osnabrueck"] .os-tour-halte button[aria-pressed="true"] .os-tour-text{display:grid}
+html[data-stil="seo-osnabrueck"] .os-geraete{position:relative;display:block;margin-right:clamp(1rem,3vw,2.5rem);padding-bottom:2rem}
+html[data-stil="seo-osnabrueck"] .os-laptop{position:relative;display:block;padding:2rem .7rem .7rem;border-radius:1rem 1rem .6rem .6rem;background:#1b2029;box-shadow:0 2.5rem 4rem -2.2rem rgba(20,32,46,.6)}
+html[data-stil="seo-osnabrueck"] .os-adr{position:absolute;top:.5rem;left:50%;transform:translateX(-50%);padding:.12rem .9rem;border-radius:9rem;background:#2b313c;color:#d5dbe4;font-size:.74rem}
+html[data-stil="seo-osnabrueck"] .os-schirm{position:relative;display:block;overflow:hidden;background:#fff}
+html[data-stil="seo-osnabrueck"] .os-laptop .os-schirm{aspect-ratio:1200/750;border-radius:.3rem}
+html[data-stil="seo-osnabrueck"] .os-schirm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .55s}
+html[data-stil="seo-osnabrueck"] .os-schirm img.an{opacity:1}
+html[data-stil="seo-osnabrueck"] .os-mini{position:absolute;right:clamp(-2.5rem,-2.5vw,-1rem);bottom:0;width:24%;padding:.35rem;border-radius:1.5rem;background:#10161f;box-shadow:0 1.5rem 2.5rem -1rem rgba(20,32,46,.6)}
+html[data-stil="seo-osnabrueck"] .os-mini .os-schirm{aspect-ratio:520/1125;border-radius:1.2rem}
+html[data-stil="seo-osnabrueck"] .os-tour-fuss{margin-top:2rem}
+
+/* ---------- Was du bekommst: Halte an einer senkrechten Linie ---------- */
+html[data-stil="seo-osnabrueck"] .os-leistung{background:var(--soft)}
+html[data-stil="seo-osnabrueck"] .os-leistung .os-marke i{background:var(--soft)}
+html[data-stil="seo-osnabrueck"] .os-leistung-raster{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+html[data-stil="seo-osnabrueck"] .os-klebt{position:sticky;top:6rem;margin-bottom:0}
+html[data-stil="seo-osnabrueck"] .os-klebt .knopf{margin-top:2rem}
+html[data-stil="seo-osnabrueck"] .os-senkrecht{list-style:none;margin:0;padding:0;position:relative}
+html[data-stil="seo-osnabrueck"] .os-senkrecht:before{content:"";position:absolute;left:calc(1.7rem/2 - var(--os-dick)/2);top:.9rem;bottom:2.6rem;width:var(--os-dick);background:var(--accent);border-radius:9rem}
+html[data-stil="seo-osnabrueck"] .os-senkrecht li{position:relative;padding:0 0 2.3rem 3.3rem}
+html[data-stil="seo-osnabrueck"] .os-senkrecht i{position:absolute;left:0;top:.05rem;width:1.7rem;height:1.7rem;border-radius:50%;border:var(--os-dick) solid var(--accent);background:var(--soft)}
+html[data-stil="seo-osnabrueck"] .os-senkrecht h3{font:650 clamp(1.25rem,1.8vw,1.45rem)/1.25 var(--sans);letter-spacing:-.015em}
+html[data-stil="seo-osnabrueck"] .os-senkrecht p{margin-top:.45rem;color:var(--muted);max-width:34rem}
+html.js:not(.ruhig)[data-stil="seo-osnabrueck"] .os-senkrecht li.ein{transition-delay:calc(var(--i)*.06s)}
+
+/* ---------- Arbeiten an der Strecke: Linienplan ---------- */
+html[data-stil="seo-osnabrueck"] .os-strecke .os-kopf h2{color:var(--ink)}
+html[data-stil="seo-osnabrueck"] .os-linie{list-style:none;margin:0 0 clamp(2.2rem,4vw,3.4rem);padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+html[data-stil="seo-osnabrueck"] .os-linie li{position:relative}
+html[data-stil="seo-osnabrueck"] .os-linie li:not(:last-child):after{content:"";position:absolute;top:1.05rem;left:50%;width:100%;height:var(--os-dick);background:var(--accent);transform:translateY(-50%)}
+html[data-stil="seo-osnabrueck"] .os-linie li:nth-last-child(2):after{background:repeating-linear-gradient(90deg,var(--accent) 0 .7rem,transparent .7rem 1.2rem)}
+html[data-stil="seo-osnabrueck"] .os-linie :is(button,a){position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.55rem;width:100%;padding:0 .35rem;
+  background:none;border:0;color:inherit;font:inherit;text-align:center;text-decoration:none;cursor:pointer}
+html[data-stil="seo-osnabrueck"] .os-linie i{width:2.1rem;height:2.1rem;border-radius:50%;border:.34rem solid var(--accent);background:var(--bg);transition:background .3s,transform .3s,box-shadow .3s}
+html[data-stil="seo-osnabrueck"] .os-linie b{font:650 1rem/1.2 var(--sans)}
+html[data-stil="seo-osnabrueck"] .os-linie small{font-size:.84rem;color:var(--muted)}
+html[data-stil="seo-osnabrueck"] .os-linie :is(button,a):hover b{text-decoration:underline;text-underline-offset:.2em}
+html[data-stil="seo-osnabrueck"] .os-linie button[aria-pressed="true"] i{background:var(--accent);transform:scale(1.15);box-shadow:0 0 0 .45rem rgba(255,111,82,.22)}
+html[data-stil="seo-osnabrueck"] .os-linie .os-dein i{border:.3rem dashed var(--ink);background:transparent}
+html[data-stil="seo-osnabrueck"] .os-tafel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(1.8rem,4vw,3.5rem);align-items:center}
+html[data-stil="seo-osnabrueck"] .os-tafel[hidden]{display:none}
+html[data-stil="seo-osnabrueck"]:not(.ruhig) .os-tafel.an{animation:os-auf .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes os-auf{from{opacity:0;transform:translateY(.8rem)}to{opacity:1;transform:none}}
+html[data-stil="seo-osnabrueck"] .os-fenster{display:block;overflow:hidden;border-radius:.8rem;background:#0b1626;box-shadow:0 2rem 4rem -1.6rem rgba(0,0,0,.65)}
+html[data-stil="seo-osnabrueck"] .os-leiste{display:flex;align-items:center;gap:.4rem;padding:.6rem .9rem;background:#e9e6df;color:#3a3f47;font-size:.78rem}
+html[data-stil="seo-osnabrueck"] .os-leiste i{width:.6rem;height:.6rem;border-radius:50%;background:#c9c4ba}
+html[data-stil="seo-osnabrueck"] .os-leiste b{margin-left:.6rem;font-weight:500}
+html[data-stil="seo-osnabrueck"] .os-bild{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#fff}
+html[data-stil="seo-osnabrueck"] .os-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+html[data-stil="seo-osnabrueck"] .os-film img{opacity:0}
+html[data-stil="seo-osnabrueck"] .os-film img:first-child{opacity:1}
+html[data-stil="seo-osnabrueck"]:not(.ruhig) .os-tafel.an .os-film img{animation:os-film 10s linear infinite both}
+html[data-stil="seo-osnabrueck"]:not(.ruhig) .os-tafel.an .os-film img:nth-child(2){animation-delay:2.5s}
+html[data-stil="seo-osnabrueck"]:not(.ruhig) .os-tafel.an .os-film img:nth-child(3){animation-delay:5s}
+html[data-stil="seo-osnabrueck"]:not(.ruhig) .os-tafel.an .os-film img:nth-child(4){animation-delay:7.5s}
+html[data-stil="seo-osnabrueck"]:not(.ruhig) .os-tafel.an .os-film img:first-child{animation-name:os-film-erst}
+@keyframes os-film{0%,100%{opacity:0}5%,25%{opacity:1}30%{opacity:0}}
+@keyframes os-film-erst{0%,25%{opacity:1}30%,95%{opacity:0}100%{opacity:1}}
+html[data-stil="seo-osnabrueck"] .os-ort{font-weight:600;font-size:.95rem;color:var(--accent)}
+html[data-stil="seo-osnabrueck"] .os-tafel h3{font:650 clamp(1.7rem,2.8vw,2.4rem)/1.08 var(--sans);letter-spacing:-.03em;margin:.35rem 0 .45rem}
+html[data-stil="seo-osnabrueck"] .os-art{color:var(--muted)}
+html[data-stil="seo-osnabrueck"] .os-tafel-text p+p{margin-top:.9rem}
+html[data-stil="seo-osnabrueck"] .os-link{display:inline-flex;gap:.4rem;margin-top:.4rem;padding-bottom:.15rem;border-bottom:2px solid var(--accent);font-weight:600;color:var(--ink);text-decoration:none}
+html[data-stil="seo-osnabrueck"] .os-mehr{margin-top:clamp(2.5rem,5vw,3.5rem);padding-top:1.4rem;border-top:1px solid var(--line);color:var(--muted)}
+html[data-stil="seo-osnabrueck"] .os-mehr a{font-weight:600;color:var(--ink)}
+
+/* ---------- Umsteigen ---------- */
+html[data-stil="seo-osnabrueck"] .os-umsteigen-raster{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+html[data-stil="seo-osnabrueck"] .os-wege{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+html[data-stil="seo-osnabrueck"] .os-wege a{display:grid;grid-template-columns:1.4rem minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:1.1rem;align-items:center;padding:1.2rem .2rem;
+  border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+html[data-stil="seo-osnabrueck"] .os-wege i{grid-row:1/span 2;width:1.4rem;height:1.4rem;border-radius:50%;border:.26rem solid var(--accent);background:var(--bg);transition:background .25s}
+html[data-stil="seo-osnabrueck"] .os-wege b{font:650 clamp(1.2rem,1.8vw,1.5rem)/1.2 var(--sans);letter-spacing:-.02em}
+html[data-stil="seo-osnabrueck"] .os-wege span{grid-column:2;color:var(--muted);font-size:.97rem}
+html[data-stil="seo-osnabrueck"] .os-wege em{grid-column:3;grid-row:1/span 2;font-style:normal;font-size:1.5rem;transition:transform .25s}
+html[data-stil="seo-osnabrueck"] .os-wege a:hover i{background:var(--accent)}
+html[data-stil="seo-osnabrueck"] .os-wege a:hover em{transform:translateX(.4rem)}
+html[data-stil="seo-osnabrueck"] .os-wege a:hover b{text-decoration:underline;text-underline-offset:.2em}
+
+/* ---------- Preise als Fahrkarte, Ablauf als Fahrplan ---------- */
+html[data-stil="seo-osnabrueck"] .os-preise{border-top:1px solid var(--line)}
+html[data-stil="seo-osnabrueck"] .os-preise-raster{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,5.5rem);align-items:start}
+html[data-stil="seo-osnabrueck"] .os-karte{position:relative;background:#fff;color:#14202e;border-radius:1rem;box-shadow:0 1.8rem 3.5rem -2rem rgba(20,32,46,.35)}
+html[data-stil="seo-osnabrueck"] .os-karte-kopf{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.3rem 1.6rem 1.25rem;background:var(--accent);color:#fff;border-radius:1rem 1rem 0 0}
+html[data-stil="seo-osnabrueck"] .os-karte-kopf b{font:650 1.3rem/1.2 var(--sans);letter-spacing:-.01em}
+html[data-stil="seo-osnabrueck"] .os-karte-kopf span{font-size:.9rem}
+html[data-stil="seo-osnabrueck"] .os-karte-kopf:before,html[data-stil="seo-osnabrueck"] .os-karte-kopf:after{content:"";position:absolute;bottom:-.8rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--bg);z-index:1}
+html[data-stil="seo-osnabrueck"] .os-karte-kopf:before{left:-.8rem}
+html[data-stil="seo-osnabrueck"] .os-karte-kopf:after{right:-.8rem}
+html[data-stil="seo-osnabrueck"] .os-karte-zeilen{list-style:none;margin:0;padding:.7rem 1.6rem .4rem;border-top:2px dashed #fff}
+html[data-stil="seo-osnabrueck"] .os-karte-zeilen li{display:grid;grid-template-columns:minmax(0,auto) minmax(1rem,1fr) auto;align-items:end;gap:.8rem;padding:1rem 0;border-bottom:1px dashed #d4d0c6}
+html[data-stil="seo-osnabrueck"] .os-karte-zeilen li:last-child{border-bottom:0}
+html[data-stil="seo-osnabrueck"] .os-karte-zeilen b{display:block;font-weight:650;font-size:1.08rem}
+html[data-stil="seo-osnabrueck"] .os-karte-zeilen small{display:block;font-size:.9rem;color:#58616d;max-width:22rem}
+html[data-stil="seo-osnabrueck"] .os-karte-zeilen i{border-bottom:2px dotted #c3beb2;margin-bottom:.45rem}
+html[data-stil="seo-osnabrueck"] .os-karte-zeilen strong{font:650 1.25rem/1.2 var(--sans);white-space:nowrap;text-align:right}
+html[data-stil="seo-osnabrueck"] .os-karte-zeilen strong small{display:inline;font-size:.82rem;font-weight:500}
+html[data-stil="seo-osnabrueck"] .os-karte-fuss{padding:0 1.6rem 1.5rem;font-size:.88rem;line-height:1.5;color:#58616d}
+html[data-stil="seo-osnabrueck"] .os-fahrplan-kopf{font:650 1rem/1.2 var(--sans);padding-bottom:.9rem;border-bottom:2px solid var(--ink)}
+html[data-stil="seo-osnabrueck"] .os-fahrplan ol{list-style:none;margin:0;padding:0}
+html[data-stil="seo-osnabrueck"] .os-fahrplan li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:1.2rem;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+html[data-stil="seo-osnabrueck"] .os-fahrplan time{font:650 1.1rem/1.4 var(--sans);color:var(--accent);font-variant-numeric:tabular-nums}
+html[data-stil="seo-osnabrueck"] .os-fahrplan h3{font:650 1.15rem/1.35 var(--sans)}
+html[data-stil="seo-osnabrueck"] .os-fahrplan p{margin-top:.3rem;color:var(--muted)}
+
+/* ---------- Fragen ---------- */
+html[data-stil="seo-osnabrueck"] .os-fragen{background:var(--soft)}
+html[data-stil="seo-osnabrueck"] .os-fragen .os-marke i{background:var(--soft)}
+html[data-stil="seo-osnabrueck"] .os-fragen-raster{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+html[data-stil="seo-osnabrueck"] .os-fragen h2{font-size:clamp(1.9rem,3vw,2.7rem)}
+html[data-stil="seo-osnabrueck"] .os-fragen .frage a{font-weight:600}
+
+/* ---------- Schluss: großes Bild, großes Wort, großer Knopf ---------- */
+html[data-stil="seo-osnabrueck"] .os-schluss{position:relative;display:grid;align-items:center;min-height:clamp(32rem,52vw,46rem);overflow:hidden;background:#dfe6ee;color:#10213a}
+html[data-stil="seo-osnabrueck"] .os-schluss picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%}
+html[data-stil="seo-osnabrueck"] .os-schluss-text{position:relative;z-index:1;padding-block:4rem}
+html[data-stil="seo-osnabrueck"] .os-schluss-text>*{max-width:34rem}
+html[data-stil="seo-osnabrueck"] .os-schluss .os-marke{color:#10213a}
+html[data-stil="seo-osnabrueck"] .os-schluss .os-marke i{background:#e3e8ef}
+html[data-stil="seo-osnabrueck"] .os-schluss-wort{font:650 clamp(3.4rem,8vw,7.4rem)/.95 var(--sans);letter-spacing:-.05em}
+html[data-stil="seo-osnabrueck"] .os-schluss-satz{margin:1.3rem 0 2.1rem;font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.5;color:#2c3a4e}
+html[data-stil="seo-osnabrueck"] .os-schluss-tel{margin-top:1.1rem;color:#2c3a4e}
+html[data-stil="seo-osnabrueck"] .os-schluss-tel a{font-weight:650;color:#10213a}
+html[data-stil="seo-osnabrueck"] .finale{border-top:0;margin-top:0}
+html[data-stil="seo-osnabrueck"] .finale h2{font:650 clamp(2.2rem,4.4vw,4rem)/1.05 var(--sans);letter-spacing:-.035em}
+html[data-stil="seo-osnabrueck"] .finale .direkt a{font-family:var(--sans);font-weight:650;letter-spacing:-.02em;font-size:clamp(1.2rem,2vw,1.6rem)}
+
+/* ---------- Bewegung aus ---------- */
+html.ruhig[data-stil="seo-osnabrueck"] .os-schirm img,html.ruhig[data-stil="seo-osnabrueck"] .os-handy{transition:none}
+
+/* ---------- Mittlere Breite ---------- */
+@media (max-width:1000px){
+  html[data-stil="seo-osnabrueck"] .os-tour,html[data-stil="seo-osnabrueck"] .os-leistung-raster,html[data-stil="seo-osnabrueck"] .os-umsteigen-raster,
+  html[data-stil="seo-osnabrueck"] .os-preise-raster,html[data-stil="seo-osnabrueck"] .os-fragen-raster,html[data-stil="seo-osnabrueck"] .os-tafel{grid-template-columns:minmax(0,1fr)}
+  html[data-stil="seo-osnabrueck"] .os-klebt{position:static}
+  html[data-stil="seo-osnabrueck"] .os-tour-buehne{order:-1}
+  html[data-stil="seo-osnabrueck"] .os-umsteigen-raster .os-kopf,html[data-stil="seo-osnabrueck"] .os-fragen-raster .os-kopf{margin-bottom:0}
+}
+
+/* ---------- Handy ---------- */
+@media (max-width:760px){
+  html[data-stil="seo-osnabrueck"]{--os-ring:1.3rem;--h1:clamp(2.3rem,10.5vw,3.2rem);--h2:clamp(1.85rem,8vw,2.4rem)}
+  html[data-stil="seo-osnabrueck"] .os-held{padding-top:6.2rem}
+  html[data-stil="seo-osnabrueck"] .os-held-raster{grid-template-columns:minmax(0,1fr);gap:2.6rem}
+  html[data-stil="seo-osnabrueck"] .os-held .knopfzeile .knopf{width:100%;justify-content:center}
+  html[data-stil="seo-osnabrueck"] .os-fakten{gap:1.1rem 1.6rem}
+  html[data-stil="seo-osnabrueck"] .os-fakten b{font-size:1.5rem}
+  html[data-stil="seo-osnabrueck"] .os-fakten li{flex:1 1 7rem}
+  html[data-stil="seo-osnabrueck"] .os-handy{width:12.5rem}
+  html[data-stil="seo-osnabrueck"] .os-fahrt{gap:.7rem}
+  html[data-stil="seo-osnabrueck"] .os-fahrt-halt{gap:.55rem}
+  html[data-stil="seo-osnabrueck"] .os-fahrt-halt b{font-size:.98rem}
+  html[data-stil="seo-osnabrueck"] .os-fahrt-halt small{font-size:.8rem}
+  html[data-stil="seo-osnabrueck"] .os-fahrt-halt i{width:1.3rem;height:1.3rem}
+  html[data-stil="seo-osnabrueck"] .os-fahrt-zeit{font-size:.8rem}
+  html[data-stil="seo-osnabrueck"] .os-geraete{margin-right:1.2rem}
+  html[data-stil="seo-osnabrueck"] .os-mini{width:27%;right:-1.2rem;border-radius:1rem;padding:.25rem}
+  html[data-stil="seo-osnabrueck"] .os-mini .os-schirm{border-radius:.8rem}
+  html[data-stil="seo-osnabrueck"] .os-laptop{padding:1.6rem .45rem .45rem}
+  html[data-stil="seo-osnabrueck"] .os-tour-fuss .knopf{width:100%;justify-content:center}
+  /* Linienplan senkrecht */
+  html[data-stil="seo-osnabrueck"] .os-linie{grid-template-columns:minmax(0,1fr)}
+  html[data-stil="seo-osnabrueck"] .os-linie li:not(:last-child):after{top:50%;left:1.05rem;width:var(--os-dick);height:100%;transform:translateX(-50%)}
+  html[data-stil="seo-osnabrueck"] .os-linie li:nth-last-child(2):after{background:repeating-linear-gradient(180deg,var(--accent) 0 .55rem,transparent .55rem 1rem)}
+  html[data-stil="seo-osnabrueck"] .os-linie :is(button,a){display:grid;grid-template-columns:2.1rem minmax(0,1fr);grid-template-rows:auto auto;column-gap:1rem;align-items:center;padding:.6rem 0;text-align:left}
+  html[data-stil="seo-osnabrueck"] .os-linie i{grid-row:1/span 2}
+  html[data-stil="seo-osnabrueck"] .os-linie b{font-size:1.08rem}
+  html[data-stil="seo-osnabrueck"] .os-karte-kopf,html[data-stil="seo-osnabrueck"] .os-karte-zeilen,html[data-stil="seo-osnabrueck"] .os-karte-fuss{padding-inline:1.15rem}
+  html[data-stil="seo-osnabrueck"] .os-karte-kopf{flex-direction:column;gap:.2rem}
+  html[data-stil="seo-osnabrueck"] .os-karte-zeilen li{grid-template-columns:minmax(0,1fr) auto;gap:.3rem .8rem}
+  html[data-stil="seo-osnabrueck"] .os-karte-zeilen i{display:none}
+  html[data-stil="seo-osnabrueck"] .os-karte-zeilen strong{font-size:1.08rem}
+  html[data-stil="seo-osnabrueck"] .os-fahrplan li{grid-template-columns:4.2rem minmax(0,1fr);gap:.9rem}
+  html[data-stil="seo-osnabrueck"] .os-schluss{display:flex;flex-direction:column;min-height:0;background:#dfe6ee}
+  html[data-stil="seo-osnabrueck"] .os-schluss picture{order:2}
+  html[data-stil="seo-osnabrueck"] .os-schluss picture img{position:static;aspect-ratio:1080/1150;object-position:50% 100%}
+  html[data-stil="seo-osnabrueck"] .os-schluss-text{padding-block:3.5rem 1rem}
+  html[data-stil="seo-osnabrueck"] .os-schluss .knopf{width:100%;justify-content:center}
+}

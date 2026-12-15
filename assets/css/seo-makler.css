@@ -1,0 +1,253 @@
+/* /immobilienmakler/ (tools/seo_makler.py). Leitmotiv: ein Exposé für die Website des Maklers; nachts beginnt es wie engelshove.de. */
+@font-face{font-family:"Archivo";src:url("/assets/fonts/handwerk-archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+
+html[data-stil="seo-makler"]{--bg:#f2f0ec;--ink:#17191c;--muted:#565a61;--line:#d6d2ca;--soft:#e7e4de;--accent:#17191c;--on-accent:#fff;
+  --mk-nacht:#0b0c0e;--mk-licht:#eab55b;--mk-weit:"Archivo",var(--sans)}
+html[data-stil="seo-makler"] .mk-held,html[data-stil="seo-makler"] .mk-eh,html[data-stil="seo-makler"] .mk-schluss,html[data-stil="seo-makler"] .dunkel{
+  --bg:#0b0c0e;--ink:#f2f0eb;--muted:#a9a8a3;--line:#2c2e33;--soft:#16181b;--accent:#eab55b;--on-accent:#17130b}
+
+/* Kopf über dem dunklen Auftakt: hell */
+html[data-stil="seo-makler"]:not(.menue-offen) .kopf{color:#f2f0eb}
+html[data-stil="seo-makler"]:not(.menue-offen) .kopf .n-logo{display:none}
+html[data-stil="seo-makler"]:not(.menue-offen) .kopf .w-logo{display:block}
+
+/* Schrift: breite Grotesk wie auf engelshove.de */
+html[data-stil="seo-makler"] .mk :is(h1,h2),html[data-stil="seo-makler"] .mk-gross,html[data-stil="seo-makler"] .mk-schluss-satz{
+  font-family:var(--mk-weit);font-stretch:125%;font-weight:300;letter-spacing:-.012em;line-height:1.06}
+html[data-stil="seo-makler"] .mk h2{font-size:clamp(1.85rem,3.3vw,3.1rem)}
+html[data-stil="seo-makler"] .mk h3{font:600 1.18rem/1.3 var(--sans)}
+html[data-stil="seo-makler"] .mk a:not(.knopf){text-underline-offset:.2em}
+.mk-raus{font-size:.9em}
+
+/* Kapitelzeile wie im Exposé: links der Kapitelname, rechts der Inhalt */
+.mk-kap{font:500 .95rem/1.3 var(--sans);color:var(--muted);padding-top:.7rem;border-top:1px solid var(--line);margin:0}
+.mk-kopfzeile{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1.2rem clamp(2rem,5vw,5rem);align-items:start}
+.mk-kopfzeile h2{max-width:22em}
+.mk-lead{font-size:clamp(1.05rem,1.3vw,1.2rem);color:var(--muted);max-width:40rem;margin-top:1.2rem}
+.mk-zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:2.5rem clamp(2.5rem,6vw,7rem);align-items:start}
+.mk-seite{position:sticky;top:2rem;display:grid;gap:1.2rem}
+.mk-seite>p:last-child{color:var(--muted);max-width:30rem}
+.mk-ab{padding:clamp(4.5rem,9vw,8rem) 0}
+.mk-ab+.mk-ab{padding-top:0}
+
+/* ------------------------------------------------------------ Auftakt */
+.mk-held{background:var(--mk-nacht);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:center;gap:clamp(2rem,4vw,4rem);
+  min-height:min(100svh,62rem);padding:clamp(7rem,11vw,9rem) 0 clamp(3rem,5vw,4.5rem) var(--rand)}
+.mk-held-text{display:grid;gap:1.5rem;max-width:34rem}
+.mk-ober{font:500 .98rem/1.3 var(--sans);color:var(--muted)}
+.mk-held h1{font-size:clamp(2.1rem,3.35vw,3.55rem);line-height:1.04}
+.mk-held h1 span{display:block;color:var(--muted);margin-top:.35em;font-size:.62em;line-height:1.12}
+.mk-unter{font-size:clamp(1.05rem,1.25vw,1.18rem);color:#cfcdc8;max-width:30rem}
+.mk-knoepfe{display:flex;flex-wrap:wrap;gap:.8rem}
+.mk-zweit{background:transparent;color:var(--ink);border-color:#5c5f66}
+.mk-zweit:hover{border-color:var(--ink);box-shadow:none}
+.mk-eck{list-style:none;margin:.4rem 0 0;padding:1.1rem 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;font-size:.95rem;color:var(--muted)}
+.mk-eck b{display:block;color:var(--ink);font:400 1.35rem/1.2 var(--mk-weit);font-stretch:118%}
+.mk-buehne{margin:0;min-width:0}
+.mk-bild{position:relative;aspect-ratio:1600/1013;overflow:hidden;background:#000}
+.mk-bild img,.mk-linien{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mk-linien{fill:none;stroke:#f2f0eb;stroke-linecap:square;overflow:visible}
+.mk-linien .boden,.mk-linien .kontur{stroke-width:1.3}
+.mk-linien .mittel{stroke-width:.8}
+.mk-linien .fein{stroke-width:.36;opacity:.68}
+html.js .mk-linien .boden,html.js .mk-linien .kontur path{stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:butt}
+@media (max-width:600px){.mk-linien .boden,.mk-linien .kontur{stroke-width:2.4}.mk-linien .mittel{stroke-width:1.4}.mk-linien .fein{stroke-width:.65}}
+/* Ohne Skript und bei „Bewegung aus“: das fertige Haus am Abend */
+.mk-tag,.mk-linien{opacity:0}
+.mk-wort{position:absolute;left:3.5%;bottom:5%;margin:0;font:300 clamp(1.4rem,3.2vw,3.2rem)/1 var(--mk-weit);font-stretch:125%;color:#fff;letter-spacing:-.01em;pointer-events:none}
+.mk-wort span{position:absolute;left:0;bottom:0;white-space:nowrap;opacity:0;transition:opacity .7s,transform .7s;transform:translateY(.3em)}
+.mk-wort span.an{opacity:1;transform:none}
+html.js:not(.ruhig) .mk-abend{opacity:0}
+.mk-buehne figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1.5rem;padding:1rem var(--rand) 0 0;font-size:.9rem;color:var(--muted)}
+.mk-nochmal{font:inherit;color:var(--ink);background:none;border:1px solid #4a4d53;border-radius:99rem;padding:.45em 1.1em;cursor:pointer}
+.mk-nochmal:hover{border-color:var(--ink)}
+html.ruhig .mk-nochmal{display:none}
+
+/* ------------------------------------------------------------ Satz */
+.mk-satz{padding:clamp(5rem,10vw,9rem) 0 clamp(4rem,8vw,7rem)}
+.mk-satz-innen{display:grid;gap:2rem;max-width:66rem}
+.mk-gross{font-size:clamp(1.65rem,3vw,2.9rem);line-height:1.15}
+.mk-satz-p{font-size:clamp(1.05rem,1.35vw,1.22rem);color:var(--muted);max-width:42rem;margin-left:auto}
+
+/* ------------------------------------------------------------ Das Beispiel (Engelshove) */
+.mk-eh{background:var(--mk-nacht);color:var(--ink);padding:clamp(5rem,10vw,9rem) 0}
+.mk-raum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:2rem clamp(2rem,5vw,5rem);align-items:center;margin-top:clamp(4rem,8vw,7rem);
+  padding-top:clamp(2.5rem,4vw,3.5rem);border-top:1px solid var(--line)}
+.mk-raum-dreh .mk-raum-text{order:2}
+.mk-raum-text{display:grid;gap:1rem;align-content:start}
+.mk-raum-text>p{color:#cfcdc8}
+.mk-nr{font:300 2.6rem/1 var(--mk-weit);font-stretch:125%;color:var(--mk-licht);margin:0}
+.mk-fuer{padding:1rem 1.2rem;border-left:2px solid var(--mk-licht);background:#14161a;color:var(--ink)!important}
+.mk-fuer b{color:var(--mk-licht)}
+.mk-film{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;text-decoration:none}
+.mk-film figure{margin:0;position:relative;overflow:hidden;background:#000}
+.mk-film img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mk-film:hover img{transform:scale(1.03)}
+.mk-schieber{position:relative;aspect-ratio:1600/1059;overflow:hidden;background:#000;touch-action:pan-y;--pos:50%}
+.mk-schieber>img,.mk-s-innen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mk-s-vor{position:absolute;inset:0;overflow:hidden;transform:translateX(calc(var(--pos) - 100%));will-change:transform}
+.mk-s-innen{position:absolute;inset:0;transform:translateX(calc(100% - var(--pos)));will-change:transform}
+.mk-s-griff{position:absolute;inset:0;transform:translateX(var(--pos));will-change:transform;pointer-events:none}
+.mk-s-griff:before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff}
+.mk-s-griff i{position:absolute;top:50%;left:0;width:2.8rem;height:2.8rem;margin:-1.4rem 0 0 -1.4rem;border-radius:50%;background:#fff;box-shadow:0 .3rem 1.2rem rgba(0,0,0,.4)}
+.mk-s-griff i:before,.mk-s-griff i:after{content:"";position:absolute;top:50%;width:0;height:0;border:.38rem solid transparent;margin-top:-.38rem}
+.mk-s-griff i:before{left:.45rem;border-right-color:#17191c}
+.mk-s-griff i:after{right:.45rem;border-left-color:#17191c}
+.mk-s-wort{position:absolute;top:1rem;padding:.3em .8em;font-size:.85rem;color:#fff;background:rgba(11,12,14,.72);border-radius:99rem}
+.mk-s-wort.links{left:1rem}.mk-s-wort.rechts{right:1rem}
+.mk-schieber input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.mk-schieber:has(input:focus-visible){outline:3px solid var(--mk-licht);outline-offset:3px}
+.mk-jahre{list-style:none;margin:.3rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.mk-jahre button{font:400 1.05rem/1 var(--mk-weit);font-stretch:118%;color:var(--ink);background:none;border:1px solid #4a4d53;border-radius:99rem;padding:.6em 1em;cursor:pointer}
+.mk-jahre button[aria-pressed="true"]{background:var(--mk-licht);border-color:var(--mk-licht);color:#17130b}
+.mk-jahr-text{min-height:3.2em}
+.mk-jahr-text p{display:none;color:#cfcdc8;margin:0}
+.mk-jahr-text p.an{display:block}
+.mk-jahr-text b{color:var(--ink);margin-right:.3em}
+.mk-zeit-bild{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
+.mk-zeit-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.mk-zeit-bild img.an{opacity:1}
+.mk-eh-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 2rem;margin-top:clamp(3.5rem,7vw,6rem);padding-top:2.5rem;border-top:1px solid var(--line)}
+.mk-eh-fuss p{color:var(--muted);font-size:.92rem;max-width:34rem}
+
+/* ------------------------------------------------------------ Lichtwerk */
+.mk-mehr{padding-top:clamp(4.5rem,9vw,8rem)!important}
+.mk-mehr-satz{font-size:clamp(1.05rem,1.35vw,1.2rem);color:var(--muted);max-width:40rem;margin-bottom:1.6rem}
+
+/* ------------------------------------------------------------ Ausstattung */
+.mk-liste{margin:0;border-top:1px solid var(--ink)}
+.mk-liste>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:.5rem 2rem;padding:1.35rem 0;border-bottom:1px solid var(--line)}
+.mk-liste dt{font-weight:600}
+.mk-liste dd{margin:0;color:var(--muted)}
+.mk-liste a{color:var(--ink)}
+
+/* ------------------------------------------------------------ Probe */
+.mk-probe{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,2.5rem);margin-top:clamp(2.5rem,5vw,4rem);align-items:stretch}
+.mk-formblatt{background:#fff;border:1px solid var(--line);padding:clamp(1.4rem,3vw,2.4rem);display:flex;flex-direction:column;gap:1.4rem;min-width:0}
+.mk-form-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem 1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.mk-form-kopf b{font:400 1.3rem/1.2 var(--mk-weit);font-stretch:118%}
+.mk-form-kopf span{font-size:.88rem;color:var(--muted)}
+.mk-punkte{list-style:none;margin:0;padding:0;display:flex;gap:.4rem}
+.mk-punkte li{flex:1;height:3px;background:var(--line);transition:background .4s}
+.mk-punkte li.an{background:var(--ink)}
+.mk-schritt{border:0;margin:0;padding:0;min-width:0;display:grid;gap:1rem}
+.mk-schritt[hidden]{display:none}
+.mk-schritt legend{padding:0;margin-bottom:1rem;font:600 1.2rem/1.3 var(--sans)}
+.mk-schritt legend small{display:block;font:500 .85rem/1.3 var(--sans);color:var(--muted);margin-bottom:.3rem}
+.mk-wahl{display:flex;flex-wrap:wrap;gap:.5rem}
+.mk-wahl label{position:relative;cursor:pointer}
+.mk-wahl input{position:absolute;opacity:0;width:1px;height:1px}
+.mk-wahl span{display:block;padding:.65em 1.05em;border:1px solid #b9b5ad;border-radius:.5rem;font-size:.98rem;transition:background .2s,border-color .2s,color .2s}
+.mk-wahl label:hover span{border-color:var(--ink)}
+.mk-wahl input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.mk-wahl input:focus-visible+span{outline:3px solid #8a5b12;outline-offset:2px}
+.mk-feld{display:grid;gap:.45rem}
+.mk-feld>span{display:flex;justify-content:space-between;gap:1rem;font-weight:600;font-size:.95rem}
+.mk-feld output{font-weight:400;color:var(--muted)}
+.mk-feld input[type="text"]{font:inherit;padding:.7em .9em;border:1px solid #b9b5ad;border-radius:.5rem;background:#fff;color:var(--ink);width:100%}
+.mk-feld input[type="text"]:focus{outline:3px solid #8a5b12;outline-offset:1px}
+.mk input[type="range"]{width:100%;accent-color:var(--ink);margin:.2rem 0}
+.mk-feld-titel{font-weight:600;font-size:.95rem;margin:0}
+.mk-schritt[data-schritt="3"] .mk-feld-titel{font-weight:400;color:var(--muted)}
+.mk-form-fuss{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:.8rem;margin-top:auto;padding-top:1rem;border-top:1px solid var(--line)}
+.mk-form-fuss .knopf[hidden],.mk-zurueck[hidden]{display:none}
+.mk-zurueck{font:inherit;color:var(--ink);background:none;border:0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;margin-right:auto;padding:.5em 0}
+.mk-post{background:#1a1c20;color:#f2f0eb;padding:clamp(1.4rem,3vw,2.4rem);display:flex;flex-direction:column;gap:1.2rem;min-width:0}
+.mk-post-kopf{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;color:#a9a8a3;padding-bottom:1rem;border-bottom:1px solid #33363c}
+.mk-post-kopf i{font-style:normal}
+.mk-mail{background:#f2f0eb;color:#17191c;padding:1.3rem 1.4rem;border-radius:.4rem;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.mk-mail.kommt{animation:mk-kommt .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes mk-kommt{from{transform:translateY(-1.2rem);opacity:0}to{transform:none;opacity:1}}
+.mk-mail-von{font-size:.82rem;color:#5a5e65;display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.mk-neu{display:none;background:#8a5b12;color:#fff;font-weight:600;font-size:.75rem;padding:.2em .6em;border-radius:.3rem}
+.mk-mail.gesendet .mk-neu{display:inline-block}
+.mk-mail h3{font:400 1.25rem/1.25 var(--mk-weit)!important;font-stretch:115%!important;margin-bottom:.9rem}
+.mk-mail dl{margin:0;display:grid;gap:.1rem}
+.mk-mail dl div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;padding:.4rem 0;border-top:1px solid #dcd8d0}
+.mk-mail dt{color:#5a5e65;font-size:.92rem}
+.mk-mail dd{margin:0;font-weight:600;font-size:.95rem}
+.mk-mail dd.neu{animation:mk-blink 1s}
+@keyframes mk-blink{0%{background:#f5dca8}100%{background:transparent}}
+.mk-mail-fuss{font-size:.88rem;color:#5a5e65;margin-top:.8rem}
+.mk-post-hinweis{font-size:.86rem;color:#a9a8a3;margin-top:auto}
+
+/* ------------------------------------------------------------ Pflichtangaben */
+.mk-pflicht{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem clamp(2rem,5vw,5rem);margin-top:clamp(2.5rem,5vw,4rem);align-items:start}
+.mk-energie{background:#fff;border:1px solid var(--line);padding:clamp(1.3rem,3vw,2.2rem);display:grid;gap:1.3rem}
+.mk-e-kopf{font-weight:600;margin:0}
+.mk-skala{position:relative;display:grid;grid-template-columns:repeat(9,1fr);height:2.6rem;margin-top:1.8rem}
+.mk-skala span{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;color:#17191c}
+.mk-k0{background:#1a9850;color:#fff!important}.mk-k1{background:#4cb748}.mk-k2{background:#9ccb3b}.mk-k3{background:#d2df27}.mk-k4{background:#fff200}
+.mk-k5{background:#fdb913}.mk-k6{background:#f37021}.mk-k7{background:#e5262c;color:#fff!important}.mk-k8{background:#b81d2b;color:#fff!important}
+.mk-zeiger{position:absolute;top:-1.9rem;bottom:-.35rem;left:var(--x);width:2px;margin-left:-1px;background:#17191c;transition:left .25s}
+.mk-zeiger b{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:.8rem;font-weight:600;background:#17191c;color:#fff;padding:.15em .5em;border-radius:.25rem;white-space:nowrap}
+.mk-e-regler>span{font-weight:400;color:var(--muted)}
+.mk-e-daten{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem}
+.mk-e-daten div{padding:.55rem 0;border-top:1px solid var(--line)}
+.mk-e-daten dt{font-size:.85rem;color:var(--muted)}
+.mk-e-daten dd{margin:0;font-weight:600}
+.mk-e-fuss{font-size:.86rem;color:var(--muted);margin:0}
+.mk-pflicht-text{display:grid;gap:2rem}
+.mk-pflicht-text h3{margin-bottom:.5rem}
+.mk-pflicht-text p{color:var(--muted)}
+.mk-pflicht-text a{color:var(--ink)}
+.mk-pflicht-fuss{padding-top:1.4rem;border-top:1px solid var(--line);color:var(--ink)!important}
+
+/* ------------------------------------------------------------ Eckdaten */
+.mk-tabelle{margin:0;border-top:1px solid var(--ink)}
+.mk-tabelle>div{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,9rem) minmax(0,1fr);gap:.4rem 1.6rem;padding:1.3rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.mk-tabelle dt{font-weight:600}
+.mk-tabelle dt small{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}
+.mk-tabelle dd{margin:0;color:var(--muted)}
+.mk-tabelle .mk-preis{font:400 1.45rem/1.15 var(--mk-weit);font-stretch:118%;color:var(--ink);white-space:nowrap}
+.mk-tabelle .mk-preis small{font:400 .8rem/1 var(--sans);color:var(--muted)}
+.mk-netto{font-size:.88rem;color:var(--muted);margin-top:1rem}
+.mk-kap-quer{margin-top:clamp(4rem,8vw,6.5rem)}
+.mk-ablauf{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(1.5rem,4vw,3.5rem)}
+.mk-ablauf li{display:grid;gap:.7rem;align-content:start}
+.mk-ablauf .mk-nr{color:var(--ink)}
+.mk-ablauf p{color:var(--muted)}
+
+/* ------------------------------------------------------------ Fragen */
+.mk-fragen .frage{border-color:var(--line)}
+.mk .finale-form{--accent:#17191c;--on-accent:#fff}
+
+/* ------------------------------------------------------------ Abschluss */
+.mk-schluss{position:relative;background:var(--mk-nacht);color:var(--ink);overflow:hidden}
+.mk-schluss-bild{position:relative;aspect-ratio:1600/1013;max-height:86svh;width:100%;overflow:hidden}
+.mk-schluss-bild img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.mk-schluss-innen{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:2rem 3rem;padding:clamp(2.5rem,5vw,4.5rem) 0 clamp(1rem,3vw,2rem)}
+.mk-schluss-ober{font-size:1.05rem;color:var(--muted);margin-bottom:.6rem}
+.mk-schluss-satz{font-size:clamp(2.5rem,6.4vw,6.4rem);color:#fff;line-height:1}
+.mk-schluss-rechts{display:grid;gap:1rem;justify-items:start}
+.mk-schluss-tel{color:var(--muted)}
+.mk-schluss-tel a{color:#fff}
+.mk-schluss+.finale{margin-top:0}
+
+/* ------------------------------------------------------------ Handy und Tablet */
+@media (max-width:960px){
+  .mk-held{grid-template-columns:1fr;padding:7.5rem 0 3rem;min-height:0;gap:2.4rem}
+  .mk-held-text{padding:0 var(--rand)}
+  .mk-buehne figcaption{padding:.9rem var(--rand) 0}
+  .mk-kopfzeile,.mk-zwei,.mk-raum,.mk-probe,.mk-pflicht{grid-template-columns:1fr}
+  .mk-seite{position:static}
+  .mk-raum-dreh .mk-raum-text{order:0}
+  .mk-ablauf{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  html[data-stil="seo-makler"] .mk :is(h1,h2),html[data-stil="seo-makler"] .mk-gross,html[data-stil="seo-makler"] .mk-schluss-satz{font-stretch:112%}
+  .mk-held h1{font-size:clamp(1.9rem,8.4vw,2.4rem)}
+  .mk-held h1 span{font-size:.66em}
+  .mk-knoepfe .knopf{width:100%;justify-content:center}
+  .mk-eck{gap:.8rem 1.4rem}
+  .mk-liste>div,.mk-tabelle>div{grid-template-columns:1fr}
+  .mk-tabelle>div{gap:.3rem}
+  .mk-e-daten{grid-template-columns:1fr}
+  .mk-skala span{font-size:.75rem}
+  .mk-mail dl div{grid-template-columns:6.2rem minmax(0,1fr);gap:.6rem}
+  .mk-film{gap:.4rem}
+  .mk-schluss-bild{aspect-ratio:5/4}
+  .mk-schluss-bild img{object-position:62% 50%}
+  .mk-eh-fuss .knopf{width:100%;justify-content:center;white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){.mk-wort span,.mk-zeit-bild img,.mk-zeiger,.mk-film img{transition:none}.mk-mail.kommt{animation:none}}
