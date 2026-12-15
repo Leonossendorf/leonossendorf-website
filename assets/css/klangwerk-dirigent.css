@@ -1,48 +1,119 @@
-/* Klangwerk, Versuch „Dirigent“ (/klangwerk/dirigent/). Bauer: Lumen-Helfer „Seite“, 13.12.2026.
-   Hohe Rolle (Höhe setzt klangwerk-dirigent.js), darin eine feste Bühne: Zeichenfläche, Gruppenname, Hinweis, Fortschritt, Ende. */
-.kw-v-dirigent{background:#050506}
-.dg-rolle{position:relative;height:1280vh}
-.dg-buehne{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#050506}
-.dg-bild{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform}
+/* Klangwerk, Versuch „Dirigent“ (/klangwerk/dirigent/), Runde 3 (15.12.2026): Kamerafahrt durch ein Orchester aus Licht.
+   Hohe Rolle (Höhe setzt klangwerk-dirigent.js), darin eine feste Bühne: 3D-Bild, Stationsname, Hinweis, Leiste der Stationen,
+   Anzeige leise bis laut, Ausgang, Ende. Quelle des Skripts: tools/klangwerk/dirigent.src.js */
+.kw-v-dirigent{background:#000}
+.dg-rolle{position:relative;height:1000vh}
+.dg-buehne{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#000;cursor:default}
+.dg-bild{position:absolute;inset:0;width:100%;height:100%;display:block}
+html.dg-3d.kw-gestartet .dg-buehne{cursor:none}
+html.dg-3d.kw-gestartet .dg-buehne a,html.dg-3d.kw-gestartet .dg-buehne button{cursor:pointer}
 
-/* Gruppenname: groß, ruhig, genau zum ersten hörbaren Ton */
-.dg-name{position:absolute;left:0;right:0;top:14%;margin:0;padding:0 var(--rand);text-align:center;pointer-events:none;
-  font:300 clamp(44px,6vw,96px)/1 var(--sans);letter-spacing:-.01em;color:rgba(242,240,235,.9);
-  opacity:0;transform:translateY(.12em);transition:opacity .9s var(--weich),transform 1.2s var(--weich),color 1.2s}
-.dg-name.an{opacity:1;transform:none;transition:opacity .35s var(--weich),transform .9s var(--weich),color 1.2s}
+/* Start-Ebene: durchsichtig, das Tor aus Saiten steht schon dahinter */
+.kw-v-dirigent .kw-start{background:radial-gradient(ellipse 60% 62% at 50% 52%,rgba(0,0,0,.66) 0%,rgba(0,0,0,.38) 55%,rgba(0,0,0,.1) 100%)}
+.kw-v-dirigent .kw-start h1{text-shadow:0 0 3rem rgba(0,0,0,.9)}
 
-/* Hinweis über dem Pult */
-.dg-hinweis{position:absolute;left:0;right:0;top:84%;margin:0;padding:0 var(--rand);text-align:center;pointer-events:none;
-  font:400 17px/1.4 var(--sans);color:rgba(242,240,235,.6);opacity:0;transition:opacity .9s var(--weich)}
-.dg-hinweis.an{opacity:1}
+/* Stationsname: groß und ruhig, genau zum ersten hörbaren Ton der Gruppe */
+.dg-station{position:absolute;left:var(--rand);bottom:clamp(6.5rem,17vh,10rem);max-width:min(46rem,70vw);pointer-events:none;
+  opacity:0;transform:translateY(.8rem);transition:opacity 1.1s var(--weich),transform 1.4s var(--weich)}
+.dg-station.an{opacity:1;transform:none;transition:opacity .45s var(--weich),transform 1.1s var(--weich)}
+.dg-station.weg{transition:opacity .15s linear}
+.dg-hinweis[data-art="einsatz"]:not(.an){transition-duration:.15s}
+.dg-nr{margin:0 0 .5rem;font:500 .74rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.dg-name{margin:0;font:400 clamp(3.4rem,8.6vw,8.4rem)/.9 var(--serif);letter-spacing:-.02em;color:#fff;text-shadow:0 0 2.6rem rgba(0,0,0,.75),0 0 .5rem rgba(0,0,0,.5);text-wrap:balance}
 
-/* Fortschritt: zehn feine Punkte am rechten Rand, ohne Beschriftung */
-.dg-fort{position:absolute;right:calc(var(--rand) * .7);top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:15px;pointer-events:none;
-  opacity:0;transition:opacity 1.2s}
-html.kw-gestartet .dg-fort{opacity:1}
-.dg-fort li{width:3px;height:3px;border-radius:50%;background:rgba(242,240,235,.2);transition:background .6s,box-shadow .6s}
-.dg-fort li.an{background:#f2f0eb;box-shadow:0 0 6px rgba(255,255,255,.5)}
+/* Hinweis: eine ruhige Pille unten in der Mitte */
+.dg-hinweis{position:absolute;left:50%;bottom:clamp(1.3rem,4.2vh,2.6rem);margin:0;display:inline-flex;align-items:center;gap:.8rem;padding:.78rem 1.35rem .78rem 1.1rem;
+  border:1px solid rgba(255,255,255,.2);border-radius:99rem;background:rgba(6,6,8,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font:500 .78rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff;white-space:nowrap;pointer-events:none;
+  opacity:0;transform:translate(-50%,.6rem);transition:opacity .7s var(--weich),transform .9s var(--weich)}
+.dg-hinweis.an{opacity:1;transform:translate(-50%,0)}
+.dg-maus{display:none;flex:none}
+.dg-hinweis[data-art="start"] .dg-maus,.dg-hinweis[data-art="einsatz"] .dg-maus{display:block}
+.dg-hinweis:not([data-art="start"]){padding-left:1.35rem}
+.dg-maus-rad{animation:dg-rad 1.5s var(--weich) infinite}
+@keyframes dg-rad{0%{transform:translateY(0);opacity:1}70%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:0}}
+.dg-hinweis[data-art="warten"],.dg-hinweis[data-art="einsatz"]{font:italic 400 clamp(1.5rem,2.5vw,2.2rem)/1 var(--serif);letter-spacing:0;text-transform:none;border-color:transparent;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+  bottom:clamp(5rem,15vh,8.5rem);text-shadow:0 0 1.6rem #000}
 
-/* Ende: zwei ruhige Textverweise */
-.dg-ende{position:absolute;left:0;right:0;top:78%;display:flex;justify-content:center;align-items:baseline;gap:clamp(1.6rem,4vw,3.4rem);padding:0 var(--rand);
-  opacity:0;transition:opacity 1.4s var(--weich)}
-.dg-ende.an{opacity:1}
+/* Leiste der Stationen: wo bin ich, wie weit ist es noch; jede Station ist anklickbar */
+.dg-leiste{position:absolute;right:calc(var(--rand) * .8);top:50%;transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity 1.2s .3s,visibility 1.2s .3s}
+html.kw-gestartet .dg-leiste{opacity:1;visibility:visible}
+.dg-leiste ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.15rem}
+.dg-leiste button{display:flex;align-items:center;justify-content:flex-end;gap:.75rem;width:100%;padding:.36rem 0;border:0;background:none;color:rgba(255,255,255,.42);
+  font:500 .7rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;transition:color .4s}
+.dg-leiste button span{opacity:0;transform:translateX(.4rem);transition:opacity .4s,transform .5s var(--weich);white-space:nowrap;text-shadow:0 0 1rem #000}
+.dg-leiste:hover button span,.dg-leiste button.jetzt span,.dg-leiste button:focus-visible span{opacity:1;transform:none}
+.dg-leiste button i{position:relative;z-index:1;flex:none;width:7px;height:7px;border-radius:50%;background:#000;border:1px solid rgba(255,255,255,.45);transition:background .4s,border-color .4s,box-shadow .4s,transform .4s var(--weich)}
+.dg-leiste button.war i{background:rgba(255,255,255,.75);border-color:rgba(255,255,255,.75)}
+.dg-leiste button.jetzt{color:#fff}
+.dg-leiste button.jetzt i{background:#fff;border-color:#fff;transform:scale(1.5);box-shadow:0 0 .8rem rgba(255,255,255,.9)}
+.dg-leiste button:hover{color:#fff}
+.dg-leiste button:hover i{border-color:#fff}
+.dg-leiste-linie{position:absolute;right:3px;top:.85rem;bottom:.85rem;width:1px;background:rgba(255,255,255,.16)}
+.dg-leiste-linie b{position:absolute;inset:0;background:rgba(255,255,255,.75);transform-origin:50% 0;transform:scaleY(0)}
+
+/* leise bis laut: der Lichtpunkt wandert mit dem Schwung des Scrollens */
+.dg-kraft{position:absolute;right:calc(var(--rand) * .8);bottom:clamp(1.5rem,4.4vh,2.8rem);display:flex;align-items:center;gap:.7rem;font:500 .66rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);
+  opacity:0;transition:opacity 1.2s .3s;pointer-events:none}
+html.kw-gestartet .dg-kraft{opacity:1}
+.dg-kraft i{position:relative;display:block;width:clamp(4.5rem,8vw,7rem);height:1px;background:linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,.5))}
+.dg-kraft b{position:absolute;left:0;top:0;width:100%;height:1px;transition:transform .25s linear}
+.dg-kraft b::after{content:"";position:absolute;left:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 .9rem .15rem rgba(255,255,255,.8);transition:opacity .6s,transform .6s}
+.dg-kraft.still b::after{opacity:.35;transform:scale(.6)}
+
+/* Ausgang: immer sichtbar */
+.dg-raus{position:fixed;top:clamp(1.25rem,2.6vw,1.95rem);right:calc(var(--rand) + 3.9rem);z-index:61;display:inline-flex;align-items:center;gap:.45rem;padding:.62rem .95rem .62rem .8rem;border:1px solid rgba(255,255,255,.2);border-radius:99rem;
+  background:rgba(3,3,4,.35);font:500 .74rem/1 var(--sans);letter-spacing:.04em;color:#d9dde6;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s,border-color .3s,color .3s}
+html.kw-gestartet .dg-raus{opacity:1;visibility:visible}
+.dg-raus:hover{border-color:rgba(255,255,255,.6);color:#fff}
+
+/* Zeiger: ein Ring aus Licht, daneben der Name der Gruppe, auf die man zeigt */
+.dg-zeiger{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .4s;will-change:transform}
+html.dg-3d.kw-gestartet .dg-buehne:hover .dg-zeiger{opacity:1}
+.dg-zeiger i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);box-shadow:0 0 1rem rgba(255,255,255,.55);transition:transform .35s var(--weich),background .35s}
+.dg-zeiger.an i{transform:scale(1.9);background:rgba(255,255,255,.12)}
+.dg-zeiger span{position:absolute;left:28px;top:-.55rem;font:italic 400 1.25rem/1 var(--serif);color:#fff;white-space:nowrap;text-shadow:0 0 1rem #000,0 0 .3rem #000;opacity:0;transform:translateX(-.4rem);transition:opacity .35s,transform .45s var(--weich)}
+.dg-zeiger.an span{opacity:1;transform:none}
+@media (pointer:coarse){.dg-zeiger,.dg-maus{display:none!important}}
+
+/* Ende */
+.dg-ende{position:absolute;left:0;right:0;bottom:clamp(5.5rem,16vh,9rem);display:flex;flex-direction:column;align-items:center;gap:1.5rem;padding:0 var(--rand);text-align:center;opacity:0;transform:translateY(.8rem);transition:opacity 1.4s var(--weich),transform 1.6s var(--weich)}
+.dg-ende.an{opacity:1;transform:none}
 .dg-ende[hidden]{display:none}
-.dg-nochmal,.dg-weiter{padding:.3rem 0;border:0;background:none;cursor:pointer;text-decoration:none;font:400 clamp(1rem,1.4vw,1.15rem)/1.3 var(--sans);color:#f2f0eb;
-  border-bottom:1px solid rgba(242,240,235,.3);transition:border-color .3s,color .3s}
-.dg-nochmal:hover,.dg-weiter:hover{border-color:#fff;color:#fff}
+.dg-ende-satz{margin:0;font:400 clamp(2.4rem,5.4vw,5rem)/1 var(--serif);letter-spacing:-.015em;color:#fff;text-shadow:0 0 2.4rem rgba(0,0,0,.8)}
+.dg-ende-knoepfe{display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem}
+.dg-nochmal,.dg-weiter{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.6rem;border-radius:99rem;border:1px solid rgba(255,255,255,.4);background:rgba(4,4,6,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  text-decoration:none;font:500 1rem/1 var(--sans);color:#fff;transition:background .35s,border-color .35s,color .35s,transform .5s var(--weich)}
+.dg-ende .dg-weiter,.dg-ende .dg-weiter:hover,.dg-ende .dg-weiter:focus-visible{background:#fff;border-color:#fff;color:#050506}
+.dg-ende .dg-nochmal{color:#fff}
+.dg-nochmal:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+.dg-weiter:hover{transform:translateX(.2rem)}
+
+/* Ohne 3D (kein WebGL): eine ruhige Fassung aus Licht und Schrift; die Musik geht genauso */
+.dg-ersatz{display:none;position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 46%,rgba(255,238,210,.1) 0%,rgba(255,238,210,.03) 45%,rgba(0,0,0,0) 75%)}
+.dg-ersatz i{position:absolute;top:9%;bottom:9%;margin-left:-1px;color:#fff;opacity:.13;background:linear-gradient(180deg,transparent,currentColor 16%,currentColor 84%,transparent);
+  box-shadow:0 0 1.6rem .12rem currentColor;border-radius:99px;transition:opacity .9s var(--weich),color 1.4s linear}
+html.dg-ohne3d .dg-ersatz{display:block}
+html.dg-ohne3d .dg-bild{display:none}
+html.dg-ohne3d .dg-station{left:0;right:0;max-width:none;bottom:38%;text-align:center}
 
 /* Der Fuß kommt erst nach dem Schluss (sonst schöbe er am Seitenende die Bühne mitten im großen Moment hoch); ohne Skript immer da */
 html.js.kw-gestartet:not(.dg-fuss) .kw-v-dirigent .kw-fuss{display:none}
-/* „So ist es gemacht“ sitzt links unten über der Bühne */
 .kw-v-dirigent .kw-gemacht{z-index:56}
 
 @media (max-width:700px){
-  .dg-fort{display:none}
-  .dg-name{top:17%}
-  .dg-hinweis{top:33%;font-size:15px}
-  .dg-ende{top:auto;bottom:calc(var(--kw-unten-frei) + 1.6rem);flex-direction:column;align-items:center;gap:1rem}
+  .dg-station{bottom:clamp(8rem,22vh,11rem);max-width:calc(100vw - 2 * var(--rand) - 1.5rem)}
+  .dg-name{font-size:clamp(2.9rem,14vw,4.6rem)}
+  .dg-leiste{right:.55rem}
+  .dg-leiste button span{display:none}
+  .dg-leiste button{padding:.42rem .3rem}
+  .dg-kraft{right:var(--rand);bottom:clamp(1.3rem,3vh,2rem)}
+  .dg-hinweis{bottom:clamp(4.6rem,11vh,6rem);font-size:.7rem}
+  .dg-hinweis[data-art="warten"],.dg-hinweis[data-art="einsatz"]{bottom:clamp(5.4rem,14vh,7rem);white-space:normal;text-align:center;width:calc(100vw - 4rem);justify-content:center}
+  .dg-raus{right:calc(var(--rand) + 3.5rem);padding:.56rem .8rem .56rem .65rem}
+  .dg-ende{bottom:clamp(7rem,20vh,10rem)}
 }
 @media (prefers-reduced-motion:reduce){
-  .dg-name,.dg-name.an{transition-duration:.01s}
+  .dg-station,.dg-station.an,.dg-hinweis,.dg-ende{transition-duration:.01s}
+  .dg-maus-rad{animation:none}
 }
