@@ -471,7 +471,7 @@
     mFrage = document.createElement('section');
     mFrage.className = 'mess'; mFrage.setAttribute('aria-labelledby', 'mess-titel');
     mFrage.innerHTML = '<p class="mess-titel" id="mess-titel">Darf Google Cookies setzen?</p>'
-      + '<p>Ich schalte Anzeigen bei Google. Mit Zustimmung misst Google mit Cookies genau, ob eine Anzeige zu einer Anfrage geführt hat. Ohne Zustimmung zählt Google nur grob und ohne Cookies mit. <a href="/datenschutz/#messung">Mehr dazu</a></p>'
+      + '<p>Nur für meine Google-Anzeigen: Mit Zustimmung misst Google per Cookie, ob eine Anzeige zu einer Anfrage geführt hat. Ohne zählt Google nur grob, ohne Cookies. <a href="/datenschutz/#messung">Mehr dazu</a></p>'
       + (stand ? '<p class="mess-stand">Bisher: ' + (stand === 'ja' ? 'zugestimmt' : 'abgelehnt') + '.</p>' : '')
       + '<div class="mess-wahl"><button type="button" data-m="nein">Ablehnen</button><button type="button" data-m="ja">Zustimmen</button></div>';
     document.body.insertBefore(mFrage, document.body.firstChild);

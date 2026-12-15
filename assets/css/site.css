@@ -757,17 +757,18 @@ html.ruhig .bau-buehne>.bau-feld{transition:none;transform:none}
 .d-zeiten td span{display:block;white-space:nowrap}
 
 /* Frage nach der Messung: kleine Karte unten links, beide Antworten gleich groß und gleich gestaltet */
-.mess{position:fixed;right:var(--rand);bottom:1.2rem;z-index:70;width:min(27rem,calc(100vw - 1.6rem));background:#fff;color:#16202e;border-radius:1.2rem;padding:1.3rem 1.4rem 1.25rem;box-shadow:0 1.5rem 4rem -1rem rgba(0,0,0,.5),0 0 0 1px rgba(16,33,58,.12);font:400 .95rem/1.5 var(--sans);display:grid;gap:.6rem}
+/* Lumen 15.12. (Leon): Cookie-Hinweis klein, damit er den ersten Bildschirm nicht verdeckt */
+.mess{position:fixed;right:var(--rand);bottom:.9rem;z-index:70;width:min(21rem,calc(100vw - 1.2rem));background:#fff;color:#16202e;border-radius:.85rem;padding:.7rem .85rem .75rem;box-shadow:0 .8rem 2.5rem -.6rem rgba(0,0,0,.45),0 0 0 1px rgba(16,33,58,.12);font:400 .8rem/1.4 var(--sans);display:grid;gap:.35rem}
 html.js:not(.ruhig) .mess{animation:auf .5s cubic-bezier(.2,.7,.2,1)}
-.mess-titel{font-weight:650;font-size:1.08rem}
+.mess-titel{font-weight:650;font-size:.88rem}
 .mess a{color:inherit;text-underline-offset:.2em}
 .mess-stand{color:#56637a}
-.mess-wahl{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.3rem}
-.mess-wahl button{font:600 1rem/1 var(--sans);padding:.95em 1em;border-radius:99px;border:2px solid #16202e;background:#16202e;color:#fff;cursor:pointer;transition:background .2s,color .2s}
+.mess-wahl{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-top:.15rem}
+.mess-wahl button{font:600 .82rem/1 var(--sans);padding:.7em .8em;min-height:2.4rem;border-radius:99px;border:2px solid #16202e;background:#16202e;color:#fff;cursor:pointer;transition:background .2s,color .2s}
 .mess-wahl button:hover{background:#fff;color:#16202e}
 .mess-wahl button:focus-visible{outline:3px solid #1a56c4;outline-offset:2px}
-@media (max-width:640px){.mess{left:.6rem;right:.6rem;bottom:.6rem;width:auto;padding:1rem 1.1rem;gap:.45rem;font-size:.92rem}.mess-wahl button{padding:.85em 1em}}
-html.gross-schrift .mess{font-size:1.15rem;width:min(36rem,calc(100vw - 1.6rem))}
+@media (max-width:640px){.mess{left:.4rem;right:.4rem;bottom:.4rem;width:auto;padding:.5rem .6rem .55rem;gap:.25rem .6rem;font-size:.72rem;line-height:1.35;grid-template-columns:1fr auto;align-items:center;border-radius:.7rem}.mess>p{grid-column:1}.mess-titel{font-size:.8rem}.mess-wahl{grid-column:2;grid-row:1/span 3;grid-template-columns:1fr;gap:.3rem;margin:0}.mess-wahl button{font-size:.76rem;padding:.55em .8em;min-height:2.1rem}}
+html.gross-schrift .mess{font-size:1rem;width:min(30rem,calc(100vw - 1.2rem))}
 .fuss-wahl{font:inherit;color:inherit;background:none;border:0;padding:.25rem 0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 @media print{.mess{display:none}}
 
@@ -2217,3 +2218,6 @@ html:is(.gross-schrift,.grosstext) .pdt-buehne{grid-template-columns:minmax(0,1f
 html:is(.gross-schrift,.grosstext) .pdt-mitte{position:static}
 /* Einstieg der Werbeseite für Arztpraxen: Der Knopf zur Beispielpraxis steht vorn, die Geräte führen zum Handy weiter unten */
 .px-werbe-demo.zum-handy .px-werbe-zeile b:after{content:" ↓"}
+/* Lumen 15.12.: Wege zu den neuen Suchseiten im Fuß */
+.fuss-seiten{margin-top:.7rem;font-size:.84rem}
+.fuss-seiten a{color:inherit;text-underline-offset:.2em}

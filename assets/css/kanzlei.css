@@ -216,3 +216,6 @@ html.gross-schrift .kz-imp-rand,html.grosstext .kz-imp-rand{display:none}
 html.gross-schrift .kz-imp-note,html.grosstext .kz-imp-note{position:static;width:auto;height:auto;clip-path:none;overflow:visible;padding:.8rem .9rem;border-left:3px solid var(--kz-kupfer);margin:.2rem 0 .6rem;color:#3b4554;background:#f0ede6}
 html.kontrast .kz-held::before{background:rgba(0,0,0,.82)}
 html.kontrast .kz-pflicht{background:#000}
+/* Lumen 15.12.: Weg zur Seite für Steuerberater */
+.kz-weiser{margin:.2rem 0 1.4rem;font-size:.95rem}
+.kz-weiser a{color:inherit;text-underline-offset:.22em}
