@@ -230,7 +230,8 @@
     var p0 = L ? pos(1.5 * fr) : 0, bis = L ? p0 + VORAUS / SS : 7.5, schritt = 0.02 / SS;
     if (L && (L.halt || L.fertig)) bis = p0;
     else if (L && p0 < 7.5 && bis < 7.5) bis = 7.5;          /* im Auftakt bleiben die ersten Bilder liegen (schon vor dem Start dekodiert) */
-    for (var p = p0; p <= bis + 1e-9; p += schritt) { wahl(p, tmpB); nimm(tmpB.n); nimm(tmpB.n2); }
+    var rund = P.schleife && L && (L.runde || 0) < P.schleife - 1;        /* Schleife: hinter dem Ende kommt wieder der Anfang */
+    for (var p = p0; p <= bis + 1e-9; p += schritt) { wahl(rund && p >= ENDE_P ? p - ENDE_P : p, tmpB); nimm(tmpB.n); nimm(tmpB.n2); }
     if (!RUHIG) for (var i = 0; i < ST.length; i++) {          /* Anfänge im Fenster sicher dabei (Trefferbilder) */
       var s = ST[i]; if (s.leer || s.s < p0 || s.s > bis) continue;
       nimm(s.a); if (s.m && s.z !== s.a) nimm(s.a + (s.z > s.a ? 1 : -1));
@@ -278,6 +279,7 @@
     if (!P) return null;
     var j = KW.uhr();
     if (L && L.griff) L.griff.stopp(j, 0.06);
+    if (L && L.naechste) L.naechste.stopp(j, 0.02);
     var tG = j + Math.max(KW.VORLAUF || 0.2, grund === 'start' ? 0.7 : ab > 0 ? 0.3 : 0.25);   /* beim ersten Start blendet erst die Start-Ebene aus */
     L = { id: ++laufNr, ab: ab, start: tG - ab * SS, tG: tG, griff: null, halt: null, ende: false, fertig: false, gemeldet: {} };
     if (PUF) L.griff = KW.spiele(PUF, { zeit: tG, versatz: ab * SS, laut: LAUT, name: 'film-mix' });
@@ -292,6 +294,7 @@
     var p = pos(0);
     L.halt = { schlag: p };
     if (L.griff) L.griff.stopp(KW.uhr(), dauer == null ? 0.12 : dauer);
+    if (L.naechste) { L.naechste.stopp(KW.uhr(), 0.02); L.naechste = null; }
     el.halt.hidden = false; buehne.classList.add('fi-angehalten');
     merke('anhalten', grund || '', KW.uhr(), { schlag: p });
   }
@@ -356,6 +359,17 @@
     if (!P || !L) return;
     var hz = KW.hoerZeit(), anz = hz + fr, p = pos(1.5 * fr), halt = !!L.halt, wirk = !RUHIG && (!halt || L.halt.mit);
     var w = el.film.width, h = el.film.height, laeuft = !halt && !L.fertig;
+    /* Reel in Schleife (P.schleife Runden): die nächste Runde ist auf den Schlag genau schon eingeplant, Ton und Bild laufen nahtlos weiter */
+    if (laeuft && P.schleife && (L.runde || 0) < P.schleife - 1) {
+      if (!L.naechste && p >= ENDE_P - 1 && PUF) L.naechste = KW.spiele(PUF, { zeit: L.start + ENDE_P * SS, versatz: 0, laut: LAUT, name: 'film-mix' });
+      if (p >= ENDE_P) {
+        var alt = L, t0 = alt.start + ENDE_P * SS;
+        L = { id: ++laufNr, ab: 0, start: t0, tG: t0, griff: alt.naechste || null, halt: null, ende: false, fertig: false, gemeldet: {}, runde: (alt.runde || 0) + 1 };
+        wortNr = -2; abNr = -1; trNr = -2; gezeichnet = '';
+        merke('schleife', String(L.runde), t0, { ab: 0, start: t0 });
+        p = pos(1.5 * fr); pumpe();
+      }
+    }
     if (laeuft && p > P.sekunden / SS + 0.5) { L.fertig = true; merke('fertig', ''); }
     if (laeuft && !L.ende && p >= P.ende_schlag) zeigeEnde();
     (RUHIG ? ruhigBei : bildBei)(p, B1);
