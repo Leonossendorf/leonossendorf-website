@@ -109,7 +109,6 @@
 .fi-art-gross.fi-buehne::after,.fi-art-reel.fi-buehne::after{background:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,0) 15%,rgba(0,0,0,0) 74%,rgba(0,0,0,.55) 100%)}
 
 /* Reel: hochkant 9:16. Am Computer steht es als Handy-Format in der Mitte, am Handy füllt es den Schirm */
-.kw-v-reel .kw-start::before{background-image:url(/assets/klang/film/golf-reel-start.webp);background-position:50% 50%}
 .kw-v-reel .kw-start h1{font-size:clamp(4rem,13vw,11rem)}
 .fi-reel{--rh:min(calc(100svh - 8.5rem),54rem);--rw:calc(var(--rh) * .5625);--rx:calc(50% - var(--rw) / 2);--ry:calc(50% - var(--rh) / 2 + .6rem);background:#060607}
 .fi-reel.fi-buehne::after{display:none}
@@ -136,6 +135,7 @@
 .fi-reel-kopf span{display:block;font-weight:400;font-size:.72rem;color:rgba(255,255,255,.8);margin-top:.22rem}
 @media (max-width:760px){
   .fi-reel{--rw:100vw;--rh:100svh;--rx:0px;--ry:0px}
+  .kw-v-reel .kw-start::before{background-image:url(/assets/klang/film/golf-reel-start.webp);background-position:50% 50%}
   .fi-reel .fi-film{border-radius:0;box-shadow:none}
   .fi-reel .fi-wort,.fi-reel .fi-wort.fi-ueber-bild{font-size:calc(var(--rw) * .112);padding-bottom:calc(var(--rh) * .24)}
   .fi-reel .fi-fuss{top:auto;bottom:calc(var(--kw-unten-frei) + .9rem)}
