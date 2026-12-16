@@ -434,10 +434,14 @@
     var wn = -1, wo = P.worte;
     for (var i = 0; i < wo.length; i++) if (p >= wo[i].von - 1e-9 && p < wo[i].bis) wn = i;
     if (wn !== wortNr) {
+      var dazu = wn > 0 && wo[wn].dazu && wortNr === wn - 1;      /* Reel: nur das neue Wort kommt dazu, die Tafel bleibt stehen */
       wortNr = wn;
+      if (dazu) el.wort.innerHTML = wo[wn].text;
+      else {
       el.wort.classList.remove('fi-an');
       if (wn < 0) el.wort.classList.remove('fi-ueber-bild');
       if (wn >= 0) { if (P.wort_html) el.wort.innerHTML = wo[wn].text; else el.wort.textContent = wo[wn].text; void el.wort.offsetWidth; el.wort.classList.add('fi-an'); el.wort.classList.toggle('fi-ueber-bild', n !== null); }
+      }
     }
     var an = abschnittBei(p);
     if (an !== abNr) {

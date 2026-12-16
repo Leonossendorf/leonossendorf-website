@@ -116,8 +116,11 @@
 .fi-reel .fi-wort,.fi-reel .fi-wort.fi-ueber-bild{inset:auto;left:var(--rx);top:var(--ry);width:var(--rw);height:var(--rh);box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;
   padding:0 calc(var(--rw) * .07) calc(var(--rh) * .2);white-space:normal;text-align:center;
   font:800 calc(var(--rw) * .112)/1.14 var(--sans);font-style:normal;letter-spacing:-.035em;text-transform:none;text-shadow:0 .04em .14em rgba(0,0,0,.7),0 0 .55em rgba(0,0,0,.5),0 0 .05em rgba(0,0,0,.6)}
-.fi-reel .fi-wort.fi-an,.fi-reel .fi-wort.fi-ueber-bild.fi-an{animation:fi-wort-reel .13s cubic-bezier(.2,1.2,.3,1) both}
-@keyframes fi-wort-reel{0%{transform:scale(.9);opacity:.4}100%{transform:scale(1);opacity:1}}
+.fi-reel .fi-wort.fi-an,.fi-reel .fi-wort.fi-ueber-bild.fi-an{animation:fi-wort-reel .3s cubic-bezier(.2,.8,.3,1) both}
+@keyframes fi-wort-reel{0%{transform:translateY(.18em);opacity:0}100%{transform:none;opacity:1}}
+.fi-reel .fi-wort i{font-style:normal}
+.fi-reel .fi-wort .fi-weg{visibility:hidden}
+.fi-reel .fi-wort .fi-neu{display:inline-block;animation:fi-wort-reel .3s cubic-bezier(.2,.8,.3,1) both}
 .fi-reel .fi-wort b{font-weight:800;color:#0b0c0a;background:#e9ff4f;padding:.02em .2em .06em;border-radius:.16em;text-shadow:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .fi-reel .fi-fuss{left:calc(var(--rx) + 1.1rem);right:auto;width:calc(var(--rw) - 2.2rem);bottom:auto;top:calc(var(--ry) + var(--rh) - 2.6rem)}
 .fi-reel .fi-name{display:none}
@@ -145,5 +148,5 @@
   .fi-art-gross .fi-wort,.fi-art-gross .fi-wort.fi-ueber-bild{font-size:clamp(3.2rem,20.5vw,8rem);padding-bottom:24vh}
 }
 @media (prefers-reduced-motion:reduce){
-  .fi-art-gross .fi-wort.fi-an,.fi-art-gross .fi-wort.fi-ueber-bild.fi-an,.fi-reel .fi-wort.fi-an,.fi-reel .fi-wort.fi-ueber-bild.fi-an{animation:none;opacity:1}
+  .fi-art-gross .fi-wort.fi-an,.fi-art-gross .fi-wort.fi-ueber-bild.fi-an,.fi-reel .fi-wort.fi-an,.fi-reel .fi-wort.fi-ueber-bild.fi-an,.fi-reel .fi-wort .fi-neu{animation:none;opacity:1}
 }
