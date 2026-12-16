@@ -100,7 +100,9 @@
     });
   }
   function kurz(d) { return d.toLocaleDateString('de-DE', { weekday: 'short' }).replace('.', ''); }
-  function lang(d) { return d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }); }
+  // Für die festen Bildschirmfotos (tools/psy_demo/fotos.py): nur Wochentage, kein Datum, damit die Bilder nicht veralten
+  var FOTO = false; try { FOTO = localStorage.getItem('demo-foto') === '1'; } catch (x) {}
+  function lang(d) { return FOTO ? d.toLocaleDateString('de-DE', { weekday: 'long' }) : d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }); }
   function naechsterTermin() {
     var t = tage().filter(function (x) { return x.zeiten.length; })[0];
     $$('[data-naechster]').forEach(function (e) { e.textContent = h.classList.contains('voll') ? 'Zurzeit keine freien Termine' : lang(t.datum) + ', ' + t.zeiten[0] + ' Uhr'; });
@@ -185,7 +187,7 @@
           if (wahl.tagIndex == null) { var erster = liste.filter(function (x) { return x.zeiten.length; })[0]; wahl.tagIndex = liste.indexOf(erster); }
           var akt = liste[wahl.tagIndex];
           var tageHtml = liste.map(function (x, i) {
-            return '<button type="button" class="tag' + (x.zeiten.length ? '' : ' leer') + '" data-tag="' + i + '" aria-pressed="' + (i === wahl.tagIndex) + '"' + (x.zeiten.length ? '' : ' disabled') + '><small>' + kurz(x.datum) + '</small><b>' + x.datum.getDate() + '.' + (x.datum.getMonth() + 1) + '.</b><em>' + (x.zeiten.length ? x.zeiten.length + ' frei' : 'belegt') + '</em></button>';
+            return '<button type="button" class="tag' + (x.zeiten.length ? '' : ' leer') + '" data-tag="' + i + '" aria-pressed="' + (i === wahl.tagIndex) + '"' + (x.zeiten.length ? '' : ' disabled') + '><small>' + (FOTO ? '' : kurz(x.datum)) + '</small><b>' + (FOTO ? kurz(x.datum) : x.datum.getDate() + '.' + (x.datum.getMonth() + 1) + '.') + '</b><em>' + (x.zeiten.length ? x.zeiten.length + ' frei' : 'belegt') + '</em></button>';
           }).join('');
           var zeitenHtml = akt.zeiten.map(function (z, i) { return '<button type="button" class="zeit" style="animation-delay:' + (i * 40) + 'ms" data-zeit="' + z + '" aria-pressed="' + (wahl.zeit === z && !!wahl.tag && wahl.tag.toDateString() === akt.datum.toDateString()) + '">' + z + '</button>'; }).join('');
           return '<h2>Wählen Sie einen Termin</h2><p class="leise">' + esc(wahl.art || 'Sprechstunde') + ', 50 Minuten</p>' + kurzDetails()
