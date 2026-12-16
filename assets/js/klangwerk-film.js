@@ -12,6 +12,8 @@
   var buehne = D.querySelector('[data-fi]');
   if (!buehne) return;
   var B = '/assets/klang/film/';
+  /* Fassung (16.12.): Plan, Film und Musik kommen von der Seite (data-fi-plan, data-fi-video, data-fi-mix), sonst der Trailer-Schnitt der Runde 3 */
+  var DS = buehne.dataset, PLAN_URL = DS.fiPlan || B + 'film.json', VID_URL = DS.fiVideo || B + 'golf-770.json', MIX_URL = DS.fiMix || B + 'film-mix';
   var LAUT = 0.7;                   /* Mischung -16 LUFS, im Kern mit 0,7 gespielt */
   var VORAUS = 1.1;                 /* so weit im Voraus werden Bilder dekodiert (Sekunden) */
   var BLITZ = 0.5, STOSS = 0.085;   /* Aufhellen und Näherrücken beim stärksten Treffer */
@@ -36,6 +38,7 @@
   var P = null, SS = 0.48, ST = [], TR = [], RUHE = [], ENDE_P = 68, HX = {};
   function richte(d) {
     P = d; SS = d.schlag_s; ENDE_P = d.schlaege;
+    if (d.wort_art) buehne.classList.add('fi-art-' + d.wort_art);
     ST = d.stuecke.map(function (x, i) {
       if (x.length < 3) return { i: i, s: x[0], b: x[1], leer: true };
       return { i: i, s: x[0], b: x[1], a: x[2], z: x[3], k: x[4], m: x[5], h0: x[6], h1: x[7], z0: x[8], z1: x[9], fx: x[10], fy: x[11], e: x[12],
@@ -58,7 +61,7 @@
       var j = i; while (j + 1 < ST.length && !ST[i].leer && ST[j + 1].e === ST[i].e) j++;
       var s = ST[i].s, b = ST[j].b, hat = false;
       TR.forEach(function (t) { if (t.schlag >= s - 1e-6 && t.schlag < b - 1e-6) hat = true; });
-      if (!ST[i].leer && !hat && Math.abs(s * 2 - Math.round(s * 2)) < 1e-6 && b - s >= 1 - 1e-6) RUHE.push([s, ST[i].a]);
+      if (!ST[i].leer && !hat && (d.wirkung === 0 || Math.abs(s * 2 - Math.round(s * 2)) < 1e-6) && b - s >= 1 - 1e-6) RUHE.push([s, ST[i].a]);
       i = j + 1;
     }
     RUHE.sort(function (a, b) { return a[0] - b[0]; });
@@ -124,17 +127,17 @@
   function json(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); }); }
   function bin(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ': ' + r.status); return r.arrayBuffer(); }); }
   function fang(p) { return p.catch(function (e) { merke('ladefehler', String(e && e.message || e)); return null; }); }
-  var vidP = json(B + 'golf-770.json').then(function (v) {
+  var vidP = json(VID_URL).then(function (v) {
     VID = v; v.index.forEach(function (x) { KARTE[x[0]] = x; });
     return v;
   });
-  var planP = json(B + 'film.json').then(function (d) { richte(d); return d; });
+  var planP = json(PLAN_URL).then(function (d) { richte(d); return d; });
   var teil0P = vidP.then(function (v) { return bin(v.teile[0].datei); }).then(function (x) { BIN[0] = new Uint8Array(x); });
   var grundP = Promise.all([planP, teil0P]).then(function () {
     groessen(); if (!RUHIG) baueKorn(); aufwaermen();
     try { return Promise.resolve(vStart()).catch(function () { vOhne(); return false; }); } catch (e) { vOhne(); return false; }
   });
-  var mixP = fang(KW.lade(B + 'film-mix').then(function (b) { PUF = b; return b; }));
+  var mixP = fang(KW.lade(MIX_URL).then(function (b) { PUF = b; return b; }));
   var restP = null;
   function ladeTeil(t) {
     if (BIN[t]) return Promise.resolve();
@@ -239,7 +242,7 @@
 
   /* ---------- Leinwand ---------- */
   var SKAL = 1, FL = { dx: 0, dy: 0, dw: 2, dh: 2, sw0: 1600, sh0: 770, hoch: false, nr: 0 };
-  var HOCH_FORM = 0.62, HOCH_NAH = 0.45;   /* hochkant: Bild höchstens so schmal (Breite durch Höhe); so viel der Nähe bleibt */
+  var HOCH_FORM = +DS.fiHochform || 0.62, HOCH_NAH = 0.45;   /* hochkant: Bild höchstens so schmal (Breite durch Höhe); so viel der Nähe bleibt */
   function groessen() {
     var dpr = Math.min(1.5, W.devicePixelRatio || 1) * SKAL;
     var r = el.film.getBoundingClientRect(), w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
@@ -358,11 +361,11 @@
     (RUHIG ? ruhigBei : bildBei)(p, B1);
     var st = B1.st, n = B1.n, n2 = B1.n2, frac = B1.frac, hell = B1.hell, zoom = B1.zoom;
     /* Treffer: Blitz und Stoß klingen in Sekunden ab */
-    var t = trefferBei(p), blitz = 0, stoss = 0, wackel = 0;
-    if (t && wirk) {
+    var t = trefferBei(p), blitz = 0, stoss = 0, wackel = 0, wk = P.wirkung == null ? 1 : P.wirkung;   /* wirkung 0: kein Blitz, kein Stoß (natürlicher Schnitt) */
+    if (t && wirk && wk > 0) {
       var alt = (p - t.schlag) * SS;
       if (alt < 0.7) {
-        blitz = t.staerke * BLITZ * Math.exp(-alt / 0.07); stoss = t.staerke * STOSS * Math.exp(-alt / 0.15);
+        blitz = wk * t.staerke * BLITZ * Math.exp(-alt / 0.07); stoss = wk * t.staerke * STOSS * Math.exp(-alt / 0.15);
         if (t.staerke >= 0.85) wackel = 0.012 * Math.exp(-alt / 0.09) * Math.cos(alt * 62);
       }
     }
@@ -375,7 +378,7 @@
     if (!V.ok) { zoom = 1; frac = 0; B1.px = P.ende_bild && P.ende_bild.px != null ? P.ende_bild.px : 0.5; }
     if (FL.hoch) zoom = 1 + (zoom - 1) * HOCH_NAH;          /* hochkant ist der Ausschnitt schon eng */
     var z = zoom * (1 + stoss + puls), bk = balkenBei(p);
-    var korn = KORN && wirk && n !== null && V.ok, kornNr = korn ? Math.floor(ts * 0.018) : 0;
+    var korn = KORN && P.korn !== 0 && wirk && n !== null && V.ok, kornNr = korn ? Math.floor(ts * 0.018) : 0;
     var key = (n === null ? 's' : n + ':' + n2 + ':' + frac.toFixed(3)) + ':' + z.toFixed(4) + ':' + hell.toFixed(3) + ':' + blitz.toFixed(3) + ':' + bk.toFixed(4) + ':' + w + ':' + h + ':' + kornNr + (FL.hoch ? ':' + B1.px.toFixed(4) : '');
     if (key !== gezeichnet) {
       var bm = null, bm2 = null, bmN = n;
@@ -434,7 +437,7 @@
       wortNr = wn;
       el.wort.classList.remove('fi-an');
       if (wn < 0) el.wort.classList.remove('fi-ueber-bild');
-      if (wn >= 0) { el.wort.textContent = wo[wn].text; void el.wort.offsetWidth; el.wort.classList.add('fi-an'); el.wort.classList.toggle('fi-ueber-bild', n !== null); }
+      if (wn >= 0) { if (P.wort_html) el.wort.innerHTML = wo[wn].text; else el.wort.textContent = wo[wn].text; void el.wort.offsetWidth; el.wort.classList.add('fi-an'); el.wort.classList.toggle('fi-ueber-bild', n !== null); }
     }
     var an = abschnittBei(p);
     if (an !== abNr) {

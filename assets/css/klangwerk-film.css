@@ -5,7 +5,7 @@
 /* Start-Ebene: das Startbild des Films (Abendsonne über dem Platz) groß und klar, Titel groß, ein heller Knopf */
 .kw-v-film,.kw-v-film body{background:#000}
 .kw-v-film .kw-start{background:#000}
-.kw-v-film .kw-start::before{content:"";position:absolute;inset:0;background:#000 url(/assets/klang/film/golf-770-start.webp) 62% 50%/cover no-repeat}
+.kw-v-film .kw-start::before{content:"";position:absolute;inset:0;background:#000 url(/assets/klang/film/golf-natur-start.webp) 62% 50%/cover no-repeat}
 .kw-v-film .kw-start::after{content:"";position:absolute;inset:0;
   background:radial-gradient(ellipse 60% 55% at 50% 52%,rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 100%),linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.08) 26%,rgba(0,0,0,.12) 62%,rgba(0,0,0,.62) 100%)}
 .kw-v-film .kw-start h1{font-size:clamp(4rem,15.5vw,13.5rem);text-shadow:0 .04em .5em rgba(0,0,0,.5)}
@@ -98,4 +98,52 @@
   .fi-wort.fi-ueber-bild{opacity:.9}
   .fi-name.fi-an{animation:none;opacity:.8}
   .fi-ende{animation:none}
+}
+
+/* ---------- Runde 4 (16.12.2026, Lumen): natürlicher Schnitt und Reel ---------- */
+/* Natürlicher Schnitt: die Worte im Auftakt groß und fett über dem Luftbild, harter Wechsel auf dem Schlag, kein Ausblenden */
+.fi-art-gross .fi-wort,.fi-art-gross .fi-wort.fi-ueber-bild{align-items:flex-end;padding:0 3vw 15vh;font:800 clamp(4rem,19vw,20rem)/.84 var(--sans);font-style:normal;letter-spacing:-.065em;text-transform:uppercase;
+  text-shadow:0 .02em .28em rgba(0,0,0,.28)}
+.fi-art-gross .fi-wort.fi-an,.fi-art-gross .fi-wort.fi-ueber-bild.fi-an{animation:fi-wort-hart .11s cubic-bezier(.2,.9,.3,1) both}
+@keyframes fi-wort-hart{0%{transform:scale(1.07)}100%{transform:scale(1)}}
+.fi-art-gross.fi-buehne::after,.fi-art-reel.fi-buehne::after{background:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,0) 15%,rgba(0,0,0,0) 74%,rgba(0,0,0,.55) 100%)}
+
+/* Reel: hochkant 9:16. Am Computer steht es als Handy-Format in der Mitte, am Handy füllt es den Schirm */
+.kw-v-reel .kw-start::before{background-image:url(/assets/klang/film/golf-reel-start.webp);background-position:50% 50%}
+.kw-v-reel .kw-start h1{font-size:clamp(4rem,13vw,11rem)}
+.fi-reel{--rh:min(calc(100svh - 8.5rem),54rem);--rw:calc(var(--rh) * .5625);--rx:calc(50% - var(--rw) / 2);--ry:calc(50% - var(--rh) / 2 + .6rem);background:#060607}
+.fi-reel.fi-buehne::after{display:none}
+.fi-reel .fi-film{inset:auto;left:var(--rx);top:var(--ry);width:var(--rw);height:var(--rh);border-radius:1.5rem;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 2.5rem 6rem -2rem rgba(0,0,0,.9)}
+.fi-reel .fi-wort,.fi-reel .fi-wort.fi-ueber-bild{inset:auto;left:var(--rx);top:var(--ry);width:var(--rw);height:var(--rh);box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;
+  padding:0 calc(var(--rw) * .07) calc(var(--rh) * .2);white-space:normal;text-align:center;
+  font:800 calc(var(--rw) * .112)/1.14 var(--sans);font-style:normal;letter-spacing:-.035em;text-transform:none;text-shadow:0 .04em .14em rgba(0,0,0,.7),0 0 .55em rgba(0,0,0,.5),0 0 .05em rgba(0,0,0,.6)}
+.fi-reel .fi-wort.fi-an,.fi-reel .fi-wort.fi-ueber-bild.fi-an{animation:fi-wort-reel .13s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes fi-wort-reel{0%{transform:scale(.9);opacity:.4}100%{transform:scale(1);opacity:1}}
+.fi-reel .fi-wort b{font-weight:800;color:#0b0c0a;background:#e9ff4f;padding:.02em .2em .06em;border-radius:.16em;text-shadow:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.fi-reel .fi-fuss{left:calc(var(--rx) + 1.1rem);right:auto;width:calc(var(--rw) - 2.2rem);bottom:auto;top:calc(var(--ry) + var(--rh) - 2.6rem)}
+.fi-reel .fi-name{display:none}
+.fi-reel .fi-ab span{display:none}
+.fi-reel .fi-quelle{right:auto;left:var(--rx);width:var(--rw);text-align:center;bottom:auto;top:calc(var(--ry) + var(--rh) + .7rem)}
+.fi-reel .fi-ende{inset:auto;left:var(--rx);top:var(--ry);width:var(--rw);height:var(--rh);box-sizing:border-box;padding:2rem 1.4rem 4.5rem;justify-content:flex-end;border-radius:1.5rem;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72) 100%)}
+.fi-reel .fi-ende-satz{font:800 calc(var(--rw) * .1)/1.08 var(--sans);letter-spacing:-.035em;max-width:none}
+.fi-reel.fi-zu-ende .fi-wort{visibility:hidden}
+.fi-reel .fi-halt{left:calc(var(--rx) + var(--rw) / 2);top:calc(var(--ry) + var(--rh) / 2)}
+.fi-reel .fi-unter{left:var(--rx);right:auto;width:var(--rw)}
+/* Kennzeile im Bild oben, wie bei einem Reel */
+.fi-reel-kopf{position:absolute;z-index:3;left:calc(var(--rx) + 1.1rem);top:calc(var(--ry) + 1.1rem);margin:0;display:flex;align-items:center;gap:.55rem;font:600 .82rem/1 var(--sans);color:#fff;text-shadow:0 0 10px rgba(0,0,0,.6);pointer-events:none}
+.fi-reel-kopf i{display:block;width:1.9rem;height:1.9rem;border-radius:50%;background:#e9ff4f;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.fi-reel-kopf span{display:block;font-weight:400;font-size:.72rem;color:rgba(255,255,255,.8);margin-top:.22rem}
+@media (max-width:760px){
+  .fi-reel{--rw:100vw;--rh:100svh;--rx:0px;--ry:0px}
+  .fi-reel .fi-film{border-radius:0;box-shadow:none}
+  .fi-reel .fi-wort,.fi-reel .fi-wort.fi-ueber-bild{font-size:calc(var(--rw) * .112);padding-bottom:calc(var(--rh) * .24)}
+  .fi-reel .fi-fuss{top:auto;bottom:calc(var(--kw-unten-frei) + .9rem)}
+  .fi-reel .fi-quelle{top:auto;bottom:calc(var(--kw-unten-frei) - .2rem);text-align:left;left:var(--rand)}
+  .fi-reel .fi-ende{border-radius:0;padding-bottom:calc(var(--kw-unten-frei) + 5rem)}
+  .fi-reel-kopf{top:4.6rem;left:var(--rand)}
+  .fi-art-gross .fi-wort,.fi-art-gross .fi-wort.fi-ueber-bild{font-size:clamp(3.2rem,20.5vw,8rem);padding-bottom:24vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .fi-art-gross .fi-wort.fi-an,.fi-art-gross .fi-wort.fi-ueber-bild.fi-an,.fi-reel .fi-wort.fi-an,.fi-reel .fi-wort.fi-ueber-bild.fi-an{animation:none;opacity:1}
 }
