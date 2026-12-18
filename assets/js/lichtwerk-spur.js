@@ -143,7 +143,7 @@
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     try { var c = navigator.connection; if (c) { netz = c.effectiveType || ''; spar = c.saveData ? 1 : 0; } } catch (e) {}
     return {
-      kunde: haupt.getAttribute('data-lw-kunde') || '', q: q, qmehr: mehr.join(','), anker: location.hash.slice(0, 60),
+      kunde: haupt.getAttribute('data-lw-kunde') || '', name: String((doc.querySelector('[data-lwi-name]') || {}).textContent || '').trim().slice(0, 60), q: q, qmehr: mehr.join(','), anker: location.hash.slice(0, 60),
       r: String(doc.referrer || '').split('#')[0].slice(0, 300), nav: nav, ab: abAufruf,
       ge: geraet(), br: browser(), os: system(), app: inApp(),
       sw: screen.width || 0, sh: screen.height || 0, fw: window.innerWidth || 0, fh: window.innerHeight || 0, dpr: drei(window.devicePixelRatio || 1),

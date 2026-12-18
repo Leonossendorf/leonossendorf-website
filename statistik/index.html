@@ -68,6 +68,13 @@ td.treffer{color:var(--gut);font-weight:700}
 .lw-filter{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 .6rem}
 .lw-filter button{border:1.5px solid var(--line);background:#fff;border-radius:99rem;padding:.4rem .85rem;font-weight:600;font-size:.88rem;cursor:pointer}
 .lw-filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.lw-werke{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.6rem;margin:.9rem 0 .8rem}
+.lw-werke button{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:.8rem;padding:.7rem .9rem;cursor:pointer}
+.lw-werke button b{font-size:1rem}
+.lw-werke button small{color:var(--muted);font-size:.8rem;line-height:1.35}
+.lw-werke .lw-z{font-weight:700;color:var(--gut);margin-top:.3rem}
+.lw-werke button.leer .lw-z{color:var(--muted);font-weight:600}
+.lw-werke button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);background:#eef2f8}
 #lw-besuche td small,#lw-besuche th small{display:block;color:var(--muted);font-weight:400;font-size:.8rem;white-space:normal}
 #lw-besuche td{vertical-align:top}
 .marke{display:inline-block;border-radius:99rem;padding:.1rem .55rem;font-size:.8rem;font-weight:700;white-space:nowrap;background:var(--soft);color:var(--ink)}
@@ -122,8 +129,8 @@ tr.ich td{opacity:.55}
   </div>
   <div class="kacheln" id="kacheln"></div>
   <section class="feld"><h2>Besucher pro Tag</h2><p class="sub">Ein Besucher ist ein Gerät an einem Tag.</p><div class="tage" id="tage"></div><div class="tage-zeile" id="tage-zeile"></div></section>
-  <section class="feld" id="lw-feld"><h2>Lichtwerk-Einladungen</h2><p class="sub">Jeder einzelne Besuch auf einer persönlichen Einladungsseite (zum Beispiel /lichtwerk/duecker/), der neueste zuerst. Der Zeitraum oben gilt hier nicht: Es stehen immer alle Besuche da. Eine Zeile antippen: Dann steht darunter der ganze Besuch, Schritt für Schritt.</p>
-    <div class="lw-filter" id="lw-filter" role="group" aria-label="Einladungsseite"></div>
+  <section class="feld" id="lw-feld"><h2>Lichtwerk-Einladungen</h2><p class="sub">Jede persönliche Einladung hat ihre eigene Kachel: wie oft sie geöffnet wurde (ohne deine eigenen Besuche) und wann zuletzt. Eine Kachel antippen: Dann stehen unten nur deren Besuche. Darunter jeder einzelne Besuch, der neueste zuerst. Der Zeitraum oben gilt hier nicht: Es stehen immer alle Besuche da. Eine Zeile antippen: Dann steht darunter der ganze Besuch, Schritt für Schritt.</p>
+    <div class="lw-werke" id="lw-filter" role="group" aria-label="Einladungen"></div>
     <div class="rollen"><table id="lw-besuche"></table></div>
     <p class="klein" id="lw-hinweis">Ein Besuch = die Seite wurde einmal geladen. Netz und Ort kommen aus dem Internetanschluss und sind nur ungefähr (bei Handys oft die nächste Großstadt). Ob dieselbe Person an einem anderen Tag schon einmal da war, lässt sich nicht sagen: Auf dem Gerät wird nichts gespeichert. Vom Formular wird nur die Zahl der Zeichen gezählt, nie der Text.</p></section>
   <section class="feld"><h2>Seiten</h2><p class="sub">Eine Zeile antippen: Dann steht darunter, woher die Besucher kamen, mit welchem Gerät, wie weit sie gelesen haben, wo sie aufgehört haben, wie lange sie in welchem Abschnitt waren und was sie angeklickt haben.</p>
@@ -521,11 +528,21 @@ tr.ich td{opacity:.55}
       .catch(function () { $('#stand').textContent = 'Die Zahlen konnten gerade nicht geladen werden. Bitte gleich noch einmal versuchen.'; $('#inhalt').hidden = false; });
   }
   /* ---------- Lichtwerk-Einladungen: Liste laden, Besuch aufklappen ---------- */
+  var LW_WERKE = [{"pfad": "/lichtwerk/duecker/", "name": "Dücker", "ort": "Stadtlohn"}, {"pfad": "/lichtwerk/krumme/", "name": "Krumme", "ort": "Stadtlohn"}];   /* alle persönlichen Einladungen, beim Bau aus tools/lichtwerk/baukasten/kunden/ gelesen */
   var LWZ = Z.replace(/bericht$/, 'lichtwerk'), lw = null, lwOffen = '', lwPfad = '', lwVoll = {}, lwRoh = false;
   function zeichneLw() {
     var alle = (lw && lw.besuche) || [], seiten = (lw && lw.seiten) || [];
-    $('#lw-filter').innerHTML = seiten.length > 1 || lwPfad ? '<button type="button" data-lw-pfad="" aria-pressed="' + !lwPfad + '">Alle</button>' + seiten.map(function (s) {
-      return '<button type="button" data-lw-pfad="' + esc(s.pfad) + '" aria-pressed="' + (lwPfad === s.pfad) + '">' + esc(s.pfad.replace(/^\/lichtwerk\//, '').replace(/\/$/, '')) + ' (' + zahl(s.besuche) + ')</button>'; }).join('') : '';
+    var proPfad = {}, liste = LW_WERKE.slice(), gesamt = 0;
+    seiten.forEach(function (s) { proPfad[s.pfad] = s; gesamt += (s.besuche || 0) - (s.eigene || 0);
+      if (!LW_WERKE.some(function (w) { return w.pfad === s.pfad; })) liste.push({ pfad: s.pfad, name: s.pfad.replace(/^\/lichtwerk\//, '').replace(/\/$/, ''), ort: '' }); });
+    $('#lw-filter').innerHTML = '<button type="button" data-lw-pfad="" aria-pressed="' + !lwPfad + '"' + (gesamt ? '' : ' class="leer"') + '><b>Alle Einladungen</b><small>' + zahl(liste.length) + ' Einladungen</small><span class="lw-z">' + (gesamt ? zahl(gesamt) + (gesamt === 1 ? ' Besuch' : ' Besuche') : 'noch kein fremder Besuch') + '</span></button>'
+      + liste.map(function (w) {
+        var s = proPfad[w.pfad] || {}, eigene = s.eigene || 0, fremd = (s.besuche || 0) - eigene;
+        return '<button type="button" data-lw-pfad="' + esc(w.pfad) + '" aria-pressed="' + (lwPfad === w.pfad) + '"' + (fremd ? '' : ' class="leer"') + '><b>' + esc(w.name) + '</b>' + (w.ort ? '<small>' + esc(w.ort) + '</small>' : '')
+          + '<span class="lw-z">' + (fremd ? zahl(fremd) + (fremd === 1 ? ' Besuch' : ' Besuche') : 'noch nicht geöffnet') + '</span>'
+          + (s.letzter_fremd ? '<small>zuletzt ' + esc(lwWann(s.letzter_fremd)) + '</small>' : '')
+          + (eigene ? '<small>dazu ' + zahl(eigene) + '× du selbst</small>' : '') + '</button>';
+      }).join('');
     $('#lw-besuche').innerHTML = '<thead><tr><th>Wann<small>Seite</small></th><th style="text-align:left">Netz<small>Ort</small></th><th>Gerät</th><th>Dauer</th><th>Wie weit<br>gescrollt</th><th>Formular</th><th>Kontakt<br>angeklickt</th></tr></thead><tbody>'
       + (alle.length ? alle.map(function (b) {
         var auf = lwOffen === b.id, v = lwVoll[b.id];
