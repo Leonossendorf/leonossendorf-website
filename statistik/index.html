@@ -73,6 +73,8 @@ td.treffer{color:var(--gut);font-weight:700}
 .marke{display:inline-block;border-radius:99rem;padding:.1rem .55rem;font-size:.8rem;font-weight:700;white-space:nowrap;background:var(--soft);color:var(--ink)}
 .marke.gut{background:#dcf1e4;color:#125c37}
 .marke.warn{background:#fde4d9;color:#a82400}
+.marke.ich{background:#1f2a44;color:#fff}
+tr.ich td{opacity:.55}
 .lw-detail{position:sticky;left:0;max-width:min(100%,calc(100vw - 6.6rem));font-size:.92rem}
 .lw-detail h3{font-size:1rem;margin:1.5rem 0 .5rem}
 .lw-detail h3:first-child{margin-top:.2rem}
@@ -133,6 +135,7 @@ td.treffer{color:var(--gut);font-weight:700}
   <section class="feld"><h2>Letzte Seite vor dem Verlassen</h2><p class="sub">Auf dieser Seite endete der Besuch, ohne dass eine Anfrage abgeschickt wurde.</p><div id="ausstieg" class="balken"></div></section>
   <div class="fuss">
     <label><input type="checkbox" id="nicht-zaehlen"> Dieses Gerät nicht mitzählen (für deine eigenen Besuche)</label>
+    <p class="klein" style="flex-basis:100%;margin:0">Deine Geräte: Wo du hier angemeldet bist, gilt das Gerät als deins. Auf jedem anderen Gerät einmal https://leonossendorf.de/?ich=1 öffnen. Dann zählt es hier nicht mit, Besuche auf Lichtwerk-Einladungen stehen mit „du selbst“ in der Liste, und Anfragen von dort tragen in der Mail „von dir selbst“.</p>
     <button class="knopf" type="button" id="neu-laden">Neu laden</button>
     <button class="knopf" type="button" id="abmelden">Zugangsschlüssel vergessen</button>
   </div>
@@ -183,6 +186,25 @@ td.treffer{color:var(--gut);font-weight:700}
   }
   function lwSort(S) { return S.slice().sort(function (x, y) { return x[1] - y[1] || x[0] - y[0]; }); }
   function lwNamen(S) { var n = {}; S.forEach(function (s) { if (s[2] === 'station' && s[5]) n[s[3]] = s[5]; }); return n; }
+  /* 18.12. (Leon: „wie schnell sie wo scrollt“): Tempo je Station aus den Scrollpunkten. Zwei aufeinanderfolgende Punkte mit höchstens 3 s Abstand
+     gelten als Bewegung; Weg in Bildschirmhöhen (Stand × Seitenhöhe) geteilt durch die Zeit. Liefert {ort: [Bildschirme, ms in Bewegung]}. */
+  function lwTempo(S, seite) {
+    var r = {}, vor = null, ort = '', h = Number(seite) || 1;
+    S.forEach(function (s) {
+      if (s[2] === 'station') ort = s[3];
+      else if (s[2] === 'bleib' && s[3] === ort) ort = '';
+      if (s[2] !== 'scroll') return;
+      var p = [s[1], Number(s[3]) || 0];
+      if (vor && ort && p[0] - vor[0] > 0 && p[0] - vor[0] <= 3000) { var x = r[ort] || (r[ort] = [0, 0]); x[0] += Math.abs(p[1] - vor[1]) * h; x[1] += p[0] - vor[0]; }
+      vor = p;
+    });
+    return r;
+  }
+  function lwTempoWort(x) {
+    if (!x || x[1] < 800 || x[0] < .05) return '';
+    var v = x[0] / (x[1] / 1000);
+    return (v < .25 ? 'langsam, gelesen' : v < .7 ? 'ruhig gescrollt' : v < 1.6 ? 'zügig gescrollt' : 'schnell drübergescrollt') + ' (' + v.toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' Bildschirme/s)';
+  }
   function lwOrt(ort, namen) { return ort ? '„' + (namen[ort] || ort) + '“' : 'zwischen zwei Stationen'; }
   /* Formular in einem Satz: [Satz, Farbe der Marke, Kurzwort für die Liste] */
   function lwForm(su) {
@@ -206,7 +228,7 @@ td.treffer{color:var(--gut);font-weight:700}
     return t.join(' · ');
   }
   function lwGeraet(b) {
-    var k = b.kopf || {}, t = [GERAET[b.geraet] || b.geraet || 'Gerät unbekannt'];
+    var k = b.kopf || {}, t = [(k.ich ? 'DEIN eigenes Gerät (als deins markiert): ' : '') + (GERAET[b.geraet] || b.geraet || 'Gerät unbekannt')];
     if (k.br) t.push(k.br + (k.os ? ' unter ' + k.os : ''));
     if (k.fw) t.push('Fenster ' + k.fw + '×' + k.fh + (k.sw ? ' (Bildschirm ' + k.sw + '×' + k.sh + ')' : ''));
     if (k.ge) t.push(k.grob ? 'bedient mit dem Finger' : 'bedient mit Maus oder Touchpad');
@@ -239,6 +261,8 @@ td.treffer{color:var(--gut);font-weight:700}
       R.push(['Tempo', orte.length + ' Stationen gesehen, im Schnitt ' + lwDauer(je) + ' je Station (' + (je >= 6000 ? 'in Ruhe angesehen' : je >= 2500 ? 'zügig durchgegangen' : 'schnell durchgescrollt') + ') · am längsten bei ' + lwOrt(lang, namen) + ': ' + lwDauer(so[lang][1])
         + (hoch ? ' · ' + hoch + '× wieder nach oben gescrollt' : '') + (su.pausen ? ' · längste Pause ohne Scrollen: ' + lwDauer(su.pauseMax) : '')]);
     }
+    var mehr = orte.filter(function (o) { return (so[o][2] || 0) > 1; }).sort(function (x, y) { return so[y][2] - so[x][2]; });
+    R.push(['Mehrmals angesehen', mehr.length ? mehr.map(function (o) { return lwOrt(o, namen) + ' ' + so[o][2] + '×'; }).join(' · ') : 'Keine Station ein zweites Mal angesteuert', mehr.length ? 'gut' : '', mehr.length ? mehr.length + ' Stellen' : '']);
     R.push(['Referenzen', su.refs ? su.refs + '× eine Referenz geöffnet, zusammen ' + lwDauer(su.refMs) + ' darin' + (su.refNeu ? ' · ' + su.refNeu + '× in neuem Tab geöffnet' : '') : 'Keine Referenz geöffnet', su.refs ? 'gut' : '', su.refs ? 'angesehen' : '']);
     R.push(['Formular', f[0], f[1], f[1] ? f[2] : '']);
     var kon = [];
@@ -404,8 +428,10 @@ td.treffer{color:var(--gut);font-weight:700}
       + '<p class="lw-legende"><span><i style="height:2px;background:#142d49"></i>Stand auf der Seite (oben Anfang, unten Ende)</span><span><i style="background:repeating-linear-gradient(45deg,#aab4c6 0 2px,#eef1f6 2px 5px)"></i>Tab verlassen</span><span><i style="background:#cfe0f5"></i>Referenz offen</span>'
       + '<span><i style="width:.7rem;border-radius:50%;background:#d4380d"></i>ins Textfeld geklickt</span><span><i style="width:.6rem;height:.6rem;transform:rotate(45deg);background:#1c7a4a"></i>Nachricht abgeschickt</span><span><i style="width:.7rem;background:#1c7a4a"></i>Telefon, WhatsApp oder E-Mail angeklickt</span></p>'
       + '<p class="klein lw-zeig">Mit der Maus über die Kurve fahren: Dann steht hier, wo der Besucher in diesem Moment war. Eine Linie, die lange waagerecht läuft, heißt: An dieser Stelle wurde gelesen oder gewartet.</p>';
-    h += '<h3>Stationen: wie lange war jede zu sehen?</h3>' + (orte.length ? '<div class="balken">' + balken(orte.map(function (o) {
-      return [namen[o] || o, so[o][1], lwDauer(so[o][1]) + ' · zuerst nach ' + lwUhr(so[o][0]) + (so[o][2] > 1 ? ' · ' + so[o][2] + '× dort' : '')]; }), max, true) + '</div><p class="klein">Gezählt wird nur die Zeit, in der der Tab sichtbar war. Eine Station mit 0 bis 1 s wurde überflogen.</p>' : '<p class="klein">Keine Station gemeldet.</p>');
+    var tempo = lwTempo(S, (b.kopf || {}).seite);
+    h += '<h3>Stationen: wie lange, wie schnell, wie oft?</h3>' + (orte.length ? '<div class="balken">' + balken(orte.map(function (o) {
+      var tw = lwTempoWort(tempo[o]);
+      return [namen[o] || o, so[o][1], lwDauer(so[o][1]) + ' · zuerst nach ' + lwUhr(so[o][0]) + (tw ? ' · ' + tw : '') + (so[o][2] > 1 ? ' · ' + so[o][2] + '× dort' : '')]; }), max, true) + '</div><p class="klein">Gezählt wird nur die Zeit, in der der Tab sichtbar war. Eine Station mit 0 bis 1 s wurde überflogen. Tempo = wie viele Bildschirmhöhen pro Sekunde gescrollt wurde, solange sich etwas bewegte (Pausen zählen nicht mit). „× dort“ = so oft kam der Besucher an diese Stelle.</p>' : '<p class="klein">Keine Station gemeldet.</p>');
     h += '<h3>Verlauf Schritt für Schritt</h3><label class="lw-schalter"><input type="checkbox" data-lw-roh' + (rohAn ? ' checked' : '') + '> auch jeden Messpunkt zeigen (Scrollstand alle 1 bis 2 Sekunden, Zeichenzahl beim Tippen)</label><ol class="lw-leiste">'
       + lwZeitleiste(d).map(function (x) { return '<li class="' + x.art + '"><time>' + lwUhr(x.t) + '</time><span>' + esc(x.text) + '</span></li>'; }).join('') + '</ol>'
       + '<p class="klein">Die Zeit links zählt ab dem Öffnen der Seite (Minuten:Sekunden). Fett = bemerkenswert, grün = gut für dich, rot = hier hakte etwas.</p>';
@@ -423,8 +449,8 @@ td.treffer{color:var(--gut);font-weight:700}
     var gleiche = alle.filter(function (x) { return x.tag === b.tag && x.besucher && x.besucher === b.besucher; }).sort(function (x, y) { return x.zeit - y.zeit; });
     var laeuft = Date.now() / 1000 - b.letzte < 90 && !/^(zu|link|gesendet)$/.test(su.ende || '');
     if (su.tel) kon.push('<span class="marke gut">Telefon</span>'); if (su.wa) kon.push('<span class="marke gut">WhatsApp</span>'); if (su.mail) kon.push('<span class="marke gut">E-Mail</span>'); if (su.kopie) kon.push('<span class="marke">kopiert</span>');
-    return '<tr class="zeile' + (auf ? ' auf' : '') + '" tabindex="0" data-id="' + esc(b.id) + '" aria-expanded="' + !!auf + '">'
-      + '<td class="pfad">' + esc(lwWann(b.zeit)) + (laeuft ? ' <span class="marke gut">läuft gerade</span>' : '')
+    return '<tr class="zeile' + (auf ? ' auf' : '') + (k.ich ? ' ich' : '') + '" tabindex="0" data-id="' + esc(b.id) + '" aria-expanded="' + !!auf + '">'
+      + '<td class="pfad">' + esc(lwWann(b.zeit)) + (k.ich ? ' <span class="marke ich">du selbst</span>' : '') + (laeuft ? ' <span class="marke gut">läuft gerade</span>' : '')
       + '<small>' + esc(b.pfad.replace(/^\/lichtwerk\//, '').replace(/\/$/, '')) + (b.kuerzel ? ' · Kürzel „' + esc(b.kuerzel) + '“' : '') + (gleiche.length > 1 ? ' · ' + (gleiche.indexOf(b) + 1) + '. Besuch dieses Geräts an dem Tag' : '') + '</small></td>'
       + '<td style="text-align:left;white-space:normal">' + esc(b.netz || '–') + '<small>' + esc([b.stadt, b.land].filter(Boolean).join(', ') || 'Ort unbekannt') + (b.referrer ? ' · kam von ' + esc(b.referrer.replace(/^https?:\/\//, '').split('/')[0]) : '') + '</small></td>'
       + '<td>' + esc(GERAET[b.geraet] || b.geraet || '–') + '<small>' + esc([k.br, k.os].filter(Boolean).join(', ')) + '</small></td>'
@@ -545,7 +571,7 @@ td.treffer{color:var(--gut);font-weight:700}
     var b = e.target.closest ? e.target.closest('[data-lw-pfad]') : null; if (!b) return;
     lwPfad = b.getAttribute('data-lw-pfad'); lwOffen = ''; ladeLw();
   });
-  $('#schluessel-form').addEventListener('submit', function (e) { e.preventDefault(); try { localStorage.setItem('stat-key', $('#schluessel').value.trim()); } catch (e2) {} $('#schluessel').value = ''; $('#anmelde-fehler').textContent = ''; laden(); });
+  $('#schluessel-form').addEventListener('submit', function (e) { e.preventDefault(); try { localStorage.setItem('stat-key', $('#schluessel').value.trim()); localStorage.setItem('stat-ich', '1'); } catch (e2) {} $('#schluessel').value = ''; $('#anmelde-fehler').textContent = ''; laden(); });
   document.querySelectorAll('[data-z]').forEach(function (b) { b.addEventListener('click', function () {
     zeitraum = b.getAttribute('data-z'); document.querySelectorAll('[data-z]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); laden(); }); });
   ['#von', '#bis'].forEach(function (s) { $(s).addEventListener('change', function () { if ($('#von').value && $('#bis').value) { zeitraum = 'frei'; document.querySelectorAll('[data-z]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); laden(); } }); });

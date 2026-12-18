@@ -45,6 +45,9 @@
     /* 08.12. (Leon): Seiten stehen in der Mail immer als ganze Adresse zum Anklicken, nie nur als Pfad */
     var voll = function (p) { return 'https://leonossendorf.de' + p; };
     var z = ['--- Zusammenhang ---', 'Anfrage von: ' + voll(location.pathname) + ' („' + document.title + '“)'];
+    /* 18.12. (Leon): eigene Geräte erkennen. Markiert ist ein Gerät, das einmal https://leonossendorf.de/?ich=1 geöffnet
+       oder sich auf /statistik/ angemeldet hat (stat-ich bzw. stat-key im Browser-Speicher); ?ich=0 hebt die Markierung auf. */
+    try { var ichW = localStorage.getItem('stat-ich'); if (ichW === '1' || (ichW !== '0' && localStorage.getItem('stat-key'))) z.splice(1, 0, '>>> Abgeschickt von DIR SELBST (dieses Gerät ist als deins markiert) <<<'); } catch (e) {}
     var her = spur.anzeige ? 'Google-Anzeige' : (spur.k.source ? 'Kampagne' : (spur.ref ? 'Verweis von ' + spur.ref : 'direkt aufgerufen (Link aus Brief oder Mail, Lesezeichen oder eingetippt)'));
     var kk = Object.keys(spur.k).map(function (n) { return n + '=' + spur.k[n]; }).join(', ');
     if (kk) her += ' (' + kk + ')';
@@ -501,7 +504,8 @@
 /* ---------- Besucherzählung ohne Cookies (seit 24.11.2026) ----------
    Zählt je Seitenaufruf: Seite, Herkunft, Gerät, wie weit gelesen wurde, letzter erreichter Abschnitt, ob das Formular begonnen
    oder abgeschickt und ob Telefon, WhatsApp oder E-Mail angeklickt wurde. Formularinhalte werden nie übertragen.
-   Es wird dafür nichts auf dem Gerät gespeichert oder ausgelesen, außer dem Schalter „nicht mitzählen“ (stat-aus), den jemand selbst gesetzt hat.
+   Es wird dafür nichts auf dem Gerät gespeichert oder ausgelesen, außer dem Schalter „nicht mitzählen“ (stat-aus), den jemand selbst gesetzt hat,
+   und der Markierung von Leons eigenen Geräten (stat-ich, nur über ?ich=1 oder die Anmeldung auf /statistik/).
    Die Kennung eines Aufrufs entsteht bei jedem Laden neu und lebt nur im Arbeitsspeicher. Empfänger ist ein eigener Dienst bei Cloudflare
    (tools/worker/zaehler.js), der die IP-Adresse nicht speichert. Auswertung: /statistik/. Das Google-Tag bleibt davon unberührt. */
 (function () {
@@ -525,9 +529,22 @@
     zh.textContent = zw[1] === 'aus' ? 'Dieses Gerät wird ab jetzt nicht mehr mitgezählt.' : 'Dieses Gerät wird wieder mitgezählt.';
     document.body.appendChild(zh);
   }
+  /* Leons eigene Geräte markieren (18.12.): einmal https://leonossendorf.de/?ich=1 öffnen, aufheben mit ?ich=0. Ein Gerät, das sich auf
+     /statistik/ angemeldet hat, gilt ebenfalls als seins. Markierte Geräte zählen hier nicht mit; auf Lichtwerk-Einladungen werden ihre Besuche
+     als „du selbst“ erfasst (lichtwerk-spur.js), und Anfragen von ihnen tragen in der Mail den Hinweis „von dir selbst“. */
+  var iw = /[?&]ich=(1|0)\b/.exec(location.search);
+  if (iw) {
+    try { localStorage.setItem('stat-ich', iw[1]); } catch (e) {}
+    var ih = document.createElement('p');
+    ih.setAttribute('role', 'status');
+    ih.style.cssText = 'position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:99;margin:0;max-width:calc(100% - 2rem);background:#131416;color:#fff;font:600 1rem/1.35 system-ui,sans-serif;padding:.9rem 1.3rem;border-radius:.9rem;box-shadow:0 1rem 2.5rem rgba(0,0,0,.35)';
+    ih.textContent = iw[1] === '1' ? 'Dieses Gerät ist jetzt als deins markiert.' : 'Dieses Gerät ist nicht mehr als deins markiert.';
+    document.body.appendChild(ih);
+  }
   /* Nie gezählt: die Auswertung selbst und interne Testseiten (/entwurf-…/, zum Beispiel /entwurf-punkte-k4x9/) */
   if (navigator.webdriver || window.top !== window.self || /^\/(statistik\/|entwurf-)/.test(location.pathname)) return;
   try { if (localStorage.getItem('stat-aus')) return; } catch (e) {}
+  try { var ichM = localStorage.getItem('stat-ich'); if (ichM === '1' || (ichM !== '0' && localStorage.getItem('stat-key'))) return; } catch (e) {}
   var id = '';
   try { var z = new Uint8Array(12); crypto.getRandomValues(z); for (var i = 0; i < z.length; i++) id += (z[i] < 16 ? '0' : '') + z[i].toString(16); }
   catch (e) { id = (Math.random().toString(36) + Math.random().toString(36)).replace(/[^a-z0-9]/g, '').slice(0, 24); }

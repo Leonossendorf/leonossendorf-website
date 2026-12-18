@@ -3,7 +3,7 @@
    Was es tut: Es schreibt mit, was in diesem einen Besuch passiert (Scrollstand, Stationen, Pausen, Ton, Referenzen, Formular, Klicks, Tab-Wechsel,
    Technik) und schickt das alle paar Sekunden und sicher beim Verlassen an den eigenen Dienst bei Cloudflare (tools/worker/zaehler.js, Adresse /lw).
    Auswertung: /statistik/, Bereich „Lichtwerk-Einladungen“.
-   Was es NIE tut: etwas auf dem Gerät speichern (kein Cookie, kein localStorage, kein sessionStorage), Formularinhalte lesen (nur die Zahl der Zeichen),
+   Was es NIE tut: etwas auf dem Gerät speichern (kein Cookie, kein sessionStorage; localStorage nur für Leons Schalter ?ich=1 / ?ich=0), Formularinhalte lesen (nur die Zahl der Zeichen),
    kopierten Text lesen (nur ob Telefonnummer, E-Mail-Adresse oder sonstiger Text), Tasten oder Mausbewegungen aufzeichnen.
    Die Kennung des Besuchs entsteht bei jedem Laden neu und lebt nur im Arbeitsspeicher.
    Dieselben Ausnahmen wie die Besucherzählung in site.js: Widerspruch (stat-aus, Schalter ?zaehlung=aus), ferngesteuerte Browser, eingebettete Fenster,
@@ -45,7 +45,16 @@
   if (navigator.webdriver || window.top !== window.self) return;
   var schalter = /[?&]zaehlung=(aus|an)\b/.exec(location.search);
   if (schalter && schalter[1] === 'aus') return;
-  if (!schalter) { try { if (localStorage.getItem('stat-aus')) return; } catch (e) {} }
+  /* Leons eigene Geräte (18.12.): Sie werden nicht ausgelassen, sondern als „du selbst“ erfasst (kopf.ich = 1), damit Leon seine Tests
+     von echten Besuchen unterscheiden kann. Markiert: ?ich=1 (aufheben ?ich=0) oder Anmeldung auf /statistik/ (siehe site.js). */
+  var ich = 0;
+  try {
+    var iw = /[?&]ich=(1|0)\b/.exec(location.search);
+    if (iw) localStorage.setItem('stat-ich', iw[1]);
+    var iv = localStorage.getItem('stat-ich');
+    ich = iv === '1' || (iv !== '0' && !!localStorage.getItem('stat-key')) ? 1 : 0;
+  } catch (e) {}
+  if (!schalter && !ich) { try { if (localStorage.getItem('stat-aus')) return; } catch (e) {} }
 
   var id = '';
   try { var zf = new Uint8Array(12); crypto.getRandomValues(zf); for (var i = 0; i < zf.length; i++) id += (zf[i] < 16 ? '0' : '') + zf[i].toString(16); } catch (e) { return; }
@@ -142,7 +151,7 @@
       dunkel: passt('(prefers-color-scheme: dark)'), ruhig: passt('(prefers-reduced-motion: reduce)'),
       sp: String(navigator.language || '').slice(0, 12), sps: (navigator.languages || []).slice(0, 4).join(',').slice(0, 60), tz: tz.slice(0, 40),
       netz: netz, spar: spar, kerne: navigator.hardwareConcurrency || 0, ram: navigator.deviceMemory || 0,
-      d3: d3 ? 1 : 0, seite: drei(html.scrollHeight / Math.max(1, window.innerHeight))
+      d3: d3 ? 1 : 0, seite: drei(html.scrollHeight / Math.max(1, window.innerHeight)), ich: ich
     };
   })();
   var kopfDa = false;
