@@ -1,4 +1,12 @@
 /* leonossendorf.de, Neubau 2026, Fassung 2. Ohne fremde Bibliotheken. */
+/* Lumen 21.12.2026 (Leon: „Nimm Lichtwerk aus der mobilen Seite raus … die ruckelt übel“): Am Handy und Tablet führen alle Links aufs Lichtwerk
+   zur Referenzen-Seite. Dieselbe Abfrage wie in site.css (Block „Lumen 21.12.“). Die persönlichen Einladungen (/lichtwerk/<name>/) bleiben unberührt. */
+(function () {
+  var m = window.matchMedia && window.matchMedia('(max-width:760px),(hover:none) and (pointer:coarse)');
+  if (!m || !m.matches) return;
+  var a = document.querySelectorAll('a[href="/lichtwerk/"],a[href="https://leonossendorf.de/lichtwerk/"]');
+  for (var i = 0; i < a.length; i++) a[i].setAttribute('href', '/referenzen/');
+})();
 (function () {
   'use strict';
   var html = document.documentElement;

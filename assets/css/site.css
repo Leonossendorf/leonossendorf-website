@@ -2112,6 +2112,15 @@ html.grosstext .direkt a{flex-wrap:wrap;column-gap:1rem;hyphens:manual}
   .rf-kino .rf-kino-quer{display:none}
   .rf-kino .rf-kino-hoch{display:block;aspect-ratio:540/1168;width:100%;height:auto}
 }
+/* Lumen 21.12.: Referenz Schophuis (seiten_referenzen.py): Film des Bausatz-Planers (16:10, auch am Handy quer) und die Startseite als laufendes Bild */
+.rf-sh .rf-nr{color:#a9d65c}
+.rf-kino.rf-sh-kino video{aspect-ratio:16/10}
+@media (max-width:700px){.rf-kino.rf-sh-kino{width:min(100% - 2*var(--rand),96rem)}}
+.rf-sh-zwei{margin-top:clamp(4.5rem,8vw,7rem);align-items:center}
+.rf-sh-zwei h3{font:var(--kopf-fett) clamp(1.8rem,3.2vw,2.8rem)/1.1 var(--kopf);letter-spacing:var(--kopf-sperre);margin-top:.6rem}
+.rf-sh-zwei .rf-daten{margin-top:2.2rem}
+.rf-sh-zwei .rf-lang img{animation-name:rf-roll-sh}
+@keyframes rf-roll-sh{0%,6%{transform:translateY(0)}94%,100%{transform:translateY(-82.4%)}}
 
 /* ---------- Lumen 11.12.: Einstieg ins Lichtwerk (build.py, zu_lichtwerk). Ein dunkles Fenster in die Welt des Lichtwerks: das Prisma als Schleife,
    Marke, Leitsatz und der weiße Knopf wie im Lichtwerk. Bewegt sich ruhig von selbst; mit der Maus folgt ein Lichtschein, das Bild kommt näher. ---------- */
@@ -2161,6 +2170,16 @@ html.js:not(.ruhig) .lwt-balken i:nth-child(2){animation-delay:-.42s}html.js:not
   .lwt-schein{background:linear-gradient(180deg,rgba(5,6,10,0) 30%,rgba(5,6,10,.9) 56%,#05060a 70%)}
   .lwt-text{justify-content:flex-end;max-width:none;padding:1.6rem 1.4rem 2rem}
   .lwt-satz{font-size:clamp(2.3rem,10.5vw,3.1rem)}
+}
+/* --- Lumen 21.12.2026 (Leon: Lichtwerk ruckelt am Handy): Am Handy und Tablet steht statt des Lichtwerk-Fensters das Bild-Fenster zur Referenzen-Seite
+   (zu_referenzen_handy() in tools/build.py); site.js biegt dort alle Links auf /lichtwerk/ zu /referenzen/ um. Dieselbe Abfrage wie in site.js. --- */
+.lwt-ref{display:none}
+.lwt-ref .lwt-film img{display:block;width:100%;height:100%;object-fit:cover}
+html.js:not(.ruhig) .lwt-ref .lwt-los{animation:none}
+.lwt-ref .lwt-los:before{display:none}
+@media (max-width:760px),(hover:none) and (pointer:coarse){
+  .lwt:not(.lwt-ref){display:none}
+  .lwt.lwt-ref{display:block}
 }
 
 /* --- Lumen 13.12.2026: Beispielpraxis im Handy zum Ausprobieren (/praxis/, /praxis/entwurf/; Markup tour() in tools/seiten_praxis.py, Skript assets/js/pd-tour.js) --- */
