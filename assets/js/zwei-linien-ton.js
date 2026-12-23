@@ -18,7 +18,7 @@
   var BPM = 152, SCHLAEGE = 3, TAKTE = 16, TAKT_S = 60 / BPM * SCHLAEGE;
   var SPUREN = ['bett', 'e', 'e2', 'l', 'd1', 'd2'];
   var GRUND = [50, 50, 50, 50, 50, 48, 46, 45, 50, 48, 46, 45, 43, 45, 46, 45], HAUS = [62, 65, 69];   /* Grundton je Takt, Töne für die Häuser (d-Moll) */
-  var P_RUHE = .893, P_RUHE_AUS = .855, GESAMT = 0.9;
+  var P_RUHE = .935, P_RUHE_AUS = .895, GESAMT = 0.9;
   function reihe(von, bis, schritt) { var l = []; for (var i = von; i <= bis; i += schritt) l.push(i); return l; }
 
   /* ---------- Laden: beginnt sofort, damit beim Antippen alles da ist ---------- */

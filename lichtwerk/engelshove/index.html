@@ -29,14 +29,14 @@ p,h1,h2{margin:0;font-weight:400}
 .zl-datum{font:400 clamp(3.4rem,16.5vw,7.4rem)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;font-variant-numeric:lining-nums}
 .zl-klein{font:450 clamp(1rem,4.3vw,1.22rem)/1.45 Inter,system-ui,sans-serif;color:rgba(244,239,230,.86);text-wrap:balance;max-width:21em;margin:.95em auto 0}
 .zl-ober{font:600 .7rem/1.2 Inter,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#e3b27a;margin-bottom:1.25em;padding-left:.3em}
-.zl-name{font:400 clamp(2rem,8.4vw,3.2rem)/1 "Instrument Serif",Georgia,serif;margin-top:.5em}
+.zl-name{font:400 clamp(1.3rem,5.4vw,1.8rem)/1 "Instrument Serif",Georgia,serif;color:rgba(244,239,230,.56);margin-top:.85em}
 .zl-s{padding:9svh 7vw;text-align:center;text-shadow:0 0 22px rgba(3,5,10,.95),0 0 6px rgba(3,5,10,.8),0 1px 2px rgba(3,5,10,.7)}
 .zl-buehne,.zl-schleier,.zl-schild,.zl-weiter,.zl-mass{display:none}
 .zl-fuss{font:500 .72rem/1.6 Inter,system-ui,sans-serif;letter-spacing:.06em;color:rgba(244,239,230,.42);text-align:center;padding:0 0 max(18px,env(safe-area-inset-bottom))}
 .zl-fuss a{color:inherit;text-decoration:none;padding:6px 8px}
 
 /* ----- mit 3D: alles liegt fest über der Bühne, der Scrollweg treibt das Stück ----- */
-.zl-3d .zl-weg{height:1400svh}
+.zl-3d .zl-weg{height:1600svh}
 .zl-3d .zl-mass{display:block;position:fixed;top:0;left:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none}
 .zl-3d .zl-buehne{display:block;position:fixed;inset:0 0 auto 0;height:100lvh;background:#03050a}
 .zl-3d .zl-buehne canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease}
@@ -122,15 +122,15 @@ p,h1,h2{margin:0;font-weight:400}
   <p class="zl-gross">Ab hier wachsen wir zusammen.</p>
   <p class="zl-klein" style="visibility:hidden" aria-hidden="true">Nächstes Ziel: Münster.</p>
 </section>
-<section class="zl-s oben" data-zeit="0.795,0.903">
+<section class="zl-s oben" data-zeit="0.795,0.92">
   <p class="zl-gross" style="visibility:hidden" aria-hidden="true">Ab hier wachsen wir zusammen.</p>
   <p class="zl-klein">Nächstes Ziel: Münster.</p>
 </section>
 
-<section class="zl-s oben" data-zeit="0.908,1">
+<section class="zl-s oben" data-zeit="0.945,1">
   <p class="zl-klein" style="margin-top:0">Ich freue mich auf alles, was kommt.</p>
-  <p class="zl-gross" style="margin-top:.45em">Frohe Weihnachten!</p>
-  <p class="zl-name">Leon</p>
+  <p class="zl-gross" style="margin-top:.45em">Frohe Weihnachten, Jochen!</p>
+  <p class="zl-name">– Leon</p>
 </section>
 
 <!-- Schilder an den Orten im Bild -->
@@ -150,7 +150,7 @@ p,h1,h2{margin:0;font-weight:400}
 </main>
 <script>(function(){var w=document.querySelector('.zl-weiter'),f=document.querySelector('.zl-fuss');function s(){var y=window.scrollY||0,g=document.documentElement.scrollHeight-innerHeight;if(w)w.style.opacity=y>40?0:1;if(f)f.classList.toggle('an',g>0&&y>g-60);}addEventListener('scroll',s,{passive:true});s();})();</script>
 <script src="/assets/js/klangwerk-kern.js?v=12160901" defer></script>
-<script type="module" src="/assets/js/zwei-linien.js?v=1223113830"></script>
-<script src="/assets/js/zwei-linien-ton.js?v=1223113830" defer></script>
+<script type="module" src="/assets/js/zwei-linien.js?v=1223143016"></script>
+<script src="/assets/js/zwei-linien-ton.js?v=1223143016" defer></script>
 </body>
 </html>
