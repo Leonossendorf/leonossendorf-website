@@ -71,7 +71,7 @@ p,h1,h2{margin:0;font-weight:400}
 <script>(function(){var d=document.documentElement;try{var c=document.createElement('canvas');if(window.WebGL2RenderingContext&&c.getContext('webgl2'))d.classList.add('el-3d');}catch(e){}})();</script>
 </head>
 <body>
-<main class="el">
+<main class="el" data-lw-kunde="engelshove-licht">
 <div class="el-buehne" aria-hidden="true"><canvas></canvas></div>
 <div class="el-schleier" aria-hidden="true"></div>
 <div class="el-mass" aria-hidden="true"></div>
@@ -134,10 +134,14 @@ p,h1,h2{margin:0;font-weight:400}
 </div>
 <button type="button" class="el-start" data-el-start aria-label="Antippen und starten"><span class="el-start-wort" data-el-wort>Antippen</span></button>
 <p class="el-fuss"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></p>
+<span data-lwi-name hidden>Engelshove (Ein Licht, Neujahr)</span>
 </main>
 <script>(function(){var w=document.querySelector('.el-weiter'),f=document.querySelector('.el-fuss');function s(){var y=window.scrollY||0,g=document.documentElement.scrollHeight-innerHeight;if(w)w.style.opacity=y>40?0:1;if(f)f.classList.toggle('an',g>0&&y>g-60);}addEventListener('scroll',s,{passive:true});s();})();</script>
 <script src="/assets/js/klangwerk-kern.js?v=12160901" defer></script>
 <script type="module" src="/assets/js/ein-licht.js?v=1223144358"></script>
 <script src="/assets/js/ein-licht-ton.js?v=1223144358" defer></script>
+<!-- Besuchsverlauf wie bei den Lichtwerk-Einladungen (ohne Cookies, eigener Dienst): Auswertung auf /statistik/. Eingebaut von Filo am 23.12. auf Leons Wunsch. -->
+<script src="/assets/js/geschenk-spur.js?v=12232027" defer></script>
+<script src="/assets/js/lichtwerk-spur.js?v=12232027" defer></script>
 </body>
 </html>
