@@ -5,7 +5,8 @@
    Jedes fertige Haus ist ein Ton: kleine Häuser Glockenspiel, große Marimba, tief.
    Am Treffpunkt hält die Musik die Luft an, dann EIN heller Glockenschlag. Auf der nächsten Eins dasselbe Motiv in D-Dur:
      d1  beide im selben Takt · d2  Glockenspiel, Harfe, weiche Pauke
-   Schluss (ab „Frohe Weihnachten“): alles tritt zurück, „Stille Nacht“ ganz ruhig (eigene Schleife, eigenes Tempo).
+   Schluss (ab „Frohe Weihnachten“): auf der nächsten Eins beginnt „Stille Nacht“ im selben Takt und Tempo (kein Bruch):
+     r1  das Lied (Harfe, Glockenspiel) · r2  der Puls von vorher läuft weiter und wird über etwa 20 Sekunden leise: es wird ruhiger.
    Es gibt keinen Ton-Schalter: Ein Antippen am Anfang startet Bild und Ton zusammen (ohne Antippen darf kein Browser Ton spielen). */
 (function () {
   'use strict';
@@ -21,7 +22,7 @@
   function reihe(von, bis, schritt) { var l = []; for (var i = von; i <= bis; i += schritt) l.push(i); return l; }
 
   /* ---------- Laden: beginnt sofort, damit beim Antippen alles da ist ---------- */
-  var liste = { schlag: ORT + 'w-schlag', ruhe: ORT + 'ruhe-ruhe' };
+  var liste = { schlag: ORT + 'w-schlag', r1: ORT + 'ruhe-r1', r2: ORT + 'ruhe-r2' };
   SPUREN.forEach(function (n) { liste[n] = ORT + 'w-' + n; });
   var geladen = null, ladeP = KW.ladeAlle(liste).then(function (b) { geladen = b; return b; }, function () { return null; });
   function instrument(name, toene, laut) { var proben = {}; toene.forEach(function (m) { proben[m] = ORT + name + '-' + m; }); var I = KW.instrument({ name: name, proben: proben, laut: laut, stimmen: 10, hall: 0.3 }); I.lade(); return I; }
@@ -42,7 +43,7 @@
       g.l = leon * (1.25 - .3 * beide) * luft;
     } else {
       var lichter = weich(.84, P_RUHE, p);                   /* vor dem Schluss tritt die Krone schon zurück */
-      g.bett = 1; g.d1 = 1 - .3 * lichter; g.d2 = .95 * (1 - .75 * lichter);
+      g.bett = 1; g.d1 = 1 - .15 * lichter; g.d2 = .95 * (1 - .55 * lichter);
     }
     return g;
   }
@@ -78,24 +79,22 @@
     var ein = takt.naechste('takt'); while (ein - j < 1.25) ein += TAKT_S;                /* dann setzen beide auf der Eins gemeinsam ein */
     sperreBis = ein + .2; setze(Math.max(pJetzt, MK.P_TREFF), .1, ein);
   }
-  /* Schluss: die Musik tritt zurück, dann beginnt „Stille Nacht“ von vorn */
-  var R = null, taktR = null, ruheNr = 0;
+  /* Schluss: Auf der nächsten Eins übernimmt „Stille Nacht“ im selben Takt. Der Puls läuft darunter weiter und wird dann langsam leise. */
+  var R = null, ruheNr = 0;
   function ruheEin() {
-    if (ruheAn || !geladen || !geladen.ruhe) return;
-    ruheAn = true; var nr = ++ruheNr;
-    SPUREN.forEach(function (n) { zuletzt[n] = 0; S.laut(n, 0, 2.4, 'sofort'); });
-    setTimeout(function () {
-      if (!ruheAn || nr !== ruheNr) return;
-      taktR = KW.takt({ bpm: 120, schlaege: 6 });
-      R = KW.spuren({ ruhe: geladen.ruhe }, { takt: taktR, takte: 12, nachklang: 4, an: ['ruhe'], laut: { ruhe: 0.7 } });
-      R.start();
-    }, 1500);
+    if (ruheAn || !geladen || !geladen.r1 || !geladen.r2) return;
+    ruheAn = true; ruheNr++;
+    var j = KW.uhr(), t1 = takt.naechste('takt'); while (t1 - j < .9) t1 += TAKT_S;
+    SPUREN.forEach(function (n) { zuletzt[n] = 0; S.laut(n, 0, (t1 - j) * .85, 'sofort'); });   /* die Musik davor atmet bis zur Eins aus */
+    R = KW.spuren({ r1: geladen.r1, r2: geladen.r2 }, { takt: takt, takte: 24, nachklang: 4, an: ['r1', 'r2'], laut: { r1: 0.75, r2: 0.65 } });
+    R.start(t1);
+    R.laut('r2', 0.08, 20, t1 + 8 * TAKT_S);                 /* nach der ersten Zeile des Liedes wird es ruhiger */
   }
   function ruheAus() {
     if (!ruheAn) return;
     ruheAn = false; ruheNr++; zuletzt = {};
-    var r = R, t = taktR; R = null; taktR = null;
-    if (r) { try { r.laut('ruhe', 0, 1.4, 'sofort'); } catch (e) {} setTimeout(function () { try { r.stopp('sofort', .1); } catch (e) {} try { t.stopp(); } catch (e) {} }, 1700); }
+    var r = R; R = null;
+    if (r) { try { r.laut('r1', 0, 1.2, 'sofort'); r.laut('r2', 0, 1.2, 'sofort'); } catch (e) {} setTimeout(function () { try { r.stopp('sofort', .1); } catch (e) {} }, 1600); }
   }
   /* jedes Bild von der Szene gerufen */
   Z.ton = function (p, frontE) {
