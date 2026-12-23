@@ -1,0 +1,75 @@
+{
+ "name": "harfe",
+ "quelle": "aufnahme",
+ "staerke": 0.7,
+ "lautheit": -18.0,
+ "proben": {
+  "36": "/assets/klang/zwei-linien/harfe-36",
+  "40": "/assets/klang/zwei-linien/harfe-40",
+  "44": "/assets/klang/zwei-linien/harfe-44",
+  "48": "/assets/klang/zwei-linien/harfe-48",
+  "52": "/assets/klang/zwei-linien/harfe-52",
+  "56": "/assets/klang/zwei-linien/harfe-56",
+  "60": "/assets/klang/zwei-linien/harfe-60",
+  "64": "/assets/klang/zwei-linien/harfe-64",
+  "68": "/assets/klang/zwei-linien/harfe-68",
+  "72": "/assets/klang/zwei-linien/harfe-72",
+  "76": "/assets/klang/zwei-linien/harfe-76",
+  "80": "/assets/klang/zwei-linien/harfe-80",
+  "84": "/assets/klang/zwei-linien/harfe-84"
+ },
+ "bytes": {
+  "36": {
+   "opus": 31197,
+   "mp3": 61005
+  },
+  "40": {
+   "opus": 32666,
+   "mp3": 61005
+  },
+  "44": {
+   "opus": 31030,
+   "mp3": 61005
+  },
+  "48": {
+   "opus": 30805,
+   "mp3": 61005
+  },
+  "52": {
+   "opus": 32164,
+   "mp3": 61005
+  },
+  "56": {
+   "opus": 32858,
+   "mp3": 61005
+  },
+  "60": {
+   "opus": 33470,
+   "mp3": 61005
+  },
+  "64": {
+   "opus": 34634,
+   "mp3": 61005
+  },
+  "68": {
+   "opus": 35116,
+   "mp3": 61005
+  },
+  "72": {
+   "opus": 34135,
+   "mp3": 61005
+  },
+  "76": {
+   "opus": 36325,
+   "mp3": 61005
+  },
+  "80": {
+   "opus": 33566,
+   "mp3": 61005
+  },
+  "84": {
+   "opus": 29284,
+   "mp3": 52845
+  }
+ }
+}

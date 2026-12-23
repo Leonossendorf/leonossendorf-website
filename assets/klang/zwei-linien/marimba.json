@@ -1,0 +1,65 @@
+{
+ "name": "marimba",
+ "quelle": "aufnahme",
+ "staerke": 0.7,
+ "lautheit": -18.0,
+ "proben": {
+  "41": "/assets/klang/zwei-linien/marimba-41",
+  "45": "/assets/klang/zwei-linien/marimba-45",
+  "49": "/assets/klang/zwei-linien/marimba-49",
+  "53": "/assets/klang/zwei-linien/marimba-53",
+  "57": "/assets/klang/zwei-linien/marimba-57",
+  "61": "/assets/klang/zwei-linien/marimba-61",
+  "65": "/assets/klang/zwei-linien/marimba-65",
+  "69": "/assets/klang/zwei-linien/marimba-69",
+  "73": "/assets/klang/zwei-linien/marimba-73",
+  "77": "/assets/klang/zwei-linien/marimba-77",
+  "81": "/assets/klang/zwei-linien/marimba-81"
+ },
+ "bytes": {
+  "41": {
+   "opus": 28611,
+   "mp3": 41325
+  },
+  "45": {
+   "opus": 28532,
+   "mp3": 41325
+  },
+  "49": {
+   "opus": 29080,
+   "mp3": 41325
+  },
+  "53": {
+   "opus": 31484,
+   "mp3": 41325
+  },
+  "57": {
+   "opus": 34267,
+   "mp3": 41325
+  },
+  "61": {
+   "opus": 26904,
+   "mp3": 41325
+  },
+  "65": {
+   "opus": 28281,
+   "mp3": 41325
+  },
+  "69": {
+   "opus": 25601,
+   "mp3": 41325
+  },
+  "73": {
+   "opus": 23016,
+   "mp3": 40845
+  },
+  "77": {
+   "opus": 18616,
+   "mp3": 29805
+  },
+  "81": {
+   "opus": 14964,
+   "mp3": 26445
+  }
+ }
+}

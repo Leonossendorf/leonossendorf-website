@@ -1,0 +1,40 @@
+{
+ "name": "glockenspiel",
+ "quelle": "aufnahme",
+ "staerke": 0.7,
+ "lautheit": -18.0,
+ "proben": {
+  "79": "/assets/klang/zwei-linien/glocken-79",
+  "81": "/assets/klang/zwei-linien/glocken-81",
+  "84": "/assets/klang/zwei-linien/glocken-84",
+  "86": "/assets/klang/zwei-linien/glocken-86",
+  "89": "/assets/klang/zwei-linien/glocken-89",
+  "91": "/assets/klang/zwei-linien/glocken-91"
+ },
+ "bytes": {
+  "79": {
+   "opus": 36409,
+   "mp3": 53325
+  },
+  "81": {
+   "opus": 37110,
+   "mp3": 53325
+  },
+  "84": {
+   "opus": 36739,
+   "mp3": 53325
+  },
+  "86": {
+   "opus": 37278,
+   "mp3": 53325
+  },
+  "89": {
+   "opus": 34332,
+   "mp3": 53325
+  },
+  "91": {
+   "opus": 33338,
+   "mp3": 53325
+  }
+ }
+}

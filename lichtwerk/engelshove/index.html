@@ -57,6 +57,19 @@ p,h1,h2{margin:0;font-weight:400}
 .zl-3d .zl-weiter{display:block;position:fixed;left:0;right:0;bottom:max(5svh,30px);text-align:center;font:600 .66rem/1 Inter,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,239,230,.62);pointer-events:none;transition:opacity .6s ease}
 .zl-weiter::after{content:"";display:block;width:1px;height:34px;margin:12px auto 0;background:linear-gradient(to bottom,rgba(244,239,230,.75),rgba(244,239,230,0));transform-origin:top;animation:zl-zug 2.6s ease-in-out infinite}
 @keyframes zl-zug{0%{transform:scaleY(0);opacity:0}35%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) translateY(16px);opacity:0}}
+.zl-start,.zl-ton{display:none}
+.zl-3d .zl-start{display:flex;position:fixed;left:0;right:0;bottom:max(6.5svh,40px);flex-direction:column;align-items:center;gap:6px;z-index:3;transition:opacity .7s ease,visibility 0s linear .7s}
+.zl-3d .zl-start.weg{opacity:0;visibility:hidden;pointer-events:none}
+.zl-start-wort{font:500 .68rem/1 Inter,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,239,230,.6);margin-bottom:14px;padding-left:.24em}
+.zl-knopf{-webkit-appearance:none;appearance:none;font:600 .76rem/1 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#0a0c12;background:#f4efe6;border:0;border-radius:999px;padding:18px 32px 18px 34px;cursor:pointer;box-shadow:0 0 42px rgba(227,178,122,.38),0 0 0 1px rgba(255,255,255,.5) inset;-webkit-tap-highlight-color:transparent;transition:transform .2s ease}
+.zl-knopf:active{transform:scale(.97)}
+.zl-knopf.still{background:none;color:rgba(244,239,230,.66);box-shadow:none;padding:14px 18px;font-weight:500;font-size:.68rem;letter-spacing:.2em}
+.zl-knopf:focus-visible,.zl-ton:focus-visible{outline:2px solid #e3b27a;outline-offset:3px}
+.zl-3d.zl-wahl .zl-weiter{opacity:0!important}
+.zl-3d .zl-ton{display:grid;place-items:center;position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(244,239,230,.26);background:rgba(3,5,10,.4);color:#f4efe6;z-index:4;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent}
+.zl-ton svg{width:20px;height:20px;display:block}
+.zl-ton[aria-pressed="false"] .an,.zl-ton[aria-pressed="true"] .aus{display:none}
+.zl-ton[aria-pressed="false"]{color:rgba(244,239,230,.6)}
 .zl-3d .zl-fuss{position:fixed;left:0;right:0;bottom:0;opacity:0;visibility:hidden}
 .zl-3d .zl-fuss.an{opacity:1;visibility:visible;transition:opacity .8s ease}
 @media (min-width:900px){.zl-3d .zl-s.oben{top:11svh}.zl-3d .zl-s.unten{bottom:12svh}.zl-ober{font-size:.78rem}.zl-schild span{font-size:.74rem}}
@@ -76,16 +89,16 @@ p,h1,h2{margin:0;font-weight:400}
      data-zeit="von,bis": wann der Satz steht (0 = ganz oben, 1 = ganz unten). oben / unten: wo er im Bild steht.
      ==================================================================================================== -->
 
-<section class="zl-s oben anfang" data-zeit="0,0.052">
+<section class="zl-s oben anfang" data-zeit="0,0.026">
   <p class="zl-ober">Für Jochen</p>
   <h1 class="zl-gross zl-titel">Zwei Linien</h1>
 </section>
 
-<section class="zl-s oben" data-zeit="0.085,0.19">
+<section class="zl-s oben" data-zeit="0.04,0.165">
   <p class="zl-gross">Eure Linie beginnt 1994 in Neuenkirchen.</p>
 </section>
 
-<section class="zl-s oben" data-zeit="0.212,0.318">
+<section class="zl-s oben" data-zeit="0.19,0.315">
   <p class="zl-gross">Projekt für Projekt wird sie länger.</p>
   <p class="zl-klein">Über 800 sind es heute.</p>
 </section>
@@ -120,18 +133,28 @@ p,h1,h2{margin:0;font-weight:400}
 </section>
 
 <!-- Schilder an den Orten im Bild -->
-<div class="zl-schild" data-ort="neuenkirchen" data-zeit="0.02,0.125" data-hoch="0.5" aria-hidden="true"><span>Neuenkirchen<small>1994</small></span></div>
+<div class="zl-schild" data-ort="neuenkirchen" data-zeit="0,0.07" data-hoch="0.5" aria-hidden="true"><span>Neuenkirchen<small>1994</small></span></div>
 <div class="zl-schild" data-ort="ochtrup" data-zeit="0.343,0.42" data-hoch="0.5" aria-hidden="true"><span>Ochtrup</span></div>
 <div class="zl-schild mittig" data-ort="muenster-schild" data-zeit="0.81,1" data-hoch="0" aria-hidden="true"><span>Münster</span></div>
 
 <p class="zl-weiter" aria-hidden="true">Scrollen</p>
 
+<!-- Wahl am Anfang: Ton braucht am Handy ein Antippen. Wer einfach scrollt, sieht alles ohne Ton. -->
+<div class="zl-start" data-zl-start>
+  <p class="zl-start-wort">Am schönsten mit Ton</p>
+  <button type="button" class="zl-knopf" data-zl-mit>Mit Ton starten</button>
+  <button type="button" class="zl-knopf still" data-zl-ohne>Ohne Ton</button>
+</div>
+
 <!-- ============================================ ENDE TEXTE ============================================ -->
 
 </div>
+<button type="button" class="zl-ton" data-zl-ton aria-pressed="false" aria-label="Ton ist aus. Einschalten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><g class="an"><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.8 7.8 0 0 1 0 11"/></g><g class="aus"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></button>
 <p class="zl-fuss"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></p>
 </main>
 <script>(function(){var w=document.querySelector('.zl-weiter'),f=document.querySelector('.zl-fuss');function s(){var y=window.scrollY||0,g=document.documentElement.scrollHeight-innerHeight;if(w)w.style.opacity=y>40?0:1;if(f)f.classList.toggle('an',g>0&&y>g-60);}addEventListener('scroll',s,{passive:true});s();})();</script>
-<script type="module" src="/assets/js/zwei-linien.js?v=1223092437"></script>
+<script src="/assets/js/klangwerk-kern.js?v=12160901" defer></script>
+<script type="module" src="/assets/js/zwei-linien.js?v=1223102627"></script>
+<script src="/assets/js/zwei-linien-ton.js?v=1223102627" defer></script>
 </body>
 </html>
