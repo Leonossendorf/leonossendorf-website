@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Für Jochen</title>
+<meta name="description" content="Ein Licht fürs andere. Von Leon.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#03050a">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:title" content="Für Jochen"><meta property="og:description" content="Ein Licht fürs andere. Von Leon."><meta property="og:url" content="https://leonossendorf.de/lichtwerk/engelshove-licht/"><meta property="og:image" content="https://leonossendorf.de/assets/img/ein-licht-teilen.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ein Licht fürs andere"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<!--
+  EIN LICHT FÜRS ANDERE: Leons zweites Weihnachtsgeschenk für Jochen Engelshove (Scintilla, 23.12.2026).
+  Versteckt: nirgends verlinkt, noindex, nicht in der Sitemap. Den Link verschickt nur Leon.
+  Diese Datei ist von Hand geschrieben. ALLE TEXTE stehen unten im Block „TEXTE“ und dürfen dort direkt geändert werden.
+  Der 3D-Teil: tools/lichtwerk/ein-licht/ein-licht.src.js, bauen mit  python tools/ein_licht_bauen.py
+-->
+<style>
+@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/instrument-serif-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url(/assets/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+*{box-sizing:border-box}
+html{background:#03050a;color:#f4efe6;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+p,h1,h2{margin:0;font-weight:400}
+.el-gross{font:400 clamp(2.05rem,8.6vw,3.7rem)/1.07 "Instrument Serif",Georgia,serif;letter-spacing:-.012em;text-wrap:balance;max-width:15em;margin-inline:auto}
+.el-titel{font-size:clamp(2.9rem,13.6vw,5.8rem);line-height:.98;max-width:8em}
+.el-fest{font-size:clamp(3rem,13.8vw,6.2rem);line-height:1}
+.el-klein{font:450 clamp(1rem,4.3vw,1.22rem)/1.45 Inter,system-ui,sans-serif;color:rgba(244,239,230,.88);text-wrap:balance;max-width:21em;margin:.95em auto 0}
+.el-ober{font:600 .7rem/1.2 Inter,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#e3b27a;margin-bottom:1.25em;padding-left:.3em}
+.el-name{font:400 clamp(2rem,8.4vw,3.2rem)/1 "Instrument Serif",Georgia,serif;margin-top:.5em}
+.el-s{padding:9svh 7vw;text-align:center;text-shadow:0 0 22px rgba(3,5,10,.95),0 0 6px rgba(3,5,10,.8),0 1px 2px rgba(3,5,10,.7)}
+.el-buehne,.el-schleier,.el-schild,.el-weiter,.el-mass{display:none}
+.el-fuss{font:500 .72rem/1.6 Inter,system-ui,sans-serif;letter-spacing:.06em;color:rgba(244,239,230,.42);text-align:center;padding:0 0 max(18px,env(safe-area-inset-bottom))}
+.el-fuss a{color:inherit;text-decoration:none;padding:6px 8px}
+
+/* ----- mit 3D: alles liegt fest über der Bühne, der Scrollweg treibt das Stück ----- */
+.el-3d .el-weg{height:1450svh}
+.el-3d .el-mass{display:block;position:fixed;top:0;left:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none}
+.el-3d .el-buehne{display:block;position:fixed;inset:0 0 auto 0;height:100lvh;background:#03050a}
+.el-3d .el-buehne canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease}
+.el-3d.el-bereit .el-buehne canvas{opacity:1}
+.el-3d .el-schleier{display:block;position:fixed;inset:0 0 auto 0;height:100lvh;pointer-events:none;background:linear-gradient(to bottom,rgba(3,5,10,.6) 0,rgba(3,5,10,.36) 16%,rgba(3,5,10,0) 34%,rgba(3,5,10,0) 78%,rgba(3,5,10,.42) 100%)}
+.el-3d .el-s{position:fixed;left:0;right:0;padding:0 7vw;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform}
+.el-3d .el-s.oben{top:max(9.5svh,54px)}
+.el-3d .el-s.anfang{opacity:1;visibility:visible}
+.el-3d .el-schild{display:block;position:fixed;left:0;top:0;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform;white-space:nowrap}
+.el-schild span{position:absolute;left:0;bottom:16px;transform:translateX(-50%);text-align:center;font:600 .66rem/1.25 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;padding-left:.22em;color:#f4efe6;text-shadow:0 0 14px rgba(3,5,10,1),0 0 4px rgba(3,5,10,.9)}
+.el-schild span::before{content:"";position:absolute;left:50%;bottom:-11px;width:1px;height:8px;background:rgba(244,239,230,.6)}
+.el-3d .el-weiter{display:block;position:fixed;left:0;right:0;bottom:max(5svh,30px);text-align:center;font:600 .66rem/1 Inter,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,239,230,.62);pointer-events:none;transition:opacity .6s ease}
+.el-weiter::after{content:"";display:block;width:1px;height:34px;margin:12px auto 0;background:linear-gradient(to bottom,rgba(244,239,230,.75),rgba(244,239,230,0));transform-origin:top;animation:el-zug 2.6s ease-in-out infinite}
+@keyframes el-zug{0%{transform:scaleY(0);opacity:0}35%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) translateY(16px);opacity:0}}
+.el-3d .el-fuss{position:fixed;left:0;right:0;bottom:0;opacity:0;visibility:hidden}
+.el-3d .el-fuss.an{opacity:1;visibility:visible;transition:opacity .8s ease}
+@media (min-width:900px){.el-3d .el-s.oben{top:10svh}.el-ober{font-size:.78rem}.el-schild span{font-size:.74rem}.el-titel{max-width:none}}
+@media (prefers-reduced-motion:reduce){.el-weiter::after{animation:none}}
+</style>
+<script>(function(){var d=document.documentElement;try{var c=document.createElement('canvas');if(window.WebGL2RenderingContext&&c.getContext('webgl2'))d.classList.add('el-3d');}catch(e){}})();</script>
+</head>
+<body>
+<main class="el">
+<div class="el-buehne" aria-hidden="true"><canvas></canvas></div>
+<div class="el-schleier" aria-hidden="true"></div>
+<div class="el-mass" aria-hidden="true"></div>
+<div class="el-weg">
+
+<!-- ====================================================================================================
+     TEXTE. Hier darf alles direkt umgeschrieben werden.
+     data-zeit="von,bis": wann der Satz steht (0 = ganz oben, 1 = ganz unten).
+     ==================================================================================================== -->
+
+<section class="el-s oben anfang" data-zeit="0,0.045">
+  <p class="el-ober">Für Jochen</p>
+  <h1 class="el-gross el-titel">Ein Licht fürs andere</h1>
+</section>
+
+<section class="el-s oben" data-zeit="0.062,0.142">
+  <p class="el-gross">Zwei Lichter in der Winternacht.</p>
+</section>
+
+<section class="el-s oben" data-zeit="0.165,0.345">
+  <p class="el-gross">Du empfiehlst mich weiter.</p>
+  <p class="el-klein">So gehen bei mir neue Lichter an.</p>
+</section>
+
+<section class="el-s oben" data-zeit="0.38,0.555">
+  <p class="el-gross">Ich mache euch im Netz sichtbar.</p>
+  <p class="el-klein">So gehen bei euch neue Lichter an.<br>Als Nächstes in Münster.</p>
+</section>
+
+<section class="el-s oben" data-zeit="0.59,0.7">
+  <p class="el-gross">Was der eine entfacht, trägt der andere weiter.</p>
+</section>
+
+<section class="el-s oben" data-zeit="0.72,0.805">
+  <p class="el-gross">Danke, Jochen.</p>
+  <p class="el-klein">Für dein Vertrauen.<br>Und für jede Empfehlung.</p>
+</section>
+
+<section class="el-s oben" data-zeit="0.825,0.905">
+  <p class="el-gross">Vor uns wird es hell.</p>
+  <p class="el-klein">2027 leuchten wir bis nach Münster.</p>
+</section>
+
+<section class="el-s oben" data-zeit="0.928,1">
+  <p class="el-klein" style="margin-top:0">Dir und allen bei Engelshove Bau</p>
+  <p class="el-gross el-fest" style="margin-top:.3em">Frohe Weihnachten</p>
+  <p class="el-name">Leon</p>
+</section>
+
+<!-- Schilder an den Lichtern und am Horizont -->
+<div class="el-schild" data-ort="du" data-zeit="0.058,0.15" data-hoch="1.15" aria-hidden="true"><span>Du</span></div>
+<div class="el-schild" data-ort="ich" data-zeit="0.058,0.15" data-hoch="1.15" aria-hidden="true"><span>Ich</span></div>
+<div class="el-schild" data-ort="muenster" data-zeit="0.80,0.925" data-hoch="0" aria-hidden="true"><span>Münster</span></div>
+
+<p class="el-weiter" aria-hidden="true">Scrollen</p>
+
+<!-- ============================================ ENDE TEXTE ============================================ -->
+
+</div>
+<p class="el-fuss"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></p>
+</main>
+<script>(function(){var w=document.querySelector('.el-weiter'),f=document.querySelector('.el-fuss');function s(){var y=window.scrollY||0,g=document.documentElement.scrollHeight-innerHeight;if(w)w.style.opacity=y>40?0:1;if(f)f.classList.toggle('an',g>0&&y>g-60);}addEventListener('scroll',s,{passive:true});s();})();</script>
+<script type="module" src="/assets/js/ein-licht.js?v=1223105443"></script>
+</body>
+</html>
