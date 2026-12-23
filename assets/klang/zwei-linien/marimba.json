@@ -4,17 +4,17 @@
  "staerke": 0.7,
  "lautheit": -18.0,
  "proben": {
-  "41": "/assets/klang/zwei-linien/marimba-41",
-  "45": "/assets/klang/zwei-linien/marimba-45",
-  "49": "/assets/klang/zwei-linien/marimba-49",
-  "53": "/assets/klang/zwei-linien/marimba-53",
-  "57": "/assets/klang/zwei-linien/marimba-57",
-  "61": "/assets/klang/zwei-linien/marimba-61",
-  "65": "/assets/klang/zwei-linien/marimba-65",
-  "69": "/assets/klang/zwei-linien/marimba-69",
-  "73": "/assets/klang/zwei-linien/marimba-73",
-  "77": "/assets/klang/zwei-linien/marimba-77",
-  "81": "/assets/klang/zwei-linien/marimba-81"
+  "41": "zwei-linien/marimba-41",
+  "45": "zwei-linien/marimba-45",
+  "49": "zwei-linien/marimba-49",
+  "53": "zwei-linien/marimba-53",
+  "57": "zwei-linien/marimba-57",
+  "61": "zwei-linien/marimba-61",
+  "65": "zwei-linien/marimba-65",
+  "69": "zwei-linien/marimba-69",
+  "73": "zwei-linien/marimba-73",
+  "77": "zwei-linien/marimba-77",
+  "81": "zwei-linien/marimba-81"
  },
  "bytes": {
   "41": {

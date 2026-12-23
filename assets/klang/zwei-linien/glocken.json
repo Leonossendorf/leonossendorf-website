@@ -4,12 +4,12 @@
  "staerke": 0.7,
  "lautheit": -18.0,
  "proben": {
-  "79": "/assets/klang/zwei-linien/glocken-79",
-  "81": "/assets/klang/zwei-linien/glocken-81",
-  "84": "/assets/klang/zwei-linien/glocken-84",
-  "86": "/assets/klang/zwei-linien/glocken-86",
-  "89": "/assets/klang/zwei-linien/glocken-89",
-  "91": "/assets/klang/zwei-linien/glocken-91"
+  "79": "zwei-linien/glocken-79",
+  "81": "zwei-linien/glocken-81",
+  "84": "zwei-linien/glocken-84",
+  "86": "zwei-linien/glocken-86",
+  "89": "zwei-linien/glocken-89",
+  "91": "zwei-linien/glocken-91"
  },
  "bytes": {
   "79": {
