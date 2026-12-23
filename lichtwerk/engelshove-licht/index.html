@@ -36,7 +36,7 @@ p,h1,h2{margin:0;font-weight:400}
 .el-fuss a{color:inherit;text-decoration:none;padding:6px 8px}
 
 /* ----- mit 3D: alles liegt fest über der Bühne, der Scrollweg treibt das Stück ----- */
-.el-3d .el-weg{height:1450svh}
+.el-3d .el-weg{height:1850svh}
 .el-3d .el-mass{display:block;position:fixed;top:0;left:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none}
 .el-3d .el-buehne{display:block;position:fixed;inset:0 0 auto 0;height:100lvh;background:#03050a}
 .el-3d .el-buehne canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease}
@@ -75,44 +75,45 @@ p,h1,h2{margin:0;font-weight:400}
   <h1 class="el-gross el-titel">Ein Licht fürs andere</h1>
 </section>
 
-<section class="el-s oben" data-zeit="0.062,0.142">
-  <p class="el-gross">Zwei Lichter in der Winternacht.</p>
+<section class="el-s oben" data-zeit="0.06,0.155">
+  <p class="el-gross">Zwei Fenster in der Winternacht.</p>
+  <p class="el-klein">Bei dir brennt Licht. Bei mir auch.</p>
 </section>
 
-<section class="el-s oben" data-zeit="0.165,0.345">
+<section class="el-s oben" data-zeit="0.175,0.36">
   <p class="el-gross">Du empfiehlst mich weiter.</p>
   <p class="el-klein">So gehen bei mir neue Lichter an.</p>
 </section>
 
-<section class="el-s oben" data-zeit="0.38,0.555">
+<section class="el-s oben" data-zeit="0.39,0.575">
   <p class="el-gross">Ich mache euch im Netz sichtbar.</p>
   <p class="el-klein">So gehen bei euch neue Lichter an.<br>Als Nächstes in Münster.</p>
 </section>
 
-<section class="el-s oben" data-zeit="0.59,0.7">
+<section class="el-s oben" data-zeit="0.6,0.715">
   <p class="el-gross">Was der eine entfacht, trägt der andere weiter.</p>
 </section>
 
-<section class="el-s oben" data-zeit="0.72,0.805">
+<section class="el-s oben" data-zeit="0.735,0.83">
   <p class="el-gross">Danke, Jochen.</p>
   <p class="el-klein">Für dein Vertrauen.<br>Und für jede Empfehlung.</p>
 </section>
 
-<section class="el-s oben" data-zeit="0.825,0.905">
+<section class="el-s oben" data-zeit="0.85,0.94">
   <p class="el-gross">Vor uns wird es hell.</p>
   <p class="el-klein">2027 leuchten wir bis nach Münster.</p>
 </section>
 
-<section class="el-s oben" data-zeit="0.928,1">
-  <p class="el-klein" style="margin-top:0">Dir und allen bei Engelshove Bau</p>
+<section class="el-s oben" data-zeit="0.955,1">
+  <p class="el-klein" style="margin-top:0">Dir und allen bei Engelshove</p>
   <p class="el-gross el-fest" style="margin-top:.3em">Frohe Weihnachten</p>
   <p class="el-name">Leon</p>
 </section>
 
-<!-- Schilder an den Lichtern und am Horizont -->
-<div class="el-schild" data-ort="du" data-zeit="0.058,0.15" data-hoch="1.15" aria-hidden="true"><span>Du</span></div>
-<div class="el-schild" data-ort="ich" data-zeit="0.058,0.15" data-hoch="1.15" aria-hidden="true"><span>Ich</span></div>
-<div class="el-schild" data-ort="muenster" data-zeit="0.80,0.925" data-hoch="0" aria-hidden="true"><span>Münster</span></div>
+<!-- Schilder über den zwei Häusern und am Horizont -->
+<div class="el-schild" data-ort="du" data-zeit="0.058,0.16" data-hoch="0" aria-hidden="true"><span>Du</span></div>
+<div class="el-schild" data-ort="ich" data-zeit="0.058,0.16" data-hoch="0" aria-hidden="true"><span>Ich</span></div>
+<div class="el-schild" data-ort="muenster" data-zeit="0.83,0.95" data-hoch="0" aria-hidden="true"><span>Münster</span></div>
 
 <p class="el-weiter" aria-hidden="true">Scrollen</p>
 
@@ -122,6 +123,6 @@ p,h1,h2{margin:0;font-weight:400}
 <p class="el-fuss"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></p>
 </main>
 <script>(function(){var w=document.querySelector('.el-weiter'),f=document.querySelector('.el-fuss');function s(){var y=window.scrollY||0,g=document.documentElement.scrollHeight-innerHeight;if(w)w.style.opacity=y>40?0:1;if(f)f.classList.toggle('an',g>0&&y>g-60);}addEventListener('scroll',s,{passive:true});s();})();</script>
-<script type="module" src="/assets/js/ein-licht.js?v=1223110118"></script>
+<script type="module" src="/assets/js/ein-licht.js?v=1223115756"></script>
 </body>
 </html>
