@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Für Jochen</title>
+<meta name="description" content="Zwei Linien. Von Leon.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#03050a">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:title" content="Für Jochen"><meta property="og:description" content="Zwei Linien. Von Leon."><meta property="og:url" content="https://leonossendorf.de/lichtwerk/engelshove/"><meta property="og:image" content="https://leonossendorf.de/assets/img/zwei-linien-teilen.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Zwei Linien"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<!--
+  ZWEI LINIEN: Leons Weihnachtsgeschenk für Jochen Engelshove (Filo, 23.12.2026).
+  Versteckt: nirgends verlinkt, noindex, nicht in der Sitemap. Den Link verschickt nur Leon.
+  Diese Datei ist von Hand geschrieben. ALLE TEXTE stehen unten im Block „TEXTE“ und dürfen dort direkt geändert werden.
+  Der 3D-Teil: tools/lichtwerk/zwei-linien/zwei-linien.src.js, bauen mit  python tools/zwei_linien_bauen.py
+-->
+<style>
+@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/instrument-serif-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url(/assets/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+*{box-sizing:border-box}
+html{background:#03050a;color:#f4efe6;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+p,h1,h2{margin:0;font-weight:400}
+.zl-gross{font:400 clamp(2.05rem,8.6vw,3.7rem)/1.07 "Instrument Serif",Georgia,serif;letter-spacing:-.012em;text-wrap:balance;max-width:15em;margin-inline:auto}
+.zl-titel{font-size:clamp(3.1rem,15vw,6rem);line-height:.98}
+.zl-datum{font:400 clamp(3.4rem,16.5vw,7.4rem)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.zl-klein{font:450 clamp(1rem,4.3vw,1.22rem)/1.45 Inter,system-ui,sans-serif;color:rgba(244,239,230,.86);text-wrap:balance;max-width:21em;margin:.95em auto 0}
+.zl-ober{font:600 .7rem/1.2 Inter,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#e3b27a;margin-bottom:1.25em;padding-left:.3em}
+.zl-name{font:400 clamp(2rem,8.4vw,3.2rem)/1 "Instrument Serif",Georgia,serif;margin-top:.5em}
+.zl-s{padding:9svh 7vw;text-align:center;text-shadow:0 0 22px rgba(3,5,10,.95),0 0 6px rgba(3,5,10,.8),0 1px 2px rgba(3,5,10,.7)}
+.zl-buehne,.zl-schleier,.zl-schild,.zl-weiter,.zl-mass{display:none}
+.zl-fuss{font:500 .72rem/1.6 Inter,system-ui,sans-serif;letter-spacing:.06em;color:rgba(244,239,230,.42);text-align:center;padding:0 0 max(18px,env(safe-area-inset-bottom))}
+.zl-fuss a{color:inherit;text-decoration:none;padding:6px 8px}
+
+/* ----- mit 3D: alles liegt fest über der Bühne, der Scrollweg treibt das Stück ----- */
+.zl-3d .zl-weg{height:1400svh}
+.zl-3d .zl-mass{display:block;position:fixed;top:0;left:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none}
+.zl-3d .zl-buehne{display:block;position:fixed;inset:0 0 auto 0;height:100lvh;background:#03050a}
+.zl-3d .zl-buehne canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease}
+.zl-3d.zl-bereit .zl-buehne canvas{opacity:1}
+.zl-3d .zl-schleier{display:block;position:fixed;inset:0 0 auto 0;height:100lvh;pointer-events:none;background:linear-gradient(to bottom,rgba(3,5,10,.62) 0,rgba(3,5,10,.34) 17%,rgba(3,5,10,0) 36%,rgba(3,5,10,0) 62%,rgba(3,5,10,.4) 82%,rgba(3,5,10,.74) 100%)}
+.zl-3d .zl-s{position:fixed;left:0;right:0;padding:0 7vw;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform}
+.zl-3d .zl-s.oben{top:max(10.5svh,58px)}
+.zl-3d .zl-s.unten{bottom:max(11.5svh,70px)}
+.zl-3d .zl-s.anfang{opacity:1;visibility:visible}
+.zl-3d .zl-schild{display:block;position:fixed;left:0;top:0;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform;white-space:nowrap}
+.zl-schild span{position:absolute;left:14px;bottom:10px;font:600 .66rem/1.25 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#f4efe6;text-shadow:0 0 14px rgba(3,5,10,1),0 0 4px rgba(3,5,10,.9)}
+.zl-schild span::before{content:"";position:absolute;left:-12px;bottom:-8px;width:9px;height:1px;background:rgba(244,239,230,.6);transform:rotate(-45deg);transform-origin:left bottom}
+.zl-schild.links span{left:auto;right:14px;text-align:right}
+.zl-schild.links span::before{left:auto;right:-12px;transform:rotate(45deg);transform-origin:right bottom}
+.zl-schild.mittig span{left:0;transform:translateX(-50%);bottom:16px;text-align:center}
+.zl-schild.mittig span::before{left:50%;bottom:-11px;width:1px;height:8px;transform:none}
+.zl-schild small{display:block;font:inherit;letter-spacing:.22em;color:#e3b27a}
+.zl-3d .zl-weiter{display:block;position:fixed;left:0;right:0;bottom:max(5svh,30px);text-align:center;font:600 .66rem/1 Inter,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,239,230,.62);pointer-events:none;transition:opacity .6s ease}
+.zl-weiter::after{content:"";display:block;width:1px;height:34px;margin:12px auto 0;background:linear-gradient(to bottom,rgba(244,239,230,.75),rgba(244,239,230,0));transform-origin:top;animation:zl-zug 2.6s ease-in-out infinite}
+@keyframes zl-zug{0%{transform:scaleY(0);opacity:0}35%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) translateY(16px);opacity:0}}
+.zl-3d .zl-fuss{position:fixed;left:0;right:0;bottom:0;opacity:0;visibility:hidden}
+.zl-3d .zl-fuss.an{opacity:1;visibility:visible;transition:opacity .8s ease}
+@media (min-width:900px){.zl-3d .zl-s.oben{top:11svh}.zl-3d .zl-s.unten{bottom:12svh}.zl-ober{font-size:.78rem}.zl-schild span{font-size:.74rem}}
+@media (prefers-reduced-motion:reduce){.zl-weiter::after{animation:none}}
+</style>
+<script>(function(){var d=document.documentElement;try{var c=document.createElement('canvas');if(window.WebGL2RenderingContext&&c.getContext('webgl2'))d.classList.add('zl-3d');}catch(e){}})();</script>
+</head>
+<body>
+<main class="zl">
+<div class="zl-buehne" aria-hidden="true"><canvas></canvas></div>
+<div class="zl-schleier" aria-hidden="true"></div>
+<div class="zl-mass" aria-hidden="true"></div>
+<div class="zl-weg">
+
+<!-- ====================================================================================================
+     TEXTE. Hier darf alles direkt umgeschrieben werden.
+     data-zeit="von,bis": wann der Satz steht (0 = ganz oben, 1 = ganz unten). oben / unten: wo er im Bild steht.
+     ==================================================================================================== -->
+
+<section class="zl-s oben anfang" data-zeit="0,0.052">
+  <p class="zl-ober">Für Jochen</p>
+  <h1 class="zl-gross zl-titel">Zwei Linien</h1>
+</section>
+
+<section class="zl-s oben" data-zeit="0.085,0.19">
+  <p class="zl-gross">Eure Linie beginnt 1994 in Neuenkirchen.</p>
+</section>
+
+<section class="zl-s oben" data-zeit="0.212,0.318">
+  <p class="zl-gross">Projekt für Projekt wird sie länger.</p>
+  <p class="zl-klein">Über 800 sind es heute.</p>
+</section>
+
+<section class="zl-s oben" data-zeit="0.372,0.452">
+  <p class="zl-gross">Nicht weit davon beginnt meine.</p>
+</section>
+
+<section class="zl-s oben" data-zeit="0.474,0.54">
+  <p class="zl-gross">Dann laufen sie aufeinander zu.</p>
+</section>
+
+<section class="zl-s oben" data-zeit="0.562,0.655">
+  <p class="zl-datum">22.11.2026</p>
+  <p class="zl-klein">Eure neue Website geht online.</p>
+</section>
+
+<section class="zl-s oben" data-zeit="0.682,0.778">
+  <p class="zl-gross">Danke, Jochen.</p>
+  <p class="zl-klein">Für dein Vertrauen. Und dafür, dass du mich weiterempfiehlst.</p>
+</section>
+
+<section class="zl-s oben" data-zeit="0.8,0.888">
+  <p class="zl-gross">Ab hier wachsen wir zusammen.</p>
+  <p class="zl-klein">Nächstes Ziel: Münster.</p>
+</section>
+
+<section class="zl-s oben" data-zeit="0.915,1">
+  <p class="zl-klein" style="margin-top:0">Ich freue mich auf alles, was kommt.</p>
+  <p class="zl-gross" style="margin-top:.45em">Frohe Weihnachten!</p>
+  <p class="zl-name">Leon</p>
+</section>
+
+<!-- Schilder an den Orten im Bild -->
+<div class="zl-schild" data-ort="neuenkirchen" data-zeit="0.02,0.125" data-hoch="0.5" aria-hidden="true"><span>Neuenkirchen<small>1994</small></span></div>
+<div class="zl-schild" data-ort="ochtrup" data-zeit="0.368,0.5" data-hoch="0.5" aria-hidden="true"><span>Ochtrup</span></div>
+<div class="zl-schild mittig" data-ort="muenster-schild" data-zeit="0.81,1" data-hoch="0" aria-hidden="true"><span>Münster</span></div>
+
+<p class="zl-weiter" aria-hidden="true">Scrollen</p>
+
+<!-- ============================================ ENDE TEXTE ============================================ -->
+
+</div>
+<p class="zl-fuss"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></p>
+</main>
+<script>(function(){var w=document.querySelector('.zl-weiter'),f=document.querySelector('.zl-fuss');function s(){var y=window.scrollY||0,g=document.documentElement.scrollHeight-innerHeight;if(w)w.style.opacity=y>40?0:1;if(f)f.classList.toggle('an',g>0&&y>g-60);}addEventListener('scroll',s,{passive:true});s();})();</script>
+<script type="module" src="/assets/js/zwei-linien.js?v=1223090845"></script>
+</body>
+</html>
