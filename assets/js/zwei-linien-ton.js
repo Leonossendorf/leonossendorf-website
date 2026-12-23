@@ -5,7 +5,7 @@
    Jedes fertige Haus ist ein Ton: kleine Häuser Glockenspiel, große Marimba, tief.
    Am Treffpunkt hält die Musik die Luft an, dann EIN heller Glockenschlag. Auf der nächsten Eins dasselbe Motiv in D-Dur:
      d1  beide im selben Takt · d2  Glockenspiel, Harfe, weiche Pauke
-   Schluss (ab „Frohe Weihnachten“): auf der nächsten Eins beginnt „Stille Nacht“ im selben Takt und Tempo (kein Bruch):
+   Schluss (die Kamera hält an): zwei Takte Übergang (w-ueber: Harfe rauscht hinauf, heller Einsatz), dann „Stille Nacht“ im selben Takt und Tempo, Einstieg mitten im Lied:
      r1  das Lied (Harfe, Glockenspiel) · r2  der Puls von vorher läuft weiter und wird über etwa 20 Sekunden leise: es wird ruhiger.
    Es gibt keinen Ton-Schalter: Ein Antippen am Anfang startet Bild und Ton zusammen (ohne Antippen darf kein Browser Ton spielen). */
 (function () {
@@ -18,11 +18,11 @@
   var BPM = 152, SCHLAEGE = 3, TAKTE = 16, TAKT_S = 60 / BPM * SCHLAEGE;
   var SPUREN = ['bett', 'e', 'e2', 'l', 'd1', 'd2'];
   var GRUND = [50, 50, 50, 50, 50, 48, 46, 45, 50, 48, 46, 45, 43, 45, 46, 45], HAUS = [62, 65, 69];   /* Grundton je Takt, Töne für die Häuser (d-Moll) */
-  var P_RUHE = .935, P_RUHE_AUS = .895, GESAMT = 0.9;
+  var P_RUHE = .9, P_RUHE_AUS = .86, GESAMT = 0.9;
   function reihe(von, bis, schritt) { var l = []; for (var i = von; i <= bis; i += schritt) l.push(i); return l; }
 
   /* ---------- Laden: beginnt sofort, damit beim Antippen alles da ist ---------- */
-  var liste = { schlag: ORT + 'w-schlag', r1: ORT + 'ruhe-r1', r2: ORT + 'ruhe-r2' };
+  var liste = { schlag: ORT + 'w-schlag', ueber: ORT + 'w-ueber', r1: ORT + 'ruhe-r1', r2: ORT + 'ruhe-r2' };
   SPUREN.forEach(function (n) { liste[n] = ORT + 'w-' + n; });
   var geladen = null, ladeP = KW.ladeAlle(liste).then(function (b) { geladen = b; return b; }, function () { return null; });
   function instrument(name, toene, laut) { var proben = {}; toene.forEach(function (m) { proben[m] = ORT + name + '-' + m; }); var I = KW.instrument({ name: name, proben: proben, laut: laut, stimmen: 10, hall: 0.3 }); I.lade(); return I; }
@@ -79,21 +79,27 @@
     var ein = takt.naechste('takt'); while (ein - j < 1.25) ein += TAKT_S;                /* dann setzen beide auf der Eins gemeinsam ein */
     sperreBis = ein + .2; setze(Math.max(pJetzt, MK.P_TREFF), .1, ein);
   }
-  /* Schluss: Auf der nächsten Eins übernimmt „Stille Nacht“ im selben Takt. Der Puls läuft darunter weiter und wird dann langsam leise. */
-  var R = null, ruheNr = 0;
+  /* Schluss mit Übergang (die Kamera hält an und sinkt): Ab der nächsten Eins rauscht zwei Takte lang die Harfe nach oben, die Musik davor
+     läuft den ersten Takt noch mit und atmet im zweiten aus. Auf der Eins danach: ein heller Glockenschlag, und „Stille Nacht“ setzt im
+     selben Takt ein, nicht am langsamen Anfang, sondern mitten im Lied. Der Puls läuft darunter weiter und wird erst später leise. */
+  var R = null, ruheNr = 0, ueberKlang = null;
   function ruheEin() {
     if (ruheAn || !geladen || !geladen.r1 || !geladen.r2) return;
     ruheAn = true; ruheNr++;
-    var j = KW.uhr(), t1 = takt.naechste('takt'); while (t1 - j < .9) t1 += TAKT_S;
-    SPUREN.forEach(function (n) { zuletzt[n] = 0; S.laut(n, 0, (t1 - j) * .85, 'sofort'); });   /* die Musik davor atmet bis zur Eins aus */
-    R = KW.spuren({ r1: geladen.r1, r2: geladen.r2 }, { takt: takt, takte: 24, nachklang: 4, an: ['r1', 'r2'], laut: { r1: 0.75, r2: 0.65 } });
+    var j = KW.uhr(), t0 = takt.naechste('takt'); while (t0 - j < .12) t0 += TAKT_S;
+    var t1 = t0 + 2 * TAKT_S;
+    if (geladen.ueber) ueberKlang = KW.spiele(geladen.ueber, { zeit: t0, laut: 0.55, name: 'ueber' });
+    SPUREN.forEach(function (n) { zuletzt[n] = 0; S.laut(n, 0, n === 'd2' ? TAKT_S * 1.2 : TAKT_S * .9, n === 'd2' ? t0 : t0 + TAKT_S); });
+    R = KW.spuren({ r1: geladen.r1, r2: geladen.r2 }, { takt: takt, takte: 24, nachklang: 4, an: ['r1', 'r2'], laut: { r1: 0.8, r2: 0.8 } });
     R.start(t1);
-    R.laut('r2', 0.08, 20, t1 + 8 * TAKT_S);                 /* nach der ersten Zeile des Liedes wird es ruhiger */
+    R.laut('r2', 0.1, 22, t1 + 12 * TAKT_S);                /* erst nach der ersten Strophenzeile wird es langsam ruhiger */
   }
   function ruheAus() {
     if (!ruheAn) return;
     ruheAn = false; ruheNr++; zuletzt = {};
-    var r = R; R = null;
+    var r = R, u = ueberKlang; R = null; ueberKlang = null;
+    if (u && u.stopp) { try { u.stopp(null, .5); } catch (e) {} }
+    SPUREN.forEach(function (n) { try { S.laut(n, 0, .05, 'sofort'); } catch (e) {} });   /* geplantes Ausblenden verwerfen; setze() blendet gleich wieder ein */
     if (r) { try { r.laut('r1', 0, 1.2, 'sofort'); r.laut('r2', 0, 1.2, 'sofort'); } catch (e) {} setTimeout(function () { try { r.stopp('sofort', .1); } catch (e) {} }, 1600); }
   }
   /* jedes Bild von der Szene gerufen */
