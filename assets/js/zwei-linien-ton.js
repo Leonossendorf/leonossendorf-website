@@ -5,8 +5,10 @@
    Jedes fertige Haus ist ein Ton: kleine Häuser Glockenspiel, große Marimba, tief.
    Am Treffpunkt hält die Musik die Luft an, dann EIN heller Glockenschlag. Auf der nächsten Eins dasselbe Motiv in D-Dur:
      d1  beide im selben Takt · d2  Glockenspiel, Harfe, weiche Pauke
-   Schluss (die Kamera hält an): zwei Takte Übergang (w-ueber: Harfe rauscht hinauf, heller Einsatz), dann „Stille Nacht“ im selben Takt und Tempo, Einstieg mitten im Lied:
-     r1  das Lied (Harfe, Glockenspiel) · r2  der Puls von vorher läuft weiter und wird über etwa 20 Sekunden leise: es wird ruhiger.
+   Schluss (die Kamera hält an, der Gruß erscheint): zwei Takte Übergang (Harfe rauscht hinauf, Einsatz), dann das Schlusslied im selben Takt und Tempo. Zwei Fassungen:
+     A (Standard)  das echte „Carol of the Bells“ (Schtschedryk, Leontowytsch 1916, gemeinfrei) in d-Moll, von denselben Instrumenten, Einstieg an der bekannten Stelle
+     B (?ton=b)    „We Wish You a Merry Christmas“ (überliefert, gemeinfrei) in D-Dur
+     r1  das Lied · r2  der Antrieb (Puls, Pauke); er wird nach dem ersten Durchgang leiser: es wird ruhiger.
    Es gibt keinen Ton-Schalter: Ein Antippen am Anfang startet Bild und Ton zusammen (ohne Antippen darf kein Browser Ton spielen). */
 (function () {
   'use strict';
@@ -22,7 +24,9 @@
   function reihe(von, bis, schritt) { var l = []; for (var i = von; i <= bis; i += schritt) l.push(i); return l; }
 
   /* ---------- Laden: beginnt sofort, damit beim Antippen alles da ist ---------- */
-  var liste = { schlag: ORT + 'w-schlag', ueber: ORT + 'w-ueber', r1: ORT + 'ruhe-r1', r2: ORT + 'ruhe-r2' };
+  var FASSUNG = /[?&]ton=b/i.test(location.search) ? 'b' : 'a';
+  var ENDE = { a: { datei: 'ca', takte: 28, moll: true, r1: 0.95, r2: 0.9 }, b: { datei: 'wu', takte: 32, moll: false, r1: 0.9, r2: 0.9 } }[FASSUNG];
+  var liste = { schlag: ORT + 'w-schlag', ueber: ORT + ENDE.datei + '-ueber', r1: ORT + ENDE.datei + '-r1', r2: ORT + ENDE.datei + '-r2' };
   SPUREN.forEach(function (n) { liste[n] = ORT + 'w-' + n; });
   var geladen = null, ladeP = KW.ladeAlle(liste).then(function (b) { geladen = b; return b; }, function () { return null; });
   function instrument(name, toene, laut) { var proben = {}; toene.forEach(function (m) { proben[m] = ORT + name + '-' + m; }); var I = KW.instrument({ name: name, proben: proben, laut: laut, stimmen: 10, hall: 0.3 }); I.lade(); return I; }
@@ -33,7 +37,7 @@
   var ruheAn = false;
   function soll(p) {
     var g = { bett: 0, e: 0, e2: 0, l: 0, d1: 0, d2: 0 };
-    if (ruheAn) return g;                                    /* Schluss: „Stille Nacht“ steht allein */
+    if (ruheAn) return g;                                    /* Schluss: das Lied steht allein */
     if (p < MK.P_TREFF) {
       var los = weich(MK.P_START, MK.P_START + .028, p), wachs = weich(.07, .3, p), leon = weich(.335, .365, p), beide = weich(.445, .475, p);
       var luft = 1 - .9 * weich(MK.P_TREFF - .036, MK.P_TREFF - .004, p), nurE = 1 - leon * (1 - beide);
@@ -79,9 +83,10 @@
     var ein = takt.naechste('takt'); while (ein - j < 1.25) ein += TAKT_S;                /* dann setzen beide auf der Eins gemeinsam ein */
     sperreBis = ein + .2; setze(Math.max(pJetzt, MK.P_TREFF), .1, ein);
   }
-  /* Schluss mit Übergang (die Kamera hält an und sinkt): Ab der nächsten Eins rauscht zwei Takte lang die Harfe nach oben, die Musik davor
-     läuft den ersten Takt noch mit und atmet im zweiten aus. Auf der Eins danach: ein heller Glockenschlag, und „Stille Nacht“ setzt im
-     selben Takt ein, nicht am langsamen Anfang, sondern mitten im Lied. Der Puls läuft darunter weiter und wird erst später leise. */
+  /* Schluss mit Übergang (die Kamera hält an und sinkt): Ab der nächsten Eins rauscht zwei Takte lang die Harfe nach oben. Auf der Eins danach
+     der Einsatz, und das Schlusslied beginnt im selben Takt. Fassung A (Moll): Die Musik davor (Dur) verklingt schon im ersten Takt, im zweiten
+     bringt das Glockenspiel allein das Motiv in Moll. Fassung B (Dur): Die Musik davor läuft den ersten Takt mit und atmet im zweiten aus.
+     Der Antrieb (r2) läuft den ersten Durchgang voll mit und wird danach leiser. */
   var R = null, ruheNr = 0, ueberKlang = null;
   function ruheEin() {
     if (ruheAn || !geladen || !geladen.r1 || !geladen.r2) return;
@@ -89,10 +94,10 @@
     var j = KW.uhr(), t0 = takt.naechste('takt'); while (t0 - j < .12) t0 += TAKT_S;
     var t1 = t0 + 2 * TAKT_S;
     if (geladen.ueber) ueberKlang = KW.spiele(geladen.ueber, { zeit: t0, laut: 0.55, name: 'ueber' });
-    SPUREN.forEach(function (n) { zuletzt[n] = 0; S.laut(n, 0, n === 'd2' ? TAKT_S * 1.2 : TAKT_S * .9, n === 'd2' ? t0 : t0 + TAKT_S); });
-    R = KW.spuren({ r1: geladen.r1, r2: geladen.r2 }, { takt: takt, takte: 24, nachklang: 4, an: ['r1', 'r2'], laut: { r1: 0.8, r2: 0.8 } });
+    SPUREN.forEach(function (n) { zuletzt[n] = 0; if (ENDE.moll) S.laut(n, 0, TAKT_S * (n === 'd2' ? .7 : .95), t0); else S.laut(n, 0, n === 'd2' ? TAKT_S * 1.2 : TAKT_S * .9, n === 'd2' ? t0 : t0 + TAKT_S); });
+    R = KW.spuren({ r1: geladen.r1, r2: geladen.r2 }, { takt: takt, takte: ENDE.takte, nachklang: 4, an: ['r1', 'r2'], laut: { r1: ENDE.r1, r2: ENDE.r2 } });
     R.start(t1);
-    R.laut('r2', 0.1, 22, t1 + 12 * TAKT_S);                /* erst nach der ersten Strophenzeile wird es langsam ruhiger */
+    R.laut('r2', ENDE.r2 * .35, 20, t1 + (ENDE.takte - 2) * TAKT_S);  /* nach dem ersten Durchgang wird es ruhiger */
   }
   function ruheAus() {
     if (!ruheAn) return;
@@ -134,5 +139,5 @@
     if (ebene) ebene.classList.add('weg');
     ['pointerdown', 'keydown', 'touchend', 'click'].forEach(function (ev) { addEventListener(ev, los, true); });
   }
-  Z.tonStand = function () { return { laeuft: !!S, geladen: !!geladen, ruhe: ruheAn, ruheSpielt: !!R, soll: soll(pJetzt), stand: S ? S.stand() : null, haus: hausI }; };
+  Z.tonStand = function () { return { laeuft: !!S, geladen: !!geladen, fassung: FASSUNG, ruhe: ruheAn, ruheSpielt: !!R, soll: soll(pJetzt), stand: S ? S.stand() : null, haus: hausI }; };
 })();
