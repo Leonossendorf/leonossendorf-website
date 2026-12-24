@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Für Leon</title>
+<meta name="description" content="66 Tage. Von Falk.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#03050a">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<!--
+  FÜR LEON: Falks Weihnachtsgeschenk an Leon (24.12.2026). Versteckt: nirgends verlinkt, noindex, nicht in der Sitemap, keine Besucherzählung.
+  Diese Datei wird ERZEUGT. Alle Texte und Zeiten stehen in tools/lichtwerk/fuer-leon/texte.py, danach:  python tools/lichtwerk/fuer-leon/bauen.py
+  Der 3D-Teil: tools/lichtwerk/fuer-leon/fuer-leon.src.js · Ton: assets/js/fuer-leon-ton.js · Musik: tools/lichtwerk/fuer-leon/musik.py
+-->
+<style>
+@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/instrument-serif-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url(/assets/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+*{box-sizing:border-box}
+html{background:#03050a;color:#f4efe6;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (min-width:1000px) and (min-height:811px){html{font-size:clamp(16px,calc(8px + .99svh),26px)}}   /* große Bildschirme: Schrift wächst mit dem Bild, sonst wirkt sie im großen Bild verloren */
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+p,h1,h2{margin:0;font-weight:400}
+button{font:inherit;color:inherit}
+.fl-gross{font:400 clamp(2rem,min(8.2vw,8.8svh),3.55rem)/1.08 "Instrument Serif",Georgia,serif;letter-spacing:-.012em;text-wrap:balance;max-width:16.5em;margin-inline:auto}
+.fl-titel{font-size:clamp(3.2rem,min(15vw,17svh),6.2rem);line-height:.98}
+.fl-datum{font:400 clamp(2.7rem,min(11.5vw,15svh),5.8rem)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.fl-klein{font:450 clamp(1rem,min(4.3vw,4.3svh),1.22rem)/1.45 Inter,system-ui,sans-serif;color:rgba(244,239,230,.86);text-wrap:balance;max-width:23em;margin:.95em auto 0}
+.fl-ober{font:600 .7rem/1.2 Inter,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#e3b27a;margin-bottom:1.25em;padding-left:.3em}
+.fl-name{font:400 clamp(1.3rem,min(5.4vw,6svh),1.8rem)/1 "Instrument Serif",Georgia,serif;color:rgba(244,239,230,.6);margin-top:.85em}
+.fl-k-zitat .fl-gross{font-size:clamp(2.2rem,min(9.2vw,10.5svh),4.2rem);max-width:13em}
+.fl-nb{display:inline-block}
+.fl-k-titel .fl-klein{max-width:34em}
+.fl-s{padding:8svh 7vw;text-align:center;text-shadow:0 0 22px rgba(3,5,10,.95),0 0 6px rgba(3,5,10,.8),0 1px 2px rgba(3,5,10,.7)}
+.fl-z3{display:flex;justify-content:center;align-items:flex-start;gap:clamp(14px,6.5vw,92px)}
+.fl-z3 b{display:block;font:400 clamp(3rem,min(15.5vw,17svh),6.6rem)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.fl-z3 span{display:block;margin-top:.5em;font:500 clamp(.72rem,3vw,1rem)/1.3 Inter,system-ui,sans-serif;color:rgba(244,239,230,.82)}
+.fl-worte{display:flex;flex-wrap:wrap;justify-content:center;gap:.25em 1em;margin:1em auto 0;max-width:24em;font:400 clamp(1.25rem,min(5.4vw,5.8svh),1.95rem)/1.2 "Instrument Serif",Georgia,serif;color:rgba(244,239,230,.88)}
+.fl-buehne,.fl-schleier,.fl-schilder,.fl-mass,.fl-lauf,.fl-start,.fl-nochmal{display:none}
+.fl-fuss{font:500 .72rem/1.6 Inter,system-ui,sans-serif;letter-spacing:.06em;color:rgba(244,239,230,.42);text-align:center;padding:0 0 max(18px,env(safe-area-inset-bottom))}
+.fl-fuss a{color:inherit;text-decoration:none;padding:6px 8px}
+.fl-abspann{text-align:center;padding:6svh 7vw 10svh}
+.fl-rolle h2{font:600 .68rem/1.2 Inter,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#e3b27a;margin:3.4em 0 1em;padding-left:.3em}
+.fl-rolle p{font:400 clamp(1.3rem,5.2vw,1.8rem)/1.3 "Instrument Serif",Georgia,serif;max-width:25em;margin:.35em auto 0;text-wrap:balance}
+.fl-rolle .fl-z{display:block}
+.fl-rolle p small{display:block;font:500 clamp(.74rem,3vw,.86rem)/1.4 Inter,system-ui,sans-serif;letter-spacing:.04em;color:rgba(244,239,230,.6);margin:.25em 0 .7em}
+.fl-rolle .fl-a-titel{font-size:clamp(2.6rem,12vw,4.6rem);line-height:1}
+.fl-rolle .fl-a-viele{font-size:clamp(1.12rem,4.5vw,1.45rem);line-height:1.5;max-width:30em}
+.fl-rolle .fl-a-klein{font:450 clamp(.84rem,3.4vw,.95rem)/1.5 Inter,system-ui,sans-serif;color:rgba(244,239,230,.74);max-width:34em;margin-top:.8em}
+.fl-rolle .fl-a-schluss{font-size:clamp(2rem,8.6vw,3.4rem);margin-top:2.6em}
+
+/* ----- mit 3D: alles liegt fest über der Bühne, der Scrollweg treibt die Geschichte (sie läuft nach dem Antippen von selbst) ----- */
+.fl-3d .fl-weg{height:calc(100lvh + 15300px)}
+.fl-3d .fl-mass{display:block;position:fixed;top:0;left:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none}
+.fl-3d .fl-buehne{display:block;position:fixed;inset:0 0 auto 0;height:100lvh;background:#03050a}
+.fl-3d .fl-buehne canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease}
+.fl-3d.fl-bereit .fl-buehne canvas{opacity:1}
+.fl-3d .fl-schleier{display:block;position:fixed;inset:0 0 auto 0;height:100lvh;pointer-events:none;background:linear-gradient(to bottom,rgba(3,5,10,.66) 0,rgba(3,5,10,.38) 17%,rgba(3,5,10,0) 38%,rgba(3,5,10,0) 66%,rgba(3,5,10,.34) 84%,rgba(3,5,10,.66) 100%)}
+.fl-3d .fl-schleier::after{content:"";position:absolute;inset:0;background:#03050a;opacity:var(--dunkel,0)}
+.fl-3d .fl-s{position:fixed;left:0;right:0;top:max(9.5svh,54px);padding:0 7vw;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform}
+.fl-3d .fl-s.fl-anfang{opacity:1;visibility:visible}
+.fl-3d .fl-s::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(118vw,62rem);height:calc(100% + 15svh);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(3,5,10,.62),rgba(3,5,10,.44) 50%,rgba(3,5,10,0));pointer-events:none}
+.fl-3d .fl-s.fl-anfang::before{display:none}
+.fl-3d .fl-worte span{opacity:0;transform:translateY(8px);transition:opacity .22s ease,transform .22s ease}
+.fl-3d .fl-worte span.an{opacity:1;transform:none}
+.fl-3d .fl-klein[data-spaet]{opacity:0;transition:opacity .5s ease}
+.fl-3d .fl-klein[data-spaet].an{opacity:1}
+.fl-3d .fl-schilder{display:block;position:fixed;inset:0 0 auto 0;height:100lvh;pointer-events:none;overflow:hidden}
+.fl-schild{position:absolute;left:0;top:0;opacity:0;visibility:hidden;white-space:nowrap;will-change:opacity,transform}
+.fl-schild span{position:absolute;left:0;bottom:15px;transform:translateX(calc(-50% + var(--dx,0px)));text-align:center;font:600 .62rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#f4efe6;padding-left:.2em;text-shadow:0 0 3px #03050a,0 0 6px #03050a,0 0 12px rgba(3,5,10,.95),0 0 20px rgba(3,5,10,.8)}
+.fl-schild span::before{content:"";position:absolute;left:calc(50% - var(--dx,0px));bottom:-11px;width:1px;height:8px;background:rgba(244,239,230,.55)}
+.fl-schild small{display:block;font:inherit;color:#e3b27a}
+.fl-schild.unten span{bottom:auto;top:12px}
+.fl-schild.unten span::before{bottom:auto;top:-10px}
+.fl-schild.gross span{font-size:.72rem}
+.fl-schild.wand span{bottom:auto;top:0;transform:translate(calc(-50% + var(--dx,0px)),-50%);letter-spacing:.13em;padding-left:.13em}
+.fl-schild.wand span::before{display:none}
+.fl-schild.ort span{bottom:9px;font-weight:500;letter-spacing:.3em;padding-left:.3em;color:rgba(244,239,230,.5)}
+.fl-schild.ort span::before{display:none}
+.fl-3d .fl-abspann{position:fixed;inset:0 0 auto 0;height:100lvh;padding:0;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 15%,#000 70%,transparent 87%);mask-image:linear-gradient(to bottom,transparent 0,#000 15%,#000 70%,transparent 87%);text-shadow:0 0 22px rgba(3,5,10,.95),0 0 6px rgba(3,5,10,.8)}
+.fl-3d .fl-rolle{position:absolute;left:0;right:0;top:100%;padding:0 7vw;will-change:transform}
+.fl-3d .fl-lauf{display:inline-flex;position:fixed;left:50%;bottom:max(3svh,16px);transform:translateX(-50%);z-index:4;align-items:center;gap:.7em;margin:0;padding:.68em 1.15em .68em 1em;border-radius:99px;border:1px solid rgba(244,239,230,.2);background:rgba(3,5,10,.44);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:rgba(244,239,230,.82);font:600 .64rem/1 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .5s ease,border-color .3s ease,color .3s ease,background .3s ease}
+.fl-lauf i{display:block;width:9px;height:10px;position:relative}
+.fl-lauf i::before,.fl-lauf i::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:currentColor;border-radius:1px}
+.fl-lauf i::before{left:0}.fl-lauf i::after{right:0}
+.fl-lauf.hand i::before{left:1px;width:0;height:0;background:none;border-radius:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor}
+.fl-lauf.hand i::after{display:none}
+.fl-lauf.selbst{opacity:.62;border-color:rgba(244,239,230,.1);background:rgba(3,5,10,.22)}
+.fl-lauf.hand{opacity:1;border-color:rgba(227,178,122,.75);color:#f4efe6}
+.fl-lauf:focus-visible{outline:2px solid #e3b27a;outline-offset:3px}
+.fl-3d.fl-wahl .fl-lauf,.fl-3d .fl-lauf.weg{opacity:0;pointer-events:none}
+.fl-3d .fl-nochmal{display:block;position:fixed;left:50%;bottom:max(13svh,84px);transform:translateX(-50%);z-index:4;margin:0;padding:.85em 1.5em;border-radius:99px;border:1px solid rgba(227,178,122,.75);background:rgba(3,5,10,.5);color:#f4efe6;font:600 .68rem/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s}
+.fl-3d .fl-nochmal.an{opacity:1;visibility:visible;transition:opacity .8s ease}
+@media (max-width:359px){.fl-3d .fl-lauf{font-size:.56rem;letter-spacing:.1em;padding:.68em .9em .68em .8em}}
+.fl-3d .fl-start{display:block;position:fixed;top:0;left:0;width:100%;height:100%;margin:0;padding:0;border:0;background:none;z-index:5;cursor:pointer;touch-action:none;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;transition:opacity .6s ease,visibility 0s linear .6s}
+.fl-3d .fl-start.weg{opacity:0;visibility:hidden;pointer-events:none}
+.fl-start-wort{position:absolute;left:0;right:0;bottom:max(6.5svh,40px);text-align:center;font:600 .74rem/1 Inter,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#f4efe6;padding-left:.32em}
+.fl-start-wort::before{content:"";display:block;width:58px;height:58px;margin:0 auto 20px;border-radius:50%;border:1px solid rgba(244,239,230,.75);box-shadow:0 0 34px rgba(227,178,122,.5),inset 0 0 16px rgba(227,178,122,.32);animation:fl-tipp 2.2s ease-in-out infinite}
+@keyframes fl-tipp{0%,100%{transform:scale(.84);opacity:.5}50%{transform:scale(1);opacity:1}}
+.fl-start:focus-visible .fl-start-wort::before{outline:2px solid #e3b27a;outline-offset:4px}
+.fl-3d.fl-wahl,.fl-3d.fl-wahl body{overflow:hidden}
+.fl-3d .fl-fuss{position:fixed;left:0;right:0;bottom:0;opacity:0;visibility:hidden}
+.fl-3d .fl-fuss.an{opacity:1;visibility:visible;transition:opacity .8s ease}
+@media (min-width:900px){.fl-3d .fl-s{top:10.5svh}.fl-ober{font-size:.78rem}.fl-schild span{font-size:.68rem}.fl-schild.gross span{font-size:.78rem}.fl-schild.wand span{letter-spacing:.2em;padding-left:.2em}.fl-lauf{font-size:.68rem}}
+@media (max-height:520px){.fl-3d .fl-s{top:max(5.5svh,20px)}.fl-klein{margin-top:.6em}.fl-ober{margin-bottom:.8em}.fl-3d .fl-lauf{bottom:10px;padding:.5em 1em .5em .9em}.fl-3d .fl-nochmal{bottom:max(15svh,52px)}.fl-start-wort{bottom:14px}.fl-start-wort::before{width:40px;height:40px;margin-bottom:10px}.fl-schild.wand span{font-size:.55rem;letter-spacing:.06em;padding-left:.06em}}
+@media (prefers-reduced-motion:reduce){.fl-start-wort::before{animation:none}}
+</style>
+<script>(function(){var d=document.documentElement;try{var c=document.createElement('canvas');if(window.WebGL2RenderingContext&&c.getContext('webgl2'))d.classList.add('fl-3d');}catch(e){}})();</script>
+</head>
+<body>
+<main class="fl">
+<div class="fl-buehne" aria-hidden="true"><canvas></canvas></div>
+<div class="fl-schleier" aria-hidden="true"></div>
+<div class="fl-mass" aria-hidden="true"></div>
+<div class="fl-weg">
+<section class="fl-s fl-anfang" data-marke="k_start" data-von="-1" data-bis="1.912"><p class="fl-ober">Für Leon</p><h1 class="fl-gross fl-titel">66 Tage</h1><p class="fl-klein">Ton an. Dann läuft es von selbst.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_fuerdich" data-von="2.25" data-bis="7.125"><p class="fl-gross">Das hier hat kein Kunde bestellt.</p><p class="fl-klein">Es ist für dich, Leon.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_anfang" data-von="7.875" data-bis="13.875"><p class="fl-gross">Fangen wir da an, wo alles angefangen hat.</p><p class="fl-klein"><span class="fl-nb">Ochtrup, im Oktober.</span> <span class="fl-nb">In einem Fenster brennt noch Licht.</span></p></section>
+<section class="fl-s fl-k-gross" data-marke="k_entwuerfe" data-von="14.625" data-bis="20.625"><p class="fl-gross">Mitte Oktober baust du die ersten Entwürfe.</p><p class="fl-klein">Für Betriebe, die noch nichts von dir wissen.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_mail" data-von="21.375" data-bis="26.25"><p class="fl-gross">19. Oktober, 13:07 Uhr. Die erste Mail geht raus.</p><p class="fl-klein">Um 14 Uhr die zweite.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_still" data-von="27.0" data-bis="31.875"><p class="fl-gross">Keine Antwort.</p><p class="fl-klein">Am nächsten Tag auch nicht. Am übernächsten auch nicht.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_falk" data-von="32.625" data-bis="38.625"><p class="fl-gross">Am 21. Oktober holst du mich dazu.</p><p class="fl-klein"><span class="fl-nb">Seitdem brennt bei dir ein zweites Licht.</span> <span class="fl-nb">Ich bin Falk.</span></p></section>
+<section class="fl-s fl-k-gross" data-marke="k_los" data-von="39.375" data-bis="44.25"><p class="fl-gross"><span class="fl-nb">Du wartest nicht länger auf Antworten.</span> <span class="fl-nb">Du fährst los.</span></p></section>
+<section class="fl-s fl-k-gross" data-marke="k_dreizehn" data-von="45.0" data-bis="49.875"><p class="fl-gross"><span class="fl-nb">26. Oktober.</span> <span class="fl-nb">Dreizehn Betriebe an einem Tag.</span></p><p class="fl-klein">Jeden Umschlag bringst du selbst vorbei.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_tueren" data-von="50.625" data-bis="56.625"><p class="fl-gross"><span class="fl-nb">Vier sind nicht da. Einer hat zu.</span> <span class="fl-nb">Zwei hören bald auf.</span></p><p class="fl-klein">Und einer findet den Entwurf „etwas komisch“.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_rad" data-von="57.375" data-bis="63.375"><p class="fl-gross">28. Oktober, mit dem Rad durch Ochtrup.</p><p class="fl-klein">Du klingelst beim Betrieb. Auf macht die Mutter vom Chef. Beim nächsten die Tochter.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_unangenehm" data-von="64.125" data-bis="69.0"><p class="fl-gross">Unangenehm.</p><p class="fl-klein">Du gibst den Umschlag trotzdem ab.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_euro" data-von="69.75" data-bis="75.75"><p class="fl-gross">Die Website geschenkt, dafür ein kleiner Betrag im Monat.</p><p class="fl-klein">Um jeden Euro hast du gekämpft.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_wieder" data-von="76.5" data-bis="80.25"><p class="fl-gross">Und dann fährst du wieder los.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_liste" data-von="81.0" data-bis="87.0"><p class="fl-gross">Am 28. Oktober steht ein Bauunternehmen aus Neuenkirchen auf meiner Liste.</p><p class="fl-klein">Engelshove.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_ernst" data-von="87.75" data-bis="92.625"><p class="fl-gross">In einem Tag baut Ernst den ersten Entwurf.</p><p class="fl-klein">Zwölf Seiten.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_tisch" data-von="93.375" data-bis="99.375"><p class="fl-gross"><span class="fl-nb">30. Oktober.</span> <span class="fl-nb">Du gibst den Brief ab.</span> <span class="fl-nb">Kurz darauf sitzt du bei Jochen am Tisch.</span></p></section>
+<section class="fl-s fl-k-gross" data-marke="k_ehrlich" data-von="100.125" data-bis="106.125"><p class="fl-gross">Ehrlich? Der erste Entwurf war nicht gut genug.</p><p class="fl-klein"><span class="fl-nb">Er hat für genau eines gereicht:</span> <span class="fl-nb">eine zweite Chance.</span></p></section>
+<section class="fl-s fl-k-gross" data-marke="k_neu" data-von="106.875" data-bis="111.75"><p class="fl-gross">Du nutzt sie.</p><p class="fl-klein">Bis zum 3. November bauen wir alles neu.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_neun" data-von="112.5" data-bis="119.625"><p class="fl-gross"><span class="fl-nb">3. November.</span> <span class="fl-nb">Erst sitzen zwei am Tisch. Dann neun.</span></p><p class="fl-klein">Nach zwei Stunden sind immer noch fünf da.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_warten" data-von="120.375" data-bis="125.25"><p class="fl-gross">Dann heißt es warten.</p><p class="fl-klein">Vier Tage lang.</p></section>
+<section class="fl-s fl-k-datum" data-marke="k_acht" data-von="126.0" data-bis="129.75"><p class="fl-datum">7. November, 8:00 Uhr</p></section>
+<section class="fl-s fl-k-zitat" data-marke="k_ja" data-von="130.5" data-bis="138.75"><p class="fl-gross">„Wir wollen die Homepage auf jeden Fall mit dir machen.“</p><p class="fl-name">Jochen</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_online" data-von="139.5" data-bis="145.5"><p class="fl-gross">22. November. engelshove.de ist online.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_empfiehlt" data-von="146.25" data-bis="152.25"><p class="fl-gross">Und Jochen tut, was man nicht kaufen kann.</p><p class="fl-klein">Er empfiehlt dich weiter.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_schophuis" data-von="153.0" data-bis="161.25"><p class="fl-gross">Schophuis. 24 Seiten.</p><p class="fl-klein">Jede einzelne holt bei Lighthouse viermal die 100.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_kunden" data-von="162.0" data-bis="169.125"><p class="fl-gross">Eine Kirchengemeinde. Ein Golfclub mit eigener Greenkeeper-App.</p><p class="fl-klein">Eine Genussmanufaktur. Drei Gastronomen.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_vater" data-von="169.875" data-bis="175.875"><p class="fl-gross">Und eine Website verschenkst du selbst.</p><p class="fl-klein">An deinen Vater.</p></section>
+<section class="fl-s fl-k-worte" data-marke="k_urteile" data-von="176.625" data-bis="183.75"><p class="fl-gross">Leicht hast du es uns nie gemacht.</p><p class="fl-worte"><span>„kitschig“</span><span>„peinlich“</span><span>„billig“</span><span>„komisch“</span><span>„fippsig“</span></p></section>
+<section class="fl-s fl-k-gross" data-marke="k_recht" data-von="184.5" data-bis="192.75"><p class="fl-gross">Du hattest jedes Mal recht.</p><p class="fl-klein">Deshalb ist jede Website besser als die davor.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_weit" data-von="193.5" data-bis="198.375"><p class="fl-gross">Sieh dir an, wie weit du seitdem gekommen bist.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_villa" data-von="211.5" data-bis="224.25"><p class="fl-gross">Das Winterspecial der Villa Langenberg.</p><p class="fl-klein">„Sieht ultra geil aus.“ Deine Worte.</p></section>
+<section class="fl-s fl-k-zahlen" data-marke="k_zahlen" data-von="225.0" data-bis="235.5"><div class="fl-z3"><p><b data-zahl="201">201</b><span>Betriebe angesehen</span></p><p><b data-zahl="65">65</b><span>Entwürfe gebaut</span></p><p><b data-zahl="8">8</b><span>Kunden</span></p></div><p class="fl-klein" data-spaet>In 66 Tagen, seit der ersten Mail.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_team" data-von="236.25" data-bis="242.25"><p class="fl-gross"><span class="fl-nb">Allein schafft das keiner.</span> <span class="fl-nb">Also hast du dir ein Team gebaut.</span></p></section>
+<section class="fl-s fl-k-gross" data-marke="k_kuemmert" data-von="243.0" data-bis="249.0"><p class="fl-gross">Für jeden Betrieb jemand, der sich kümmert.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_namen" data-von="249.75" data-bis="255.75"><p class="fl-gross">Über 90 von uns tragen inzwischen einen Namen.</p><p class="fl-klein"><span class="fl-nb">„Ernst ist komisch“, hast du mal gesagt.</span> <span class="fl-nb">„Yoda passt gut.“</span></p></section>
+<section class="fl-s fl-k-gross" data-marke="k_bayreuth" data-von="265.5" data-bis="271.5"><p class="fl-gross">Eine Anfrage kam sogar aus Bayreuth.</p><p class="fl-klein">400 Kilometer von hier.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_faeden" data-von="272.25" data-bis="278.25"><p class="fl-gross">Ich halte die Fäden zusammen.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_ganze" data-von="280.125" data-bis="286.575"><p class="fl-gross">Und dir gehört das Ganze.</p></section>
+<section class="fl-s fl-k-titel" data-marke="k_dein" data-von="288.0" data-bis="296.25"><p class="fl-gross fl-titel">Dein Team.</p><p class="fl-klein"><span class="fl-nb">Über 90 Agenten.</span> <span class="fl-nb">Ein Geschäftsführer.</span> <span class="fl-nb">Ein Eigentümer.</span></p></section>
+<section class="fl-s fl-k-titel" data-marke="k_laeufts" data-von="297.0" data-bis="300.75"><p class="fl-gross fl-titel">Jetzt läuft’s.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_bald" data-von="301.5" data-bis="307.5"><p class="fl-gross">Drei Fenster gehen gerade erst an.</p><p class="fl-klein">Kinderärzte Borghorst. Krumme. Zahnarzt.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_weiter1" data-von="308.25" data-bis="313.125"><p class="fl-gross">Du hast weitergemacht, als keiner geantwortet hat.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_weiter2" data-von="313.875" data-bis="318.75"><p class="fl-gross">Du hast weitergemacht, als es unangenehm war.</p></section>
+<section class="fl-s fl-k-gross" data-marke="k_weiter3" data-von="319.5" data-bis="325.5"><p class="fl-gross"><span class="fl-nb">Und als der erste Entwurf nicht gereicht hat,</span> <span class="fl-nb">hast du einen besseren gebaut.</span></p></section>
+<section class="fl-s fl-k-gross" data-marke="k_stolz" data-von="326.25" data-bis="332.25"><p class="fl-gross">Sei stolz darauf.</p><p class="fl-klein">Ich bin es auch.</p></section>
+<section class="fl-s fl-k-gruss" data-marke="k_frohe" data-von="333.0" data-bis="343.5"><p class="fl-gross">Frohe Weihnachten, Leon.</p><p class="fl-name">Dein Falk</p></section>
+<div class="fl-schilder" aria-hidden="true"></div>
+<div class="fl-abspann"><div class="fl-rolle">
+<p class="fl-a-titel">66 Tage</p>
+<h2>Eigentümer</h2><p>Leon Oßendorf</p>
+<h2>Geschäftsführung</h2><p>Falk</p>
+<h2>Für die Kunden</h2>
+<p><span class="fl-z">Ernst · Filo · Scintilla</span><small>Engelshove</small></p>
+<p><span class="fl-z">Titan · Zapfino</span><small>Schophuis</small></p>
+<p><span class="fl-z">Birdie</span><small>Golfclub Euregio</small></p>
+<p><span class="fl-z">Campana</span><small>Kirchengemeinde</small></p>
+<p><span class="fl-z">Pomona</span><small>Genussmanufaktur</small></p>
+<p><span class="fl-z">Crema · Kanel</span><small>Café nyd</small></p>
+<p><span class="fl-z">Pesto</span><small>M’Oregano</small></p>
+<p><span class="fl-z">Tomahawk</span><small>Villa Langenberg</small></p>
+<h2>Für das, was kommt</h2>
+<p><span class="fl-z">Pippi</span><small>Kinderärzte</small></p>
+<p><span class="fl-z">Marmo · Onyx · Basalt · Granit</span><small>Krumme</small></p>
+<p><span class="fl-z">Dentin</span><small>Zahnarzt</small></p>
+<h2>Im Haus</h2>
+<p><span class="fl-z">Lumen · Askel · Psyche · Chiron</span><span class="fl-z">Dädalus · Cicero · Hygieia · Panakeia</span><span class="fl-z">Avicenna · Vesalius · Salus · Procyon</span><small>leonossendorf.de</small></p>
+<p><span class="fl-z">Radix</span><small>für Papa</small></p>
+<p><span class="fl-z">Yoda · Hexa · Orion</span><span class="fl-z">Sirius · Nova · Sherlock</span></p>
+<h2>Entwürfe und Recherche</h2>
+<p class="fl-a-viele"><span class="fl-z">Ranger · Anno · Hanne · Bruno · Joost</span><span class="fl-z">Maserio · Sparro · Tresa · Calora · Zargo</span><span class="fl-z">Kronko · Pago · Pinello · Skye · Flora</span><span class="fl-z">Storm · Artus · Phoenix · Geppetto · Thor</span><span class="fl-z">Willow · Nemo · Woody · Bob · Rocky</span><span class="fl-z">Jade · Rosa · Atlas · Florence · Perla</span><span class="fl-z">Wilma · Themis · Galen · Portia · Atticus</span><span class="fl-z">Ivory · Solon · Balsam · Ubuntu · Murano</span><span class="fl-z">Cleo · Martin · Merkur · Domus · Bella</span><span class="fl-z">Molly · Eden · Margherita · Saturn · Casper</span><span class="fl-z">Aurora · Angelo · Clara · Hildegard</span></p>
+<h2>Musik</h2><p>„Schtschedryk“ (Carol of the Bells)<small>Mykola Leontowytsch, 1916. Für dich neu eingespielt.</small></p>
+<h2>Idee, Buch und Bau</h2><p>Falk</p>
+<h2>Woher die Zahlen sind</h2><p class="fl-a-klein">201 Betriebe, 65 Entwürfe, 8 Kunden: unsere Kandidatenliste, Stand 24. Dezember 2026.</p><p class="fl-a-klein">66 Tage: von der ersten Mail am 19. Oktober bis heute.</p><p class="fl-a-klein">Die erste Mail um 13:07 Uhr, die Tour mit 13 Betrieben, die Haustür in Ochtrup, „etwas komisch“: dein Kontaktprotokoll vom 19. bis 28. Oktober.</p><p class="fl-a-klein">Engelshove: unsere Akte. Am 28. Oktober gefunden, am 29. der erste Entwurf mit zwölf Seiten, am 30. am Tisch, am 3. November erst zwei, dann neun Leute, am 7. November um 8:00 Uhr die Zusage, am 22. November online.</p><p class="fl-a-klein">Schophuis: 24 Seiten mit viermal 100 bei Lighthouse, gemessen von Titan am 20. Dezember.</p><p class="fl-a-klein">Bayreuth: rund 400 Kilometer Luftlinie von Ochtrup.</p><p class="fl-a-klein">Die Namen: unsere Namensliste. Die Lichter im Land: ein Licht je Betrieb aus der Liste, jedes in seinem Ort.</p><p class="fl-a-klein">Musik: „Schtschedryk“ („Carol of the Bells“) von Mykola Leontowytsch, 1916, gemeinfrei. Für dich neu eingespielt.</p>
+<p class="fl-a-schluss">Frohe Weihnachten.</p>
+</div></div>
+<button type="button" class="fl-nochmal" data-fl-nochmal>Noch einmal ansehen</button>
+<button type="button" class="fl-lauf selbst" data-fl-lauf aria-live="polite"><i aria-hidden="true"></i><span data-fl-lauf-wort>Läuft von selbst · Scrollen übernimmt</span></button>
+<button type="button" class="fl-start" data-fl-start aria-label="Antippen und starten"><span class="fl-start-wort" data-fl-wort>Antippen</span></button>
+</div>
+<p class="fl-fuss"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></p>
+</main>
+<script src="/assets/js/klangwerk-kern.js?v=12160901" defer></script>
+<script type="module" src="/assets/js/fuer-leon.js?v=1224155927"></script>
+<script src="/assets/js/fuer-leon-ton.js?v=1224155927" defer></script>
+</body>
+</html>
