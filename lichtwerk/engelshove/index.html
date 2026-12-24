@@ -57,6 +57,11 @@ p,h1,h2{margin:0;font-weight:400}
 .zl-3d .zl-weiter{display:block;position:fixed;left:0;right:0;bottom:max(4svh,26px);text-align:center;font:600 .74rem/1 Inter,system-ui,sans-serif;letter-spacing:.26em;padding-left:.26em;text-transform:uppercase;color:rgba(244,239,230,.92);text-shadow:0 0 16px rgba(3,5,10,.95),0 0 5px rgba(3,5,10,.8);pointer-events:none;transition:opacity .6s ease}
 .zl-pfeil{display:block;width:26px;height:50px;margin:14px auto 0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:zl-runter 1.7s ease-in-out infinite}
 @keyframes zl-runter{0%{transform:translateY(-10px);opacity:0}30%,65%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+@keyframes zl-hoch{0%{transform:translateY(14px);opacity:0}30%,65%{opacity:1}100%{transform:translateY(-14px);opacity:0}}
+/* Am Computer: „Nach unten scrollen“ mit Pfeil nach unten. Am Handy und Tablet: die Fingerbewegung zeigen („Nach oben wischen“, Punkt = Finger, Pfeil nach oben), denn „nach unten“ ist dort zweideutig. */
+.zl-p-hoch,.zl-w-finger{display:none}
+@media (hover:none) and (pointer:coarse){.zl-p-runter,.zl-w-maus{display:none}.zl-w-finger{display:inline}.zl-p-hoch{display:block;margin:0 auto 14px;animation-name:zl-hoch}}
+.zl-3d,.zl-3d body{overscroll-behavior-y:none}   /* am Seitenanfang nach unten ziehen lädt die Seite nicht neu */
 .zl-start{display:none}
 .zl-3d .zl-start{display:block;position:fixed;top:0;left:0;width:100%;height:100%;margin:0;padding:0;border:0;background:none;z-index:5;cursor:pointer;touch-action:none;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;transition:opacity .6s ease,visibility 0s linear .6s}
 .zl-3d .zl-start.weg{opacity:0;visibility:hidden;pointer-events:none}
@@ -139,7 +144,7 @@ p,h1,h2{margin:0;font-weight:400}
 <div class="zl-schild" data-ort="ochtrup" data-zeit="0.343,0.42" data-hoch="0.5" aria-hidden="true"><span>Ochtrup</span></div>
 <div class="zl-schild mittig" data-ort="muenster-schild" data-zeit="0.8,1" data-hoch="0" aria-hidden="true"><span>Münster</span></div>
 
-<p class="zl-weiter" aria-hidden="true">Nach unten scrollen<svg class="zl-pfeil" viewBox="0 0 24 46"><path d="M12 2v40M4 34l8 8 8-8"/></svg></p>
+<p class="zl-weiter" aria-hidden="true"><svg class="zl-pfeil zl-p-hoch" viewBox="0 0 24 46"><path d="M12 33V4M4 12l8-8 8 8"/><circle cx="12" cy="40" r="4.5" fill="currentColor" stroke="none"/></svg><span class="zl-w-finger">Nach oben wischen</span><span class="zl-w-maus">Nach unten scrollen</span><svg class="zl-pfeil zl-p-runter" viewBox="0 0 24 46"><path d="M12 2v40M4 34l8 8 8-8"/></svg></p>
 
 <!-- Start: Ton braucht im Browser ein Antippen. Erst danach geht es los, so läuft die Musik immer mit. -->
 <button type="button" class="zl-start" data-zl-start aria-label="Bitte Ton einschalten, dann antippen und starten"><span class="zl-start-unten"><span class="zl-start-ton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path class="zl-welle" d="M15 9.2a4 4 0 0 1 0 5.6"/><path class="zl-welle zl-welle2" d="M17.8 6.6a8 8 0 0 1 0 10.8"/></svg>Bitte Ton einschalten</span><span class="zl-start-wort" data-zl-wort>Antippen</span></span></button>
