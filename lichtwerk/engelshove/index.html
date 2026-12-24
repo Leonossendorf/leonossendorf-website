@@ -76,6 +76,9 @@ p,h1,h2{margin:0;font-weight:400}
 .zl-start:focus-visible .zl-start-wort::before{outline:2px solid #e3b27a;outline-offset:4px}
 .zl-3d.zl-wahl,.zl-3d.zl-wahl body{overflow:hidden}
 .zl-3d.zl-wahl .zl-weiter{opacity:0!important}
+/* Ortsschilder (Neuenkirchen 1994) erst zeigen, wenn Ton-Hinweis und Kreis nach dem Antippen verschwunden sind */
+.zl-3d.zl-wahl .zl-schild span{opacity:0}
+.zl-3d:not(.zl-wahl) .zl-schild span{transition:opacity .9s ease .6s}
 .zl-3d .zl-fuss{position:fixed;left:0;right:0;bottom:0;opacity:0;visibility:hidden}
 .zl-3d .zl-fuss.an{opacity:1;visibility:visible;transition:opacity .8s ease}
 @media (min-width:900px){.zl-3d .zl-s.oben{top:11svh}.zl-3d .zl-s.unten{bottom:12svh}.zl-ober{font-size:.78rem}.zl-schild span{font-size:.74rem}}
