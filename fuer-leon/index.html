@@ -63,9 +63,10 @@ button{font:inherit;color:inherit}
 .fl-3d .fl-s.fl-anfang{opacity:1;visibility:visible}
 .fl-3d .fl-s::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(118vw,62rem);height:calc(100% + 15svh);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(3,5,10,.62),rgba(3,5,10,.44) 50%,rgba(3,5,10,0));pointer-events:none}
 .fl-3d .fl-s.fl-anfang::before{display:none}
-.fl-3d .fl-worte span{opacity:0;transform:translateY(8px);transition:opacity .22s ease,transform .22s ease}
+.fl-3d .fl-worte span{opacity:0;transform:translateY(8px);transition:opacity .22s ease,transform .22s ease;will-change:opacity,transform}
 .fl-3d .fl-worte span.an{opacity:1;transform:none}
-.fl-3d .fl-klein[data-spaet]{opacity:0;transition:opacity .5s ease}
+.fl-3d .fl-klein[data-spaet]{opacity:0;transition:opacity .5s ease;will-change:opacity}
+.fl-3d .fl-k-zahlen::before{will-change:transform}
 .fl-3d .fl-klein[data-spaet].an{opacity:1}
 .fl-3d .fl-schilder{display:block;position:fixed;inset:0 0 auto 0;height:100lvh;pointer-events:none;overflow:hidden}
 .fl-schild{position:absolute;left:0;top:0;opacity:0;visibility:hidden;white-space:nowrap;will-change:opacity,transform}
@@ -198,7 +199,7 @@ button{font:inherit;color:inherit}
 <p class="fl-fuss"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></p>
 </main>
 <script src="/assets/js/klangwerk-kern.js?v=12160901" defer></script>
-<script type="module" src="/assets/js/fuer-leon.js?v=1224155927"></script>
-<script src="/assets/js/fuer-leon-ton.js?v=1224155927" defer></script>
+<script type="module" src="/assets/js/fuer-leon.js?v=1224174123"></script>
+<script src="/assets/js/fuer-leon-ton.js?v=1224174123" defer></script>
 </body>
 </html>
