@@ -6,8 +6,8 @@
    Am Treffpunkt hält die Musik die Luft an, dann EIN heller Glockenschlag. Auf der nächsten Eins dasselbe Motiv in D-Dur:
      d1  beide im selben Takt · d2  Glockenspiel, Harfe, weiche Pauke
    Schluss (die Kamera hält an, der Gruß erscheint): ein Übergang von vier (A) oder zwei (B) Takten, dann das Schlusslied im selben Takt und Tempo. Zwei Fassungen:
-     A (Standard)  das echte „Carol of the Bells“ (Schtschedryk, Leontowytsch 1916, gemeinfrei) in d-Moll, von denselben Instrumenten, Einstieg an der vollen Stelle (alle vier Stimmen)
-     B (?ton=b)    „We Wish You a Merry Christmas“ (überliefert, gemeinfrei) in D-Dur
+     A (?ton=a)    das echte „Carol of the Bells“ (Schtschedryk, Leontowytsch 1916, gemeinfrei) in d-Moll, von denselben Instrumenten, Einstieg an der vollen Stelle (alle vier Stimmen)
+     B (Normalfall)  „We Wish You a Merry Christmas“ (überliefert, gemeinfrei) in D-Dur
      r1  das Lied · r2  der Antrieb (Puls, Pauke); er wird nach dem ersten Durchgang leiser: es wird ruhiger.
    Es gibt keinen Ton-Schalter: Ein Antippen am Anfang startet Bild und Ton zusammen (ohne Antippen darf kein Browser Ton spielen). */
 (function () {
@@ -24,7 +24,7 @@
   function reihe(von, bis, schritt) { var l = []; for (var i = von; i <= bis; i += schritt) l.push(i); return l; }
 
   /* ---------- Laden: beginnt sofort, damit beim Antippen alles da ist ---------- */
-  var FASSUNG = /[?&]ton=b/i.test(location.search) ? 'b' : 'a';
+  var FASSUNG = /[?&]ton=a/i.test(location.search) ? 'a' : 'b';   /* 24.12.: Leon hat B gewählt. B ist der Normalfall, A bleibt zum Vergleich über ?ton=a */
   var ENDE = { a: { datei: 'ca', takte: 28, vor: 4, ueber: 0.9, moll: true, r1: 0.95, r2: 0.95 }, b: { datei: 'wu', takte: 32, vor: 2, ueber: 0.55, moll: false, r1: 0.9, r2: 0.9 } }[FASSUNG];
   var liste = { schlag: ORT + 'w-schlag', ueber: ORT + ENDE.datei + '-ueber', r1: ORT + ENDE.datei + '-r1', r2: ORT + ENDE.datei + '-r2' };
   SPUREN.forEach(function (n) { liste[n] = ORT + 'w-' + n; });
