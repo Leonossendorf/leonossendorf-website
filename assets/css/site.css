@@ -2276,3 +2276,9 @@ html:is(.gross-schrift,.grosstext) .pdt-mitte{position:static}
 /* Lumen 15.12.: Wege zu den neuen Suchseiten im Fuß */
 .fuss-seiten{margin-top:.7rem;font-size:.84rem}
 .fuss-seiten a{color:inherit;text-underline-offset:.2em}
+
+/* Lumen 27.12.: Große Schrift am Handy: Beschriftung über statt neben dem Wert, wo die Spalte zu schmal wird (Posteingang auf /immobilienmakler/ und /steuerberater/), lange Wörter dürfen umbrechen */
+@media (max-width:700px){
+  html.grosstext body .mk-mail dl div,html.grosstext body .stb-konto div{grid-template-columns:minmax(0,1fr);gap:.1rem}
+  html.grosstext main a>*{min-width:0}
+}

@@ -79,6 +79,47 @@
   var klassen = { gross: 'grosstext', kontrast: 'kontrast', ruhig: 'ruhig' };
   var namen = { gross: 'Große Schrift', kontrast: 'Starker Kontrast', ruhig: 'Bewegung aus' };
   function bfZeigen() { $$('.schalter[data-schalter]').forEach(function (s) { s.setAttribute('aria-checked', html.classList.contains(klassen[s.dataset.schalter]) ? 'true' : 'false'); }); }
+  /* Lumen 27.12.2026 (Leon, 05.12.: „macht manche Texte kleiner“): Die Regel in site.css setzt Texte auf max(1.25rem, 1em); „1em“ ist dabei die Größe des ELTERN-Texts.
+     Alles, was von sich aus größer ist (Preise, große Zahlen, Leitsätze), schrumpfte dadurch auf 20 px, das „0 €“ am Seitenende sogar von 633 auf 20.
+     Hier wird jede Größe einmal ohne und einmal mit Schalter gelesen; was kleiner würde, behält seine Größe und seinen Zeilenabstand. */
+  var gsAlle = [];
+  function schriftSchutz() {
+    gsAlle.forEach(function (e) { e.style.fontSize = ''; e.style.lineHeight = ''; }); gsAlle = [];
+    if (!html.classList.contains('grosstext')) return;
+    var l = $$('main *,.fuss *,.minifuss *,.klappe *,dialog *').filter(function (e) { return e.style && !e.style.fontSize && !(e instanceof SVGElement); });
+    var lies = function (e) { return parseFloat(getComputedStyle(e).fontSize); };
+    html.classList.remove('grosstext');
+    var ohne = l.map(function (e) { var c = getComputedStyle(e), g = parseFloat(c.fontSize), z = parseFloat(c.lineHeight); return [g, z && g ? (z / g).toFixed(3) : 'normal']; });
+    html.classList.add('grosstext');
+    for (var runde = 0; runde < 4; runde++) {
+      var zuKlein = [];
+      l.forEach(function (e, i) { if (!e.style.fontSize && lies(e) < ohne[i][0] - .3) zuKlein.push(i); });
+      zuKlein.forEach(function (i) { var e = l[i]; e.style.fontSize = ohne[i][0] + 'px'; e.style.lineHeight = ohne[i][1]; gsAlle.push(e); });
+      /* Umgekehrt: kleine Zusätze neben einer großen Zahl („im Monat“) würden so groß wie die Zahl selbst. Sie wachsen nur auf 17,6 px. */
+      var zuGross = [];
+      l.forEach(function (e, i) { if (!e.style.fontSize) { var g = lies(e); if (g > 20.5 && g > ohne[i][0] + .5) zuGross.push(i); } });
+      zuGross.forEach(function (i) { var e = l[i]; e.style.fontSize = Math.max(17.6, ohne[i][0]) + 'px'; gsAlle.push(e); });
+      if (!zuKlein.length && !zuGross.length) break;
+    }
+    /* Kleine Texte, die die Regel nicht kennt (Links im Fuß und unter dem Formular, Beschriftungen mit eigener Gestaltung), kommen auf 17,6 px. Nachgebaute Geräte bleiben, wie sie sind. */
+    var geraete = '[aria-hidden=true],.pz-handy,.pz-bon,.pz-kueche,.fon,.pc,.schirm,.cf-geraete,.bau-demo,.px-vorschau-bild,.gastro-band,.rf-film,.rf-maus,.zeiger';
+    l.filter(function (e) {
+      if (e.style.fontSize || !(/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName) || [].some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim().length > 1; }))) return false;
+      return lies(e) < 17 && !e.closest(geraete);
+    }).forEach(function (e) { e.style.fontSize = '17.6px'; gsAlle.push(e); });
+  }
+  (function () {
+    var uhr = 0, breit = window.innerWidth;
+    var bald = function () { clearTimeout(uhr); uhr = setTimeout(function () { if (html.classList.contains('grosstext')) schriftSchutz(); }, 160); };
+    if (html.classList.contains('grosstext')) schriftSchutz();
+    window.addEventListener('load', bald);
+    window.addEventListener('resize', function () { if (window.innerWidth !== breit) { breit = window.innerWidth; bald(); } });
+    /* Inhalte, die erst später dazukommen (Vorführungen, Preise nach einem Klick) */
+    var m = $('main');
+    if (m && window.MutationObserver) new MutationObserver(function (l) {
+      if (html.classList.contains('grosstext') && l.some(function (x) { return [].some.call(x.addedNodes, function (n) { return n.nodeType === 1; }); })) bald();
+    }).observe(m, { childList: true, subtree: true });
+  })();
   var klappen = $$('[data-klappe]');
   function zu(ausser) {
     klappen.forEach(function (kn) { if (kn !== ausser) { var f = document.getElementById(kn.getAttribute('aria-controls')); if (f) f.hidden = true; kn.setAttribute('aria-expanded', 'false'); } });
@@ -97,6 +138,7 @@
       var key = s.dataset.schalter, an = !html.classList.contains(klassen[key]);
       html.classList.toggle(klassen[key], an); bf[key] = an;
       try { localStorage.setItem('bf', JSON.stringify(bf)); } catch (e) {}
+      if (key === 'gross') schriftSchutz();
       bfZeigen(); merke('Schalter „' + namen[key] + '“ ' + (an ? 'an' : 'aus')); messen();
     });
   });
