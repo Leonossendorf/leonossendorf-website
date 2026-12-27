@@ -76,7 +76,7 @@ html[data-stil="kanzlei"] .frei{color:var(--ink);border-color:var(--ink)}
 .klappe a:first-child{border-top:0}
 .klappe a[aria-current]{font-weight:700}
 .klappe a:hover{text-decoration:underline}
-.klappe h2{font:700 1.1rem/1.2 var(--sans);letter-spacing:0;margin:.6rem 0 .5rem}
+.klappe :is(h2,.klappe-titel){font:700 1.1rem/1.2 var(--sans);letter-spacing:0;margin:.6rem 0 .5rem}
 .schalter{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;background:none;border:0;border-top:1px solid #d6d3ca;padding:.85rem 0;font:500 1.05rem var(--sans);color:inherit;cursor:pointer;text-align:left}
 .schalter i{flex:none;width:3.2rem;height:1.8rem;border-radius:2rem;border:2px solid #131416;position:relative;background:#fff}
 .schalter i:after{content:"";position:absolute;top:.17rem;left:.2rem;width:1.2rem;height:1.2rem;border-radius:50%;background:#131416;transition:transform .2s}
@@ -276,7 +276,7 @@ html.js:not(.ruhig) .ein.da{opacity:1;transform:none}
 .fest{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
 .szene-text{font:400 clamp(2.6rem,7.6vw,8rem)/1 var(--serif);letter-spacing:-.02em;text-align:center;max-width:14ch;margin-inline:auto;position:relative}
 .szene-text.lang{font-size:clamp(2rem,4.8vw,4.8rem);max-width:22ch;line-height:1.08}
-.woerter span{opacity:.14;filter:blur(4px);transition:opacity .35s,filter .35s}
+.woerter span{opacity:.42;filter:blur(1.5px);transition:opacity .35s,filter .35s}
 .woerter span.an{opacity:1;filter:none}
 .woerter em{color:var(--accent)}
 .rollen{position:absolute;left:50%;bottom:1.6rem;transform:translateX(-50%);font:600 .72rem var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:calc(1 - var(--p)*6);color:var(--muted)}
@@ -475,7 +475,8 @@ html.gross-schrift .finale-raster{grid-template-columns:1fr}
 .halt.an:before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 .5rem color-mix(in srgb,var(--accent) 18%,transparent)}
 .halt-nr{font:400 clamp(5rem,11vw,10rem)/.85 var(--serif);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--muted);transition:color .6s,-webkit-text-stroke-color .6s}
 .halt.an .halt-nr{color:var(--ink);-webkit-text-stroke-color:var(--ink)}
-.halt>div{opacity:.25;transform:translateX(1.6rem);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1)}
+/* Lumen 27.12.: Die Schritte waren bis zum Vorbeiscrollen auf ein Viertel abgeblendet und kaum lesbar (Kontrast 1,5 statt 4,5). Jetzt immer voll lesbar; Linie, Punkt und Ziffer zeigen den Stand */
+.halt>div{transform:translateX(1.6rem);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .halt.an>div{opacity:1;transform:none}
 html:not(.js) .halt>div{opacity:1;transform:none}
 .halt h3{font:var(--kopf-fett) clamp(1.6rem,2.8vw,2.5rem)/1.1 var(--kopf);letter-spacing:var(--kopf-sperre);margin:1rem 0 .7rem}
@@ -1526,7 +1527,8 @@ html.kontrast .th-andere a,html.kontrast .th-weiser{border-color:#000;color:#000
 .thh-wa svg{width:1.25em;height:1.25em;flex:none}
 .thh-tel{margin-top:.9rem;color:var(--muted);font-size:.98rem}
 .thh-tel a{color:var(--accent);font-weight:600;white-space:nowrap}
-.thh-buehne{position:relative;border-radius:1.6rem;padding:clamp(1.3rem,2.6vw,2.4rem) clamp(1.3rem,2.6vw,2.4rem) clamp(2rem,3.6vw,3.2rem);background:#1b2536 center/cover no-repeat;overflow:hidden}
+.thh-buehne{position:relative;border-radius:1.6rem;padding:clamp(1.3rem,2.6vw,2.4rem) clamp(1.3rem,2.6vw,2.4rem) clamp(2rem,3.6vw,3.2rem);background:#1b2536 var(--b) center/cover no-repeat;overflow:hidden}
+@media (max-width:700px){.thh-buehne{background-image:var(--bm,var(--b))}}
 .thh-buehne:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,36,64,.12),rgba(15,36,64,.5))}
 .thh-geraet{position:relative;display:block;margin-right:13%;color:inherit;text-decoration:none;border-radius:.8rem}
 .thh-geraet:focus-visible{outline:3px solid #fff;outline-offset:4px}

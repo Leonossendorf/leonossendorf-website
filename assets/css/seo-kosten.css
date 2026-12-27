@@ -1,0 +1,55 @@
+/* /website-kosten/ (Lumen, 27.12.2026): vier echte Websites mit Preis. Ruhiges helles Papier, die Bühne dunkel, eine Farbe. */
+html[data-stil="seo-kosten"]{--bg:#f4f4f1;--ink:#15181d;--muted:#555b66;--line:#d6d7d2;--soft:#e8e8e3;--accent:#1c5d45;--on-accent:#fff;--kopf:var(--sans);--kopf-fett:680;--kopf-sperre:-.04em;--kopf-hoehe:1.02;--h1:clamp(2.6rem,6.2vw,5.6rem);--h2:clamp(1.9rem,3.6vw,3.2rem)}
+.wk-held{padding:clamp(6.5rem,11vw,9rem) 0 clamp(2.5rem,5vw,4rem)}
+.wk-kopf{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.2rem clamp(2rem,5vw,5rem);align-items:end}
+.wk-unter{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.45;color:var(--muted);max-width:30rem;padding-bottom:.5rem}
+.wk-buehne{margin-top:clamp(1.8rem,3.5vw,3rem);background:#15181d;color:#f3f2ee;border-radius:1.4rem;overflow:hidden}
+.wk-reiter{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #353a43}
+.wk-reiter button{appearance:none;border:0;border-right:1px solid #353a43;background:none;color:#b9bcc3;text-align:left;padding:1.15rem clamp(.9rem,1.8vw,1.6rem);font:500 .95rem/1.3 var(--sans);cursor:pointer;transition:background-color .25s,color .25s}
+.wk-reiter button:last-child{border-right:0}
+.wk-reiter b{display:block;margin-top:.3rem;font:650 clamp(1.05rem,1.6vw,1.4rem)/1.1 var(--sans);letter-spacing:-.02em;color:#f3f2ee}
+.wk-reiter button[aria-selected=true]{background:#f3f2ee;color:#4b505a}.wk-reiter button[aria-selected=true] b{color:#15181d}
+.wk-reiter button:focus-visible{outline-offset:-4px;outline-color:#7fd3ae}
+@media (hover:hover){.wk-reiter button:not([aria-selected=true]):hover{background:#22262d}}
+.wk-feld{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(1.6rem,3.5vw,3.5rem);align-items:stretch;padding:clamp(1.4rem,3vw,3rem) 0 0 clamp(1.4rem,3vw,3rem)}
+.wk-feld[hidden],html.js .wk-feld[data-zu]:not([data-auf]):is([hidden]){display:none}
+.wk-wort{padding-bottom:clamp(1.6rem,3vw,3rem);display:flex;flex-direction:column;align-items:flex-start}
+.wk-preis{font:700 clamp(2.4rem,4.6vw,4.3rem)/1 var(--sans);letter-spacing:-.05em;white-space:nowrap}
+.wk-satz{margin-top:1rem;font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.35}
+.wk-wort ul{list-style:none;margin:1.3rem 0 0;padding:0;width:100%}
+.wk-wort li{padding:.6rem 0;border-top:1px solid #353a43;color:#cfd1d5}
+.wk-wer{margin-top:auto;padding-top:1.3rem;font-size:.95rem;color:#a9adb5}
+.wk-live{margin-top:.45rem;font-weight:600;color:#8fe0bb}
+.wk-fenster{align-self:end;border-radius:.9rem 0 0 0;overflow:hidden;background:#2a2f37;box-shadow:0 -1rem 4rem rgba(0,0,0,.35)}
+.wk-leiste{display:flex;align-items:center;gap:.4rem;padding:.65rem .9rem}.wk-leiste i{width:.55rem;height:.55rem;border-radius:50%;background:#565c67}.wk-leiste b{margin-left:.7rem;font:500 .78rem/1 var(--sans);color:#cfd1d5}
+.wk-schirm{aspect-ratio:16/9.4;overflow:hidden;background:#fff}
+.wk-schirm img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.wk-schirm.wk-lang img{height:auto;animation:wk-roll 34s ease-in-out 1.5s infinite alternate}
+@keyframes wk-roll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + min(34rem,48vw)))}}
+html.ruhig .wk-schirm img{animation:none}@media (prefers-reduced-motion:reduce){.wk-schirm.wk-lang img{animation:none}}
+.wk-schirm.wk-lang:hover img{animation-play-state:paused}
+.wk-held-fuss{display:flex;justify-content:space-between;align-items:center;gap:1.4rem 3rem;flex-wrap:wrap;margin-top:1.6rem}.wk-held-fuss p{max-width:34rem;color:var(--muted)}
+.wk-zwei{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2.5rem clamp(2.5rem,7vw,7rem);align-items:start}
+.wk-treiber{padding:clamp(4rem,8vw,7.5rem) 0}
+.wk-treiber dl{margin:clamp(1.8rem,3vw,2.8rem) 0 0}.wk-treiber dl div{padding:1.25rem 0;border-top:1px solid var(--line)}
+.wk-treiber dt{font:650 1.3rem/1.2 var(--sans);letter-spacing:-.02em}.wk-treiber dd{margin:.4rem 0 0;color:var(--muted);max-width:34rem}
+.wk-drin{background:var(--accent);color:#fff;border-radius:1.4rem;padding:clamp(1.6rem,3vw,2.6rem)}
+.wk-drin h3{font:650 clamp(1.35rem,2vw,1.7rem)/1.15 var(--sans);letter-spacing:-.025em}
+.wk-drin ul{list-style:none;margin:1.3rem 0 0;padding:0}.wk-drin li{position:relative;padding:.62rem 0 .62rem 1.9rem;border-top:1px solid rgba(255,255,255,.22)}
+.wk-drin li:before{content:"";position:absolute;left:.2rem;top:1.05rem;width:.8rem;height:.42rem;border-left:2px solid #a9ecca;border-bottom:2px solid #a9ecca;transform:rotate(-45deg)}
+.wk-lead{margin-top:1.1rem;max-width:42rem;color:var(--muted);font-size:1.1rem}
+.wk-branchen ul{list-style:none;margin:clamp(1.8rem,3vw,2.6rem) 0 0;padding:0;border-bottom:1px solid var(--line)}
+.wk-branchen li a{display:grid;grid-template-columns:minmax(0,1fr) auto 2rem;gap:1rem;align-items:baseline;padding:1.15rem .2rem;border-top:1px solid var(--line);text-decoration:none;transition:padding .3s,background-color .3s}
+.wk-branchen li b{font:600 clamp(1.1rem,1.7vw,1.4rem)/1.25 var(--sans);letter-spacing:-.015em}.wk-branchen li span{font:600 1.1rem/1.2 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}.wk-branchen li i{font-style:normal;text-align:right;color:var(--accent)}
+@media (hover:hover){.wk-branchen li a:hover{background:var(--soft);padding-inline:1rem}}
+.wk-betreuung{background:var(--soft);padding:clamp(3.5rem,7vw,6.5rem) 0;margin-top:clamp(3rem,6vw,5rem)}
+.wk-betreuung p{font-size:1.1rem;max-width:36rem}.wk-betreuung ul{margin:1.2rem 0;padding:0;list-style:none}.wk-betreuung li{padding:.8rem 0;border-top:1px solid #cbccc5}
+@media (max-width:860px){
+  .wk-held{padding-top:6.4rem}.wk-kopf,.wk-zwei{grid-template-columns:1fr}
+  .wk-reiter{grid-template-columns:1fr 1fr}.wk-reiter button:nth-child(-n+2){border-bottom:1px solid #353a43}.wk-reiter button:nth-child(2){border-right:0}
+  .wk-feld{grid-template-columns:1fr;padding:1.5rem 0 0 1.3rem}.wk-wort{padding:0 1.3rem 0 0}
+  .wk-schirm{aspect-ratio:4/3}
+}
+@media (max-width:480px){.wk-branchen li a{grid-template-columns:minmax(0,1fr) auto}.wk-branchen li i{display:none}.wk-branchen li span{white-space:normal;text-align:right;max-width:9rem}}
+html:not(.js) .wk-reiter{display:none}html:not(.js) .wk-feld+.wk-feld{border-top:1px solid #353a43}
+html.kontrast .wk-buehne{background:#000}html.kontrast .wk-reiter button{color:#fff}html.kontrast .wk-reiter button[aria-selected=true]{color:#000}

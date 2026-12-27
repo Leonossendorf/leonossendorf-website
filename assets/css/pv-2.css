@@ -39,7 +39,7 @@ html[data-stil="pv2"] .rund:hover{background:var(--p-navy);color:#fff;border-col
 .pv2-kopf-tel:hover{background:var(--p-navy);color:#fff;border-color:var(--p-navy)}
 @media (max-width:560px){.pv2-kopf-tel{width:2.75rem;padding:0;justify-content:center}.pv2-kopf-tel span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 html[data-stil="pv2"] .klappe{top:4.3rem;border-width:1.5px;border-radius:.6rem;font-family:var(--p-grotesk)}
-html[data-stil="pv2"] .klappe h2{font-family:var(--p-grotesk)}
+html[data-stil="pv2"] .klappe :is(h2,.klappe-titel){font-family:var(--p-grotesk)}
 html[data-stil="pv2"] .vorhang{background:var(--p-nacht)}
 html[data-stil="pv2"] .vorhang ol a{font:500 clamp(1.3rem,2.2vw,1.6rem)/1.2 var(--p-grotesk);letter-spacing:-.01em}
 html[data-stil="pv2"] .vorhang ol a:hover{color:#e3c58a}

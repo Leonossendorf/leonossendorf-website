@@ -38,7 +38,7 @@ html[data-stil="pv4"] .rund:hover{background:#fff;color:#0e1417}
 .pv-kopf-tel svg{width:1.1rem;height:1.1rem}
 .pv-kopf-tel:hover span{text-decoration:underline;text-underline-offset:.2em}
 html[data-stil="pv4"] .klappe{border-radius:4px;border:1px solid #0e1417;box-shadow:0 1.5rem 3rem -1.5rem rgba(0,0,0,.45);top:4.6rem}
-html[data-stil="pv4"] .klappe h2{font:600 1.05rem/1.2 var(--pv-g)}
+html[data-stil="pv4"] .klappe :is(h2,.klappe-titel){font:600 1.05rem/1.2 var(--pv-g)}
 html[data-stil="pv4"] .vorhang{background:#0e1417}
 html[data-stil="pv4"] .vorhang ol a{font:500 clamp(1.4rem,2.2vw,1.75rem)/1.2 var(--pv-g);letter-spacing:-.01em}
 html[data-stil="pv4"] .vorhang a[aria-current]{font-style:normal;color:#d6a15a}
