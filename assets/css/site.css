@@ -276,7 +276,7 @@ html.js:not(.ruhig) .ein.da{opacity:1;transform:none}
 .fest{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
 .szene-text{font:400 clamp(2.6rem,7.6vw,8rem)/1 var(--serif);letter-spacing:-.02em;text-align:center;max-width:14ch;margin-inline:auto;position:relative}
 .szene-text.lang{font-size:clamp(2rem,4.8vw,4.8rem);max-width:22ch;line-height:1.08}
-.woerter span{opacity:.42;filter:blur(1.5px);transition:opacity .35s,filter .35s}
+.woerter span{opacity:.62;filter:blur(1.5px);transition:opacity .35s,filter .35s}
 .woerter span.an{opacity:1;filter:none}
 .woerter em{color:var(--accent)}
 .rollen{position:absolute;left:50%;bottom:1.6rem;transform:translateX(-50%);font:600 .72rem var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:calc(1 - var(--p)*6);color:var(--muted)}
@@ -1021,7 +1021,7 @@ html[data-kampagne="psychotherapie"] .leiste .knopf{background:#fff;border-color
 .kap .rollen{display:grid;justify-items:start;gap:.6rem;opacity:0;margin-top:3rem}
 .kap.mitte .rollen{justify-items:center}
 .rollen svg{width:1.6rem;height:2.7rem}
-html.js .kap .rollen{animation:rollen-rein 1s ease-out 1.4s forwards}
+html.js .kap .rollen{animation:rollen-rein .5s ease-out .3s forwards}
 html.js:not(.ruhig) .rollen svg{animation:rollen-pfeil 2.2s ease-in-out 2.4s infinite}
 @keyframes rollen-rein{from{opacity:0;transform:translateY(-.6rem)}to{opacity:.8;transform:none}}
 @keyframes rollen-pfeil{0%,100%{transform:translateY(0)}50%{transform:translateY(.7rem)}}
@@ -1974,6 +1974,7 @@ html[data-stil="cafe"]{--bg:#f3eadb;--ink:#2a1b13;--muted:#6d594b;--line:#dccbb3
 .cf-unter{font-size:clamp(1.12rem,1.5vw,1.35rem);line-height:1.45;max-width:33rem;margin-top:1.5rem;color:var(--muted)}
 .gastro-weiser{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.3rem 0 0}
 .gastro-weiser .th-weiser{margin-left:0}
+html[data-stil="restaurant"]:not(.kontrast) .th-weiser{color:#a83312}
 /* Auftakt der Infoseite: Text links, Tisch von oben rechts */
 .cf-held{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100svh}
 .cf-held-text{align-self:center;padding:8rem clamp(1.5rem,4vw,4rem) 4rem var(--rand)}

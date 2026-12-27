@@ -834,7 +834,7 @@ html.menue-offen[data-stil="handwerk"] .kopf [data-klappe]{visibility:hidden}
 
 /* ------------------------------------------------------------------ Barrierefreiheit (Klappe): dunkle Fläche, eckig, Schalter mit Mennige */
 html[data-stil="handwerk"] .klappe{background:#1b1d20;color:#f1ede4;border:1px solid #34373c;border-radius:2px;box-shadow:0 30px 60px -20px rgba(0,0,0,.85);font-family:var(--sans)}
-html[data-stil="handwerk"] .klappe h2{font:600 1.125rem/1.2 var(--sans);font-stretch:112%;color:#f1ede4}
+html[data-stil="handwerk"] .klappe :is(h2,.klappe-titel){font:600 1.125rem/1.2 var(--sans);font-stretch:112%;color:#f1ede4}
 html[data-stil="handwerk"] .klappe a,html[data-stil="handwerk"] .schalter{border-top-color:#34373c}
 html[data-stil="handwerk"] .schalter{color:#f1ede4;font-family:var(--sans);min-height:56px}
 html[data-stil="handwerk"] .schalter small{color:#a5a199}

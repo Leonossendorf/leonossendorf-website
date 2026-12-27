@@ -12,7 +12,7 @@ html[data-stil="seo-kosten"]{--bg:#f4f4f1;--ink:#15181d;--muted:#555b66;--line:#
 .wk-reiter button:focus-visible{outline-offset:-4px;outline-color:#7fd3ae}
 @media (hover:hover){.wk-reiter button:not([aria-selected=true]):hover{background:#22262d}}
 .wk-feld{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(1.6rem,3.5vw,3.5rem);align-items:stretch;padding:clamp(1.4rem,3vw,3rem) 0 0 clamp(1.4rem,3vw,3rem)}
-.wk-feld[hidden],html.js .wk-feld[data-zu]:not([data-auf]):is([hidden]){display:none}
+html.js .wk-buehne:not([data-stand]) .wk-feld[data-zu],.wk-feld[hidden],html.js .wk-feld[data-zu]:not([data-auf]):is([hidden]){display:none}
 .wk-wort{padding-bottom:clamp(1.6rem,3vw,3rem);display:flex;flex-direction:column;align-items:flex-start}
 .wk-preis{font:700 clamp(2.4rem,4.6vw,4.3rem)/1 var(--sans);letter-spacing:-.05em;white-space:nowrap}
 .wk-satz{margin-top:1rem;font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.35}

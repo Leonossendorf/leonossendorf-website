@@ -165,7 +165,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-hw-station]'), function (el) {
       if (el.__hwGeweckt || !el.__hwBeobachtet) return;
       offen++;
-      if (bewegt ? nahe(el) : imBild(el)) wecke(el);
+      if (bewegt ? nahe(el) : imBild(el) && !spaeter(el)) wecke(el);
     });
     clearTimeout(nachUhr);
     if (offen) nachUhr = setTimeout(sicherNahe, 1000);
@@ -221,17 +221,20 @@
      So kommt three.js nicht mit dem ersten Seitenaufbau, sondern erst bei der ersten Annäherung an eine 3D-Station. */
   var bewegt = false, wartend = [];
   function imBild(el) { var r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+  /* Lumen 27.12.: Das Haus im Einstieg steht zuerst als Bild da (hero-schau-*.webp). Das 3D-Modell (three.js, rund 1 MB Rechenarbeit) kommt mit der ersten Regung des
+     Besuchers: Maus, Finger, Scrollen, Taste. Vorher blockierte es die Seite beim Laden bis zu 4 Sekunden (laut Lighthouse, Handy). */
+  function spaeter(el) { return el.getAttribute('data-hw-station') === 'hero'; }
   function losBewegt() {
     if (bewegt) return; bewegt = true;
     var l = wartend; wartend = [];
     l.forEach(function (el) { wecke(el); });
   }
-  ['scroll', 'keydown', 'pointerdown', 'touchstart', 'wheel'].forEach(function (t) { window.addEventListener(t, losBewegt, { passive: true, once: true }); });
+  ['scroll', 'keydown', 'pointerdown', 'pointermove', 'touchstart', 'wheel'].forEach(function (t) { window.addEventListener(t, losBewegt, { passive: true, once: true }); });
   var beobachter = window.IntersectionObserver ? new IntersectionObserver(function (eintraege) {
     eintraege.forEach(function (e) {
       if (!e.isIntersecting) return;
       if (eilig()) { if (aufgeschoben.indexOf(e.target) < 0) aufgeschoben.push(e.target); return; }   // im Vorbeiflug: später
-      if (bewegt || imBild(e.target)) wecke(e.target); else if (wartend.indexOf(e.target) < 0) wartend.push(e.target);
+      if (bewegt || (imBild(e.target) && !spaeter(e.target))) wecke(e.target); else if (wartend.indexOf(e.target) < 0) wartend.push(e.target);
     });
   }, { rootMargin: VORLAUF + 'px 0px ' + VORLAUF + 'px 0px' }) : null;
 
