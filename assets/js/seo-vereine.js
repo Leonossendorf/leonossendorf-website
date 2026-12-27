@@ -42,6 +42,9 @@
         });
       }, { threshold: .35 }).observe(v);
     };
-    if (document.readyState === 'complete') setTimeout(start, 1200); else window.addEventListener('load', function () { setTimeout(start, 1200); });
+    /* erst nach der ersten Regung des Besuchers (Zeiger, Scrollen, Taste): So bremst der Film den Seitenaufbau nicht. */
+    var los = false, ev = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown'];
+    var einmal = function () { if (los) return; los = true; ev.forEach(function (n) { window.removeEventListener(n, einmal); }); start(); };
+    ev.forEach(function (n) { window.addEventListener(n, einmal, { passive: true }); });
   }
 })();
