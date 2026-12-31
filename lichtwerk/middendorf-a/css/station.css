@@ -1,0 +1,171 @@
+/* Lichtwerk für Middendorf, Konzept A „Das Band“: was nur diese Station braucht. Die Elemente legt station.js an: Schild (.mi-schild), Griff (.mi-griff), Maße (.mi-mass), Referenz (.mi-ref).
+   Den Hinweis zum Weiterscrollen (.lw-weiter) und das Formular gestaltet nur der Kern. Unten in der Mitte bleiben immer gut 70 px frei. */
+.lw-klein-zeile{text-wrap:balance}
+html.lw-3d .lw-k-o .lw-klein-zeile.lw-k-vor{margin:0 0 .7rem}
+.mi-schild{position:fixed;top:5.2rem;left:clamp(1.2rem,2.6vw,2.6rem);z-index:2;margin:0;display:flex;align-items:center;gap:.6rem;pointer-events:none;opacity:0;font:600 .74rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#c9cfdc;text-shadow:0 0 .8rem #000,0 0 .3rem rgba(0,0,0,.9)}
+.mi-schild i{width:.55rem;height:.55rem;border-radius:50%;background:#e30613;box-shadow:0 0 .8rem rgba(227,6,19,.8)}
+@media (max-width:860px),(max-height:480px){.mi-schild{top:4.5rem;left:1.1rem;font-size:.62rem;letter-spacing:.12em;gap:.45rem}}
+
+/* ---------- Schrift im hellen Raum: dunkel, ohne Schein und ohne Schleier dahinter. Sie steht immer auf der ruhigen, hellen Wand ---------- */
+html.lw-3d .lw-k-o .lw-zeile.mi-dunkel :is(h2,h2 em){color:#1a1613;text-shadow:none}
+html.lw-3d .lw-k-o .lw-zeile.mi-dunkel p{color:#221d18;text-shadow:none;font-weight:500}
+html.lw-3d .lw-zeile.mi-dunkel .lw-text:before{background:none}
+/* Helle Schrift im Dunkeln neben dem Band: kein Schleier nötig, nur ein enger Schatten */
+html.lw-3d .lw-zeile:is(.mi-gross,[data-lw-ort="gedanke"]) .lw-text:before{background:none}
+html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="gedanke"] :is(h2,h2 em,p){text-shadow:0 0 .16em rgba(6,5,4,.9),0 0 .6em rgba(6,5,4,.75),0 0 1.6em rgba(6,5,4,.6)}
+/* „Trepp auf.“ steht da, während es Tag wird: Die Schrift ist erst weiß und wird mit dem Tag dunkel (--mi-hell 0 bis 1 setzt station.js) */
+html.lw-3d .lw-k-o .lw-zeile.mi-gross :is(h2,h2 em,p){text-shadow:0 0 .16em rgba(6,5,4,.9),0 0 .6em rgba(6,5,4,.75),0 0 1.6em rgba(6,5,4,.6)}
+@supports (color:color-mix(in srgb,#000 50%,#fff)){
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross :is(h2,h2 em,p){color:color-mix(in srgb,#1a1613 calc(var(--mi-hell,0) * 100%),#fff);text-shadow:0 0 .16em rgba(6,5,4,calc(.9 - .9 * var(--mi-hell,0))),0 0 .6em rgba(6,5,4,calc(.75 - .75 * var(--mi-hell,0))),0 0 1.6em rgba(6,5,4,calc(.6 - .6 * var(--mi-hell,0)))}
+}
+
+@media (min-width:861px) and (min-height:481px){
+  /* Am Rechner stehen alle Sätze der Station links oben: Die Treppe steigt im Bild nach rechts, über ihrem Fuß ist die Wand frei */
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-gross,.mi-eiche,.mi-selbstsatz,.mi-beiref,[data-lw-ort="gedanke"]) .lw-text{position:absolute;margin:0;left:clamp(2.4rem,4.6vw,5rem);right:auto;top:15svh;bottom:auto;width:min(27rem,31vw);max-width:none;text-align:left}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-gross,.mi-eiche,.mi-selbstsatz,.mi-beiref,[data-lw-ort="gedanke"]) :is(h2,p){text-align:left;margin-inline:0}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-eiche,.mi-selbstsatz,.mi-beiref,[data-lw-ort="gedanke"]) h2{font-size:clamp(2rem,3.3vw,3.7rem);line-height:1.08}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-eiche,.mi-selbstsatz,.mi-beiref,[data-lw-ort="gedanke"]) p{font-size:1.14rem;line-height:1.5}
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="gedanke"] .lw-text{top:17svh;width:min(30rem,36vw)}
+  /* „Trepp auf.“: groß */
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross .lw-text{top:13svh;width:auto;max-width:44vw}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross h2{font-size:min(8.4vw,17svh);line-height:.92;letter-spacing:-.025em;white-space:nowrap}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross p{margin:1.1rem 0 0 .3rem;font-size:1.2rem;max-width:24rem}
+  html.lw-3d .lw-k-o .lw-zeile.mi-selbstsatz .lw-text{top:13svh}
+  html.lw-3d .lw-st.lw-zeile.mi-selbstsatz[data-lw-st3]{padding-bottom:0}
+}
+/* Handy und Tablet hochkant: Die Sätze der Station stehen oben, das Bild darunter bleibt frei */
+@media (max-width:860px) and (orientation:portrait){
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-gross,.mi-eiche,.mi-selbstsatz,.mi-beiref,[data-lw-ort="gedanke"]) .lw-text{position:absolute;left:1.2rem;right:1.2rem;top:max(5.7rem,10.6svh);bottom:auto;width:auto;max-width:none;margin:0;text-align:center}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross h2{font-size:min(23.5vw,15svh);line-height:.95;letter-spacing:-.02em;white-space:nowrap}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross p{margin-top:.55rem}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-selbstsatz,.mi-beiref,.mi-eiche) p{font-size:.98rem;line-height:1.36;margin-top:.4rem}
+}
+@media (max-width:560px) and (max-height:700px) and (orientation:portrait){
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-gross,.mi-eiche,.mi-selbstsatz,.mi-beiref,[data-lw-ort="gedanke"]) .lw-text{top:4.75rem}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-selbstsatz,.mi-beiref,.mi-eiche) p{font-size:.94rem;line-height:1.32;margin-top:.3rem}
+}
+/* Handy quer: Satz links, feste Breite */
+@media (max-height:480px) and (orientation:landscape){
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-gross,.mi-eiche,.mi-selbstsatz,.mi-beiref,[data-lw-ort="gedanke"]) .lw-text{position:absolute;margin:0;max-width:none;text-align:left;left:2.3rem;right:auto;top:4.7rem;bottom:auto;width:34vw}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-gross,.mi-eiche,.mi-selbstsatz,.mi-beiref,[data-lw-ort="gedanke"]) :is(h2,p){text-align:left;margin-inline:0}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-eiche,.mi-selbstsatz,.mi-beiref,[data-lw-ort="gedanke"],[data-lw-ort="schluss"]) h2{font-size:1.75rem}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross h2{font-size:22svh;line-height:.92;white-space:nowrap}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-gross,.mi-eiche,.mi-selbstsatz,.mi-beiref,[data-lw-ort="gedanke"]) p{font-size:.95rem;line-height:1.35;margin-top:.45rem}
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="schluss"]{padding-bottom:4.7rem}
+}
+
+/* ---------- Zum Selbermachen: der Griff am Austritt und die Maße, die sich daraus ergeben ----------
+   Der Griff ist das einzige Stück, auf dem der Finger nicht scrollt (touch-action: none, mindestens 56 px). Überall sonst scrollt ein senkrechter Wisch weiter. */
+.mi-griff{position:fixed;left:0;top:0;z-index:5;width:60px;height:60px;margin:-30px 0 0 -30px;padding:0;border:0;border-radius:50%;background:none;opacity:0;visibility:hidden;cursor:ns-resize;touch-action:none;-webkit-tap-highlight-color:transparent;will-change:transform;font-family:var(--sans)}
+.mi-griff i{position:absolute;inset:8px;border-radius:50%;background:#17130f;box-shadow:0 .5rem 1.3rem rgba(30,22,12,.35),0 0 0 3px #fff,0 0 0 4.5px rgba(227,6,19,.9);transition:transform .18s,background .18s}
+.mi-griff i:before,.mi-griff i:after{content:"";position:absolute;left:50%;width:9px;height:9px;margin-left:-4.5px;border:solid #fff;border-width:2.5px 0 0 2.5px}
+.mi-griff i:before{top:11px;transform:rotate(45deg)}
+.mi-griff i:after{bottom:11px;transform:rotate(225deg)}
+.mi-griff:hover i,.mi-griff.mi-zieht i{transform:scale(1.1);background:#e30613}
+.mi-griff:focus-visible{outline:none}.mi-griff:focus-visible i{box-shadow:0 .5rem 1.3rem rgba(30,22,12,.35),0 0 0 3px #fff,0 0 0 7px #e30613}
+.mi-griff span{position:absolute;left:calc(100% + .1rem);top:50%;transform:translateY(-50%);padding:.34rem .7rem;border-radius:2rem;background:#17130f;color:#f6f1e7;font:600 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.mi-griff.mi-zieht span{opacity:0}
+@media (prefers-reduced-motion:no-preference){.mi-griff:not(.mi-zieht) i{animation:mi-wink 2.4s ease-in-out infinite}}
+@keyframes mi-wink{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.mi-mass{position:fixed;z-index:4;margin:0;opacity:0;visibility:hidden;display:flex;flex-wrap:wrap;gap:.3rem .5rem;font:500 1rem/1.25 var(--sans);font-variant-numeric:tabular-nums;color:#221d18;pointer-events:none}
+.mi-mass span{display:inline-flex;align-items:baseline;gap:.3em;padding:.42rem .75rem;border-radius:.55rem;background:rgba(255,255,255,.78);box-shadow:inset 0 0 0 1px rgba(30,22,12,.13);white-space:nowrap}
+.mi-mass span:first-child{flex-basis:100%;background:none;box-shadow:none;padding:0 0 .2rem .1rem;font-size:1.5rem;font-weight:700;color:#1a1613}
+.mi-mass span:first-child b{font:600 .76rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#5d5348;margin-right:.3em}
+.mi-mass output{font-weight:700}
+@media (min-width:861px) and (min-height:481px){.mi-mass{left:clamp(2.4rem,4.6vw,5rem);bottom:max(5.6rem,12svh);width:min(25rem,30vw)}}
+@media (max-width:860px) and (orientation:portrait){
+  .mi-mass{left:.9rem;right:.9rem;bottom:calc(5.2rem + env(safe-area-inset-bottom));justify-content:center;gap:.25rem .3rem;font-size:.84rem}
+  .mi-mass span{padding:.32rem .5rem}
+  .mi-mass span:first-child{justify-content:center;font-size:1.2rem;padding-bottom:.1rem}
+  .mi-mass span:first-child b{font-size:.66rem}
+  .mi-griff span{left:auto;right:calc(100% + .1rem)}
+}
+@media (max-height:480px) and (orientation:landscape){.mi-mass{left:2.3rem;bottom:1rem;width:36vw;font-size:.82rem;gap:.2rem .3rem}.mi-mass span{padding:.25rem .45rem}.mi-mass span:first-child{font-size:1.05rem}}
+/* Solange man selbst baut, darf man das Bild ziehen: waagerecht dreht die Treppe, senkrecht scrollt die Seite weiter */
+main.lw.mi-drehbar{touch-action:pan-y;cursor:grab}
+main.lw.mi-drehbar.mi-zieht{cursor:grabbing;user-select:none;-webkit-user-select:none}
+
+/* ---------- Referenz: ein Fenster wie im Browser, klar als Leons Arbeit beschriftet ---------- */
+.mi-ref{position:fixed;z-index:4;display:grid;gap:.7rem;opacity:0;visibility:hidden;font-family:var(--sans);margin:0}
+.mi-ref-schild{margin:0;justify-self:start;display:flex;align-items:center;gap:.55rem;padding:.42rem .8rem .42rem .65rem;border-radius:2rem;background:#17130f;color:#f6f1e7;font:600 .74rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.mi-ref-schild i{width:.5rem;height:.5rem;border-radius:50%;background:#e30613}
+.mi-ref-fenster{border-radius:.75rem;overflow:hidden;background:#101114;box-shadow:0 1.6rem 3.6rem rgba(30,22,12,.38),0 .3rem .9rem rgba(30,22,12,.25)}
+.mi-ref-leiste{display:flex;align-items:center;gap:.4rem;height:2.1rem;padding:0 .8rem;background:#e9e6e0}
+.mi-ref-leiste i{width:.62rem;height:.62rem;border-radius:50%;background:#c9c4ba}
+.mi-ref-leiste span{flex:1;margin-left:.5rem;height:1.35rem;display:flex;align-items:center;padding:0 .75rem;border-radius:.7rem;background:#fff;color:#3a352e;font:500 .8rem/1 var(--sans);white-space:nowrap;overflow:hidden}
+.mi-ref-bild{aspect-ratio:16/10;background:#0c0d10}
+.mi-ref-bild video{display:block;width:100%;height:100%;object-fit:cover}
+.mi-ref-fuss{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem .65rem .6rem 1.05rem;background:#17130f}
+.mi-ref-fuss b{font:700 1.04rem/1.2 var(--sans);color:#f6f1e7}
+.mi-ref-fuss small{display:block;margin-top:.12rem;font:500 .84rem/1.2 var(--sans);color:#bdb3a4}
+.mi-ref-knopf{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 1.25rem;border-radius:.55rem;background:#f6f1e7;color:#17130f;font:700 1.02rem/1 var(--sans);text-decoration:none;transition:background .18s,color .18s}
+.mi-ref-knopf:hover{background:#e30613;color:#fff}
+.mi-ref-knopf:focus-visible{outline:3px solid #e30613;outline-offset:3px}
+/* Am Rechner steht der Satz rechts oben und das Fenster gleich darunter: Links bleibt die ganze Treppe frei */
+@media (min-width:861px) and (min-height:481px){
+  .mi-ref{right:clamp(2.4rem,4.6vw,5rem);top:calc(10svh + 10.4rem);width:min(42vw,calc((100svh - 31rem) * 1.6))}
+  html.lw-3d .lw-k-o .lw-zeile.mi-beiref .lw-text{left:auto;right:clamp(2.4rem,4.6vw,5rem);top:10svh;width:42vw}
+  html.lw-3d .lw-k-o .lw-zeile.mi-beiref h2{font-size:clamp(1.6rem,2.55vw,2.9rem);white-space:nowrap}
+  html.lw-3d .lw-k-o .lw-zeile.mi-beiref p{font-size:1.06rem;line-height:1.45;margin-top:.55rem;max-width:40rem;text-wrap:pretty}
+}
+@media (max-width:860px) and (orientation:portrait){
+  .mi-ref{left:1rem;right:1rem;top:calc(max(5.7rem,10.6svh) + 13.6rem);gap:.5rem}
+  .mi-ref-schild{font-size:.64rem;padding:.36rem .65rem .36rem .55rem}
+  .mi-ref-leiste{height:1.7rem}.mi-ref-leiste span{height:1.15rem;font-size:.72rem}
+  .mi-ref-fuss{padding:.5rem .5rem .5rem .8rem}.mi-ref-fuss b{font-size:.95rem}.mi-ref-knopf{min-height:46px;padding:0 .95rem;font-size:.96rem}
+}
+@media (max-width:560px) and (max-height:700px) and (orientation:portrait){.mi-ref{top:17.2rem}.mi-ref-bild{aspect-ratio:16/8.4}}
+@media (max-height:480px) and (orientation:landscape){.mi-ref{right:1.2rem;top:4.2rem;width:min(46vw,calc((100svh - 9.5rem) * 1.6));gap:.4rem}.mi-ref-leiste{height:1.5rem}.mi-ref-knopf{min-height:44px}}
+/* Der Link zur Referenz im Satz selbst ist nur für die Fassung ohne 3D da (dort gibt es das Fenster nicht) */
+html.lw-3d .mi-ref-ohne{display:none}
+.mi-ref-ohne a{color:inherit;font-weight:700}
+
+/* Kopfzeile auf hellem Grund: dunkel statt weiß. Der Ton-Knopf bekommt eine ruhige helle Fläche (die Zeile ist umgekehrt gefärbt, darum steht hier Schwarz) */
+html.lw-3d.mi-tag .kopf{filter:invert(1) hue-rotate(180deg)}
+html.lw-3d.mi-tag .kopf .lw-ton{background:rgba(0,0,0,.86)}
+html.lw-3d.mi-hell:not(.mi-tag) .kopf .lw-ton{background:rgba(14,12,10,.62)}
+/* Während das Logo nach oben aus dem Bild geht, macht die Kopfzeile ihm Platz: Beides läge sonst übereinander */
+html.lw-3d .kopf{transition:opacity .25s,filter .3s}
+html.lw-3d.mi-geht .kopf:not(:focus-within){opacity:0}
+
+/* Handy hochkant: Bei schmalem Fenster brechen kurze Überschriften nicht um */
+@media (max-width:560px) and (orientation:portrait){
+  html.lw-3d .lw-st.lw-zeile[data-lw-st3]{padding-bottom:clamp(6.2rem,24svh - 3.6rem,9rem)}
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-st3]:not(.mi-gross) h2{font-size:clamp(1.9rem,9.25vw,3rem)}
+}
+/* Handy mit sichtbarer Browserleiste: Der dunkle Verlauf oben ist kürzer, und das Wort am Leitband hat eine statt zwei kleine Zeilen (sonst läuft es in den ersten Satz) */
+@media (max-width:560px) and (max-height:800px) and (orientation:portrait){
+  html.lw-3d .lw{--lw-oben-h:9rem}
+  .lw-kunde .lw-farbe.lw-leit b{top:-2rem}
+  .lw-kunde .lw-farbe.lw-leit i{top:calc(100% - 1.85rem);width:auto;white-space:nowrap;font-size:.86rem}
+}
+@media (max-height:480px) and (orientation:landscape),(max-width:560px) and (max-height:700px) and (orientation:portrait){.lw-leit{visibility:hidden!important}}
+@media (min-width:861px) and (min-height:481px) and (max-height:699px){.lw-leit{visibility:hidden!important}}
+
+/* ---------- Ohne 3D (Handy auf „Bewegung reduzieren“ gestellt oder ein Browser, der es nicht kann) ----------
+   Dort bewegt sich nichts: „Scrollt weiter …“ fällt weg, und neben jedem Satz steht das Bild aus der Station, von dem er spricht */
+html[data-lw-ohne] .lw-st[data-lw-ort="gedanke"]{display:none}
+html[data-lw-ohne] .lw-st:is([data-lw-ort="treppauf"],[data-lw-ort="eiche"],[data-lw-ort="selbst"],[data-lw-ort="referenz"],[data-lw-ort="schluss"])::after{content:"";display:block;aspect-ratio:16/10;border-radius:.8rem;border:1px solid rgba(255,255,255,.12);background:#000 center/cover no-repeat}
+html[data-lw-ohne] .lw-st[data-lw-ort="treppauf"]::after{background-image:url(../bilder/station-treppauf.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="eiche"]::after{background-image:url(../bilder/station-eiche.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="selbst"]::after{background-image:url(../bilder/station-treppe.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="referenz"]::after{background-image:url(../bilder/ref-sh-planer.webp)}
+html[data-lw-ohne] .lw-st[data-lw-ort="schluss"]::after{background-image:url(../bilder/station-logo.jpg)}
+@media (min-width:861px){
+  html[data-lw-ohne] .lw-st:is([data-lw-ort="treppauf"],[data-lw-ort="eiche"],[data-lw-ort="selbst"],[data-lw-ort="referenz"],[data-lw-ort="schluss"]){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:3rem;padding-block:clamp(1.6rem,3vw,2.6rem)}
+  html[data-lw-ohne] .lw-st[data-lw-ort="schluss"] h2{font-size:clamp(1.7rem,2.75vw,2.6rem)}
+}
+@media (max-width:860px){html[data-lw-ohne] .lw-st[data-lw-st3]{gap:1.3rem;padding-block:1.9rem}}
+html[data-lw-ohne] .lw-klein-zeile.lw-k-vor{margin:0 0 .7rem}
+
+/* Schlusssatz unter dem Zeichen: am Rechner in einer Zeile, damit das Zeichen Platz hat */
+@media (min-width:1000px){html.lw-3d .lw-k-o .lw-zeile.ak-schluss h2{font-size:clamp(1.9rem,3.45vw,3.6rem);white-space:nowrap}html.lw-3d .lw-k-o .lw-zeile.ak-schluss .lw-text{max-width:94vw}}
+/* Er steht still und blendet nur: Beim Weggehen liefe er sonst nach oben in das Zeichen */
+html.lw-3d .lw-zeile.ak-schluss{transform:none!important}
+/* Abgang: Der dunkle Verlauf am oberen Rand kommt dort mit dem Scrollen zurück (station.js setzt --lw-oben in feinen Stufen und dazu --ak-oben-zeit auf 0). Vorher blendet er wie im Kern in 0,7 Sekunden */
+html.lw-3d .lw.lw-kunde-middendorf-a[data-lw-konzept] .lw-buehne::after{transition:opacity var(--ak-oben-zeit,.7s)}
+
+html[data-lw-ohne] :is(.mi-griff,.mi-mass,.mi-schild,.mi-ref){display:none}
+
+/* Handy: Die gedrehte Treppe ragt hinter die Überschrift. Solange gedreht ist, tritt der Satz zurück */
+@media (max-width:860px){html.lw-3d .lw-zeile[data-lw-ort="selbst"] .lw-text>*{transition:opacity .35s ease}html.lw-3d.mi-gedreht .lw-zeile[data-lw-ort="selbst"] .lw-text>*{opacity:.0!important}}

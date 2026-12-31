@@ -1,0 +1,28 @@
+/* Kommt nach allen anderen Stylesheets. */
+/* Kein Eintauchen in fremde Websites: Die Fläche über der Referenz ist nur noch Maß für die Lichtfunken */
+html.lw-3d .lw-tauch{pointer-events:none;cursor:default}
+html.lw-3d .lw-tauch:after{display:none}
+/* Formular am Schluss, aufgeräumt (Leon 31.12.: „10 Schriftgrößen und 8 Schriftarten gefühlt. Man weiß nicht, was man lesen soll.“):
+   eine Überschrift, alles andere in EINER Schrift und EINER Größe. Wichtig ist, was weiß und kräftig ist. */
+.lw-rueck .lw-links .lw-n-frei{margin:.1rem 0 0;font:600 1.05rem/1.5 var(--sans);font-style:normal;letter-spacing:0;color:#fff}
+.lw-rueck .lw-links .lw-art{margin:0;max-width:27rem;font:400 1.05rem/1.5 var(--sans);color:#c9cfdd}
+.lw-rueck .lw-links .lw-gruss{display:none}
+.lw-n textarea{font:400 1.05rem/1.5 var(--sans)}
+.lw-n .lw-absenden .knopf{font-size:1.05rem}
+.lw-n .lw-n-ruf{margin:.25rem 0 0;padding-top:1.15rem;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;font:400 1.05rem/1.4 var(--sans)}
+.lw-n .lw-n-tel{display:inline-flex;align-items:center;gap:.75rem;padding:.3rem .4rem;margin:-.3rem -.4rem;color:#fff;text-decoration:none}
+.lw-n .lw-n-tel b{font:500 1.05rem/1.4 var(--sans);letter-spacing:0;border-bottom:1px solid rgba(255,255,255,.3);overflow-wrap:anywhere}
+.lw-n .lw-n-tel svg{flex:none;width:1.3rem;height:1.3rem;color:#c9cfdd}
+.lw-n .lw-n-danke b{font:600 1.05rem/1.4 var(--sans)}
+.lw-n .lw-n-danke span{font:400 1.05rem/1.4 var(--sans)}
+/* EINE Textgröße für alles außer der Überschrift, auch gegen die genaueren Regeln der Website (darum !important). Am Handy 16 px: Darunter zoomt das iPhone beim Tippen ins Feld */
+html .lw-n .lw-links .lw-n-frei,html .lw-n .lw-links .lw-art,html .lw-n textarea,html .lw-n .lw-absenden .knopf,html .lw-n .lw-n-ruf,html .lw-n .lw-n-tel b,html .lw-n .lw-n-danke b,html .lw-n .lw-n-danke span{font-size:1.05rem!important}
+@media (max-width:860px){
+  html .lw-n .lw-links .lw-n-frei,html .lw-n .lw-links .lw-art,html .lw-n textarea,html .lw-n .lw-absenden .knopf,html .lw-n .lw-n-ruf,html .lw-n .lw-n-tel b,html .lw-n .lw-n-danke b,html .lw-n .lw-n-danke span{font-size:1rem!important}
+  .lw-rueck .lw-links .lw-art{line-height:1.42}
+  .lw-n .lw-n-ruf{padding-top:.8rem;gap:.5rem}
+}
+/* Hinweis zum Weiterscrollen: auch auf hellen Bildern klar zu lesen */
+html.lw-3d .lw-k-o .lw-weiter{background:rgba(4,5,9,.74);border-color:rgba(255,255,255,.3);color:#fff}
+/* Handy (Kern K11): Die Seite scrollt sich selbst. Nichts federt, nichts zieht sich zum Neuladen herunter, nichts steht seitlich über */
+html.lw-eigenscroll,html.lw-eigenscroll body{overscroll-behavior:none;overflow-x:clip}

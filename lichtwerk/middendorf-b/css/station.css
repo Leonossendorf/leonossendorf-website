@@ -1,0 +1,149 @@
+/* Lichtwerk für Middendorf, Station „Die Stufe“: was nur diese Station braucht. Die Elemente legt station.js an: Schild (.mi-schild), Hinweis zum Wischen (.mi-wisch), Referenz (.mi-ref).
+   Den Hinweis zum Weiterscrollen (.lw-weiter) und das Formular gestaltet nur der Kern. Unten in der Mitte bleiben immer gut 70 px frei. */
+.lw-klein-zeile{text-wrap:balance}
+html.lw-3d .lw-k-o .lw-klein-zeile.lw-k-vor{margin:0 0 .7rem}
+.mi-schild{position:fixed;top:5.2rem;left:clamp(1.2rem,2.6vw,2.6rem);z-index:2;margin:0;display:flex;align-items:center;gap:.6rem;pointer-events:none;opacity:0;font:600 .74rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#c9cfdc;text-shadow:0 0 .8rem #000,0 0 .3rem rgba(0,0,0,.9)}
+.mi-schild i{width:.55rem;height:.55rem;border-radius:50%;background:#e30613;box-shadow:0 0 .8rem rgba(227,6,19,.8)}
+@media (max-width:860px),(max-height:480px){.mi-schild{top:4.5rem;left:1.1rem;font-size:.62rem;letter-spacing:.12em;gap:.45rem}}
+
+/* ---------- Schrift im Hellen: dunkel, ohne Schein und ohne Schleier dahinter. Sie steht immer auf einer ruhigen, hellen Fläche neben dem Holz ---------- */
+html.lw-3d .lw-k-o .lw-zeile.mi-dunkel :is(h2,h2 em){color:#1a1613;text-shadow:none}
+html.lw-3d .lw-k-o .lw-zeile.mi-dunkel p{color:#221d18;text-shadow:none;font-weight:500}
+html.lw-3d .lw-zeile:is(.mi-dunkel,.mi-wechsel) .lw-text:before{background:none}
+@media (min-width:861px) and (min-height:481px){html.lw-3d .lw-zeile[data-lw-ort="gedanke"] .lw-text:before{background:none}}
+/* Helle Schrift im Dunkeln neben den Streifen aus Licht: kein Schleier, nur ein enger Schatten */
+html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="gedanke"] :is(h2,h2 em,p){text-shadow:0 0 .16em rgba(6,5,4,.9),0 0 .6em rgba(6,5,4,.75),0 0 1.6em rgba(6,5,4,.6)}
+/* „Aus Licht wird Eiche.“ steht erst im Dunkeln, dann wird es Tag: Die Schrift ist erst weiß und wird mit dem Tag dunkel (--mi-hell 0 bis 1 setzt station.js) */
+html.lw-3d .lw-k-o .lw-zeile.mi-wechsel :is(h2,h2 em,p){text-shadow:0 0 .16em rgba(6,5,4,.9),0 0 .6em rgba(6,5,4,.75),0 0 1.6em rgba(6,5,4,.6)}
+@supports (color:color-mix(in srgb,#000 50%,#fff)){
+  html.lw-3d .lw-k-o .lw-zeile.mi-wechsel :is(h2,h2 em,p){color:color-mix(in srgb,#1a1613 calc(var(--mi-hell,0) * 100%),#fff);text-shadow:0 0 .16em rgba(6,5,4,calc(.9 - .9 * var(--mi-hell,0))),0 0 .6em rgba(6,5,4,calc(.75 - .75 * var(--mi-hell,0))),0 0 1.6em rgba(6,5,4,calc(.6 - .6 * var(--mi-hell,0)))}
+}
+
+@media (min-width:861px) and (min-height:481px){
+  /* Die Sätze am Holz stehen rechts oben: Das Werkstück liegt schräg im Bild, von links hinten nach rechts vorn */
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-links,[data-lw-ort="gedanke"]) .lw-text{position:absolute;margin:0;left:auto;right:clamp(2.4rem,4.6vw,5rem);top:19svh;bottom:auto;width:min(29rem,34vw);max-width:none;text-align:left}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-links,[data-lw-ort="gedanke"]) :is(h2,p){text-align:left;margin-inline:0}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-links,[data-lw-ort="gedanke"]) h2{font-size:clamp(1.9rem,3.2vw,3.7rem);line-height:1.08}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-links,[data-lw-ort="gedanke"]) p{font-size:1.16rem}
+  /* „Jetzt ihr: Ölt sie selbst.“: mittig über der Stufe, die quer im Bild liegt */
+  html.lw-3d .lw-k-o .lw-zeile.mi-oel .lw-text{position:absolute;margin:0 auto;left:0;right:0;top:max(5.6rem,10svh);bottom:auto;width:min(46rem,84vw);max-width:none;text-align:center}
+  html.lw-3d .lw-k-o .lw-zeile.mi-oel h2{font-size:clamp(1.9rem,3.2vw,3.7rem);line-height:1.08}
+  html.lw-3d .lw-k-o .lw-zeile.mi-oel p{font-size:1.16rem;margin-top:.55rem}
+  /* „Trepp auf.“: groß links oben auf der hellen Wand, die Treppe steigt rechts daneben hinauf */
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross .lw-text{position:absolute;left:clamp(2.4rem,4.6vw,5rem);right:auto;top:15svh;bottom:auto;width:auto;max-width:44vw;text-align:left;margin:0}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross h2{font-size:min(8.4vw,17svh);line-height:.92;letter-spacing:-.025em;white-space:nowrap;text-align:left}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross p{text-align:left;margin:1.1rem 0 0 .3rem;font-size:1.2rem;max-width:25rem}
+  /* Referenz: Satz links auf der Wand, rechts das Fenster mit der Website */
+  html.lw-3d .lw-k-o .lw-zeile.mi-beiref .lw-text{position:absolute;left:clamp(2.4rem,4.6vw,5rem);right:auto;top:16svh;width:min(26rem,29vw);max-width:none;text-align:left;margin:0}
+  html.lw-3d .lw-k-o .lw-zeile.mi-beiref h2{text-align:left;font-size:clamp(2rem,3.1vw,3.4rem)}
+  html.lw-3d .lw-k-o .lw-zeile.mi-beiref p{text-align:left;margin-inline:0;font-size:1.1rem;line-height:1.5}
+}
+/* Handy und Tablet hochkant: Die Sätze der Station stehen oben, das Werkstück darunter bleibt frei */
+@media (max-width:860px) and (orientation:portrait){
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-links,.mi-oel,.mi-gross,.mi-beiref,[data-lw-ort="gedanke"]) .lw-text{position:absolute;left:1.2rem;right:1.2rem;top:max(5.7rem,10.6svh);bottom:auto;width:auto;max-width:none;margin:0;text-align:center}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross h2{font-size:min(21vw,13svh);line-height:.95;letter-spacing:-.02em;white-space:nowrap}
+  /* Der erste Satz blendet ein, während die Bänder noch oben durchs Bild laufen: Hier liegt ein dichterer Schleier hinter der Schrift */
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="gedanke"] .lw-text:before{inset:-1.5rem -1.2rem;background:radial-gradient(closest-side,rgba(1,1,2,.88),rgba(1,1,2,.7) 62%,transparent)}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross p{margin-top:.5rem}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-links,.mi-oel,.mi-beiref) p{font-size:.98rem;line-height:1.36;margin-top:.4rem}
+}
+@media (max-width:560px) and (max-height:700px) and (orientation:portrait){
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-links,.mi-oel,.mi-gross,.mi-beiref,[data-lw-ort="gedanke"]) .lw-text{top:4.75rem}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-links,.mi-oel,.mi-beiref) p{font-size:.94rem;line-height:1.32;margin-top:.3rem}
+}
+/* Handy quer: Satz an der ruhigen Seite, feste Breite */
+@media (max-height:480px) and (orientation:landscape){
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-links,.mi-oel,.mi-gross,.mi-beiref,[data-lw-ort="gedanke"]) .lw-text{position:absolute;margin:0;max-width:none;text-align:left;left:2.3rem;right:auto;top:4.7rem;bottom:auto;width:34vw}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-links,.mi-oel,.mi-gross,.mi-beiref,[data-lw-ort="gedanke"]) :is(h2,p){text-align:left;margin-inline:0}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-links,.mi-oel,.mi-beiref,[data-lw-ort="gedanke"],[data-lw-ort="schluss"]) h2{font-size:1.75rem}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross h2{font-size:22svh;line-height:.92;white-space:nowrap}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-links,.mi-oel,.mi-gross,.mi-beiref,[data-lw-ort="gedanke"]) p{font-size:.95rem;line-height:1.35;margin-top:.45rem}
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="schluss"]{padding-bottom:4.7rem}
+}
+
+/* ---------- Selbst ölen: Solange die Stufe zum Ölen daliegt, ölt waagerechtes Wischen; senkrecht scrollt die Seite weiter ---------- */
+main.lw.mi-wischbar{touch-action:pan-y}
+/* Hinweis unter der Stufe: ein Tropfen, der hin und her wischt. Er geht, sobald jemand gewischt hat. Unten in der Mitte bleibt der Platz für „weiter“ frei */
+.mi-wisch{position:fixed;z-index:3;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100vw - 2rem);bottom:max(6.4rem,15svh);display:flex;align-items:center;gap:.7rem;padding:.6rem 1.05rem .6rem .8rem;border-radius:2rem;pointer-events:none;opacity:0;background:rgba(23,19,15,.9);color:#f6f1e7;font:600 .98rem/1 var(--sans);box-shadow:0 .6rem 1.6rem rgba(40,28,14,.28)}
+.mi-wisch i{position:relative;flex:none;width:2.6rem;height:.42rem;border-radius:.3rem;background:rgba(255,255,255,.18)}
+.mi-wisch i::after{content:"";position:absolute;top:50%;left:0;width:.95rem;height:.95rem;margin:-.475rem 0 0;border-radius:50%;background:#e8b56a;box-shadow:0 0 .7rem rgba(232,181,106,.75);animation:mi-wisch 1.5s ease-in-out infinite alternate}
+@keyframes mi-wisch{from{transform:translateX(-.15rem)}to{transform:translateX(1.8rem)}}
+@media (max-width:860px) and (orientation:portrait){.mi-wisch{bottom:calc(6.1rem + env(safe-area-inset-bottom));font-size:.94rem}}
+@media (max-height:480px) and (orientation:landscape){.mi-wisch{bottom:4.6rem;font-size:.86rem;padding:.45rem .85rem .45rem .65rem}}
+
+/* ---------- Referenz: ein Fenster wie im Browser, klar als Leons Arbeit beschriftet ---------- */
+.mi-ref{position:fixed;z-index:4;display:grid;gap:.7rem;opacity:0;visibility:hidden;font-family:var(--sans);margin:0}
+.mi-ref-schild{margin:0;justify-self:start;display:flex;align-items:center;gap:.55rem;padding:.42rem .8rem .42rem .65rem;border-radius:2rem;background:#17130f;color:#f6f1e7;font:600 .74rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.mi-ref-schild i{width:.5rem;height:.5rem;border-radius:50%;background:#e30613}
+.mi-ref-fenster{border-radius:.75rem;overflow:hidden;background:#101114;box-shadow:0 1.6rem 3.6rem rgba(30,22,12,.38),0 .3rem .9rem rgba(30,22,12,.25)}
+.mi-ref-leiste{display:flex;align-items:center;gap:.4rem;height:2.1rem;padding:0 .8rem;background:#e9e6e0}
+.mi-ref-leiste i{width:.62rem;height:.62rem;border-radius:50%;background:#c9c4ba}
+.mi-ref-leiste span{flex:1;margin-left:.5rem;height:1.35rem;display:flex;align-items:center;padding:0 .75rem;border-radius:.7rem;background:#fff;color:#3a352e;font:500 .8rem/1 var(--sans);white-space:nowrap;overflow:hidden}
+.mi-ref-bild{aspect-ratio:16/10;background:#0c0d10 url(../bilder/ref-sh-planer.webp) center/cover no-repeat}
+.mi-ref-bild video{display:block;width:100%;height:100%;object-fit:cover}
+.mi-ref-fuss{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem .65rem .6rem 1.05rem;background:#17130f}
+.mi-ref-fuss b{font:700 1.04rem/1.2 var(--sans);color:#f6f1e7}
+.mi-ref-fuss small{display:block;margin-top:.12rem;font:500 .84rem/1.2 var(--sans);color:#bdb3a4}
+.mi-ref-knopf{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 1.25rem;border-radius:.55rem;background:#f6f1e7;color:#17130f;font:700 1.02rem/1 var(--sans);text-decoration:none;transition:background .18s,color .18s}
+.mi-ref-knopf:hover{background:#e30613;color:#fff}
+.mi-ref-knopf:focus-visible{outline:3px solid #e30613;outline-offset:3px}
+@media (min-width:861px) and (min-height:481px){.mi-ref{right:clamp(2.4rem,4.6vw,5rem);top:max(5.6rem,10svh);width:min(46vw,calc((100svh - 24rem) * 1.6))}}
+@media (max-width:860px) and (orientation:portrait){
+  .mi-ref{left:1rem;right:1rem;top:calc(max(5.7rem,10.6svh) + 13.6rem);gap:.5rem}
+  .mi-ref-schild{font-size:.64rem;padding:.36rem .65rem .36rem .55rem}
+  .mi-ref-leiste{height:1.7rem}.mi-ref-leiste span{height:1.15rem;font-size:.72rem}
+  .mi-ref-fuss{padding:.5rem .5rem .5rem .8rem}.mi-ref-fuss b{font-size:.95rem}.mi-ref-knopf{min-height:46px;padding:0 .95rem;font-size:.96rem}
+}
+@media (max-width:560px) and (max-height:700px) and (orientation:portrait){.mi-ref{top:17.2rem}.mi-ref-bild{aspect-ratio:16/8.4}}
+@media (max-height:480px) and (orientation:landscape){.mi-ref{right:1.2rem;top:4.2rem;width:min(46vw,calc((100svh - 9.5rem) * 1.6));gap:.4rem}.mi-ref-leiste{height:1.5rem}.mi-ref-knopf{min-height:44px}}
+/* Der Link zur Referenz im Satz selbst ist nur für die Fassung ohne 3D da (dort gibt es das Fenster nicht) */
+html.lw-3d .mi-ref-ohne{display:none}
+.mi-ref-ohne a{color:inherit;font-weight:700}
+
+/* Kopfzeile auf hellem Grund: dunkel statt weiß. Der Ton-Knopf bekommt eine ruhige helle Fläche (die Zeile ist umgekehrt gefärbt, darum steht hier Schwarz) */
+html.lw-3d.mi-tag .kopf{filter:invert(1) hue-rotate(180deg)}
+html.lw-3d.mi-tag .kopf .lw-ton{background:rgba(0,0,0,.86)}
+html.lw-3d.mi-hell:not(.mi-tag) .kopf .lw-ton{background:rgba(14,12,10,.62)}
+/* Während das Logo nach oben aus dem Bild geht, macht die Kopfzeile ihm Platz: Beides läge sonst übereinander */
+html.lw-3d .kopf{transition:opacity .25s,filter .3s}
+html.lw-3d.mi-geht .kopf:not(:focus-within){opacity:0}
+
+/* Handy hochkant: Bei schmalem Fenster brechen kurze Überschriften nicht um */
+@media (max-width:560px) and (orientation:portrait){
+  html.lw-3d .lw-st.lw-zeile[data-lw-st3]{padding-bottom:clamp(6.2rem,24svh - 3.6rem,9rem)}
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-st3]:not(.mi-gross) h2{font-size:clamp(1.9rem,9.25vw,3rem)}
+}
+/* Handy mit sichtbarer Browserleiste: Der dunkle Verlauf oben ist kürzer, und das Wort am Leitband hat eine statt zwei kleine Zeilen (sonst läuft es in den ersten Satz) */
+@media (max-width:560px) and (max-height:800px) and (orientation:portrait){
+  html.lw-3d .lw{--lw-oben-h:9rem}
+  .lw-kunde .lw-farbe.lw-leit b{top:-2rem}
+  .lw-kunde .lw-farbe.lw-leit i{top:calc(100% - 1.85rem);width:auto;white-space:nowrap;font-size:.86rem}
+}
+@media (max-height:480px) and (orientation:landscape),(max-width:560px) and (max-height:700px) and (orientation:portrait){.lw-leit{visibility:hidden!important}}
+@media (min-width:861px) and (min-height:481px) and (max-height:699px){.lw-leit{visibility:hidden!important}}
+
+/* ---------- Ohne 3D (Handy auf „Bewegung reduzieren“ gestellt oder ein Browser, der es nicht kann) ----------
+   Dort bewegt sich nichts: „Scrollt weiter …“ fällt weg, und neben jedem Satz steht das Bild aus der Station, von dem er spricht */
+html[data-lw-ohne] .lw-st[data-lw-ort="gedanke"]{display:none}
+html[data-lw-ohne] .lw-st:is([data-lw-ort="eiche"],[data-lw-ort="schliff"],[data-lw-ort="oel"],[data-lw-ort="treppauf"],[data-lw-ort="referenz"],[data-lw-ort="schluss"])::after{content:"";display:block;aspect-ratio:16/10;border-radius:.8rem;border:1px solid rgba(255,255,255,.12);background:#000 center/cover no-repeat}
+html[data-lw-ohne] .lw-st[data-lw-ort="eiche"]::after{background-image:url(../bilder/station-eiche.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="schliff"]::after{background-image:url(../bilder/station-schliff.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="oel"]::after{background-image:url(../bilder/station-oel.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="treppauf"]::after{background-image:url(../bilder/station-treppauf.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="referenz"]::after{background-image:url(../bilder/ref-sh-planer.webp)}
+html[data-lw-ohne] .lw-st[data-lw-ort="schluss"]::after{background-image:url(../bilder/station-logo.jpg)}
+@media (min-width:861px){
+  html[data-lw-ohne] .lw-st:is([data-lw-ort="eiche"],[data-lw-ort="schliff"],[data-lw-ort="oel"],[data-lw-ort="treppauf"],[data-lw-ort="referenz"],[data-lw-ort="schluss"]){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:3rem;padding-block:clamp(1.6rem,3vw,2.6rem)}
+  html[data-lw-ohne] .lw-st[data-lw-ort="schluss"] h2{font-size:clamp(1.7rem,2.75vw,2.6rem)}
+}
+@media (max-width:860px){html[data-lw-ohne] .lw-st[data-lw-st3]{gap:1.3rem;padding-block:1.9rem}}
+html[data-lw-ohne] .lw-klein-zeile.lw-k-vor{margin:0 0 .7rem}
+
+/* Schlusssatz unter dem Zeichen: am Rechner in einer Zeile, damit das Zeichen Platz hat */
+@media (min-width:1000px){html.lw-3d .lw-k-o .lw-zeile.ak-schluss h2{font-size:clamp(1.9rem,3.45vw,3.6rem);white-space:nowrap}html.lw-3d .lw-k-o .lw-zeile.ak-schluss .lw-text{max-width:94vw}}
+/* Er steht still und blendet nur: Beim Weggehen liefe er sonst nach oben in das Zeichen */
+html.lw-3d .lw-zeile.ak-schluss{transform:none!important}
+/* Abgang: Der dunkle Verlauf am oberen Rand kommt dort mit dem Scrollen zurück (station.js setzt --lw-oben in feinen Stufen und dazu --ak-oben-zeit auf 0). Vorher blendet er wie im Kern in 0,7 Sekunden */
+html.lw-3d .lw.lw-kunde-middendorf-b .lw-buehne::after{transition:opacity var(--ak-oben-zeit,.7s)}
+
+html[data-lw-ohne] .mi-wisch,html[data-lw-ohne] .mi-schild,html[data-lw-ohne] .mi-ref{display:none}
