@@ -68,7 +68,15 @@ main.lw.mi-wischbar{touch-action:pan-y}
 .mi-wisch i{position:relative;flex:none;width:2.6rem;height:.42rem;border-radius:.3rem;background:rgba(255,255,255,.18)}
 .mi-wisch i::after{content:"";position:absolute;top:50%;left:0;width:.95rem;height:.95rem;margin:-.475rem 0 0;border-radius:50%;background:#e8b56a;box-shadow:0 0 .7rem rgba(232,181,106,.75);animation:mi-wisch 1.5s ease-in-out infinite alternate}
 @keyframes mi-wisch{from{transform:translateX(-.15rem)}to{transform:translateX(1.8rem)}}
-@media (max-width:860px) and (orientation:portrait){.mi-wisch{bottom:calc(6.1rem + env(safe-area-inset-bottom));font-size:.94rem}}
+/* Hochformat: Die Stufe liegt quer in der Bildmitte. Der Hinweis sitzt direkt unter dem Holz (beide wandern mit der Bildhöhe) */
+@media (orientation:portrait){.mi-wisch{top:76.5svh;bottom:auto}}
+@media (max-width:860px) and (orientation:portrait){.mi-wisch{font-size:.94rem}}
+/* Hinweis zum Drehen der fertigen Treppe: am Rechner unten über dem Scroll-Hinweis, im Hochformat oben auf der freien Wand (unten steht die Treppe) */
+@media (orientation:portrait){.mi-wisch.mi-dreh{top:max(5.9rem,11svh);bottom:auto}}
+.mi-wisch.mi-dreh i{width:2.6rem;height:.9rem;background:none;border:1.5px solid rgba(255,255,255,.42);border-radius:50%;border-top-color:transparent}
+.mi-wisch.mi-dreh i::after{top:100%;margin-top:-.55rem}
+main.lw.mi-drehbar{touch-action:pan-y;cursor:grab}
+main.lw.mi-drehbar.mi-zieht{cursor:grabbing;user-select:none;-webkit-user-select:none}
 @media (max-height:480px) and (orientation:landscape){.mi-wisch{bottom:4.6rem;font-size:.86rem;padding:.45rem .85rem .45rem .65rem}}
 
 /* ---------- Referenz: ein Fenster wie im Browser, klar als Leons Arbeit beschriftet ---------- */
