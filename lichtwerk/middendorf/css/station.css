@@ -1,0 +1,235 @@
+/* Lichtwerk für Middendorf: was nur diese Station braucht. Die Elemente legt station.js an (zeile). Kein Rahmen, keine nachgebaute Website: nur zwei kleine ruhige Zeilen. */
+/* Kleine Zeilen gleichmäßig umbrechen: kein einzelnes Wort in der zweiten Zeile */
+.lw-klein-zeile{text-wrap:balance}
+/* Die kleine Zeile über dem letzten Satz braucht Luft nach unten */
+html.lw-3d .lw-k-o .lw-klein-zeile.lw-k-vor{margin:0 0 .7rem}
+.mi-schild{position:fixed;top:5.2rem;left:clamp(1.2rem,2.6vw,2.6rem);z-index:2;margin:0;display:flex;align-items:center;gap:.6rem;pointer-events:none;opacity:0;font:600 .74rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#c9cfdc;text-shadow:0 0 .8rem #000,0 0 .3rem rgba(0,0,0,.9)}
+.mi-schild i{width:.55rem;height:.55rem;border-radius:50%;background:#e30613;box-shadow:0 0 .8rem rgba(227,6,19,.8)}
+@media (max-width:860px),(max-height:480px){.mi-schild{top:4.5rem;left:1.1rem;font-size:.62rem;letter-spacing:.12em;gap:.45rem}}
+
+/* ---------- Schrift im hellen Haus: dunkel, ohne Schein und ohne Schleier dahinter. Sie steht immer auf einer ruhigen, hellen Fläche (Wand oder Decke): Rechner neben der Treppe, Handy oben ---------- */
+html.lw-3d .lw-k-o .lw-zeile.mi-dunkel :is(h2,h2 em){color:#1a1613;text-shadow:none}
+html.lw-3d .lw-k-o .lw-zeile.mi-dunkel p{color:#221d18;text-shadow:none;font-weight:500}
+html.lw-3d .lw-zeile.mi-dunkel .lw-text:before{background:none}
+/* mi-klar: helle Schrift im dämmrigen Rohbau. Nur direkt hinter ihr ein weicher Schatten */
+html.lw-3d .lw-k-o .lw-zeile.mi-klar :is(h2,h2 em,p){color:#fffaf0;text-shadow:0 0 .9rem rgba(12,9,6,.6)}
+html.lw-3d .lw-zeile.mi-klar .lw-text:before{background:radial-gradient(closest-side,rgba(16,13,10,.64),rgba(16,13,10,.54) 36%,rgba(16,13,10,.24) 70%,transparent);transition:opacity .35s}
+/* Sobald der Raum hell ist (ab h 7,42): kein Schleier mehr, nur ein enger, weicher Schriftschatten */
+html.lw-3d.mi-hell .lw-zeile.mi-klar .lw-text:before{opacity:0}
+html.lw-3d.mi-hell .lw-k-o .lw-zeile.mi-klar :is(h2,h2 em,p){text-shadow:0 0 .14em rgba(14,11,8,.85),0 0 .5em rgba(14,11,8,.65),0 0 1.4em rgba(14,11,8,.5)}
+@media (min-width:861px) and (min-height:481px){
+  html.lw-3d .lw-k-o .lw-zeile.mi-links .lw-text{position:absolute;left:clamp(2.4rem,4.6vw,5rem);top:30svh;width:min(25rem,24vw);max-width:none;text-align:left;margin:0}
+  html.lw-3d .lw-k-o .lw-zeile.mi-links h2{text-align:left;font-size:clamp(2.2rem,3.9vw,4.2rem)}
+  html.lw-3d .lw-k-o .lw-zeile.mi-links p{text-align:left;margin-inline:0;font-size:1.16rem;line-height:1.5}
+  /* oben am Fenster: rechts auf der freien Wand neben dem Fenster */
+  html.lw-3d .lw-k-o .lw-zeile.mi-oben .lw-text{position:absolute;left:69vw;right:auto;top:46svh;width:27vw;max-width:none;text-align:left;margin:0}
+  html.lw-3d .lw-k-o .lw-zeile.mi-oben :is(h2,p){text-align:left;margin-inline:0}
+  html.lw-3d .lw-k-o .lw-zeile.mi-oben h2{font-size:clamp(2.2rem,4.5vw,5.2rem);line-height:1.04}
+  html.lw-3d .lw-k-o .lw-zeile.mi-oben p{font-size:1.16rem}
+  /* „Ich zeige euch, …“: rechts neben dem Stamm, nie auf dem Holz */
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="gedanke"] .lw-text{position:absolute;margin:0;left:71vw;right:auto;top:auto;bottom:23svh;width:25vw;max-width:none;text-align:left}
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="gedanke"] :is(h2,p){text-align:left;margin-inline:0}
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="gedanke"] h2{font-size:clamp(1.9rem,3.2vw,3.7rem);line-height:1.08}
+  html.lw-3d .lw-zeile[data-lw-ort="gedanke"] .lw-text:before{background:none}
+  /* „Trepp auf.“: groß unter der Treppe */
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross .lw-text{position:absolute;left:auto;right:clamp(2.4rem,4.6vw,5rem);bottom:15svh;width:auto;max-width:none;text-align:right;margin:0}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross h2{font-size:min(11.4vw,20svh);line-height:.92;letter-spacing:-.025em;white-space:nowrap;text-align:right}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross p{text-align:right;margin:1.1rem .4rem 0 0;font-size:1.2rem}
+}
+/* fast quadratisches Fenster (Tablet quer): Der Stamm ist breiter im Bild, der Satz rückt weiter nach rechts */
+@media (min-width:861px) and (min-height:481px) and (max-aspect-ratio:3/2){html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="gedanke"] .lw-text{left:74vw;width:23.5vw}}
+/* … und am Fenster rückt der Satz von der Zimmerecke weg */
+@media (min-width:861px) and (max-width:1100px) and (min-height:481px){html.lw-3d .lw-k-o .lw-zeile.mi-oben .lw-text{left:calc(69vw + 2.5rem);width:calc(31vw - 3.7rem)}html.lw-3d .lw-k-o .lw-zeile.mi-oben h2{font-size:clamp(2rem,4vw,2.6rem)}html.lw-3d .lw-k-o .lw-zeile.mi-oben p{font-size:1.06rem}}
+/* Handy und Tablet hochkant: alles im Haus steht oben, die Treppe darunter bleibt ganz frei */
+@media (max-width:860px) and (orientation:portrait){
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-links,.mi-oben,.mi-gross,.mi-mitwahl) .lw-text{position:absolute;left:1.2rem;right:1.2rem;top:max(5.7rem,10.6svh);width:auto;max-width:none;margin:0;text-align:center}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross h2{font-size:min(23.5vw,15svh);line-height:.95;letter-spacing:-.02em;white-space:nowrap}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross p{margin-top:.55rem}
+  html.lw-3d .lw-k-o .lw-zeile.mi-links .lw-text{right:auto;width:58vw;text-align:left}
+  html.lw-3d .lw-k-o .lw-zeile.mi-links :is(h2,p){text-align:left;margin-inline:0}
+}
+/* niedriges Handy: alles etwas dichter, damit der Satz über dem Geländer endet */
+@media (max-width:560px) and (max-height:700px) and (orientation:portrait){
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-links,.mi-oben,.mi-gross,.mi-mitwahl) .lw-text{top:4.75rem}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-oben,.mi-mitwahl) p{font-size:.98rem;line-height:1.32;margin-top:.3rem}
+  html.lw-3d .lw-k-o .lw-zeile.mi-oben p{position:relative;left:2.1rem}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross p{margin-top:.8rem}
+}
+/* Tablet hochkant: Oben an der Galerie steht der Satz rechts auf der freien Wand */
+@media (min-width:600px) and (max-width:860px) and (orientation:portrait){
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-oben,.mi-mitwahl) .lw-text{left:auto;right:2rem;width:46vw;text-align:left}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-oben,.mi-mitwahl) :is(h2,p){text-align:left;margin-inline:0}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross p{margin-top:1.25rem;font-size:1.2rem}
+  html.lw-3d .lw-k-o .lw-zeile.mi-oben .lw-text{width:39vw;top:max(5rem,9.4svh)}
+}
+/* Handy quer: eigene Anordnung. Satz an der ruhigen Seite, feste Breite */
+@media (max-height:480px) and (orientation:landscape){
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-links,.mi-oben,.mi-gross,.mi-mitwahl) .lw-text{position:absolute;margin:0;max-width:none;text-align:left}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-links,.mi-oben,.mi-gross,.mi-mitwahl) :is(h2,p){text-align:left;margin-inline:0}
+  html.lw-3d .lw-k-o .lw-zeile.mi-links .lw-text{left:2.3rem;top:5.6rem;width:25vw}
+  html.lw-3d .lw-k-o .lw-zeile.mi-links h2{font-size:1.75rem}
+  html.lw-3d .lw-k-o .lw-zeile.mi-mitwahl .lw-text{right:1.3rem;left:auto;top:4.7rem;width:37vw}
+  html.lw-3d .lw-k-o .lw-zeile.mi-oben .lw-text{left:68vw;right:auto;top:10.6rem;width:29vw}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-oben,.mi-mitwahl) h2{font-size:1.75rem}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross .lw-text{right:1.6rem;left:auto;bottom:4.7rem;text-align:right}
+  /* Stamm: Der Satz steht rechts daneben, nicht auf dem Holz. Logo: Der Satz rückt nach unten ab */
+  html.lw-3d .lw-k-o .lw-zeile:is([data-lw-ort="gedanke"],[data-lw-ort="stamm"]) .lw-text{position:absolute;margin:0;left:auto;right:1.6rem;top:auto;bottom:5rem;width:32vw;max-width:none;text-align:left}
+  html.lw-3d .lw-k-o .lw-zeile:is([data-lw-ort="gedanke"],[data-lw-ort="stamm"]) :is(h2,p){text-align:left;margin-inline:0}
+  html.lw-3d .lw-k-o .lw-zeile:is([data-lw-ort="gedanke"],[data-lw-ort="stamm"],[data-lw-ort="schluss"]) h2{font-size:1.75rem}
+  html.lw-3d .lw-k-o .lw-zeile:is([data-lw-ort="gedanke"],[data-lw-ort="stamm"]) p{font-size:.95rem;line-height:1.35;margin-top:.45rem}
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="schluss"]{padding-bottom:4.7rem}
+  /* Stufe: links unten auf dem Boden, rechts daneben gleitet sie in die Wange */
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="stufe"] .lw-text{position:absolute;margin:0;left:2.3rem;right:auto;top:auto;bottom:4.6rem;width:fit-content;max-width:34vw;text-align:left}
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="stufe"] :is(h2,p){text-align:left;margin-inline:0}
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="stufe"] h2{font-size:1.75rem}
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="stufe"] p{font-size:.95rem;line-height:1.35;margin-top:.45rem}
+  html.lw-3d .lw-k-o .lw-zeile.mi-gross h2{font-size:25svh;line-height:.92;white-space:nowrap;text-align:right}
+  html.lw-3d .lw-k-o .lw-zeile:is(.mi-links,.mi-oben,.mi-gross,.mi-mitwahl) p{font-size:.95rem;line-height:1.35;margin-top:.45rem}
+}
+
+/* ---------- Wahl: Geländer und Eiche. Zwei große Schalter: Man sieht sofort, dass man wählen kann und was gerade gilt ---------- */
+.mi-wahl{position:fixed;z-index:4;display:flex;gap:1.6rem;opacity:0;visibility:hidden;font-family:var(--sans)}
+.mi-wahl div{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 0;flex:1}
+.mi-wahl b{grid-column:1/-1;font:600 1.06rem/1.2 var(--sans);color:#1a1613}
+.mi-wahl button{min-height:64px;min-width:0;padding:0 .5rem;display:flex;align-items:center;justify-content:center;gap:.55rem;font:600 1.16rem/1 var(--sans);color:#1d1915;background:#fdfbf7;border:2px solid #1d1915;border-radius:0;cursor:pointer;touch-action:manipulation;transition:background .18s,color .18s}
+.mi-wahl button+button{border-left:0}
+.mi-wahl button[aria-pressed="true"]{background:#1d1915;color:#fff}
+/* Haken an der gewählten Seite, nicht nur Farbe */
+.mi-wahl button::before{content:"";width:.5rem;height:.95rem;margin:-.25rem .1rem 0 0;border:solid currentColor;border-width:0 .18rem .18rem 0;transform:rotate(42deg);display:none}
+.mi-wahl button[aria-pressed="true"]::before{display:block}
+.mi-wahl button:hover{background:#ebe3d4}.mi-wahl button[aria-pressed="true"]:hover{background:#1d1915}
+.mi-wahl button:focus-visible{outline:3px solid #e30613;outline-offset:3px;position:relative;z-index:1}
+.mi-wahl i{width:1.2rem;height:1.2rem;border-radius:50%;box-shadow:0 0 0 2px #fbf8f2,0 0 0 3px rgba(29,25,21,.45)}
+/* Rechner: Satz und Schalter stehen rechts oben auf der freien Wand, darunter und links die Treppe */
+@media (min-width:861px) and (min-height:481px){
+  html.lw-3d .lw-st.lw-zeile.mi-mitwahl[data-lw-st3]{padding-bottom:0}
+  html.lw-3d .lw-k-o .lw-zeile.mi-mitwahl .lw-text{position:absolute;left:auto;right:clamp(2.4rem,4.6vw,5rem);top:11.5svh;width:min(34rem,40vw);max-width:none;text-align:left;margin:0}
+  html.lw-3d .lw-k-o .lw-zeile.mi-mitwahl h2{text-align:left;font-size:clamp(2rem,3.1vw,3.4rem);white-space:nowrap}
+  html.lw-3d .lw-k-o .lw-zeile.mi-mitwahl p{text-align:left;margin-inline:0;font-size:1.12rem}
+  .mi-wahl{left:auto;right:clamp(2.4rem,4.6vw,5rem);top:calc(11.5svh + clamp(2rem,3.1vw,3.4rem) + 4.3rem);width:min(34rem,40vw)}
+}
+@media (min-width:861px) and (max-width:1100px) and (min-height:481px){.mi-wahl{gap:.9rem}.mi-wahl button{font-size:1.02rem;padding:0 .2rem;gap:.3rem}.mi-wahl i{display:none}html.lw-3d .lw-k-o .lw-zeile.mi-mitwahl .lw-text,.mi-wahl{width:46vw}}
+@media (max-width:860px) and (orientation:portrait){
+  .mi-wahl{left:1rem;right:1rem;bottom:calc(4.9rem + env(safe-area-inset-bottom));gap:.75rem}
+  .mi-wahl div{gap:.35rem 0}
+  .mi-wahl b{font-size:1rem;justify-self:start;padding:.22rem .45rem;margin-left:0;background:rgba(253,251,247,.82)}
+  .mi-wahl button{min-height:56px;padding:0 .2rem;font-size:1rem;gap:.35rem}
+  .mi-wahl button::before{width:.36rem;height:.72rem;border-width:0 .14rem .14rem 0;margin-right:.05rem}
+  .mi-wahl i{display:none}
+}
+@media (max-height:480px) and (orientation:landscape){.mi-wahl{left:auto;right:1.3rem;top:10.2rem;width:37vw;gap:.7rem}.mi-wahl div{gap:.3rem 0}.mi-wahl button{min-height:48px;padding:0 .15rem;font-size:1rem;gap:.3rem}.mi-wahl button::before{width:.32rem;height:.66rem;border-width:0 .13rem .13rem 0}.mi-wahl b{font-size:1rem}.mi-wahl i{display:none}}
+/* Während der Wahl tritt die Zeile „Weiter nach unten scrollen“ zurück: Die Schalter sind das Wichtigste */
+html.lw-3d.mi-waehlt .lw-k-o .lw-weiter,html.lw-3d.lw-gewaehlt.mi-waehlt .lw-k-o .lw-weiter.lw-gross{animation:none;font-size:.64rem;letter-spacing:.1em;padding:.32rem .8rem .32rem .45rem;gap:.55rem;background:rgba(4,5,9,.5);border-color:transparent;width:auto}
+html.lw-3d.mi-waehlt .lw-k-o .lw-weiter i,html.lw-3d.lw-gewaehlt.mi-waehlt .lw-k-o .lw-weiter.lw-gross i{transform:scale(.72)}
+
+/* Kopfzeile auf hellem Grund: dunkel statt weiß. Der Ton-Knopf bekommt eine ruhige helle Fläche, sonst verschwindet er vor dem Geländer (die Zeile ist umgekehrt gefärbt, darum steht hier Schwarz) */
+html.lw-3d.mi-tag .kopf{filter:invert(1) hue-rotate(180deg)}
+html.lw-3d.mi-tag .kopf .lw-ton{background:rgba(0,0,0,.86)}
+/* kurz davor zieht die weiße Wange hinter dem Knopf vorbei: ruhige dunkle Fläche */
+html.lw-3d.mi-knopf:not(.mi-tag) .kopf .lw-ton{background:rgba(14,12,10,.62)}
+html.lw-3d.mi-tag .mi-schild{color:#1d1915;text-shadow:none}
+/* Während das Logo nach oben aus dem Bild geht, macht die Kopfzeile ihm Platz: Beides läge sonst übereinander */
+html.lw-3d .kopf{transition:opacity .25s}
+html.lw-3d.mi-geht .kopf:not(:focus-within){opacity:0}
+
+/* Handy hochkant: Die Sätze der Station sitzen bei niedrigem Fenster etwas tiefer, und bei schmalem Fenster brechen kurze Überschriften nicht um */
+@media (max-width:560px) and (orientation:portrait){
+  html.lw-3d .lw-st.lw-zeile[data-lw-st3]{padding-bottom:clamp(6.2rem,24svh - 3.6rem,9rem)}
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-st3]:not(.mi-gross) h2{font-size:clamp(1.9rem,9.25vw,3rem)}
+}
+/* Handy mit sichtbarer Browserleiste: Der dunkle Verlauf oben ist kürzer (sonst deckt er den Namen am Werkzeug zu), und das Wort am Leitband hat eine statt zwei kleine Zeilen (sonst läuft es in den ersten Satz) */
+@media (max-width:560px) and (max-height:800px) and (orientation:portrait){
+  html.lw-3d .lw{--lw-oben-h:9rem}
+  .lw-kunde .lw-farbe.lw-leit b{top:-2rem}
+  .lw-kunde .lw-farbe.lw-leit i{top:calc(100% - 1.85rem);width:auto;white-space:nowrap;font-size:.86rem}
+}
+/* Handy quer: Das Bild ist nur 390 hoch. Das Wort am Ende des Leitbands stünde mitten im ersten Satz, darum fällt es hier weg */
+@media (max-height:480px) and (orientation:landscape),(max-width:560px) and (max-height:700px) and (orientation:portrait){.lw-leit{visibility:hidden!important}}
+/* Laptop mit niedrigem Fenster: ebenso, dort säße das Wort fast auf der ersten Überschrift */
+@media (min-width:861px) and (min-height:481px) and (max-height:699px){.lw-leit{visibility:hidden!important}}
+/* „Acht Lamellen, eine Stufe.“: links unten auf dem Boden. Rechts daneben gleitet die Stufe in die Wange */
+@media (min-width:861px) and (min-height:481px){
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="stufe"] .lw-text{position:absolute;margin:0;left:clamp(2.4rem,4.6vw,5rem);right:auto;top:auto;bottom:11svh;width:fit-content;max-width:34vw;text-align:left}
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="stufe"] :is(h2,p){text-align:left;margin-inline:0}
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="stufe"] h2{font-size:clamp(1.9rem,3.2vw,3.7rem);line-height:1.08}
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-ort="stufe"] .lw-text:before{inset:-5rem 0 -4.6rem -8rem}
+}
+/* Handy: Leuchtet der Knopf auf, war sein Rand links abgeschnitten. Das Feld reicht jetzt bis an den Rand der Karte (Innenabstand der Karte: 1,3rem) */
+@media (max-width:860px){html.lw-3d .lw-form-k{margin-inline:-1.3rem;padding-inline:1.3rem}}
+/* Schluss, Handy hochkant mit sichtbarer Browserleiste: etwas dichter, damit neben Feld und Knopf auch die Telefonnummer gleich zu sehen ist.
+   Die Schrift im Feld bleibt 16 Punkt groß (kleiner zoomt das iPhone beim Antippen hinein), nur der blasse Text darin ist kleiner */
+@media (max-width:560px) and (max-height:760px) and (orientation:portrait){
+  html.lw-3d .lw-schluss .lw-links h2{font-size:min(1.87rem,7.65vw)}
+  html.lw-3d .lw-form-k{gap:.75rem}
+  html.lw-3d .lw-schluss .lw-links{gap:.8rem}
+  html.lw-3d .lw-n textarea{height:4.1rem;min-height:4.1rem;font-size:1rem;padding:.5rem .7rem}
+  html.lw-3d .lw-n textarea::placeholder{font-size:min(.88rem,3.6vw);line-height:1.4}
+  html.lw-3d .lw-n .lw-vorfuehrung{font-size:min(.86rem,3.55vw)}
+  html.lw-3d .lw-n .lw-n-ruf{padding-top:.5rem}
+  html.lw-3d .lw-n .lw-n-mail{font-size:min(.88rem,3.6vw)}
+}
+/* Ganz kleine Handys: Der Knopf ist ohne Schieben ganz zu sehen */
+@media (max-width:560px) and (max-height:620px) and (orientation:portrait){
+  html.lw-3d .lw[data-lw-konzept] .lw-schluss .lw-text{max-height:calc(100svh - 8.8rem);padding-block:1rem}
+  html.lw-3d .lw-form-k{max-height:calc(100svh - 11rem);gap:.7rem}
+  html.lw-3d .lw-schluss .lw-links{gap:.6rem}
+  html.lw-3d .lw-schluss .lw-links .lw-n-frei{margin:0}
+  html.lw-3d .lw-n .knopf.gross{min-height:0;padding:.8em 1.7em;font-size:1rem}
+}
+/* Schluss, Handy quer: zwei Spalten. In einer Spalte sah man nur den Text, und nichts verriet, dass darunter noch Feld, Knopf und Nummer kommen */
+@media (max-width:979px) and (max-height:480px) and (orientation:landscape){
+  html.lw-3d .lw-st.lw-schluss{padding-bottom:.5rem}
+  html.lw-3d .lw[data-lw-konzept] .lw-schluss .lw-text{width:min(47rem,100%);max-height:calc(100svh - 7rem);padding:.95rem 1.3rem;overscroll-behavior:auto}
+  html.lw-3d .lw-form-k{max-height:none;overflow:visible;margin-inline:0;padding-inline:0;grid-template-columns:minmax(0,.84fr) minmax(0,1fr);column-gap:1.7rem;align-items:start}
+  html.lw-3d .lw-schluss .lw-links{gap:.55rem}
+  html.lw-3d .lw-schluss .lw-links h2{font-size:1.56rem}
+  html.lw-3d .lw-schluss .lw-links .lw-n-frei{font-size:1.08rem;margin:0}
+  html.lw-3d .lw-schluss .lw-links .lw-art{font-size:.84rem;line-height:1.4}
+  html.lw-3d .lw-n .lw-rechts{gap:.45rem}
+  html.lw-3d .lw-n .lw-n-eingabe{gap:.5rem}
+  html.lw-3d .lw-n textarea{height:3.5rem;min-height:3.5rem;font-size:1rem;line-height:1.35;padding:.5rem .7rem}
+  html.lw-3d .lw-n textarea::placeholder{font-size:.84rem;line-height:1.4}
+  html.lw-3d .lw-n .knopf.gross{min-height:0;padding:.62em 1.5em;font-size:.95rem}
+  html.lw-3d .lw-n .lw-vorfuehrung{font-size:.8rem}
+  html.lw-3d .lw-n .lw-n-ruf{margin:0;padding-top:.5rem;font-size:.84rem;gap:.05rem .8rem}
+  html.lw-3d .lw-n .lw-n-tel b{font-size:1.2rem}
+  html.lw-3d .lw-n .lw-n-mail{font-size:.84rem}
+}
+@media (max-width:979px) and (max-height:360px) and (orientation:landscape){
+  html.lw-3d .lw[data-lw-konzept] .lw-schluss .lw-text{padding-block:.65rem}
+  html.lw-3d .lw-n .lw-rechts{gap:.35rem}
+  html.lw-3d .lw-n textarea{height:3.2rem;min-height:3.2rem;padding-block:.4rem}
+  html.lw-3d .lw-n .lw-n-ruf{padding-top:.35rem}
+}
+/* ---------- Ohne 3D (Handy auf „Bewegung reduzieren“ gestellt oder ein Browser, der es nicht kann) ----------
+   Dort bewegt sich nichts: „Scrollt weiter …“ fällt weg (der Gedanke steht schon im Satz davor), und neben jedem Satz steht das Bild aus der Station, von dem er spricht */
+html[data-lw-ohne] .lw-st[data-lw-ort="gedanke"]{display:none}
+/* Ohne 3D gibt es nichts zum Umschalten: Der Satz „Probiert es aus“ entfällt */
+html[data-lw-ohne] .lw-st[data-lw-ort="wahl"] .lw-klein-zeile{display:none}
+html[data-lw-ohne] .lw-st:is([data-lw-ort="stamm"],[data-lw-ort="stufe"],[data-lw-ort="treppauf"],[data-lw-ort="steigen"],[data-lw-ort="oben"],[data-lw-ort="wahl"],[data-lw-ort="schluss"])::after{content:"";display:block;aspect-ratio:16/10;border-radius:.8rem;border:1px solid rgba(255,255,255,.12);background:#000 center/cover no-repeat}
+html[data-lw-ohne] .lw-st[data-lw-ort="stamm"]::after{background-image:url(../bilder/station-stamm.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="stufe"]::after{background-image:url(../bilder/station-stufe.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="treppauf"]::after{background-image:url(../bilder/station-treppauf.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="steigen"]::after{background-image:url(../bilder/station-steigen.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="oben"]::after{background-image:url(../bilder/station-oben.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="wahl"]::after{background-image:url(../bilder/station-wahl.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="schluss"]::after{background-image:url(../bilder/station-logo.jpg)}
+@media (min-width:861px){
+  html[data-lw-ohne] .lw-st:is([data-lw-ort="stamm"],[data-lw-ort="stufe"],[data-lw-ort="treppauf"],[data-lw-ort="steigen"],[data-lw-ort="oben"],[data-lw-ort="wahl"],[data-lw-ort="schluss"]){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:3rem;padding-block:clamp(1.6rem,3vw,2.6rem)}
+  html[data-lw-ohne] .lw-st[data-lw-ort="schluss"] h2{font-size:clamp(1.7rem,2.75vw,2.6rem)}
+}
+@media (max-width:860px){html[data-lw-ohne] .lw-st[data-lw-st3]{gap:1.3rem;padding-block:1.9rem}}
+html[data-lw-ohne] .lw-klein-zeile.lw-k-vor{margin:0 0 .7rem}
+/* „kostenlos und unverbindlich.“ bleibt zusammen */
+.lw-n-frei{text-wrap:balance}
+.lw-n-frei span{display:inline-block}
+@media (min-width:980px){.lw-n-frei span{display:block}html.lw-3d .lw-schluss .lw-links .lw-n-frei{font-size:1.32rem;line-height:1.3}}
+
+/* Schlusssatz unter dem Zeichen: am Rechner in einer Zeile, damit das Zeichen Platz hat */
+@media (min-width:1000px){html.lw-3d .lw-k-o .lw-zeile.ak-schluss h2{font-size:clamp(1.9rem,3.45vw,3.6rem);white-space:nowrap}html.lw-3d .lw-k-o .lw-zeile.ak-schluss .lw-text{max-width:94vw}}
+/* Er steht still und blendet nur: Beim Weggehen liefe er sonst nach oben in das Zeichen */
+html.lw-3d .lw-zeile.ak-schluss{transform:none!important}
+/* Abgang: Der dunkle Verlauf am oberen Rand kommt dort mit dem Scrollen zurück (station.js setzt --lw-oben in feinen Stufen und dazu --ak-oben-zeit auf 0). Vorher blendet er wie im Kern in 0,7 Sekunden */
+html.lw-3d .lw.lw-kunde-middendorf[data-lw-konzept] .lw-buehne::after{transition:opacity var(--ak-oben-zeit,.7s)}
+
+html[data-lw-ohne] .mi-wahl,html[data-lw-ohne] .mi-schild{display:none}

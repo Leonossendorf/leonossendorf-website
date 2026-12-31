@@ -1,0 +1,255 @@
+/* Lichtwerk für Haveloh: was nur diese Station braucht. Die Elemente legt station.js an (zeile). Kein Rahmen, keine nachgebaute Website: nur zwei kleine ruhige Zeilen. */
+/* Kleine Zeilen gleichmäßig umbrechen: kein einzelnes Wort in der zweiten Zeile */
+.lw-klein-zeile{text-wrap:balance}
+/* Die kleine Zeile über dem letzten Satz braucht Luft nach unten */
+html.lw-3d .lw-k-o .lw-klein-zeile.lw-k-vor{margin:0 0 .7rem}
+.hv-schild,.hv-hinweis{position:fixed;top:5.2rem;z-index:2;margin:0;display:flex;align-items:center;gap:.6rem;pointer-events:none;opacity:0;font:600 .74rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e7eaf2;text-shadow:0 0 .8rem #000,0 0 .3rem rgba(0,0,0,.9)}
+.hv-schild{left:clamp(1.2rem,2.6vw,2.6rem);color:#c9cfdc}
+.hv-schild i,.hv-hinweis i{width:.55rem;height:.55rem;border-radius:50%;background:#DE5728;box-shadow:0 0 .8rem #DE5728}
+.hv-hinweis{right:clamp(1.2rem,2.6vw,2.6rem)}
+.hv-hinweis i{background:#d9dde3;box-shadow:0 0 .8rem #d9dde3}
+@media (max-width:860px),(max-height:480px){
+  .hv-schild,.hv-hinweis{top:4.5rem;font-size:.62rem;letter-spacing:.12em;gap:.45rem}
+  .hv-schild{left:1.1rem}
+  .hv-hinweis{right:1.1rem}
+}
+/* Handy hochkant: Die Sätze der Station sitzen bei niedrigem Fenster etwas tiefer, und bei schmalem Fenster brechen kurze Überschriften nicht um */
+@media (max-width:560px) and (orientation:portrait){
+  html.lw-3d .lw-st.lw-zeile[data-lw-st3]{padding-bottom:clamp(6.2rem,24svh - 3.6rem,9rem)}
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-st3] h2{font-size:clamp(1.9rem,9.25vw,3rem)}
+}
+/* Handy mit sichtbarer Browserleiste: Der dunkle Verlauf oben ist kürzer (sonst deckt er den Namen am Werkzeug zu), und das Wort am Leitband hat eine statt zwei kleine Zeilen (sonst läuft es in den ersten Satz) */
+@media (max-width:560px) and (max-height:800px) and (orientation:portrait){
+  html.lw-3d .lw{--lw-oben-h:9rem}
+  .lw-kunde .lw-farbe.lw-leit b{top:-2rem}
+  .lw-kunde .lw-farbe.lw-leit i{top:calc(100% - 1.85rem);width:auto;white-space:nowrap;font-size:.86rem}
+}
+/* Handy hochkant: Beide Zeilen stehen links an derselben Stelle, nacheinander (station.js) */
+@media (max-width:860px) and (orientation:portrait){.hv-hinweis{right:auto;left:1.1rem}}
+/* Handy quer: Das Bild ist nur 390 hoch. Das Wort am Ende des Leitbands stünde mitten im ersten Satz, darum fällt es hier weg */
+@media (max-height:480px) and (orientation:landscape){.lw-leit{visibility:hidden!important}}
+/* Handy: Leuchtet der Knopf auf, war sein Rand links abgeschnitten. Das Feld reicht jetzt bis an den Rand der Karte (Innenabstand der Karte: 1,3rem) */
+@media (max-width:860px){html.lw-3d .lw-form-k{margin-inline:-1.3rem;padding-inline:1.3rem}}
+/* Schluss, Handy hochkant mit sichtbarer Browserleiste: etwas dichter, damit neben Feld und Knopf auch die Telefonnummer gleich zu sehen ist.
+   Die Schrift im Feld bleibt 16 Punkt groß (kleiner zoomt das iPhone beim Antippen hinein), nur der blasse Text darin ist kleiner */
+@media (max-width:560px) and (max-height:760px) and (orientation:portrait){
+  html.lw-3d .lw-schluss .lw-links h2{font-size:min(1.87rem,7.65vw)}
+  html.lw-3d .lw-form-k{gap:.75rem}
+  html.lw-3d .lw-schluss .lw-links{gap:.8rem}
+  html.lw-3d .lw-n textarea{height:4.1rem;min-height:4.1rem;font-size:1rem;padding:.5rem .7rem}
+  html.lw-3d .lw-n textarea::placeholder{font-size:min(.88rem,3.6vw);line-height:1.4}
+  html.lw-3d .lw-n .lw-vorfuehrung{font-size:min(.86rem,3.55vw)}
+  html.lw-3d .lw-n .lw-n-ruf{padding-top:.5rem}
+  html.lw-3d .lw-n .lw-n-mail{font-size:min(.88rem,3.6vw)}
+}
+/* Ganz kleine Handys: Der Knopf ist ohne Schieben ganz zu sehen */
+@media (max-width:560px) and (max-height:620px) and (orientation:portrait){
+  html.lw-3d .lw[data-lw-konzept] .lw-schluss .lw-text{max-height:calc(100svh - 8.8rem);padding-block:1rem}
+  html.lw-3d .lw-form-k{max-height:calc(100svh - 11rem);gap:.7rem}
+  html.lw-3d .lw-schluss .lw-links{gap:.6rem}
+  html.lw-3d .lw-schluss .lw-links .lw-n-frei{margin:0}
+  html.lw-3d .lw-n .knopf.gross{min-height:0;padding:.8em 1.7em;font-size:1rem}
+}
+/* Schluss, Handy quer: zwei Spalten. In einer Spalte sah man nur den Text, und nichts verriet, dass darunter noch Feld, Knopf und Nummer kommen */
+@media (max-width:979px) and (max-height:480px) and (orientation:landscape){
+  html.lw-3d .lw-st.lw-schluss{padding-bottom:.5rem}
+  html.lw-3d .lw[data-lw-konzept] .lw-schluss .lw-text{width:min(47rem,100%);max-height:calc(100svh - 7rem);padding:.95rem 1.3rem;overscroll-behavior:auto}
+  html.lw-3d .lw-form-k{max-height:none;overflow:visible;margin-inline:0;padding-inline:0;grid-template-columns:minmax(0,.84fr) minmax(0,1fr);column-gap:1.7rem;align-items:start}
+  html.lw-3d .lw-schluss .lw-links{gap:.55rem}
+  html.lw-3d .lw-schluss .lw-links h2{font-size:1.56rem}
+  html.lw-3d .lw-schluss .lw-links .lw-n-frei{font-size:1.08rem;margin:0}
+  html.lw-3d .lw-schluss .lw-links .lw-art{font-size:.84rem;line-height:1.4}
+  html.lw-3d .lw-n .lw-rechts{gap:.45rem}
+  html.lw-3d .lw-n .lw-n-eingabe{gap:.5rem}
+  html.lw-3d .lw-n textarea{height:3.5rem;min-height:3.5rem;font-size:1rem;line-height:1.35;padding:.5rem .7rem}
+  html.lw-3d .lw-n textarea::placeholder{font-size:.84rem;line-height:1.4}
+  html.lw-3d .lw-n .knopf.gross{min-height:0;padding:.62em 1.5em;font-size:.95rem}
+  html.lw-3d .lw-n .lw-vorfuehrung{font-size:.8rem}
+  html.lw-3d .lw-n .lw-n-ruf{margin:0;padding-top:.5rem;font-size:.84rem;gap:.05rem .8rem}
+  html.lw-3d .lw-n .lw-n-tel b{font-size:1.2rem}
+  html.lw-3d .lw-n .lw-n-mail{font-size:.84rem}
+}
+@media (max-width:979px) and (max-height:360px) and (orientation:landscape){
+  html.lw-3d .lw[data-lw-konzept] .lw-schluss .lw-text{padding-block:.65rem}
+  html.lw-3d .lw-n .lw-rechts{gap:.35rem}
+  html.lw-3d .lw-n textarea{height:3.2rem;min-height:3.2rem;padding-block:.4rem}
+  html.lw-3d .lw-n .lw-n-ruf{padding-top:.35rem}
+}
+/* ---------- Ohne 3D (ein Browser, der es nicht kann) ----------
+   Dort bewegt sich nichts: „Scrollt weiter …“ fällt weg (der Gedanke steht schon im Satz davor), und neben jedem Satz steht das Bild aus der Station, von dem er spricht */
+html[data-lw-ohne] .lw-st:is([data-lw-ort="gedanke"],[data-lw-ort="rundziehen"]){display:none}
+html[data-lw-ohne] .lw-st:is([data-lw-ort="licht"],[data-lw-ort="holz"],[data-lw-ort="fuss"],[data-lw-ort="ziehen"],[data-lw-ort="masse"],[data-lw-ort="abbund"],[data-lw-ort="rund"],[data-lw-ort="hof"],[data-lw-ort="schophuis"],[data-lw-ort="carport"],[data-lw-ort="fenster"],[data-lw-ort="datei"],[data-lw-ort="schluss"])::after{content:"";display:block;aspect-ratio:16/10;border-radius:.8rem;border:1px solid rgba(255,255,255,.12);background:#000 center/cover no-repeat}
+html[data-lw-ohne] .lw-st[data-lw-ort="licht"]::after{background-image:url(../bilder/station-licht.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="holz"]::after{background-image:url(../bilder/station-holz.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="fuss"]::after{background-image:url(../bilder/station-fuss.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="ziehen"]::after{background-image:url(../bilder/station-ziehen.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="masse"]::after{background-image:url(../bilder/station-ziehen.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="abbund"]::after{background-image:url(../bilder/station-abbund.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="rund"]::after{background-image:url(../bilder/station-rund.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="hof"]::after{background-image:url(../bilder/station-hof.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="schophuis"]::after{background-image:url(../bilder/station-schophuis.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="carport"]::after{background-image:url(../bilder/station-carport.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="fenster"]::after{background-image:url(../bilder/station-fenster.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="datei"]::after{background-image:url(../bilder/station-datei.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="schluss"]::after{background-image:url(../bilder/station-logo.jpg)}
+@media (min-width:861px){
+  html[data-lw-ohne] .lw-st:is([data-lw-ort="licht"],[data-lw-ort="holz"],[data-lw-ort="fuss"],[data-lw-ort="ziehen"],[data-lw-ort="masse"],[data-lw-ort="abbund"],[data-lw-ort="rund"],[data-lw-ort="hof"],[data-lw-ort="schophuis"],[data-lw-ort="carport"],[data-lw-ort="fenster"],[data-lw-ort="datei"],[data-lw-ort="schluss"]){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:3rem;padding-block:clamp(1.6rem,3vw,2.6rem)}
+  html[data-lw-ohne] .lw-st[data-lw-ort="schluss"] h2{font-size:clamp(1.7rem,2.75vw,2.6rem)}
+}
+@media (max-width:860px){html[data-lw-ohne] .lw-st[data-lw-st3]{gap:1.3rem;padding-block:1.9rem}}
+html[data-lw-ohne] .lw-klein-zeile.lw-k-vor{margin:0 0 .7rem}
+/* „kostenlos und unverbindlich.“ bleibt zusammen */
+.lw-n-frei{text-wrap:balance}
+.lw-n-frei span{display:inline-block}
+@media (min-width:980px){.lw-n-frei span{display:block}html.lw-3d .lw-schluss .lw-links .lw-n-frei{font-size:1.32rem;line-height:1.3}}
+
+/* Schlusssatz unter dem Zeichen: am Rechner in einer Zeile, damit das Logo Platz hat */
+@media (min-width:1000px){html.lw-3d .lw-k-o .lw-zeile.hv-schluss h2{font-size:clamp(1.9rem,3.45vw,3.6rem);white-space:nowrap}html.lw-3d .lw-k-o .lw-zeile.hv-schluss .lw-text{max-width:94vw}}
+/* Er steht still und blendet nur: Beim Weggehen liefe er sonst nach oben in das Logo */
+html.lw-3d .lw-zeile.hv-schluss{transform:none!important}
+/* Abgang: Der dunkle Verlauf am oberen Rand kommt dort mit dem Scrollen zurück (station.js setzt --lw-oben in feinen Stufen und dazu --hv-oben-zeit auf 0). Vorher blendet er wie im Kern in 0,7 Sekunden */
+html.lw-3d .lw.lw-kunde-haveloh[data-lw-konzept] .lw-buehne::after{transition:opacity var(--hv-oben-zeit,.7s)}
+
+/* ---------- Bedienung ---------- */
+.hv-feld{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+html:not(.lw-3d) .hv-feld{display:none}
+.hv-drehbar{touch-action:pan-y pinch-zoom;cursor:grab}
+html.hv-dreht,html.hv-dreht *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.hv-griff{position:absolute;left:-32px;top:-32px;width:64px;height:64px;padding:0;margin:0;border:0;background:none;color:#fff;pointer-events:auto;touch-action:none;cursor:grab;opacity:0;visibility:hidden;font-family:var(--sans);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.hv-griff i{position:absolute;inset:6px;border-radius:50%;background:#DE5728;box-shadow:0 .3rem 1.1rem rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .18s,background .18s}
+.hv-griff svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round}
+.hv-griff::before{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid #ff8a5c;opacity:0}
+.hv-feld:not(.hv-benutzt) .hv-griff::before{animation:hv-puls 2.2s ease-out infinite}
+@keyframes hv-puls{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.75);opacity:0}}
+.hv-griff span{position:absolute;left:66px;top:50%;transform:translateY(-50%);display:grid;gap:.12rem;text-align:left;white-space:nowrap;text-shadow:0 0 .7rem #000,0 0 .25rem #000}
+.hv-griff.hv-links span{left:auto;right:66px;text-align:right}
+.hv-griff b{font:700 1.42rem/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.hv-griff em{font:500 .86rem/1.1 var(--sans);color:#d9dce3;font-style:normal}
+.hv-griff:hover i,.hv-griff.hv-zieht i{transform:scale(1.1);background:#f06a39}
+.hv-griff.hv-zieht{cursor:grabbing}
+/* Der Rahmen steht nur, wenn jemand mit der Tastatur unterwegs ist: rund um den Knopf, nie als Kästchen nach dem Ziehen */
+html .lw .hv-feld .hv-griff:focus-visible{outline:none!important}
+.hv-taste .hv-griff:focus i{box-shadow:0 0 0 3px #000,0 0 0 6px #fff}
+/* Griffe am Dachstuhl: Wert und Name legt bedienung.js auf die freie Seite (ordne) */
+.hv-griff.hv-frei span{left:0;top:0;right:auto;transition:transform .16s ease-out}
+/* Liegt die Beschriftung einmal auf hellem Holz, trägt sie ein weicher dunkler Grund. Auf dem schwarzen Raum sieht man ihn nicht */
+.hv-griff.hv-frei:not(.hv-gruen) span::before{content:"";position:absolute;inset:-.55rem -.9rem;z-index:-1;border-radius:1.2rem;background:rgba(0,0,0,.62);filter:blur(.5rem)}
+.hv-dreh{position:absolute;left:-80px;top:-26px;width:160px;height:52px;display:grid;justify-items:center;gap:.15rem;pointer-events:none;opacity:0;visibility:hidden;color:#fff;font:600 .9rem/1.1 var(--sans);text-shadow:0 0 .7rem #000,0 0 .25rem #000}
+.hv-dreh svg{width:58px;height:34px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 .4rem #000)}
+.hv-dreh:not(.hv-war) svg{animation:hv-wiege 2.6s ease-in-out infinite}
+@keyframes hv-wiege{0%,100%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
+.hv-dreh:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:.6rem}
+.hv-zahlen{position:fixed;z-index:2;right:clamp(1.4rem,4.2vw,4.4rem);bottom:clamp(2.4rem,7.4vh,5rem);margin:0;display:grid;justify-items:end;gap:.3rem;pointer-events:none;opacity:0;font:500 1rem/1.2 var(--sans);color:#d9dce3;text-shadow:0 0 .7rem #000,0 0 .25rem #000}
+.hv-zahlen b{font:700 2.1rem/1 var(--sans);color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.hv-werte i{font-style:normal}
+/* Holzliste: steht unter dem Satz, auf schmalen Schirmen oben rechts statt der Zahlen */
+.hv-liste{position:fixed;z-index:2;left:clamp(2.6rem,5vw,5.4rem);top:68.6vh;width:min(19.5rem,22vw);margin:0;pointer-events:none;opacity:0;visibility:hidden;font:400 clamp(.8rem,1.72vh,1rem)/1.5 var(--sans);color:#e4e6ec;text-shadow:0 0 .7rem #000,0 0 .25rem #000;font-variant-numeric:tabular-nums}
+.hv-liste ul{margin:0;padding:0;list-style:none}
+.hv-liste :is(li,p){display:grid;grid-template-columns:1.3em 1fr 3.2em 4.3em;column-gap:.6em;margin:0;align-items:baseline}
+.hv-liste b{font-weight:600}
+.hv-liste i{font-style:normal;text-align:right}
+.hv-liste p{color:#fff;font-weight:600;margin-top:.35em;opacity:0}
+.hv-liste p i{grid-column:3/5}
+.hv-liste small{display:block;margin-left:0;font-size:.82em;color:#aab0bc;opacity:0}
+@media (min-width:861px) and (max-width:1199px) and (min-height:481px){.hv-liste{left:1.3rem;top:6.2rem;width:16.2rem;font-size:.92rem}}
+.hv-liste.hv-steht{left:auto;right:1.1rem;top:5rem;width:14.4rem;font-size:.8rem;line-height:1.34}
+@media (max-width:380px) and (orientation:portrait),(max-height:700px) and (orientation:portrait){.hv-liste.hv-steht{top:4.55rem;width:12.2rem;font-size:.68rem;line-height:1.26}.hv-liste.hv-steht p{margin-top:.15em}}
+@media (max-width:480px) and (max-height:700px) and (orientation:portrait){.hv-zahlen{top:4.75rem!important}}
+@media (min-width:600px) and (min-height:700px) and (orientation:portrait){.hv-liste.hv-steht{top:5rem;width:16.4rem;font-size:.9rem;line-height:1.34}}
+.hv-liste.hv-steht small{display:none}
+.hv-liste u{display:none;text-decoration:none}
+.hv-liste.hv-kurz u{display:inline}
+.hv-liste p span{white-space:nowrap}
+@media (max-width:380px) and (orientation:portrait){.hv-zahlen.hv-werte{font-size:.76rem}.hv-zahlen.hv-werte b{font-size:1.16rem}}
+@media (max-height:480px) and (orientation:landscape){.hv-liste.hv-kurz{left:max(1.5rem,env(safe-area-inset-left));right:auto;top:59vh;width:13.6rem;font-size:.78rem;line-height:1.35}}
+.hv-liste.hv-kurz .hv-lauf{height:4.2em;overflow:hidden}
+.hv-liste.hv-kurz p{margin-top:.1em}
+.hv-liste.hv-kurz small{display:none}
+.hv-zahlen small{font-size:.82rem;color:#aab0bc;margin-top:.15rem}
+@media (max-width:860px) and (orientation:portrait){.hv-griff b{font-size:1.18rem}.hv-griff em{font-size:.78rem}.hv-griff span{left:62px}.hv-griff.hv-links span{right:62px}}
+@media (max-width:1199px) and (min-height:481px){
+  .hv-zahlen{left:1.1rem;right:1.1rem;top:5.4rem;bottom:auto;grid-auto-flow:column;justify-content:space-between;justify-items:start;align-items:baseline;gap:.4rem;font-size:.84rem}
+  .hv-zahlen b{font-size:1.32rem}.hv-zahlen small{position:absolute;right:0;top:1.7rem;margin:0}
+}
+@media (prefers-reduced-motion:reduce){.hv-griff::before,.hv-dreh svg{animation:none!important}}
+/* ---------- Der Satz neben dem Dachstuhl: links in der Mitte, damit die Griffe frei bleiben ---------- */
+@media (min-width:1200px) and (min-height:481px){
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite{justify-items:start;align-items:center;place-content:center start;padding:0 0 4vh clamp(2.6rem,5vw,5.4rem);text-align:left}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite .lw-text{max-width:23rem;text-align:left}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite:is([data-lw-ort="rund"],[data-lw-ort="rundziehen"]) h2{font-size:clamp(2.1rem,3.35vw,3.3rem)}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite:is([data-lw-ort="rund"],[data-lw-ort="rundziehen"]) h2 em{display:block}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite:is([data-lw-ort="rund"],[data-lw-ort="rundziehen"]) .lw-text{max-width:19rem}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite[data-lw-ort="hof"] h2{font-size:clamp(2.1rem,3.6vw,3.9rem)}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite[data-lw-ort="hof"] h2 em{display:block;white-space:nowrap}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite[data-lw-ort="hof"] .lw-text{max-width:30rem}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite[data-lw-ort="hof"] .lw-text::before{inset:-70vh -9rem -70vh -8rem!important;border-radius:0;filter:none;opacity:1;background:linear-gradient(90deg,rgba(0,0,0,.44) 0,rgba(0,0,0,.32) 45%,rgba(0,0,0,.12) 75%,transparent)!important}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite .lw-klein-zeile{margin-inline:0;text-align:left}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite:not(.hv-ref) .lw-klein-zeile{max-width:19.5rem}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite[data-lw-ort="masse"] .lw-klein-zeile{max-width:min(23rem,25vw)}
+}
+@media (min-width:861px) and (max-width:1199px) and (min-height:481px){
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite.hv-ref{justify-items:start;align-items:center;place-content:center start;padding:0 0 4vh 2.6rem;text-align:left}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite.hv-ref .lw-text{max-width:min(17rem,29vw);text-align:left}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite.hv-ref .lw-klein-zeile{margin-inline:0;text-align:left}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite.hv-ref h2{font-size:clamp(1.7rem,3.5vw,2.5rem)}
+}
+/* Handy quer: Satz links, Modell rechts daneben, alles kleiner */
+@media (max-height:480px) and (orientation:landscape){
+  html.lw-3d .lw-k-o .lw-st.lw-zeile:is(.hv-seite,[data-lw-ort="rund"],[data-lw-ort="rundziehen"]){justify-items:start;align-items:center;place-content:center start;padding:0 0 2.4rem max(1.5rem,env(safe-area-inset-left));text-align:left}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile:is(.hv-seite,[data-lw-ort="rund"],[data-lw-ort="rundziehen"]) .lw-text{max-width:33vw;text-align:left}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile:is(.hv-seite,[data-lw-ort="rund"],[data-lw-ort="rundziehen"]) .lw-klein-zeile{margin-inline:0;text-align:left}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile:is(.hv-seite,[data-lw-ort="rund"],[data-lw-ort="rundziehen"]) h2{font-size:1.55rem;line-height:1.08}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile:is(.hv-seite,[data-lw-ort="rund"],[data-lw-ort="rundziehen"]) .lw-klein-zeile{font-size:.86rem;line-height:1.35}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile[data-lw-ort="ziehen"] .lw-text{max-width:24vw}
+  .hv-zahlen{right:1.2rem;top:4.6rem;bottom:auto;font-size:.82rem;gap:.1rem}.hv-zahlen b{font-size:1.25rem}
+  .hv-griff b{font-size:1.05rem}.hv-griff em{font-size:.74rem}
+  .hv-dreh span{display:none}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-schluss h2{font-size:1.7rem}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-schluss .lw-klein-zeile{font-size:.88rem}
+  .hv-hin{margin-top:.6rem}.hv-hin .hv-probier{min-height:48px;padding:.4em 1.1em;font-size:.92rem}
+}
+/* Niedriges Handy: am Lichtband steht nur das Wort, der Leitsatz stünde sonst auf dem Satz */
+@media (max-height:700px) and (orientation:portrait){html.lw-3d .lw-schild.lw-leit i{display:none}html.lw-3d .lw-k-o .lw-zeile.hv-ref .lw-klein-zeile{display:none}}
+/* ---------- Auf der hellen Wand: dunkle Schrift, kein dunkler Verlauf ---------- */
+html.hv-hell .lw-zeile.hv-schluss :is(.lw-text,h2,h2 em,.lw-art){color:#2b2b2d!important;text-shadow:none!important}
+html.hv-hell.lw-3d .lw-zeile.hv-schluss .lw-text:before{opacity:0}
+html.hv-hell.lw-3d .lw[data-lw-konzept] .lw-buehne::after{opacity:0!important}
+html.hv-hell .kopf{color:#2b2b2d}
+.kopf{transition:opacity .22s}
+html.hv-kopf-weg .kopf{opacity:0;pointer-events:none}
+/* Auf der hellen Wand steht nur ein Logo: eures. Leons Name kommt mit dem Formular zurück, der Knopf für den Ton bleibt */
+.kopf>:first-child{transition:opacity .25s}
+/* Solange die Holzbuchstaben hereinkommen, liegt nichts auf ihnen */
+html.lw-3d.hv-fliegt .lw .lw-weiter.lw-an{opacity:0}
+html.hv-logo-allein .kopf>:first-child{opacity:0;pointer-events:none}
+html.hv-hell .kopf .w-logo{filter:brightness(0) opacity(.8)}
+html.hv-hell .kopf :is(button,.lw-ton){color:#2b2b2d;border-color:rgba(43,43,45,.55)}
+/* ---------- Referenz Schophuis: der Weg zum echten Planer ---------- */
+.hv-probier{display:inline-flex;flex-direction:column;justify-content:center;gap:.1em;min-height:60px;box-sizing:border-box;padding:.7em 1.6em .75em;background:#a6d04a;color:#0d0d0d;text-decoration:none;font-weight:700;font-size:1.06rem;line-height:1.15;clip-path:polygon(0 7%,100% 0,98.6% 100%,1.2% 94%);transition:background-color .18s,transform .18s}
+.hv-probier small{font-weight:500;font-size:.82em;opacity:.82}
+.hv-probier:hover{background:#b9e05c;transform:translateY(-2px)}
+.hv-probier:focus-visible{outline:3px solid #fff;outline-offset:3px;clip-path:none}
+@media (max-width:760px){.hv-probier{font-size:1rem;min-height:56px;padding:.6em 1.25em}}
+@media (prefers-reduced-motion:reduce){.hv-probier{transition:none}.hv-probier:hover{transform:none}}
+.hv-gruen i{background:#779e00;box-shadow:0 0 0 3px #f3f6e8,0 .3rem 1.1rem rgba(0,0,0,.55)}
+.hv-gruen:hover i,.hv-gruen.hv-zieht i{background:#8cb80a}
+.hv-gruen::before{border-color:#a6d04a}
+/* Name und Wert der grünen Griffe stehen auf ruhigem, dunklem Grund: gut zu lesen vor Holz, Schatten und hellem Boden */
+.hv-griff.hv-gruen span{padding:.55rem .85rem .6rem;background:#11140c;clip-path:polygon(0 3%,100% 0,98.8% 100%,.8% 97%);text-shadow:none}
+.hv-griff.hv-gruen b{font-size:1.7rem}
+.hv-griff.hv-gruen em{font-size:1.06rem;color:#e2e8d2}
+@media (max-width:860px) and (orientation:portrait){.hv-griff.hv-gruen b{font-size:1.4rem}.hv-griff.hv-gruen em{font-size:.95rem}}
+@media (max-height:480px){.hv-griff.hv-gruen b{font-size:1.2rem}.hv-griff.hv-gruen em{font-size:.84rem}}
+/* Der Knopf steht im Satz, direkt unter der Zeile */
+.hv-hin{margin:1.35rem 0 0}
+.hv-hin .hv-probier{pointer-events:auto;text-shadow:none}
+@media (max-width:860px) and (min-height:481px){
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-ref{padding-bottom:6.1rem}
+  .hv-hin{margin-top:.95rem}
+  /* Sätze der Referenz blenden am Handy am Platz ein: Der Knopf schiebt sich nie durch den Scrollknopf */
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-ref{transform:none!important}
+}
+/* Auf den hellen Bühnen: kein dunkler Fleck hinter dem Satz, dafür fällt das Licht zum linken Bildrand hin ab */
+@media (min-width:861px) and (min-height:481px){
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite.hv-ref .lw-text::before{inset:-70vh -9rem -70vh -8rem!important;border-radius:0;filter:none;opacity:1;background:linear-gradient(90deg,rgba(0,0,0,.74) 0,rgba(0,0,0,.62) 45%,rgba(0,0,0,.28) 75%,transparent)!important}
+}
