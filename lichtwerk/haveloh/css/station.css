@@ -77,9 +77,9 @@ html.lw-3d .lw-k-o .lw-klein-zeile.lw-k-vor{margin:0 0 .7rem}
 }
 /* ---------- Ohne 3D (ein Browser, der es nicht kann) ----------
    Dort bewegt sich nichts: „Scrollt weiter …“ fällt weg (der Gedanke steht schon im Satz davor), und neben jedem Satz steht das Bild aus der Station, von dem er spricht */
-html[data-lw-ohne] .lw-st:is([data-lw-ort="gedanke"],[data-lw-ort="rundziehen"]){display:none}
-html[data-lw-ohne] .lw-st:is([data-lw-ort="licht"],[data-lw-ort="holz"],[data-lw-ort="fuss"],[data-lw-ort="ziehen"],[data-lw-ort="masse"],[data-lw-ort="abbund"],[data-lw-ort="rund"],[data-lw-ort="hof"],[data-lw-ort="schophuis"],[data-lw-ort="carport"],[data-lw-ort="fenster"],[data-lw-ort="datei"],[data-lw-ort="schluss"])::after{content:"";display:block;aspect-ratio:16/10;border-radius:.8rem;border:1px solid rgba(255,255,255,.12);background:#000 center/cover no-repeat}
-html[data-lw-ohne] .lw-st[data-lw-ort="licht"]::after{background-image:url(../bilder/station-licht.jpg)}
+html[data-lw-ohne] .lw-st:is([data-lw-ort="rundziehen"],[data-lw-ort="wolke"]){display:none}      /* ohne 3D gibt es nichts zum Selbstdrehen */
+html[data-lw-ohne] .lw-st:is([data-lw-ort="licht"],[data-lw-ort="wolke"],[data-lw-ort="holz"],[data-lw-ort="fuss"],[data-lw-ort="ziehen"],[data-lw-ort="masse"],[data-lw-ort="abbund"],[data-lw-ort="rund"],[data-lw-ort="hof"],[data-lw-ort="schophuis"],[data-lw-ort="fenster"],[data-lw-ort="schluss"])::after{content:"";display:block;aspect-ratio:16/10;border-radius:.8rem;border:1px solid rgba(255,255,255,.12);background:#000 center/cover no-repeat}
+html[data-lw-ohne] .lw-st:is([data-lw-ort="licht"],[data-lw-ort="wolke"])::after{background-image:url(../bilder/station-licht.jpg)}
 html[data-lw-ohne] .lw-st[data-lw-ort="holz"]::after{background-image:url(../bilder/station-holz.jpg)}
 html[data-lw-ohne] .lw-st[data-lw-ort="fuss"]::after{background-image:url(../bilder/station-fuss.jpg)}
 html[data-lw-ohne] .lw-st[data-lw-ort="ziehen"]::after{background-image:url(../bilder/station-ziehen.jpg)}
@@ -87,13 +87,10 @@ html[data-lw-ohne] .lw-st[data-lw-ort="masse"]::after{background-image:url(../bi
 html[data-lw-ohne] .lw-st[data-lw-ort="abbund"]::after{background-image:url(../bilder/station-abbund.jpg)}
 html[data-lw-ohne] .lw-st[data-lw-ort="rund"]::after{background-image:url(../bilder/station-rund.jpg)}
 html[data-lw-ohne] .lw-st[data-lw-ort="hof"]::after{background-image:url(../bilder/station-hof.jpg)}
-html[data-lw-ohne] .lw-st[data-lw-ort="schophuis"]::after{background-image:url(../bilder/station-schophuis.jpg)}
-html[data-lw-ohne] .lw-st[data-lw-ort="carport"]::after{background-image:url(../bilder/station-carport.jpg)}
-html[data-lw-ohne] .lw-st[data-lw-ort="fenster"]::after{background-image:url(../bilder/station-fenster.jpg)}
-html[data-lw-ohne] .lw-st[data-lw-ort="datei"]::after{background-image:url(../bilder/station-datei.jpg)}
+html[data-lw-ohne] .lw-st:is([data-lw-ort="schophuis"],[data-lw-ort="fenster"])::after{background-image:url(../bilder/ref-schophuis-planer.jpg)}
 html[data-lw-ohne] .lw-st[data-lw-ort="schluss"]::after{background-image:url(../bilder/station-logo.jpg)}
 @media (min-width:861px){
-  html[data-lw-ohne] .lw-st:is([data-lw-ort="licht"],[data-lw-ort="holz"],[data-lw-ort="fuss"],[data-lw-ort="ziehen"],[data-lw-ort="masse"],[data-lw-ort="abbund"],[data-lw-ort="rund"],[data-lw-ort="hof"],[data-lw-ort="schophuis"],[data-lw-ort="carport"],[data-lw-ort="fenster"],[data-lw-ort="datei"],[data-lw-ort="schluss"]){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:3rem;padding-block:clamp(1.6rem,3vw,2.6rem)}
+  html[data-lw-ohne] .lw-st:is([data-lw-ort="licht"],[data-lw-ort="wolke"],[data-lw-ort="holz"],[data-lw-ort="fuss"],[data-lw-ort="ziehen"],[data-lw-ort="masse"],[data-lw-ort="abbund"],[data-lw-ort="rund"],[data-lw-ort="hof"],[data-lw-ort="schophuis"],[data-lw-ort="fenster"],[data-lw-ort="schluss"]){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:3rem;padding-block:clamp(1.6rem,3vw,2.6rem)}
   html[data-lw-ohne] .lw-st[data-lw-ort="schluss"] h2{font-size:clamp(1.7rem,2.75vw,2.6rem)}
 }
 @media (max-width:860px){html[data-lw-ohne] .lw-st[data-lw-st3]{gap:1.3rem;padding-block:1.9rem}}
@@ -113,7 +110,10 @@ html.lw-3d .lw.lw-kunde-haveloh[data-lw-konzept] .lw-buehne::after{transition:op
 /* ---------- Bedienung ---------- */
 .hv-feld{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 html:not(.lw-3d) .hv-feld{display:none}
-.hv-drehbar{touch-action:pan-y pinch-zoom;cursor:grab}
+.hv-drehbar{touch-action:pan-y;cursor:grab}
+/* Auf dem Drehzeichen dreht und kippt der Finger frei (nichts scrollt dort); die Fläche ist etwas größer als das Zeichen */
+.hv-drehbar .hv-dreh{pointer-events:auto;touch-action:none}
+.hv-drehbar .hv-dreh::after{content:"";position:absolute;inset:-26px -14px -18px}
 html.hv-dreht,html.hv-dreht *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
 .hv-griff{position:absolute;left:-32px;top:-32px;width:64px;height:64px;padding:0;margin:0;border:0;background:none;color:#fff;pointer-events:auto;touch-action:none;cursor:grab;opacity:0;visibility:hidden;font-family:var(--sans);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .hv-griff i{position:absolute;inset:6px;border-radius:50%;background:#DE5728;box-shadow:0 .3rem 1.1rem rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .18s,background .18s}
@@ -131,7 +131,7 @@ html.hv-dreht,html.hv-dreht *{cursor:grabbing!important;user-select:none;-webkit
 html .lw .hv-feld .hv-griff:focus-visible{outline:none!important}
 .hv-taste .hv-griff:focus i{box-shadow:0 0 0 3px #000,0 0 0 6px #fff}
 /* Griffe am Dachstuhl: Wert und Name legt bedienung.js auf die freie Seite (ordne) */
-.hv-griff.hv-frei span{left:0;top:0;right:auto;transition:transform .16s ease-out}
+.hv-griff.hv-frei span{left:0;top:0;right:auto}
 /* Liegt die Beschriftung einmal auf hellem Holz, trägt sie ein weicher dunkler Grund. Auf dem schwarzen Raum sieht man ihn nicht */
 .hv-griff.hv-frei:not(.hv-gruen) span::before{content:"";position:absolute;inset:-.55rem -.9rem;z-index:-1;border-radius:1.2rem;background:rgba(0,0,0,.62);filter:blur(.5rem)}
 .hv-dreh{position:absolute;left:-80px;top:-26px;width:160px;height:52px;display:grid;justify-items:center;gap:.15rem;pointer-events:none;opacity:0;visibility:hidden;color:#fff;font:600 .9rem/1.1 var(--sans);text-shadow:0 0 .7rem #000,0 0 .25rem #000}
@@ -220,15 +220,14 @@ html.hv-kopf-weg .kopf{opacity:0;pointer-events:none}
 /* Auf der hellen Wand steht nur ein Logo: eures. Leons Name kommt mit dem Formular zurück, der Knopf für den Ton bleibt */
 .kopf>:first-child{transition:opacity .25s}
 /* Solange die Holzbuchstaben hereinkommen, liegt nichts auf ihnen */
-html.lw-3d.hv-fliegt .lw .lw-weiter.lw-an{opacity:0}
 html.hv-logo-allein .kopf>:first-child{opacity:0;pointer-events:none}
 html.hv-hell .kopf .w-logo{filter:brightness(0) opacity(.8)}
 html.hv-hell .kopf :is(button,.lw-ton){color:#2b2b2d;border-color:rgba(43,43,45,.55)}
-/* ---------- Referenz Schophuis: der Weg zum echten Planer ---------- */
-.hv-probier{display:inline-flex;flex-direction:column;justify-content:center;gap:.1em;min-height:60px;box-sizing:border-box;padding:.7em 1.6em .75em;background:#a6d04a;color:#0d0d0d;text-decoration:none;font-weight:700;font-size:1.06rem;line-height:1.15;clip-path:polygon(0 7%,100% 0,98.6% 100%,1.2% 94%);transition:background-color .18s,transform .18s}
+/* ---------- Referenz Schophuis: der Weg zum echten Planer (heller Knopf in Leons Art, nicht in der Hausfarbe der Referenz) ---------- */
+.hv-probier{display:inline-flex;flex-direction:column;justify-content:center;gap:.1em;min-height:60px;box-sizing:border-box;padding:.7em 1.5em .75em;background:#f6f4f0;color:#121212;text-decoration:none;font-weight:700;font-size:1.06rem;line-height:1.15;border-radius:.6rem;box-shadow:0 .5rem 1.6rem rgba(0,0,0,.45);transition:background-color .18s,transform .18s}
 .hv-probier small{font-weight:500;font-size:.82em;opacity:.82}
-.hv-probier:hover{background:#b9e05c;transform:translateY(-2px)}
-.hv-probier:focus-visible{outline:3px solid #fff;outline-offset:3px;clip-path:none}
+.hv-probier:hover{background:#fff;transform:translateY(-2px)}
+.hv-probier:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (max-width:760px){.hv-probier{font-size:1rem;min-height:56px;padding:.6em 1.25em}}
 @media (prefers-reduced-motion:reduce){.hv-probier{transition:none}.hv-probier:hover{transform:none}}
 .hv-gruen i{background:#779e00;box-shadow:0 0 0 3px #f3f6e8,0 .3rem 1.1rem rgba(0,0,0,.55)}
@@ -252,4 +251,28 @@ html.hv-hell .kopf :is(button,.lw-ton){color:#2b2b2d;border-color:rgba(43,43,45,
 /* Auf den hellen Bühnen: kein dunkler Fleck hinter dem Satz, dafür fällt das Licht zum linken Bildrand hin ab */
 @media (min-width:861px) and (min-height:481px){
   html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite.hv-ref .lw-text::before{inset:-70vh -9rem -70vh -8rem!important;border-radius:0;filter:none;opacity:1;background:linear-gradient(90deg,rgba(0,0,0,.74) 0,rgba(0,0,0,.62) 45%,rgba(0,0,0,.28) 75%,transparent)!important}
+}
+
+/* ---------- Referenz als Browserfenster (referenz.js): Schild, Adresszeile, Name. Keine Hausfarbe als Welt ---------- */
+.hv-browser{position:fixed;left:0;top:0;z-index:2;margin:0;opacity:0;visibility:hidden;pointer-events:none;transform-origin:50% 40%;will-change:transform,opacity;font-family:var(--sans)}
+.hv-b-schild{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 .6rem .1rem;padding:.42rem .85rem .44rem .7rem;border-radius:2rem;background:rgba(14,15,18,.82);box-shadow:0 0 0 1px rgba(255,255,255,.22);color:#fff;font:600 .74rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.hv-b-schild i{width:.5rem;height:.5rem;border-radius:50%;background:#DE5728;box-shadow:0 0 .7rem #DE5728}
+.hv-b-rahmen{overflow:hidden;border-radius:.75rem;background:#23262c;box-shadow:0 1.8rem 4.5rem rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.16)}
+.hv-b-leiste{display:flex;align-items:center;gap:.42rem;height:2.15rem;padding:0 .85rem;background:#2b2e35}
+.hv-b-leiste>i{flex:none;width:.62rem;height:.62rem;border-radius:50%;background:#5d616c}
+.hv-b-adresse{flex:1;min-width:0;margin-left:.55rem;height:1.4rem;padding:0 .85rem;border-radius:.7rem;background:#16181c;color:#aab0bd;font:500 .8rem/1.4rem var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hv-b-adresse b{color:#fff;font-weight:600}
+.hv-b-bild{position:relative;aspect-ratio:16/10;background:#9cc03f url(../bilder/ref-schophuis-planer.jpg) center/cover no-repeat}
+.hv-b-bild video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hv-b-fuss{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:.65rem .15rem 0;color:#fff;font:600 .98rem/1.2 var(--sans);text-shadow:0 0 .6rem #000,0 0 .2rem #000}
+.hv-b-fuss a{color:#fff;text-decoration:underline;text-underline-offset:.22em;white-space:nowrap;padding:.5rem 0 .5rem .6rem;margin:-.5rem 0}
+.hv-browser.hv-b-an .hv-b-fuss a{pointer-events:auto}
+.hv-b-fuss a:hover{color:#ffd9c9}
+.hv-b-fuss a:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:.3rem}
+@media (max-width:860px){.hv-b-schild{font-size:.64rem;letter-spacing:.11em;margin-bottom:.45rem}.hv-b-leiste{height:1.8rem}.hv-b-adresse{font-size:.72rem;height:1.25rem;line-height:1.25rem}.hv-b-fuss{font-size:.86rem;margin-top:.5rem}}
+@media (min-width:1200px) and (min-height:481px){
+  /* neben dem Browserfenster: Der Satz bleibt schmal, das Fenster beginnt rechts davon (referenz.js, lege) */
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite.hv-ref .lw-text{max-width:min(20.5rem,26vw)}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite.hv-ref h2{font-size:clamp(2rem,2.85vw,2.9rem)}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.hv-seite.hv-ref .lw-klein-zeile{margin-inline:0;text-align:left;max-width:none}
 }

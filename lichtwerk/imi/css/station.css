@@ -85,14 +85,15 @@ html.lw-3d .lw-k-o .lw-klein-zeile.lw-k-vor{margin:0 0 .7rem}
 }
 /* ---------- Ohne 3D (ein Browser, der es nicht kann; bei „Bewegung reduzieren“ läuft das 3D trotzdem, das entscheidet der Baukasten) ----------
    Dort bewegt sich nichts: „Scrollt weiter …“ und die zwei Sätze zur Bedienung fallen weg, und neben jedem Satz steht das Bild aus der Station, von dem er spricht */
-html[data-lw-ohne] .lw-st:is([data-lw-ort="selbst"],[data-lw-ort="platte"]),html[data-lw-ohne] .lw-st[data-lw-ort="gedanke"] .lw-klein-zeile{display:none!important}
-html[data-lw-ohne] .lw-st:is([data-lw-ort="morgen"],[data-lw-ort="nah"],[data-lw-ort="tag"],[data-lw-ort="schluss"])::after{content:"";display:block;aspect-ratio:16/10;border-radius:.8rem;border:1px solid rgba(255,255,255,.12);background:#000 center/cover no-repeat}
+html[data-lw-ohne] .lw-st[data-lw-ort="selbst"]{display:none!important}
+html[data-lw-ohne] .lw-st:is([data-lw-ort="morgen"],[data-lw-ort="nah"],[data-lw-ort="tag"],[data-lw-ort="referenz"],[data-lw-ort="schluss"])::after{content:"";display:block;aspect-ratio:16/10;border-radius:.8rem;border:1px solid rgba(255,255,255,.12);background:#000 center/cover no-repeat}
 html[data-lw-ohne] .lw-st[data-lw-ort="morgen"]::after{background-image:url(../bilder/station-morgen.jpg)}
 html[data-lw-ohne] .lw-st[data-lw-ort="nah"]::after{background-image:url(../bilder/station-nah.jpg)}
 html[data-lw-ohne] .lw-st[data-lw-ort="tag"]::after{background-image:url(../bilder/station-tag.jpg)}
 html[data-lw-ohne] .lw-st[data-lw-ort="schluss"]::after{background-image:url(../bilder/station-logo.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="referenz"]::after{background-image:url(../bilder/ref-eh-4.webp)}
 @media (min-width:861px){
-  html[data-lw-ohne] .lw-st:is([data-lw-ort="morgen"],[data-lw-ort="nah"],[data-lw-ort="tag"],[data-lw-ort="schluss"]){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:3rem;padding-block:clamp(1.6rem,3vw,2.6rem)}
+  html[data-lw-ohne] .lw-st:is([data-lw-ort="morgen"],[data-lw-ort="nah"],[data-lw-ort="tag"],[data-lw-ort="referenz"],[data-lw-ort="schluss"]){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:3rem;padding-block:clamp(1.6rem,3vw,2.6rem)}
   html[data-lw-ohne] .lw-st[data-lw-ort="schluss"] h2{font-size:clamp(1.7rem,2.75vw,2.6rem)}
 }
 @media (max-width:860px){html[data-lw-ohne] .lw-st[data-lw-st3]{gap:1.3rem;padding-block:1.9rem}}
@@ -137,7 +138,7 @@ html.imi-kopf-hell .imi-uhr{color:#0c0c0d;text-shadow:none}
    Alles im Feld misst in em: Auf großen Bildschirmen (Messestand) wächst das ganze Feld mit */
 .imi-flaeche{position:fixed;z-index:2;left:0;right:0;top:4.5rem;bottom:0;touch-action:pan-y;cursor:grab;display:none}
 .imi-flaeche.an{display:block}.imi-flaeche.zieht{cursor:grabbing}
-.imi-feld{--f:#fff;--r:rgba(255,255,255,.78);font-size:clamp(16px,min(1.12vw,1.95vh),34px);position:fixed;z-index:3;left:50%;bottom:clamp(3.4rem,7vh,10rem);transform:translateX(-50%);width:min(40em,96vw);opacity:0;visibility:hidden;display:flex;flex-direction:column;align-items:center;gap:2.6em;color:var(--f);transition:color .45s;pointer-events:none}
+.imi-feld{--f:#fff;--r:rgba(255,255,255,.78);font-size:clamp(16px,min(1.12vw,1.95vh),34px);position:fixed;z-index:3;left:50%;bottom:clamp(5.4rem,9vh,10rem);transform:translateX(-50%);width:min(40em,96vw);opacity:0;visibility:hidden;display:flex;flex-direction:column;align-items:center;gap:2.6em;color:var(--f);transition:color .45s;pointer-events:none}
 .imi-feld :is(.imi-bogen,.imi-platten){pointer-events:auto}
 html.imi-hell .imi-feld{--f:#0c0c0d;--r:rgba(12,12,13,.66)}
 .imi-feld.an{visibility:visible}
@@ -145,13 +146,16 @@ html.imi-hell .imi-feld{--f:#0c0c0d;--r:rgba(12,12,13,.66)}
 /* Der Bogen ist auch knapp daneben noch zu treffen */
 .imi-bogen::before{content:"";position:absolute;inset:-1.2em -.6em -.4em}
 .imi-bogen svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.imi-bogen path{fill:none;stroke:var(--r);stroke-width:2;stroke-linecap:round;transition:stroke .45s}
+/* Der Weg der Sonne trägt die sieben Farben der Lichtbänder (roter Faden); darunter liegt eine ruhige Linie in der Schriftfarbe, damit er auf hellem wie dunklem Grund gut zu sehen ist */
+.imi-bogen path{fill:none;stroke-linecap:round}
+.imi-bogen .imi-grund{stroke:var(--f);stroke-width:5.2;opacity:.82;transition:stroke .45s}
+.imi-bogen .imi-farbe{stroke:var(--r);stroke-width:2.6}
 /* An den Enden steht, wo die Sonne herkommt und wo sie hingeht */
 .imi-ende{position:absolute;top:calc(83% + 2.1em);transform:translateX(-50%);font:500 .88em/1 var(--sans);letter-spacing:.01em;pointer-events:none;opacity:.86}
 .imi-bogen circle{fill:var(--f);transition:fill .45s}
 .imi-abend{left:6.25%}.imi-morgen{left:93.75%}
 /* Der Griff: die Sonne im Ring, links und rechts ein Pfeil */
-.imi-sonne{position:absolute;width:4.5em;height:4.5em;margin:-2.25em 0 0 -2.25em;border-radius:50%;touch-action:pan-y;cursor:grab;display:grid;place-items:center;outline:none}
+.imi-sonne{position:absolute;width:4.5em;height:4.5em;margin:-2.25em 0 0 -2.25em;border-radius:50%;touch-action:none;cursor:grab;display:grid;place-items:center;outline:none}
 .imi-sonne i{position:relative;width:2.5em;height:2.5em;border-radius:50%;background:#ffb52e;box-shadow:0 0 0 .25em #fff,0 0 0 .4em var(--f),0 2px 10px 5px rgba(0,0,0,.16);transition:transform .2s}
 html.imi-hell .imi-sonne i{box-shadow:0 0 0 .25em #fff,0 0 0 .4em #0c0c0d,0 2px 10px 5px rgba(0,0,0,.14)}
 .imi-sonne::before,.imi-sonne::after{content:"";position:absolute;top:50%;width:.56em;height:.56em;margin-top:-.34em;border:solid var(--f);border-width:.16em .16em 0 0}
@@ -172,13 +176,9 @@ html.imi-hell .imi-sonne i{box-shadow:0 0 0 .25em #fff,0 0 0 .4em #0c0c0d,0 2px 
 html.imi-hell .imi-platten button[aria-checked="true"]{background:#0c0c0d;border-color:#0c0c0d;color:#fff}
 .imi-platten button:not([aria-checked="true"]):hover{border-color:var(--f)}.imi-platten button:focus-visible{outline:3px solid var(--f);outline-offset:3px}
 html[data-lw-ohne] :is(.imi-feld,.imi-flaeche,.imi-uhr){display:none!important}
-/* Solange das Feld da ist, darf nichts anderes wie ein Knopf aussehen: Der Hinweis zum Weiterscrollen ist dann nur eine kleine Zeile ohne Fläche und ohne Maus. Beim Ziehen ist er weg */
-html.imi-bedient.lw-3d.lw-gewaehlt .lw-k-o .lw-weiter{background:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;padding:0!important;bottom:clamp(.7rem,1.7vh,2rem)!important;font:500 clamp(.8rem,1.5vh,1.35rem)/1 var(--sans)!important;letter-spacing:.015em!important;text-transform:none!important;color:rgba(255,255,255,.8)!important;text-shadow:none!important}
-html.imi-bedient.imi-hell.lw-3d.lw-gewaehlt .lw-k-o .lw-weiter{color:rgba(12,12,13,.74)!important}
-html.imi-bedient .lw-weiter i{display:none!important}
-html.imi-bedient.imi-zieht.lw-3d .lw-weiter{opacity:0!important}
+/* Der Hinweis des Kerns zum Weiterscrollen („Ausprobieren oder weiter scrollen“) bleibt überall, wie er ist (keine Regel dieser Station fasst .lw-weiter an): Das Feld lässt ihm unten in der Mitte gut 70 Bildpunkte Platz */
 /* Die kleine Zeile zur Platte: Alle Fassungen liegen übereinander, zu sehen ist die zur gezeigten Platte. So springt nichts, wenn man tauscht */
-:is(.imi-jeplatte,.imi-vier){display:grid;justify-items:center}:is(.imi-jeplatte,.imi-vier) span{grid-area:1/1;transition:opacity .3s,visibility .3s;opacity:0;visibility:hidden;text-wrap:balance}:is(.imi-jeplatte,.imi-vier) span.da{opacity:1;visibility:visible}
+.imi-jeplatte{display:grid;justify-items:center}.imi-jeplatte span{grid-area:1/1;transition:opacity .3s,visibility .3s;opacity:0;visibility:hidden;text-wrap:balance}.imi-jeplatte span.da{opacity:1;visibility:visible}.imi-jeplatte b{font-weight:650;white-space:nowrap}
 /* Die Sätze der Station lassen sich nicht aus Versehen markieren: Wer auf Boden oder Satz zieht, bewegt die Sonne */
 html.lw-3d .lw-zeile:is(.imi-tag,.imi-schluss) .lw-text{pointer-events:none!important;-webkit-user-select:none;user-select:none}
 /* Das Zitat steht unter der ganzen Platte: etwas tiefer, damit Wand und Bank frei bleiben */
@@ -193,7 +193,7 @@ html.lw-3d .lw-zeile.imi-selbst h2{font-size:clamp(1.9rem,min(3vw,5.2vh),5rem)}
 @media (min-width:561px) and (orientation:portrait){html.lw-3d .lw-k-o .lw-zeile:is(.imi-tag,.imi-schluss):not(.imi-selbst) .lw-klein-zeile{font-size:clamp(1.1rem,2.3vw,2.6rem)}}
 /* Rechner und Messebildschirm quer: alles in einer flachen Reihe, zwei Platten links, der Bogen, zwei Platten rechts. So bleibt der Wand fast zwei Drittel des Bilds */
 @media (min-width:1000px) and (min-height:481px) and (orientation:landscape){
-  .imi-feld{font-size:clamp(14px,min(1.12vw,1.95vh),34px);display:grid;grid-template-columns:auto auto auto;grid-template-rows:auto auto;width:auto;gap:.5em 3.6em;align-items:center;bottom:clamp(2.75rem,5.6vh,7.4rem)}
+  .imi-feld{font-size:clamp(14px,min(1.12vw,1.95vh),34px);display:grid;grid-template-columns:auto auto auto;grid-template-rows:auto auto;width:auto;gap:.5em 3.6em;align-items:center;bottom:clamp(5.5rem,9.4vh,8.6rem)}
   .imi-bogen{grid-column:2;grid-row:1/3;width:27em;margin-bottom:1.1em}
   .imi-platten{display:contents}.imi-platten button{pointer-events:auto;grid-column:1;grid-row:1}.imi-platten button:nth-child(2){grid-row:2}.imi-platten button:nth-child(3){grid-column:3}.imi-platten button:nth-child(4){grid-column:3;grid-row:2}
   .imi-ende{top:calc(83% + 2.15em)}
@@ -203,26 +203,26 @@ html.lw-3d .lw-zeile.imi-selbst h2{font-size:clamp(1.9rem,min(3vw,5.2vh),5rem)}
 }
 /* Großer Bildschirm hochkant (Messestand, Tablet): Bogen rund 75 Prozent der Breite, das Feld näher an der Wand */
 @media (min-width:561px) and (orientation:portrait){
-  .imi-feld{font-size:clamp(16px,2.31vw,46px);width:92vw;bottom:clamp(4rem,10vh,20rem);gap:3.7em}
+  .imi-feld{font-size:clamp(16px,2.31vw,46px);width:92vw;bottom:clamp(5.6rem,10vh,20rem);gap:3.7em}
   html.lw-3d .lw-zeile.imi-selbst h2{font-size:clamp(2rem,5.2vw,6rem)}
   html.lw-3d .lw-zeile.imi-selbst .lw-klein-zeile{font-size:clamp(1.1rem,2.3vw,2.7rem)}
 }
 @media (max-width:560px){
   .imi-uhr{top:4.6rem;font-size:1rem}
-  .imi-feld{font-size:16px;bottom:2.85rem;gap:3.6rem;width:100vw}
+  .imi-feld{font-size:16px;bottom:5.3rem;gap:3.05rem;width:100vw}
+  html.lw-3d .lw-k-o .lw-st.lw-zeile.imi-selbst{padding-bottom:calc(var(--imi-ueber,17rem) + 1.5rem)!important}
+  html.lw-3d .lw-k-o .lw-zeile.imi-selbst .lw-klein-zeile{font-size:.93rem;line-height:1.36;margin-top:.35rem}
   .imi-bogen{width:calc(100vw - 60px)}
   .imi-zeit{top:67%}.imi-zeit b{font-size:1.7em}
   /* alle vier in einer Reihe: So bleibt oben mehr Wand */
   .imi-platten{display:grid;grid-template-columns:repeat(4,1fr);width:calc(100vw - 22px);gap:5px}
   .imi-platten button{min-height:56px;padding:0;font-size:clamp(13px,3.85vw,17px);white-space:nowrap}
   .imi-ende{top:calc(83% + 2.15em);font-size:.86em}
-  /* Der Hinweis unten schwillt nur wenig an und bleibt vom Rand weg */
-  html.lw-3d.lw-gewaehlt .lw-k-o .lw-weiter.lw-gross{font-size:.77rem;gap:.9rem;max-width:calc(100vw - 48px)}
   html.lw-3d .lw-zeile.imi-selbst h2{font-size:clamp(1.6rem,7.4vw,2.2rem)}
 }
 /* Handy hochkant mit sichtbarer Browserleiste oder kleines Handy: alles eine Spur dichter, damit Satz und Bank sich nicht berühren */
 @media (max-width:560px) and (max-height:740px) and (orientation:portrait){
-  .imi-feld{bottom:2.5rem;gap:3.45rem}
+  .imi-feld{bottom:5.2rem;gap:3rem}
   html.lw-3d .lw-k-o .lw-st.lw-zeile.imi-selbst{padding-bottom:calc(var(--imi-ueber,17rem) + 1.35rem)!important}
   html.lw-3d .lw-k-o .lw-zeile.imi-selbst h2{font-size:clamp(1.45rem,6.9vw,1.8rem)}
   html.lw-3d .lw-k-o .lw-zeile.imi-selbst .lw-klein-zeile{font-size:.9rem;line-height:1.35;margin-top:.3rem;max-width:none}
@@ -230,11 +230,11 @@ html.lw-3d .lw-zeile.imi-selbst h2{font-size:clamp(1.9rem,min(3vw,5.2vh),5rem)}
 /* Handy quer: Bogen links, Platten rechts daneben, darüber der Satz. „Scrollen“ läge auf der Uhr und bleibt hier weg, solange das Feld da ist */
 @media (max-height:480px) and (orientation:landscape){
   .imi-uhr{top:3.4rem}
-  .imi-feld{font-size:16px;flex-direction:row;width:min(46rem,calc(100vw - 2.4rem));bottom:1.15rem;gap:2.6rem;justify-content:center;align-items:flex-end}
+  .imi-feld{font-size:16px;flex-direction:row;width:min(46rem,calc(100vw - 2.4rem));bottom:5rem;gap:2.6rem;justify-content:center;align-items:flex-end}
+  html.lw-3d .lw-zeile.imi-selbst .lw-klein-zeile{display:none}
   .imi-bogen{width:15rem;flex:none;margin:0 0 1.55rem 1.4rem}.imi-zeit{top:calc(83% + 1.95em);font-size:.9em}.imi-zeit b{font-size:1.35em}.imi-ende{font-size:.84em;top:calc(83% + 2.3em)}
   .imi-platten{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;flex:none}
   .imi-platten button{min-height:48px;padding:0 1rem;font-size:16px}
-  html.imi-bedient.lw-3d .lw-weiter{opacity:0!important}
   html.lw-3d .lw-k-o .lw-st.lw-zeile.imi-selbst{padding-bottom:calc(var(--imi-ueber,8rem) + 1.9rem)!important}
   html.lw-3d .lw-k-o .lw-st.lw-zeile:is(.imi-tag,.imi-schluss){padding-bottom:4.55rem}
   html.lw-3d .lw-k-o .lw-zeile:is(.imi-tag,.imi-schluss) h2{font-size:clamp(1.5rem,7.4vh,1.9rem)}html.lw-3d .lw-k-o .lw-zeile:is(.imi-tag,.imi-schluss) .lw-klein-zeile{font-size:.88rem;margin-top:.25rem}
@@ -257,11 +257,32 @@ html.lw-3d .lw-zeile.imi-selbst h2{font-size:clamp(1.9rem,min(3vw,5.2vh),5rem)}
   html.lw-3d .lw-k-o .lw-st.lw-zeile:is(.imi-tag,.imi-schluss):not(.imi-selbst) .lw-klein-zeile{font-size:min(1.35vw,2.3vh)}
   html.lw-3d .lw-k-o .lw-st.lw-zeile.imi-selbst h2{font-size:min(2.7vw,4.5vh)}
   html.lw-3d .lw-k-o .lw-st.lw-zeile.imi-selbst .lw-klein-zeile{font-size:min(1.2vw,2vh)}
-  html.lw-3d.lw-gewaehlt:not(.imi-bedient) .lw-k-o .lw-weiter{zoom:1.33}
-  html.imi-bedient.lw-3d.lw-gewaehlt .lw-k-o .lw-weiter{font-size:clamp(.8rem,1.5vh,2.2rem)!important}
 }
 @media (min-width:3000px) and (min-height:1800px) and (orientation:landscape){
   html.lw-3d .lw[data-lw-konzept] .lw-schluss .lw-text{width:108rem;padding:4.2rem;border-radius:3rem}
   html.lw-3d .lw-schluss #flw{zoom:2}
-  html.lw-3d.lw-gewaehlt:not(.imi-bedient) .lw-k-o .lw-weiter{zoom:1.9}
 }
+
+/* ---------- Referenz Engelshove Bau: Schild, Satz und Knopf stehen unter dem Browserfenster an der Wand ----------
+   Das Schild sagt zuerst, was das ist: eine Referenz von Leon. Der Knopf ist das Einzige in den Sätzen der Station, das man anklicken kann */
+.imi-ref-schild{display:inline-flex;align-items:center;gap:.6em;margin:0 0 .8rem;padding:.62em 1.1em .62em .9em;border-radius:99rem;background:rgba(12,12,13,.86);color:#fff!important;font:650 clamp(.74rem,min(.95vw,1.65vh),1.4rem)/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-shadow:none!important}
+.imi-ref-schild i{width:.6em;height:.6em;border-radius:50%;background:#c00d0d;flex:none}
+.imi-ref-live{margin:.95rem 0 0}
+.imi-ref-live a{display:inline-flex;align-items:center;min-height:48px;padding:0 1.5em;border-radius:99rem;background:#fff;color:#0c0c0d!important;font:650 clamp(1rem,min(1.1vw,1.9vh),1.7rem)/1 var(--sans);letter-spacing:.01em;text-decoration:none;text-shadow:none!important;box-shadow:0 2px 14px rgba(0,0,0,.22);transition:transform .2s,background-color .45s,color .45s;-webkit-tap-highlight-color:transparent}
+html.imi-hell .imi-ref-live a{background:#0c0c0d;color:#fff!important}
+.imi-ref-live a:hover{transform:translateY(-2px)}.imi-ref-live a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+html.lw-3d .lw-st.lw-da.imi-ref .imi-ref-live a{pointer-events:auto}
+html.lw-3d .lw-zeile.imi-ref{transform:none!important}
+html.lw-3d .lw-zeile.imi-ref h2{font-size:clamp(1.9rem,min(3.3vw,5.6vh),5.4rem)}
+@media (min-width:861px) and (min-height:481px){html.lw-3d .lw-k-o .lw-zeile.imi-ref .lw-klein-zeile{max-width:46em;margin-inline:auto}}
+@media (max-width:560px){
+  .imi-ref-schild{font-size:.68rem;letter-spacing:.12em;margin-bottom:.6rem}
+  html.lw-3d .lw-k-o .lw-zeile.imi-ref h2{font-size:clamp(1.6rem,7.6vw,2.3rem)}
+  html.lw-3d .lw-k-o .lw-zeile.imi-ref .lw-klein-zeile{font-size:.95rem;line-height:1.38;margin-top:.35rem}
+  .imi-ref-live{margin-top:.75rem}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .imi-ref-schild{margin-bottom:.3rem;font-size:.6rem}.imi-ref-live{margin-top:.4rem}.imi-ref-live a{min-height:40px;font-size:.9rem}
+  html.lw-3d .lw-k-o .lw-zeile.imi-ref .lw-klein-zeile{display:none}
+}
+html[data-lw-ohne] .imi-ref-schild{color:inherit}
