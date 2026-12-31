@@ -1,0 +1,111 @@
+/* Lichtwerk für Arnskötter: was nur diese Station braucht. Die Elemente legt station.js an (zeile). Kein Rahmen, keine nachgebaute Website: nur zwei kleine ruhige Zeilen. */
+/* Kleine Zeilen gleichmäßig umbrechen: kein einzelnes Wort in der zweiten Zeile */
+.lw-klein-zeile{text-wrap:balance}
+/* Die kleine Zeile über dem letzten Satz braucht Luft nach unten */
+html.lw-3d .lw-k-o .lw-klein-zeile.lw-k-vor{margin:0 0 .7rem}
+.ak-schild,.ak-hinweis{position:fixed;top:5.2rem;z-index:2;margin:0;display:flex;align-items:center;gap:.6rem;pointer-events:none;opacity:0;font:600 .74rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e7eaf2;text-shadow:0 0 .8rem #000,0 0 .3rem rgba(0,0,0,.9)}
+.ak-schild{left:clamp(1.2rem,2.6vw,2.6rem);color:#c9cfdc}
+.ak-schild i,.ak-hinweis i{width:.55rem;height:.55rem;border-radius:50%;background:#00b2ed;box-shadow:0 0 .8rem #00b2ed}
+.ak-hinweis{right:clamp(1.2rem,2.6vw,2.6rem)}
+.ak-hinweis i{background:#d9dde3;box-shadow:0 0 .8rem #d9dde3}
+/* Schritt-Zeile: welcher Arbeitsschritt läuft gerade. Am Rechner oben in der Mitte auf Höhe des Namens, am Handy unter Schild und Hinweis */
+.ak-schritt{position:fixed;z-index:2;top:1.95rem;left:50%;transform:translateX(-50%);margin:0;display:flex;gap:1.5rem;white-space:nowrap;pointer-events:none;opacity:0;font:600 1rem/1 var(--sans);letter-spacing:.07em;color:#8b92a1;text-shadow:0 0 .7rem #000,0 0 .25rem #000}
+.ak-schritt span{position:relative;padding-bottom:.6rem;transition:color .25s}
+.ak-schritt span::after{content:"";position:absolute;left:0;right:.09em;bottom:0;height:2px;border-radius:2px;background:#00b2ed;box-shadow:0 0 .7rem #00b2ed;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.ak-schritt .war{color:#b9bfcb}
+.ak-schritt .an{color:#fff}
+.ak-schritt .an::after{transform:none}
+@media (max-width:860px) and (orientation:portrait){.ak-schritt{top:6.1rem;left:1.1rem;right:1.1rem;transform:none;justify-content:space-between;gap:.3rem;font-size:min(.74rem,3.05vw);letter-spacing:.02em}.ak-schritt span{padding-bottom:.45rem}}
+@media (max-height:480px) and (orientation:landscape){.ak-schritt{top:1.3rem;font-size:.7rem;gap:.9rem}}
+@media (max-width:860px),(max-height:480px){
+  .ak-schild,.ak-hinweis{top:4.5rem;font-size:.62rem;letter-spacing:.12em;gap:.45rem}
+  .ak-schild{left:1.1rem}
+  .ak-hinweis{right:1.1rem}
+}
+/* Handy hochkant: Die Sätze der Station sitzen bei niedrigem Fenster etwas tiefer, und bei schmalem Fenster brechen kurze Überschriften nicht um */
+@media (max-width:560px) and (orientation:portrait){
+  html.lw-3d .lw-st.lw-zeile[data-lw-st3]{padding-bottom:clamp(6.2rem,24svh - 3.6rem,9rem)}
+  html.lw-3d .lw-k-o .lw-zeile[data-lw-st3] h2{font-size:clamp(1.9rem,9.25vw,3rem)}
+}
+/* Handy mit sichtbarer Browserleiste: Der dunkle Verlauf oben ist kürzer (sonst deckt er den Namen am Werkzeug zu), und das Wort am Leitband hat eine statt zwei kleine Zeilen (sonst läuft es in den ersten Satz) */
+@media (max-width:560px) and (max-height:800px) and (orientation:portrait){
+  html.lw-3d .lw{--lw-oben-h:9rem}
+  .lw-kunde .lw-farbe.lw-leit b{top:-2rem}
+  .lw-kunde .lw-farbe.lw-leit i{top:calc(100% - 1.85rem);width:auto;white-space:nowrap;font-size:.86rem}
+}
+/* Handy hochkant: Beide Zeilen stehen links an derselben Stelle, nacheinander (station.js) */
+@media (max-width:860px) and (orientation:portrait){.ak-hinweis{right:auto;left:1.1rem}}
+/* Handy quer: Das Bild ist nur 390 hoch. Das Wort am Ende des Leitbands stünde mitten im ersten Satz, darum fällt es hier weg */
+@media (max-height:480px) and (orientation:landscape){.lw-leit{visibility:hidden!important}}
+/* Handy: Leuchtet der Knopf auf, war sein Rand links abgeschnitten. Das Feld reicht jetzt bis an den Rand der Karte (Innenabstand der Karte: 1,3rem) */
+@media (max-width:860px){html.lw-3d .lw-form-k{margin-inline:-1.3rem;padding-inline:1.3rem}}
+/* Schluss, Handy hochkant mit sichtbarer Browserleiste: etwas dichter, damit neben Feld und Knopf auch die Telefonnummer gleich zu sehen ist.
+   Die Schrift im Feld bleibt 16 Punkt groß (kleiner zoomt das iPhone beim Antippen hinein), nur der blasse Text darin ist kleiner */
+@media (max-width:560px) and (max-height:760px) and (orientation:portrait){
+  html.lw-3d .lw-schluss .lw-links h2{font-size:min(1.87rem,7.65vw)}
+  html.lw-3d .lw-form-k{gap:.75rem}
+  html.lw-3d .lw-schluss .lw-links{gap:.8rem}
+  html.lw-3d .lw-n textarea{height:4.1rem;min-height:4.1rem;font-size:1rem;padding:.5rem .7rem}
+  html.lw-3d .lw-n textarea::placeholder{font-size:min(.88rem,3.6vw);line-height:1.4}
+  html.lw-3d .lw-n .lw-vorfuehrung{font-size:min(.86rem,3.55vw)}
+  html.lw-3d .lw-n .lw-n-ruf{padding-top:.5rem}
+  html.lw-3d .lw-n .lw-n-mail{font-size:min(.88rem,3.6vw)}
+}
+/* Ganz kleine Handys: Der Knopf ist ohne Schieben ganz zu sehen */
+@media (max-width:560px) and (max-height:620px) and (orientation:portrait){
+  html.lw-3d .lw[data-lw-konzept] .lw-schluss .lw-text{max-height:calc(100svh - 8.8rem);padding-block:1rem}
+  html.lw-3d .lw-form-k{max-height:calc(100svh - 11rem);gap:.7rem}
+  html.lw-3d .lw-schluss .lw-links{gap:.6rem}
+  html.lw-3d .lw-schluss .lw-links .lw-n-frei{margin:0}
+  html.lw-3d .lw-n .knopf.gross{min-height:0;padding:.8em 1.7em;font-size:1rem}
+}
+/* Schluss, Handy quer: zwei Spalten. In einer Spalte sah man nur den Text, und nichts verriet, dass darunter noch Feld, Knopf und Nummer kommen */
+@media (max-width:979px) and (max-height:480px) and (orientation:landscape){
+  html.lw-3d .lw-st.lw-schluss{padding-bottom:.5rem}
+  html.lw-3d .lw[data-lw-konzept] .lw-schluss .lw-text{width:min(47rem,100%);max-height:calc(100svh - 7rem);padding:.95rem 1.3rem;overscroll-behavior:auto}
+  html.lw-3d .lw-form-k{max-height:none;overflow:visible;margin-inline:0;padding-inline:0;grid-template-columns:minmax(0,.84fr) minmax(0,1fr);column-gap:1.7rem;align-items:start}
+  html.lw-3d .lw-schluss .lw-links{gap:.55rem}
+  html.lw-3d .lw-schluss .lw-links h2{font-size:1.56rem}
+  html.lw-3d .lw-schluss .lw-links .lw-n-frei{font-size:1.08rem;margin:0}
+  html.lw-3d .lw-schluss .lw-links .lw-art{font-size:.84rem;line-height:1.4}
+  html.lw-3d .lw-n .lw-rechts{gap:.45rem}
+  html.lw-3d .lw-n .lw-n-eingabe{gap:.5rem}
+  html.lw-3d .lw-n textarea{height:3.5rem;min-height:3.5rem;font-size:1rem;line-height:1.35;padding:.5rem .7rem}
+  html.lw-3d .lw-n textarea::placeholder{font-size:.84rem;line-height:1.4}
+  html.lw-3d .lw-n .knopf.gross{min-height:0;padding:.62em 1.5em;font-size:.95rem}
+  html.lw-3d .lw-n .lw-vorfuehrung{font-size:.8rem}
+  html.lw-3d .lw-n .lw-n-ruf{margin:0;padding-top:.5rem;font-size:.84rem;gap:.05rem .8rem}
+  html.lw-3d .lw-n .lw-n-tel b{font-size:1.2rem}
+  html.lw-3d .lw-n .lw-n-mail{font-size:.84rem}
+}
+@media (max-width:979px) and (max-height:360px) and (orientation:landscape){
+  html.lw-3d .lw[data-lw-konzept] .lw-schluss .lw-text{padding-block:.65rem}
+  html.lw-3d .lw-n .lw-rechts{gap:.35rem}
+  html.lw-3d .lw-n textarea{height:3.2rem;min-height:3.2rem;padding-block:.4rem}
+  html.lw-3d .lw-n .lw-n-ruf{padding-top:.35rem}
+}
+/* ---------- Ohne 3D (Handy auf „Bewegung reduzieren“ gestellt oder ein Browser, der es nicht kann) ----------
+   Dort bewegt sich nichts: „Scrollt weiter …“ fällt weg (der Gedanke steht schon im Satz davor), und neben jedem Satz steht das Bild aus der Station, von dem er spricht */
+html[data-lw-ohne] .lw-st[data-lw-ort="gedanke"]{display:none}
+html[data-lw-ohne] .lw-st:is([data-lw-ort="drehen"],[data-lw-ort="spur"],[data-lw-ort="spiegel"],[data-lw-ort="schluss"])::after{content:"";display:block;aspect-ratio:16/10;border-radius:.8rem;border:1px solid rgba(255,255,255,.12);background:#000 center/cover no-repeat}
+html[data-lw-ohne] .lw-st[data-lw-ort="drehen"]::after{background-image:url(../bilder/station-drehen.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="spur"]::after{background-image:url(../bilder/station-spur.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="spiegel"]::after{background-image:url(../bilder/station-spiegel.jpg)}
+html[data-lw-ohne] .lw-st[data-lw-ort="schluss"]::after{background-image:url(../bilder/station-zeichen.jpg)}
+@media (min-width:861px){
+  html[data-lw-ohne] .lw-st:is([data-lw-ort="drehen"],[data-lw-ort="spur"],[data-lw-ort="spiegel"],[data-lw-ort="schluss"]){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:3rem;padding-block:clamp(1.6rem,3vw,2.6rem)}
+  html[data-lw-ohne] .lw-st[data-lw-ort="schluss"] h2{font-size:clamp(1.7rem,2.75vw,2.6rem)}
+}
+@media (max-width:860px){html[data-lw-ohne] .lw-st[data-lw-st3]{gap:1.3rem;padding-block:1.9rem}}
+html[data-lw-ohne] .lw-klein-zeile.lw-k-vor{margin:0 0 .7rem}
+/* „kostenlos und unverbindlich.“ bleibt zusammen */
+.lw-n-frei{text-wrap:balance}
+.lw-n-frei span{display:inline-block}
+@media (min-width:980px){.lw-n-frei span{display:block}html.lw-3d .lw-schluss .lw-links .lw-n-frei{font-size:1.32rem;line-height:1.3}}
+
+/* Schlusssatz unter dem Zeichen: am Rechner in einer Zeile, damit das Zeichen Platz hat */
+@media (min-width:1000px){html.lw-3d .lw-k-o .lw-zeile.ak-schluss h2{font-size:clamp(1.9rem,3.45vw,3.6rem);white-space:nowrap}html.lw-3d .lw-k-o .lw-zeile.ak-schluss .lw-text{max-width:94vw}}
+/* Er steht still und blendet nur: Beim Weggehen liefe er sonst nach oben in das Zeichen */
+html.lw-3d .lw-zeile.ak-schluss{transform:none!important}
+/* Abgang: Der dunkle Verlauf am oberen Rand kommt dort mit dem Scrollen zurück (station.js setzt --lw-oben in feinen Stufen und dazu --ak-oben-zeit auf 0). Vorher blendet er wie im Kern in 0,7 Sekunden */
+html.lw-3d .lw.lw-kunde-arnskoetter[data-lw-konzept] .lw-buehne::after{transition:opacity var(--ak-oben-zeit,.7s)}
