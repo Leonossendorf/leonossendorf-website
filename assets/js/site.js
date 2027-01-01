@@ -584,12 +584,19 @@
      als „du selbst“ erfasst (lichtwerk-spur.js), und Anfragen von ihnen tragen in der Mail den Hinweis „von dir selbst“. */
   var iw = /[?&]ich=(1|0)\b/.exec(location.search);
   if (iw) {
-    try { localStorage.setItem('stat-ich', iw[1]); } catch (e) {}
-    var ih = document.createElement('p');
-    ih.setAttribute('role', 'status');
-    ih.style.cssText = 'position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:99;margin:0;max-width:calc(100% - 2rem);background:#131416;color:#fff;font:600 1rem/1.35 system-ui,sans-serif;padding:.9rem 1.3rem;border-radius:.9rem;box-shadow:0 1rem 2.5rem rgba(0,0,0,.35)';
-    ih.textContent = iw[1] === '1' ? 'Dieses Gerät ist jetzt als deins markiert.' : 'Dieses Gerät ist nicht mehr als deins markiert.';
-    document.body.appendChild(ih);
+    /* 01.01.2027 (Leon): Der Hinweis kommt nur, wenn sich etwas ändert, und verschwindet nach 3 Sekunden. Danach steht ?ich=… auch nicht mehr in
+       der Adresszeile, damit ein kopierter Link niemals ein fremdes Gerät markiert. */
+    var vorher = null;
+    try { vorher = localStorage.getItem('stat-ich'); localStorage.setItem('stat-ich', iw[1]); } catch (e) {}
+    try { var su = location.search.replace(/([?&])ich=[01](&|$)/, function (g, v, n) { return n ? v : ''; }); history.replaceState(history.state, '', location.pathname + su + location.hash); } catch (e) {}
+    if (vorher !== iw[1]) {
+      var ih = document.createElement('p');
+      ih.setAttribute('role', 'status');
+      ih.style.cssText = 'position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:99;margin:0;max-width:calc(100% - 2rem);background:#131416;color:#fff;font:600 1rem/1.35 system-ui,sans-serif;padding:.9rem 1.3rem;border-radius:.9rem;box-shadow:0 1rem 2.5rem rgba(0,0,0,.35);pointer-events:none';
+      ih.textContent = iw[1] === '1' ? 'Dieses Gerät ist jetzt als deins markiert.' : 'Dieses Gerät ist nicht mehr als deins markiert.';
+      document.body.appendChild(ih);
+      setTimeout(function () { ih.remove(); }, 3000);
+    }
   }
   /* Nie gezählt: die Auswertung selbst und interne Testseiten (/entwurf-…/, zum Beispiel /entwurf-punkte-k4x9/) */
   if (navigator.webdriver || window.top !== window.self || /^\/(statistik\/|entwurf-)/.test(location.pathname)) return;
