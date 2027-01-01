@@ -171,3 +171,6 @@ html[data-lw-ohne] :is(.mi-griff,.mi-mass,.mi-schild,.mi-ref){display:none}
 
 /* Handy: Die gedrehte Treppe ragt hinter die Überschrift. Solange gedreht ist, tritt der Satz zurück */
 @media (max-width:860px){html.lw-3d .lw-zeile[data-lw-ort="selbst"] .lw-text>*{transition:opacity .35s ease}html.lw-3d.mi-gedreht .lw-zeile[data-lw-ort="selbst"] .lw-text>*{opacity:.0!important}}
+
+/* Das Ziehen an der Geschosshöhe ist aus (Leon, 01.01.2027): kein Griff, keine Maße. Drehen bleibt */
+.mi-griff,.mi-mass{display:none!important}
